@@ -254,3 +254,9 @@
 .n5e-chat-appearance .ca-preview .n5e-cast-card header .sub { display: block; }
 .n5e-chat-appearance .ca-foot { display: flex; justify-content: flex-end; gap: 6px; }
 .n5e-chat-appearance .ca-foot button { width: auto; }
+
+/* REACT1: reaction prompt rows (batch prompt) and waiting targets on the action card. */
+.n5e-react-rows { display: grid; gap: 4px; margin-top: 6px; }
+.n5e-react-row { display: flex; align-items: center; gap: 10px; }
+.n5e-react-row > span { flex: 1; font-weight: 600; }
+.n5e-card-target.n5e-react-waiting .sub { font-style: italic; }

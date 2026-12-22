@@ -9,7 +9,7 @@
  */
 import { canModify } from "./authority.mjs";
 
-export const INTENT_TYPES = Object.freeze(["summonAllied", "dismissAllied", "spendRations", "reactionDecision", "transferItem", "cardResult", "learnEntry", "dispelJutsu", "transferRyo", "lootTake", "lootBuy", "lootSell", "socialResult", "applyCondition", "applyAmp", "inflictConditions"]);
+export const INTENT_TYPES = Object.freeze(["summonAllied", "dismissAllied", "spendRations", "reactionDecision", "transferItem", "cardResult", "learnEntry", "dispelJutsu", "transferRyo", "lootTake", "lootBuy", "lootSell", "socialResult", "applyCondition", "applyAmp", "inflictConditions", "reactPrompt"]);
 
 const handlers = new Map();
 const processed = new Set();
@@ -50,6 +50,9 @@ export function validateIntent(type, data = {}) {
     case "cardResult":
       if ( !isId(data.cardMessageId) || !isId(data.linkedMessageId) || (data.undoneTarget != null && !isUuid(data.undoneTarget)) ) throw new Error("Invalid card result.");
       return { cardMessageId: data.cardMessageId, linkedMessageId: data.linkedMessageId, undoneTarget: data.undoneTarget ?? null };
+    case "reactPrompt":
+      if ( !isId(data.cardMessageId) || !isUuid(data.targetUuid) || !["yes", "no", "done"].includes(data.answer) ) throw new Error("Invalid reaction answer.");
+      return { cardMessageId: data.cardMessageId, targetUuid: data.targetUuid, answer: data.answer };
     case "dispelJutsu":
       if ( !isId(data.itemId) || !isId(data.messageId) || !["a", "b"].includes(data.side) ) throw new Error("Invalid dispel.");
       return { itemId: data.itemId, messageId: data.messageId, side: data.side };

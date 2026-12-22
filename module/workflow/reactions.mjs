@@ -8,6 +8,7 @@ import { rule } from "../rules-settings.mjs";
 import { esc } from "../view-models/common.mjs";
 import { withActorLock } from "./commands.mjs";
 import { registerIntentHandler, submitIntent } from "../automation/owner-intents.mjs";
+import { reactionWindowsOn } from "../rules/reaction-prompts.mjs";
 
 const timers = new Map(), prompted = new Set();
 const prompts = new Map();
@@ -39,7 +40,7 @@ async function store(message, window) {
 /** GM-authored eligibility/trigger; later ability adapters will produce these inputs. */
 export async function openReactionWindow(actor, item, { label = item?.name, trigger = "Reaction opportunity", requestId, sourceMessageId = null } = {}) {
   if ( !activeGM() ) throw new Error("The active GM opens reaction windows.");
-  if ( !rule("reactionWindows") ) throw new Error("Reaction windows are disabled in N5e Rules.");
+  if ( !reactionWindowsOn() ) throw new Error("Reaction mode is not hit and damage windows in N5e Rules.");
   if ( actor?.documentName !== "Actor" || item?.actor?.uuid !== actor.uuid || !label || label.length > 160 || trigger.length > 400 ) throw new Error("Choose an owned ability and a valid reaction description.");
   const owners = game.users.filter(u => !u.isGM && u.active && actor.testUserPermission(u, "OWNER")).map(u => u.id);
   const window = { version: 1, actorUuid: actor.uuid, itemId: item.id, label, trigger, owners,

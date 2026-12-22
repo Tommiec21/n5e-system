@@ -53,7 +53,7 @@ function coordinatedFixture({ uncanny = false, visible = true, missingSource = f
   let ledger = { version: 1, epoch: 1, entries: [] }, rolls = 0;
   const messages = new Map();
   globalThis.game = { user: gm, users, messages, combat: { id: "c", started: true, round: 1, turn: 0 },
-    settings: { get: (scope, key) => key === "requestReceipts" ? ledger : ["coordinatedDamage", "reactionWindows"].includes(key) ? true : key === "reactionTimeoutSeconds" ? 0 : false,
+    settings: { get: (scope, key) => key === "requestReceipts" ? ledger : key === "coordinatedDamage" ? true : key === "reactionMode" ? "windows" : key === "reactionTimeoutSeconds" ? 0 : false,
       set: async (scope, key, value) => { ledger = value; } } };
   const observer = { actor, document: { parent: { id: "s" }, elevation: 0, sight: { enabled: true }, detectionModes: [{ id: "basicSight", enabled: true, range: 30 }] } };
   observer.vision = missingSource ? null : { object: observer, los: {} };

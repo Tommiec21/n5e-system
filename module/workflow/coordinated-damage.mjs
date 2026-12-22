@@ -3,12 +3,12 @@ import { damageFromMessage } from "../rules/damage-trace.mjs";
 import { requestFingerprint } from "../automation/receipts.mjs";
 import { coordinateCommand } from "../automation/commands.mjs";
 import { chooseReaction } from "./reaction-adapters.mjs";
-import { rule } from "../rules-settings.mjs";
 import { retireReactionWindows } from "./reactions.mjs";
+import { reactionWindowsOn } from "../rules/reaction-prompts.mjs";
 
 export async function coordinateDamage(message, data, mode, targets, apply, { resumeReview = false } = {}) {
   if ( !game.users.activeGM?.isSelf ) throw new Error("The active GM applies coordinated damage. Use the manual workflow when no GM is available.");
-  if ( !rule("reactionWindows") ) throw new Error("Enable reaction decision windows before using the coordinated damage pilot.");
+  if ( !reactionWindowsOn() ) throw new Error("Set Reaction mode to hit and damage windows before using the coordinated damage pilot.");
   if ( !["full", "half", "quarter", "none", "double"].includes(mode) || !Array.isArray(data.instances) || !data.instances.length
     || data.instances.some(i => !Number.isFinite(i.amount) || i.amount < 0) ) throw new Error("Unsupported coordinated damage data.");
   data = damageFromMessage(message);

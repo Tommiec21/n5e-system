@@ -33,7 +33,7 @@ test("private windows preserve actor resources; an owner's choice applies automa
   const gm = { id: "gm", isGM: true, active: true }, player = { id: "p", name: "Player", isGM: false, active: true }, outsider = { id: "x", isGM: false, active: true };
   const users = [gm, player, outsider]; users.activeGM = { isSelf: true }; users.get = id => users.find(u => u.id === id);
   const messages = new Map(), handlers = new Map(); let reviews = 0, flagWrites = 0;
-  globalThis.game = { user: gm, users, messages, settings: { get: (scope, key) => key === "reactionWindows" ? true : key === "reactionTimeoutSeconds" ? 0 : undefined } };
+  globalThis.game = { user: gm, users, messages, settings: { get: (scope, key) => key === "reactionMode" ? "windows" : key === "reactionTimeoutSeconds" ? 0 : undefined } };
   const actor = { documentName: "Actor", uuid: "Actor.a", system: { resources: { discipline: { value: 2 } } },
     testUserPermission: user => user.id === player.id, items: new Map(), update: async () => { flagWrites++; } };
   const item = { id: "dodge", name: "Test reaction", actor }; actor.items.set(item.id, item);

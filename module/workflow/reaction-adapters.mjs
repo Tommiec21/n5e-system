@@ -1,9 +1,9 @@
 import { createReactionDispatcher } from "./reaction-dispatch.mjs";
 import { openReactionWindow, waitForReactionWindow, askReactionLocally } from "./reactions.mjs";
 import { damageSourceVisibility } from "../canvas/visibility.mjs";
-import { rule } from "../rules-settings.mjs";
 import { authoredReactionOffers, allyReactionOffers } from "../rules/authored-reactions.mjs";
 import { createReactionChain } from "./reaction-chain.mjs";
+import { reactionWindowsOn } from "../rules/reaction-prompts.mjs";
 
 const combatStamp = () => game.combat?.started ? `${game.combat.id}:${game.combat.round}:${game.combat.turn}` : null;
 /**
@@ -67,7 +67,7 @@ export const registerReaction = (id, adapter) => dispatcher.register(id, adapter
 export const listReactions = () => dispatcher.list();
 export async function chooseReaction(actor, event, context) {
   if ( !["beforeDamage", "successfulHit"].includes(event) ) throw new Error("This reaction timing is manual. Automation supports successful hits and rolled damage only.");
-  if ( !rule("reactionWindows") ) return null;
+  if ( !reactionWindowsOn() ) return null;
   // Surprised: no Reactions until the end of its first turn (POS1).
   if ( actor?.statuses?.has("surprised") && !actor.flags?.n5e?.surpriseDone ) return null;
   return dispatcher.choose(actor, event, context);

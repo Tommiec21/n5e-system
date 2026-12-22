@@ -83,3 +83,4 @@ Status: **approved (2026-12-22); building.**
 - 2026-12-22 King: Q-R1 every target, NPCs in one shared prompt; Q-R2 all features and jutsu as pills, by section, rank, alphabetical. Q-R3 open.
 - 2026-12-22 King: Q-R3 resolve each target as it answers, all in the same card. Plan approved; AGENTS.md reaction-scope line updated.
 - 2026-12-22 King: both reaction plans (AGENTS hit/damage windows and REACT1 prompts) are GM-selectable modes.
+- 2026-12-22 Claude: REACT1a built (0.113.0-alpha.1): Reaction mode setting (windows / prompts / off, legacy switch migrated), Yes/No prompts per user (GM batch), card waits per target, Done reacting, reactPrompt intent. Next: REACT1b Yes list (R2).

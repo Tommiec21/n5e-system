@@ -23,6 +23,8 @@ import { castFacts, counteredOn, counterTagFor, onDefenseClick, onCounterTagClic
 import { canModify } from "../automation/authority.mjs";
 import { headerHTML, tagsHTML, tilesHTML, applyPanelHTML, bindLayout, applyAll, compactActions } from "./card-layout.mjs";
 import { esc } from "../view-models/common.mjs";
+import { reactionPromptsOn, reactFlag, sinceFor, promptState, promptResolved, PROMPT_LABELS } from "../rules/reaction-prompts.mjs";
+import { answersFor, answererName, bindPromptButtons } from "./reaction-prompts.mjs";
 
 export const actionCardOn = () => !!rule("actionCard");
 
@@ -41,7 +43,14 @@ const currentTargets = () => targetData([...(globalThis.game?.user?.targets ?? [
 export async function addAreaTargets(message, tokens) {
   const card = message?.flags?.n5e?.card;
   if ( !card || !actionCardOn() || !(message.isAuthor || globalThis.game.user.isGM) ) return null;
-  return message.update({ "flags.n5e.card.targets": mergeTargets(card.targets, targetData(tokens)), "flags.n5e.card.areaPlaced": true });
+  const targets = mergeTargets(card.targets, targetData(tokens));
+  const update = { "flags.n5e.card.targets": targets, "flags.n5e.card.areaPlaced": true };
+  // REACT1: creatures the area adds are asked too.
+  if ( card.react ) {
+    const known = new Set((card.targets ?? []).map(t => t.uuid));
+    for ( const [k, v] of Object.entries(sinceFor(targets.filter(t => !known.has(t.uuid)), card.actorUuid)) ) update[`flags.n5e.card.react.since.${k}`] = v;
+  }
+  return message.update(update);
 }
 
 /**
@@ -54,8 +63,13 @@ export async function addAreaTargets(message, tokens) {
  */
 export function cardFlag({ kind, actor, item = null, activities = [], area = false, concentration = false, rank = null, discipline = null } = {}) {
   if ( !actionCardOn() ) return undefined;
+  const targets = currentTargets();
+  const sections = cardSections({ kind, activities, area, concentration });
+  // REACT1 (King 2026-12-22): with Reaction mode "target reaction prompts", every target of an attack
+  // or forced save is asked first (workflow/reaction-prompts.mjs).
+  const react = reactionPromptsOn() ? reactFlag({ sections, targets, actorUuid: actor?.uuid ?? null, seconds: Number(rule("reactionTimeoutSeconds")) }) : undefined;
   return { version: 1, kind, actorUuid: actor?.uuid ?? null, itemUuid: item?.uuid ?? null, rank, discipline,
-    targets: currentTargets(), sections: cardSections({ kind, activities, area, concentration }), results: {} };
+    targets, sections, results: {}, ...(react ? { react } : {}) };
 }
 
 const messages = () => globalThis.game?.messages;
@@ -275,7 +289,16 @@ export function renderActionCard(message, html) {
     const actor = globalThis.fromUuidSync?.(r.uuid);
     const mine = game.user.isGM || (actor && canModify(game.user, actor));
     if ( countered.has(r.uuid) ) return `<div class="n5e-card-target"><span class="name">${esc(r.name)}</span><span class="sub">Absorbed by a Counter Tag: no effect</span></div>`;
-    const facts = [r.ac != null ? `AC ${r.ac}` : "", r.attack ?? "", r.save ? `save ${r.save}` : "",
+    // REACT1: until it answers, the target shows who the card waits for, and no results.
+    const asked = promptState(card.react, r.uuid);
+    if ( !promptResolved(asked) ) {
+      const answers = answersFor(actor);
+      const sub = asked === "waiting" ? `${PROMPT_LABELS.waiting} from ${answererName(actor)}` : PROMPT_LABELS[asked];
+      const button = !answers ? "" : asked === "waiting" ? `<button type="button" data-n5e-react-ask="${esc(r.uuid)}">Answer</button>`
+        : `<button type="button" data-n5e-react-done="${esc(r.uuid)}">Done reacting</button>`;
+      return `<div class="n5e-card-target n5e-react-waiting"><span class="name">${esc(r.name)}</span><span class="sub">${esc(sub)}</span>${button}</div>`;
+    }
+    const facts = [asked ? PROMPT_LABELS[asked] : "", r.ac != null ? `AC ${r.ac}` : "", r.attack ?? "", r.save ? `save ${r.save}` : "",
       r.immune ? `Immune (${r.immune.join(", ")})` : "", ...r.effects].filter(Boolean);
     // FIN3b: each effect's damage share ("Finisher: Half damage").
     if ( mine ) for ( const dm of r.damages ) if ( dm.share && !dm.applied && !r.immune ) facts.push(`${dm.label ? `${dm.label}: ` : ""}${SHARE_LABELS[dm.share]}`);
@@ -334,12 +357,14 @@ export function renderActionCard(message, html) {
   const shown = riders.bar.length && !card.sections.includes("riders") ? [...card.sections, "riders"] : card.sections;
   const shownStates = { ...states, riders: riders.entries.length ? "done" : "ready" };
   // CARD2 (King 2026-11-16): results as tiles, the targets, then the Apply panel (workflow/card-layout.mjs).
-  box.innerHTML = `${tilesHTML(results, rows, { canSeeSave, isGM: game.user.isGM })}
+  // REACT1: results and Apply only for targets past their reaction prompt.
+  const ready = rows.filter(r => promptResolved(promptState(card.react, r.uuid)));
+  box.innerHTML = `${tilesHTML(results, ready, { canSeeSave, isGM: game.user.isGM })}
     ${concLine}
     ${riders.bar.length ? `<div class="n5e-card-riders">${riders.bar.join("")}</div>` : ""}
     ${rows.length ? '<div class="n5e-c2-h">Targets</div>' : ""}
     ${rows.length ? rows.map(row).join("") : ""}
-    <div data-n5e-c2-applies>${applyPanelHTML(message, results, rows, applyView.get(message.id) ?? (rows.length ? "targeted" : "selected"))}</div>
+    <div data-n5e-c2-applies>${applyPanelHTML(message, results, ready, applyView.get(message.id) ?? (rows.length ? "targeted" : "selected"))}</div>
     <div class="n5e-card-sections">${shown.map(s => `<span class="n5e-card-section ${shownStates[s]}">${esc(SECTION_LABELS[s] ?? s)}</span>`).join("")}</div>
     ${pending ? `<div class="note">${game.users?.activeGM
     ? "Some results couldn't be added to this card (such as a second damage roll for the same effect), so they stay separate cards."
@@ -359,10 +384,11 @@ export function renderActionCard(message, html) {
   const redraw = view => {
     applyView.set(message.id, view);
     const holder = box.querySelector("[data-n5e-c2-applies]");
-    holder.innerHTML = applyPanelHTML(message, results, rows, view);
+    holder.innerHTML = applyPanelHTML(message, results, ready, view);
     bindLayout(holder, message, redraw);
   };
   bindLayout(box, message, redraw);
+  bindPromptButtons(box, message);
 }
 
 /**
@@ -380,7 +406,8 @@ export async function pendingSaveActors(message, effect) {
   const rows = cardTargetRows(card, results, { visibility: rule("attackRollVisibility"), isGM: game.user.isGM, canSeeSave: () => true,
     ...saveEffectsOf(cardActivities(message)) });
   const countered = card.kind === "jutsu" ? counteredOn(message) : new Set();
-  const left = rows.filter(r => !countered.has(r.uuid) && !r.savedEffects.includes(String(effect ?? "0")));
+  // REACT1: a target still answering its reaction prompt saves after it answers.
+  const left = rows.filter(r => !countered.has(r.uuid) && !r.savedEffects.includes(String(effect ?? "0")) && promptResolved(promptState(card.react, r.uuid)));
   return (await Promise.all(left.map(r => fromUuid(r.uuid)))).filter(a => a && canModify(game.user, a));
 }
 
@@ -587,6 +614,7 @@ export async function onActionCardClick(message, btn, event) {
 export async function registerActionCardHooks() {
   const { registerIntentHandler } = await import("../automation/owner-intents.mjs");
   registerIntentHandler("cardResult", receiveCardResult);
+  await (await import("./reaction-prompts.mjs")).registerReactionPromptHooks();
   Hooks.on("createChatMessage", (message, options, userId) => {
     if ( !actionCardOn() ) return;
     // FIN2b: a Counter Tag note re-draws the card it absorbed.

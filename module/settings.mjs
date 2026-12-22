@@ -77,6 +77,9 @@ export function registerSettings() {
     type: RulesConfig,
     restricted: false
   });
+  // REACT1: the pre-REACT1 "Reaction decision windows" switch, kept hidden so worlds that had it on
+  // move to Reaction mode "hit and damage windows" (workflow/reaction-prompts.mjs, on ready).
+  game.settings.register("n5e", "reactionWindows", { scope: "world", config: false, type: Boolean, default: false });
   // King 2026-11-21: when each class, subclass and clan limit comes back (rules/recovery-overrides.mjs).
   game.settings.register("n5e", "limitRecovery", { scope: "world", config: false, type: Object, default: {},
     onChange: async () => {

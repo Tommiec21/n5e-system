@@ -1,3 +1,13 @@
+## 0.113.0-alpha.1 — Target reaction prompts (REACT1a)
+
+- **Reaction mode (N5e Rules → Casting):** the GM picks **Hit and damage windows** (the existing reaction windows), **Target reaction prompts** (new) or **Off**. Worlds that had "Reaction decision windows" on start in Hit and damage windows.
+- **Target reaction prompts:** when an attack is made or a jutsu or feature forces a save, every target is asked: "Blood Dragon is attacking you with Bite." / "Himari cast Fireball (C-Rank), which forces a Dexterity saving throw (DC 15)." … "Do you have something to react with, or that triggers with no reaction?" **Yes / No**.
+  - A player answers for their own creatures; the GM answers for NPCs and for creatures whose players aren't connected, in **one prompt** for the whole batch (Yes/No per creature, or No to all).
+  - The card shows each unanswered target as **Waiting for a reaction answer from …** with no hit/miss, save or Apply for it yet; each target resolves as soon as it answers.
+  - **Yes** marks the target **Reacting**: use your reaction from the sheet, then click **Done reacting** on the card. (The list of your features and jutsu opens on Yes in the next release.)
+  - The Reaction timeout (N5e Rules) counts as No. **Answer** on the card re-opens a closed prompt.
+- Needs the action card on (N5e Rules).
+
 ## 0.112.4-alpha.1
 
 - **Summoner links work in worlds:** Foundry stores a summon's links nested once it's in a world, and they were read flat, so none applied (Level 1, its own attack bonus). They're read in both forms now: summons take your level, attack bonus, save DC, AC and hit points as their stat blocks say. The "Summoned by" line names them plainly.

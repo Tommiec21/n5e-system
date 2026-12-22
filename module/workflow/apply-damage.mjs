@@ -26,6 +26,7 @@ import { coordinateDamage } from "./coordinated-damage.mjs";
 import { immuneTargets } from "./action-card.mjs";
 import { gmWhisper } from "./npc-privacy.mjs";
 import { canModify, ownedRecipients, skippedNotice } from "../automation/authority.mjs";
+import { reactionWindowsOn } from "../rules/reaction-prompts.mjs";
 
 const ChatMessage = () => CONFIG.ChatMessage.documentClass;
 
@@ -326,7 +327,7 @@ export async function onApplyClick(message, btn, event) {
 /** Damage-roll timing only; nested reaction work is deferred by the user. */
 export async function resolveDamageReaction(message, data, mode, actor, apply) {
   data = damageFromMessage(message);
-  const selection = mode !== "heal" && rule("coordinatedDamage") && rule("reactionWindows")
+  const selection = mode !== "heal" && rule("coordinatedDamage") && reactionWindowsOn()
     ? await chooseReaction(actor, "beforeDamage", { data, message }) : null;
   const result = await apply({ ...data, targetUuid: actor.uuid }, mode, { coordinated: true,
     beforePlan: current => selection ? selection.prepare(current) : {} });

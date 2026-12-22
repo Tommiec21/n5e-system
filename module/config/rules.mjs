@@ -114,9 +114,10 @@ export const rules = {
   alliedSummoning: { group: "casting", type: "boolean", default: true, label: "Players may summon Allied NPCs",
     hint: "Summons, clones and companions from jutsu or class features are placed for the summoning player, who owns and controls them (the dnd5e Allow Summoning equivalent)." },
   coordinatedDamage: { group: "casting", type: "boolean", default: false, label: "Coordinated GM damage and reactions (pilot)",
-    hint: "Active GM applies each damage-card/target once. Requires reaction windows. Base Deflection, visibility-checked Uncanny Dodge and configured damage reactions; unsupported geometry remains manual." },
-  reactionWindows: { group: "casting", type: "boolean", default: false, label: "Reaction decision windows (pilot)",
-    hint: "Ask the reacting creature's owner about eligible successful-hit or damage reactions; their choice is applied automatically. Configured resolutions recheck costs before application." },
+    hint: "Active GM applies each damage-card/target once. Requires Reaction mode: hit and damage windows. Base Deflection, visibility-checked Uncanny Dodge and configured damage reactions; unsupported geometry remains manual." },
+  reactionMode: { group: "casting", type: "choice", default: "off", label: "Reaction mode",
+    choices: { windows: "Hit and damage windows (pilot)", prompts: "Target reaction prompts (REACT1)", off: "Off" },
+    hint: "Hit and damage windows: the reacting creature's owner is asked about eligible successful-hit or damage reactions, applied automatically. Target reaction prompts: every target of an attack or forced save is asked Yes/No first, and its answer is recorded on the action card (needs the action card)." },
   reactionTimeoutSeconds: { group: "casting", type: "number", default: 60, min: 0, label: "Reaction player timeout (seconds)",
     hint: "After this many seconds the GM resolves unanswered prompts. Set 0 to disable the timer. Existing windows keep their original deadline." },
   // Rolls
