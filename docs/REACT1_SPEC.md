@@ -4,7 +4,7 @@ King 2026-12-22: "review the results card that populates in the chat window when
 
 This is the target-side reactions batch King set aside on 2026-11-14 (Q-CD10: "target-side reaction features go to a later batch").
 
-Status: **plan, waiting on King's approval.**
+Status: **plan; King answered Q-R1 and Q-R2 (2026-12-22); Q-R3 open.**
 
 ## King's order
 
@@ -69,5 +69,12 @@ Status: **plan, waiting on King's approval.**
 - **Q-R2 What the Yes list shows:** only options that can answer (Reaction or No-action features, jutsu cast as a Reaction, features that trigger on being attacked or forced to save), with a "show everything" toggle? Or every feature and jutsu the creature has?
 - **Q-R3 Area jutsu with many targets:** prompt them all at once and resolve each as it answers? Or wait for every target, then resolve together?
 
+## King's answers (2026-12-22)
+
+- **Q-R1:** every target. NPC targets share one prompt: one prompt (to the GM) for the whole batch of targeted NPCs.
+- **Q-R2:** every feature and jutsu, as pill buttons like the sheet's, in sections, then by rank, then alphabetical.
+- **Q-R3:** open.
+
 ## Progress log
 - 2026-12-22 King: target reaction step and one card. Claude: plan written.
+- 2026-12-22 King: Q-R1 every target, NPCs in one shared prompt; Q-R2 all features and jutsu as pills, by section, rank, alphabetical. Q-R3 open.
