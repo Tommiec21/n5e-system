@@ -4,7 +4,7 @@ King 2026-12-22: "review the results card that populates in the chat window when
 
 This is the target-side reactions batch King set aside on 2026-11-14 (Q-CD10: "target-side reaction features go to a later batch").
 
-Status: **plan; King answered Q-R1 and Q-R2 (2026-12-22); Q-R3 open.**
+Status: **approved (2026-12-22); building.**
 
 ## King's order
 
@@ -73,8 +73,9 @@ Status: **plan; King answered Q-R1 and Q-R2 (2026-12-22); Q-R3 open.**
 
 - **Q-R1:** every target. NPC targets share one prompt: one prompt (to the GM) for the whole batch of targeted NPCs.
 - **Q-R2:** every feature and jutsu, as pill buttons like the sheet's, in sections, then by rank, then alphabetical.
-- **Q-R3:** open.
+- **Q-R3:** resolve each target as soon as it answers; everything stays in the one card.
 
 ## Progress log
 - 2026-12-22 King: target reaction step and one card. Claude: plan written.
 - 2026-12-22 King: Q-R1 every target, NPCs in one shared prompt; Q-R2 all features and jutsu as pills, by section, rank, alphabetical. Q-R3 open.
+- 2026-12-22 King: Q-R3 resolve each target as it answers, all in the same card. Plan approved; AGENTS.md reaction-scope line updated.
