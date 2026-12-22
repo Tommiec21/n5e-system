@@ -60,8 +60,11 @@ Status: **approved (2026-12-22); building.**
 - The separate whispered reaction-window messages go away.
 
 ### R5 Settings
-- A world rule, **Target reaction prompts**: every target / player characters only / off.
-- It replaces the pilot's "Reaction decision windows" switch.
+- A world rule the GM picks, **Reaction mode** (King 2026-12-22: both plans are GM toggles):
+  - **Hit and damage windows** (the existing AGENTS.md plan): reaction windows only after a hit or on rolled damage, as the pilot does today.
+  - **Target reaction prompts** (REACT1): the Yes/No prompt before every attack and forced save, the Yes list, and the one-card record.
+  - **Off:** no reaction windows.
+- The pilot's "Reaction decision windows" switch becomes the first option; worlds that had it on keep it.
 
 ## Questions
 
@@ -79,3 +82,4 @@ Status: **approved (2026-12-22); building.**
 - 2026-12-22 King: target reaction step and one card. Claude: plan written.
 - 2026-12-22 King: Q-R1 every target, NPCs in one shared prompt; Q-R2 all features and jutsu as pills, by section, rank, alphabetical. Q-R3 open.
 - 2026-12-22 King: Q-R3 resolve each target as it answers, all in the same card. Plan approved; AGENTS.md reaction-scope line updated.
+- 2026-12-22 King: both reaction plans (AGENTS hit/damage windows and REACT1 prompts) are GM-selectable modes.
