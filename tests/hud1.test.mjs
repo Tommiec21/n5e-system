@@ -110,3 +110,13 @@ test("HUD1b: one chip per Amp; hotbar pills keep the sheet size; Dossier formatt
   assert.doesNotMatch(css, /hud-slot \.act-pill \{[^}]*width: 100%/);
   for ( const piece of ["hud-band", "hud-stats", "hud-brush", "branches.svg", "brush.svg"] ) assert.ok(css.includes(piece), piece);
 });
+
+test("HUD1c: class and clan resource pools in the vitals", () => {
+  const actor = make();
+  actor.system.resources = { chakraSurge: { label: "Chakra Surge", value: 2, maxValue: 3, recovery: [{ on: "lr" }], sort: 0 }, empty: { label: "None", value: 0, maxValue: 0 } };
+  const vm = hudVM(actor, { layout: "bar" });
+  assert.deepEqual(vm.pools.map(p => [p.label, p.value, p.max]), [["Chakra Surge", 2, 3]], "pools with a maximum only; Will of Fire and feature uses stay out");
+  assert.ok(!hudVM(make(), { layout: "bar" }).pools.length, "none when the character has none");
+  const tpl = fs.readFileSync(path.join(ROOT, "templates/hud/token-hud.hbs"), "utf8");
+  assert.match(tpl, /\{\{> stats\}\}\{\{> pools\}\}/);
+});

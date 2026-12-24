@@ -24,3 +24,4 @@ Plan: Claude Docs "Plan: closing N5e's gaps" (batch 3). Mockups: Design canvas "
 - 2026-12-24 Claude: HUD1a built (0.114.0-alpha.1): view model, controller, template, styles, settings, token-HUD button; layouts A, C, D, F.
 - 2026-12-24 King: Amps one chip each, time in rounds (1 round = 6 s); hotbar pills at the sheet's size; build the scroll fan and radial; every layout uses the Shinobi Dossier sheet's formatting.
 - 2026-12-24 Claude: HUD1b built (0.115.0-alpha.1): radial (placed on the token, follows pans and moves), scroll fan (cards by cost), Dossier formatting (band, stat boxes, meters, brush heads) in all layouts with each design's colours and fonts.
+- 2026-12-24 King: the character panel shows class and clan resources. Claude: built (0.115.1-alpha.1), from the sheet rail's resource pools.

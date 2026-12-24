@@ -119,6 +119,8 @@ export function hudVM(actor, { layout = "bar", tab = null, page = 0, more = fals
     hp: r.hp, cp: r.cp, ac: r.ac.value, dr: r.dr.value, speed: r.speed.value,
     willOfFire: { value: wof, pips: pips(wof, 3) },
     stance: r.stance,
+    // King 2026-12-24: the character's class and clan resources (the sheet rail's pools), when it has any.
+    pools: (r.resources ?? []).filter(x => x.kind === "pool").map(x => ({ id: x.id, label: x.label, value: x.value, max: x.max, pct: x.pct ?? 0, note: x.note ?? "" })),
     conditions: r.conditions.map(x => ({ id: x.id, label: x.label, ranks: x.ranked ? x.ranks : null, summary: x.summary })),
     concentration: (c.concentration?.rows ?? []).map(x => x.name),
     // King 2026-12-24: one chip per Amp, its time left in rounds.

@@ -350,7 +350,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `npc-statblock.mjs` | 148 | NPC sheet view models (NPCUI1; King 2026-11-15, design canvas "N5e NPC Sheet Redesign"): npcSheetHeaderVM  identity line, HP and CP trackers, conditions npcS... | `npcSheetHeaderVM`, `summonVM`, `featureStrike`, `npcJutsuGroups`, `jutsuLegendVM`, `npcStatBlockVM`, `npcPlayerVM` |
 | `npc.mjs` | 282 | NPC view models (NPC1b): the stat block in the Bingo Book's layout, and the Build tab. | `statBlockVM`, `npcHeaderVM`, `npcBuildVM`, `npcSimpleVM`, `npcDefensesVM`, `KNOWABLE_STATS`, `knowledgeEntryView`, `npcKnowledgeVM`, `learnedVM`, `attackLine` |
 | `party.mjs` | 37 | GM Party Overview rows (pure): HP, CP, conditions, concentration, Fury, open Gate, Amps. | `partyRowVM` |
-| `token-hud.mjs` | 146 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `HUD_LAYOUTS`, `ROUND_SECONDS`, `roundsLeft`, `ringPositions`, `fanSpread`, `COST_ROWS`, `designOf`, `themeClasses`, `hudGroups`, `hotbarPages`, `hudVM` |
+| `token-hud.mjs` | 148 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `HUD_LAYOUTS`, `ROUND_SECONDS`, `roundsLeft`, `ringPositions`, `fanSpread`, `COST_ROWS`, `designOf`, `themeClasses`, `hudGroups`, `hotbarPages`, `hudVM` |
 
 ## module/workflow
 

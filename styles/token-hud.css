@@ -37,6 +37,9 @@
 .n5e-token-hud .hud-meter .track i { display: block; height: 100%; }
 .n5e-token-hud .hud-meter.hp .track i { background: var(--n5e-hp); }
 .n5e-token-hud .hud-meter.cp .track i { background: var(--n5e-chakra); }
+.n5e-token-hud .hud-pools { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid var(--n5e-line); }
+.n5e-token-hud .hud-meter.pool .track i { background: var(--n5e-gold, var(--n5e-accent)); }
+.n5e-token-hud .hud-meter.pool .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .n5e-token-hud .hud-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--n5e-line); }
 .n5e-token-hud .hud-stat { display: flex; flex-direction: column; align-items: center; padding: 4px 2px; border-right: 1px solid var(--n5e-line); }
 .n5e-token-hud .hud-stat:last-child { border-right: 0; }

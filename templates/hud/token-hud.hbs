@@ -24,7 +24,10 @@
   <div class="hud-stat" aria-label="Will of Fire {{willOfFire.value}} of 3"><b>{{#each willOfFire.pips}}<i class="pip {{#if on}}on{{/if}}" aria-hidden="true"></i>{{/each}}</b><span class="lbl">Will of Fire</span></div>
 </div>
 {{/inline}}
-{{#*inline "vitals"}}{{> band}}<div class="hud-body">{{> meters}}{{> stats}}</div>{{/inline}}
+{{#*inline "pools"}}
+{{#if pools.length}}<div class="hud-pools">{{#each pools}}<div class="hud-meter pool" data-tooltip="{{label}}{{#if note}} · recovers on {{note}}{{/if}}"><span class="lbl">{{label}}</span><span class="val">{{value}} / {{max}}</span><span class="track"><i style="width: {{pct}}%"></i></span></div>{{/each}}</div>{{/if}}
+{{/inline}}
+{{#*inline "vitals"}}{{> band}}<div class="hud-body">{{> meters}}{{> stats}}{{> pools}}</div>{{/inline}}
 {{#*inline "status"}}
 <div class="hud-status">
   {{#if stance}}<span class="chip">Stance: {{stance}}</span>{{/if}}

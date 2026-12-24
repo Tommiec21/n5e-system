@@ -1,3 +1,7 @@
+## 0.115.1-alpha.1 — Token action HUD: class and clan resources
+
+- The HUD's character panel (Command bar, Scroll fan, Hand-sign radial, Side dock) now shows the character's class and clan resources, each as a meter with its current and maximum value, under the AC, DR, Speed and Will of Fire boxes. Hover one to see when it recovers. Characters without any show nothing extra.
+
 ## 0.115.0-alpha.1 — Token action HUD: all six layouts (HUD1b)
 
 - **Two new layouts** (Settings → N5e → "Token action HUD layout"):
