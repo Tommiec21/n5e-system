@@ -5,6 +5,7 @@
 {{#*inline "band"}}
 <div class="hud-band"><img src="systems/n5e/assets/journal/leaf.svg" alt=""><b>{{name}}</b><span>Level {{level}}</span>
   <span class="hud-band-buttons">
+    <button type="button" class="hud-icon" data-action="hudQuickRef" aria-label="Open the Quick Reference" data-tooltip="Quick Reference: every feature and jutsu in one plain line"><i class="fa-solid fa-book-open"></i></button>
     <button type="button" class="hud-icon" data-action="hudSheet" aria-label="Open the character sheet" data-tooltip="Open sheet"><i class="fa-solid fa-id-card"></i></button>
     <button type="button" class="hud-icon" data-action="hudClose" aria-label="Close the HUD" data-tooltip="Close"><i class="fa-solid fa-xmark"></i></button>
   </span>
@@ -105,7 +106,8 @@
     <div class="hud-strip-top">
       <div class="hud-strip-id"><img src="systems/n5e/assets/journal/leaf.svg" alt=""><div><b>{{name}}</b><span>Level {{level}}</span></div>
         <span class="hud-band-buttons">
-          <button type="button" class="hud-icon" data-action="hudSheet" aria-label="Open the character sheet" data-tooltip="Open sheet"><i class="fa-solid fa-id-card"></i></button>
+          <button type="button" class="hud-icon" data-action="hudQuickRef" aria-label="Open the Quick Reference" data-tooltip="Quick Reference: every feature and jutsu in one plain line"><i class="fa-solid fa-book-open"></i></button>
+    <button type="button" class="hud-icon" data-action="hudSheet" aria-label="Open the character sheet" data-tooltip="Open sheet"><i class="fa-solid fa-id-card"></i></button>
           <button type="button" class="hud-icon" data-action="hudClose" aria-label="Close the HUD" data-tooltip="Close"><i class="fa-solid fa-xmark"></i></button>
         </span></div>
       <div class="hud-cell hp" data-tooltip-html="{{hp.tip}}"><span class="lbl">HP</span><b>{{hp.value}} / {{hp.max}}</b><span class="track"><i style="width: {{hp.pct}}%"></i></span></div>

@@ -6,6 +6,9 @@
  */
 import { automationOf, STATUS_LABELS } from "../../rules/automation-summary.mjs";
 import { itemVM } from "../../view-models/item.mjs";
+import { quickSummary } from "../../rules/quick-summary.mjs";
+import { effectiveActivities } from "../../rules/activity-parse.mjs";
+import { effectLabel } from "../../view-models/quick-ref.mjs";
 import { editReaction } from "./reaction-editor.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -102,6 +105,9 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     context = await super._preparePartContext(partId, context);
     context.tab = { active: partId === this.#tab, cssClass: partId === this.#tab ? "active" : "" };
     if ( partId === "description" ) {
+      // QREF1: the automatic Quick Reference line, shown in grey under an empty Quick summary.
+      context.quickSummaryAuto = quickSummary({ system: { description: this.document.system.description, quickSummary: "" } },
+        effectiveActivities(this.document), effectLabel).text;
       const TextEditor = foundry.applications.ux.TextEditor.implementation;
       context.blocks = await Promise.all(context.vm.htmlFields.map(async f => ({
         ...f,

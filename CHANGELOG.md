@@ -1,3 +1,12 @@
+## 0.116.0-alpha.1 — Quick Reference window (QREF1)
+
+- **Quick Reference:** a small window listing everything the character has (strikes, class features, clan features, feats, jutsu by discipline, usable items), each as its name and one plain line of what it does, for example "5d4+10 slashing · CON save or Lacerated, Weakened". Rank, how it's used and its cost sit beside the name.
+  - Click a name to use it, the same way the sheet and HUD do. Passive features are listed but not clickable.
+  - The book button on a row opens the item's full text.
+  - Tabs: All, Strikes, Class, Clan, Feats, Ninjutsu, Genjutsu, Taijutsu, Bukijutsu, Items.
+  - Opens from the **Quick Ref** button on the character sheet (every design) and the book button on the action HUD. It uses the character's sheet design, in the Dossier formatting.
+- **Quick summary line** on every item (Description tab): type your own plain line and the Quick Reference shows it instead of the automatic one. Left empty, the automatic line (shown in grey) is built from the item's damage, saves, conditions and other automation.
+
 ## 0.115.2-alpha.1 — Token action HUD: every tab in every layout
 
 - **Tabs in every layout:** All, Actions, Strikes, Class, Clan, Feats, Items, Skills, Ninjutsu, Genjutsu, Taijutsu and Bukijutsu (each shown when the character has something in it, with a count). The radial's ring buttons are these tabs; click an open one again to go back to All.

@@ -157,3 +157,32 @@
 
 /* The N5e button on the token's right-click HUD */
 #token-hud .n5e-hud-toggle.active { color: var(--color-warm-1, #ff6400); }
+
+/* QREF1: the Quick Reference window (applications/quick-ref.mjs), Dossier formatting, sheet-design colours */
+.n5e-quick-ref-window.n5e-v2 { min-width: 320px; }
+.n5e-quick-ref-window .window-content { padding: 0; background: var(--n5e-paper); color: var(--n5e-ink); font-family: var(--n5e-body); }
+.n5e-quick-ref-window.n5e-design-dossier .window-content { background: #f5f0e3 url("../assets/journal/paper.svg") repeat; }
+.n5e-quick-ref { height: 100%; overflow-y: auto; padding: 8px 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
+.n5e-quick-ref .hud-tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--n5e-line); }
+.n5e-quick-ref .tab { padding: 4px 9px; font: 700 12px var(--n5e-head); border: 1px solid var(--n5e-line); border-bottom: 3px solid transparent; border-radius: 4px 4px 0 0; background: var(--n5e-card); color: var(--n5e-ink); width: auto; height: auto; line-height: 1.2; }
+.n5e-quick-ref .tab.active { background: var(--n5e-paper); border-bottom-color: var(--n5e-accent); }
+.n5e-quick-ref .tab .n { font: 400 10px var(--n5e-body); color: var(--n5e-muted); }
+.n5e-quick-ref .hud-brush { margin: 0 0 6px; padding: 3px 18px 4px 9px; width: fit-content; min-width: 110px; box-sizing: border-box;
+  background: url("../assets/journal/brush.svg") center / 100% 100% no-repeat; color: #fff8e8; border: 0; font: 700 14px var(--n5e-head); }
+.n5e-quick-ref .qr-rows { list-style: none; margin: 0; padding: 0; border: 1px solid var(--n5e-line); border-radius: 4px; background: var(--n5e-card); }
+.n5e-quick-ref .qr-row { padding: 6px 9px; border-bottom: 1px solid var(--n5e-line-soft); }
+.n5e-quick-ref .qr-row:last-child { border-bottom: 0; }
+.n5e-quick-ref .qr-line { display: flex; align-items: center; gap: 8px; }
+.n5e-quick-ref .qr-name { font: 700 14px var(--n5e-head); color: var(--n5e-ink); text-align: left; padding: 0; border: 0; background: none; width: auto; height: auto; line-height: 1.25; }
+.n5e-quick-ref button.qr-name { cursor: pointer; text-decoration: underline dotted var(--n5e-line); text-underline-offset: 3px; }
+.n5e-quick-ref button.qr-name:hover { color: var(--n5e-accent); }
+.n5e-quick-ref .qr-meta { margin-left: auto; font-size: 11px; color: var(--n5e-muted); white-space: nowrap; }
+.n5e-quick-ref .qr-open { width: 24px !important; height: 24px !important; padding: 0; display: grid; place-items: center; border: 1px solid var(--n5e-line); border-radius: 3px; background: var(--n5e-paper); color: var(--n5e-muted); flex-shrink: 0; }
+.n5e-quick-ref .qr-summary { margin: 3px 0 0; font-size: 13px; line-height: 1.35; color: var(--n5e-ink-2, var(--n5e-ink)); }
+.n5e-quick-ref .qr-summary.written { color: var(--n5e-ink); }
+.n5e-quick-ref button:focus-visible { outline: 2px solid var(--n5e-accent); outline-offset: 2px; }
+
+/* QREF1: the Quick summary line on the item sheet's Description tab */
+.n5e-item-tab .qr-edit { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; margin-bottom: 10px; }
+.n5e-item-tab .qr-edit label { font-weight: 700; }
+.n5e-item-tab .qr-edit .hint { grid-column: 1 / -1; margin: 0; font-size: 11px; color: var(--n5e-muted, #666); }

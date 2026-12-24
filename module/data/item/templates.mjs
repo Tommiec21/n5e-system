@@ -12,12 +12,14 @@ import * as S from "../fields/shared.mjs";
 
 /**
  * Fields every item type has: identifier (stable slug other data refers to, e.g. "superior-assault"
- * in rules/features.mjs, "scout-nin" for @scale formulas), description (rich text), source (book, page).
+ * in rules/features.mjs, "scout-nin" for @scale formulas), description (rich text), quickSummary (QREF1), source (book, page).
  */
 export function baseFields() {
   return {
     identifier: S.str(),
     description: S.html(),
+    // QREF1 (King 2026-12-24): one plain line for the Quick Reference window; empty = built automatically.
+    quickSummary: S.str(),
     source: S.source()
   };
 }

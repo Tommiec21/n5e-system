@@ -94,6 +94,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       rollInit: CharacterSheet.#onRollInit,
       deathSave: CharacterSheet.#onDeathSave,
       rest: CharacterSheet.#onRest,
+      quickRef: CharacterSheet.#onQuickRef,
       tryEndCondition: CharacterSheet.#onTryEndCondition,
       changeFury: CharacterSheet.#onChangeFury,
       openGate: CharacterSheet.#onOpenGate,
@@ -866,6 +867,11 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   }
 
   /** Header Short / Long / Full Rest buttons. */
+  /** QREF1: the Quick Reference window (applications/quick-ref.mjs). */
+  static async #onQuickRef() {
+    return (await import("../quick-ref.mjs")).default.open(this.actor);
+  }
+
   static async #onRest(event, target) {
     return restDialog(this.actor, target.dataset.rest);
   }

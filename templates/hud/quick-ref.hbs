@@ -1,0 +1,28 @@
+{{!-- QREF1 quick reference window. Data: quickRefVM(actor) (view-models/quick-ref.mjs). Shinobi Dossier
+  formatting (brush heads, bordered rows) in the character's sheet-design colours. Click a name to use it. --}}
+<div class="n5e-quick-ref">
+  <div class="hud-tabs" role="tablist" aria-label="Groups">{{#each tabs}}<button type="button" role="tab" class="tab {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="qrTab" data-tab="{{key}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
+  {{#each sections}}
+    <section class="qr-section">
+      <h3 class="hud-brush">{{label}}</h3>
+      <ul class="qr-rows">
+        {{#each rows}}
+          <li class="qr-row" {{#if id}}data-item-id="{{id}}"{{/if}}>
+            <div class="qr-line">
+              {{#if usable}}
+                <button type="button" class="qr-name pill-main" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}} data-tooltip="Use {{name}}">{{name}}</button>
+              {{else}}
+                <span class="qr-name">{{name}}</span>
+              {{/if}}
+              {{#if meta}}<span class="qr-meta">{{meta}}</span>{{/if}}
+              {{#if id}}{{#unless strike}}<button type="button" class="qr-open" data-action="qrOpen" aria-label="Open {{name}}" data-tooltip="Open the full text{{#if @root.editable}} and edit the quick summary{{/if}}"><i class="fa-solid fa-book-open"></i></button>{{/unless}}{{/if}}
+            </div>
+            <p class="qr-summary {{#if written}}written{{/if}}">{{summary}}</p>
+          </li>
+        {{/each}}
+      </ul>
+    </section>
+  {{else}}
+    <p class="muted">Nothing to list yet.</p>
+  {{/each}}
+</div>
