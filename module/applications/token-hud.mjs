@@ -9,7 +9,8 @@
  *                   the cast dialog, weapons attack, features pay their cost, core actions post their
  *                   card. Turn economy toggles, End turn (on your own turn), open sheet, close.
  *   Theme           The character's sheet design (Default, Dossier, Classic, Glass, Ink, Scroll, One UI).
- *   Layout          Each user's own (client setting "tokenHudLayout").
+ *   Layout          Each user's own (client setting "tokenHudLayout"): bar, radial (on the token), dock,
+ *                   hotbar, fan, strip. Every layout uses the Shinobi Dossier sheet's formatting.
  */
 import { hudVM } from "../view-models/token-hud.mjs";
 import { castJutsu } from "../workflow/cast.mjs";
@@ -110,6 +111,19 @@ class TokenActionHud {
     }
     this.element.innerHTML = html;
     this.#applyGlassAccent(vm.design);
+    this.place();
+  }
+
+  /** The radial sits on the token's centre on screen (re-placed when the map pans or the token moves). */
+  place() {
+    const root = this.element?.querySelector(".n5e-token-hud.layout-radial");
+    const token = this.token;
+    if ( !root || !token ) return;
+    const c = globalThis.canvas;
+    const point = c?.clientCoordinatesFromCanvas?.(token.center) ?? c?.stage?.worldTransform?.apply?.(token.center);
+    if ( !point ) return;
+    root.style.left = `${Math.round(point.x)}px`;
+    root.style.top = `${Math.round(point.y)}px`;
   }
 
   /** The Glass design's accent and blur are each user's settings (as character-designs.mjs applies them). */
@@ -196,6 +210,8 @@ export function registerTokenHud() {
   Hooks.on("controlToken", () => sync());
   for ( const hook of ["combatStart", "updateCombat", "deleteCombat", "createCombatant", "deleteCombatant"] ) Hooks.on(hook, () => sync());
   Hooks.on("canvasReady", () => { tokenActionHud.hide(); sync(); });
+  Hooks.on("canvasPan", () => tokenActionHud.place());
+  Hooks.on("refreshToken", token => { if ( token.id === tokenActionHud.tokenId ) tokenActionHud.place(); });
   Hooks.on("deleteToken", doc => { if ( doc.id === tokenActionHud.tokenId ) tokenActionHud.hide(); });
   const mine = doc => {
     const actor = tokenActionHud.actor;

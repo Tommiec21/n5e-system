@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Handlebars from "handlebars";
 import { makeActor, load, baseAbilities, taiSpec } from "./helpers/actor.mjs";
-import { hudVM, hudGroups, hotbarPages, themeClasses, HUD_LAYOUTS, COST_ROWS } from "../module/view-models/token-hud.mjs";
+import { hudVM, hudGroups, hotbarPages, themeClasses, HUD_LAYOUTS, COST_ROWS, roundsLeft, ringPositions, fanSpread } from "../module/view-models/token-hud.mjs";
 import { registerHelpers } from "../module/applications/helpers.mjs";
 import N5E from "../module/config/index.mjs";
 
@@ -47,7 +47,7 @@ test("HUD1: hotbar pages of ten, keys 1–9 then 0", () => {
 test("HUD1: the theme is the sheet design's own scope", () => {
   assert.deepEqual(themeClasses("default"), ["n5e-v2"]);
   assert.deepEqual(themeClasses("glass"), ["n5e-v2", "n5e-design-glass", "n5e-design"]);
-  assert.deepEqual(Object.keys(HUD_LAYOUTS), ["bar", "dock", "hotbar", "strip"]);
+  assert.deepEqual(Object.keys(HUD_LAYOUTS), ["bar", "radial", "dock", "hotbar", "fan", "strip"]);
 });
 
 test("HUD1: hudVM for a character, and every layout renders", () => {
@@ -70,7 +70,8 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
     assert.match(html, new RegExp(`layout-${layout}`));
     assert.match(html, /data-action="hudClose"/);
     assert.match(html, /data-action="toggleEconomy"|Will of Fire/);
-    assert.match(html, /Zephyr Strike|data-action="hudMore"|data-tab="nin"/, `${layout} offers the jutsu`);
+    assert.match(html, /Zephyr Strike|data-action="hudMore"|data-tab="nin"|data-tab="action"/, `${layout} offers the jutsu`);
+    assert.match(html, /class="hud-band"/, `${layout} uses the Dossier band`);
     assert.doesNotMatch(html, /toggleConcentration/, "the HUD has no edit controls");
   }
 });
@@ -84,4 +85,28 @@ test("HUD1: settings, registration, styles", () => {
   const app = fs.readFileSync(path.join(ROOT, "module/applications/token-hud.mjs"), "utf8");
   assert.match(app, /Hooks\.on\("renderTokenHUD", addTokenHudButton\)/);
   assert.match(app, /combat\?\.started/);
+});
+
+test("HUD1b: Amp time in rounds, ring and fan geometry", () => {
+  assert.equal(roundsLeft({ type: "seconds", remaining: 60 }), 10, "1 round = 6 seconds");
+  assert.equal(roundsLeft({ type: "seconds", remaining: 3600 }), 600);
+  assert.equal(roundsLeft({ type: "seconds", remaining: 7 }), 2, "rounded up");
+  assert.equal(roundsLeft({ type: "turns", remaining: 2.5 }), 3);
+  assert.equal(roundsLeft({ type: "none" }), null);
+  assert.equal(roundsLeft(undefined), null);
+  assert.deepEqual(ringPositions(4, 100), [{ x: 0, y: -100 }, { x: 100, y: 0 }, { x: 0, y: 100 }, { x: -100, y: 0 }]);
+  const fan = fanSpread(5);
+  assert.deepEqual(fan.map(f => f.rot), [-10, -5, 0, 5, 10]);
+  assert.equal(fan[2].drop, 0);
+  assert.ok(fan[0].drop > fan[1].drop);
+  assert.deepEqual(fanSpread(1), [{ rot: 0, drop: 0 }]);
+});
+
+test("HUD1b: one chip per Amp; hotbar pills keep the sheet size; Dossier formatting", () => {
+  const tpl = fs.readFileSync(path.join(ROOT, "templates/hud/token-hud.hbs"), "utf8");
+  assert.match(tpl, /\{\{#each amps\.rows\}\}<span class="chip amp"/);
+  assert.doesNotMatch(tpl, /Amps: \{\{#each/);
+  const css = fs.readFileSync(path.join(ROOT, "styles/token-hud.css"), "utf8");
+  assert.doesNotMatch(css, /hud-slot \.act-pill \{[^}]*width: 100%/);
+  for ( const piece of ["hud-band", "hud-stats", "hud-brush", "branches.svg", "brush.svg"] ) assert.ok(css.includes(piece), piece);
 });

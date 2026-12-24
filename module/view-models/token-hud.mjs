@@ -13,13 +13,46 @@
 import { combatVM } from "./combat.mjs";
 import { railVM } from "./character.mjs";
 
-/** The layouts the HUD offers (client setting "tokenHudLayout"). B and E come in HUD1b. */
+/** The layouts the HUD offers (client setting "tokenHudLayout"). */
 export const HUD_LAYOUTS = Object.freeze({
   bar: "Command bar (bottom)",
+  radial: "Hand-sign radial (around the token)",
   dock: "Side dock (right, by action cost)",
   hotbar: "Smart hotbar (bottom, numbered slots)",
+  fan: "Scroll fan (bottom, cards)",
   strip: "Dossier strip (top)"
 });
+
+/** Seconds in a round (King 2026-12-24: 1 round = 6 seconds). */
+export const ROUND_SECONDS = 6;
+
+/**
+ * Rounds left on an effect, from its duration (Foundry's {type, remaining}): seconds become rounds
+ * (rounded up), turn-based durations are already in rounds. null when it has no limit.
+ */
+export function roundsLeft(duration) {
+  const left = Number(duration?.remaining);
+  if ( !Number.isFinite(left) || left <= 0 ) return null;
+  if ( duration.type === "seconds" ) return Math.ceil(left / ROUND_SECONDS);
+  if ( duration.type === "turns" ) return Math.ceil(left);
+  return null;
+}
+
+/** Positions of n buttons on a ring of radius r around the token (first at the top, clockwise). */
+export function ringPositions(n, r = 175) {
+  return Array.from({ length: n }, (_, i) => {
+    const a = -Math.PI / 2 + (2 * Math.PI * i) / Math.max(1, n);
+    return { x: Math.round(r * Math.cos(a)), y: Math.round(r * Math.sin(a)) };
+  });
+}
+
+/** The fan's tilt and drop for card i of n (outer cards tilt up to 14° and sit lower). */
+export function fanSpread(n) {
+  return Array.from({ length: n }, (_, i) => {
+    const t = n > 1 ? (i / (n - 1)) * 2 - 1 : 0;
+    return { rot: Math.round(t * Math.min(14, 2 * n)), drop: Math.round(Math.abs(t) * Math.min(28, 3 * n)) };
+  });
+}
 
 /** Rows of the cost view, in turn order. */
 export const COST_ROWS = Object.freeze([["action", "Action"], ["bonus", "Bonus action"], ["reaction", "Reaction"], ["other", "Free & special"]]);
@@ -88,7 +121,11 @@ export function hudVM(actor, { layout = "bar", tab = null, page = 0, more = fals
     stance: r.stance,
     conditions: r.conditions.map(x => ({ id: x.id, label: x.label, ranks: x.ranked ? x.ranks : null, summary: x.summary })),
     concentration: (c.concentration?.rows ?? []).map(x => x.name),
-    amps: { rows: (c.amps?.rows ?? []).map(a => ({ id: a.id, name: a.name ?? a.label ?? "Amp", remaining: a.remaining ?? "" })), limit: c.amps?.limit ?? "" },
+    // King 2026-12-24: one chip per Amp, its time left in rounds.
+    amps: { rows: (c.amps?.rows ?? []).map(a => {
+      const rounds = roundsLeft(actor.effects?.get?.(a.id)?.duration);
+      return { id: a.id, name: a.name ?? a.label ?? "Amp", rounds: rounds == null ? "" : `${rounds} rd`, tip: a.tip ?? "" };
+    }), limit: c.amps?.limit ?? "" },
     economy: c.economy ?? [],
     groups: groups.map(g => ({ ...g, active: g === activeTab })),
     activeTab,
@@ -96,6 +133,13 @@ export function hudVM(actor, { layout = "bar", tab = null, page = 0, more = fals
     pages: pages.map((p, i) => ({ index: i, label: String(i + 1), active: i === pageIndex })),
     slots: pages[pageIndex], multiPage: pages.length > 1,
     strip: { first: slots.slice(0, 6), rest: slots.slice(6), more: !!more && slots.length > 6 },
+    radial: (() => { const pos = ringPositions(groups.length); return groups.map((g, i) => ({ key: g.key, label: g.label, count: g.pills.length, active: g === activeTab, ...pos[i] })); })(),
+    fan: (() => {
+      const row = byCost.find(r => r.key === tab) ?? byCost[0] ?? { key: "", pills: [] };
+      const spread = fanSpread(row.pills.length);
+      return { key: row.key, filters: byCost.map(r => ({ key: r.key, label: r.label, count: r.pills.length, active: r === row })),
+        cards: row.pills.map((p, i) => ({ ...p, ...spread[i] })) };
+    })(),
     empty: !groups.length
   };
 }

@@ -1,72 +1,101 @@
-{{!-- HUD1 token action HUD. Data: hudVM(actor) (view-models/token-hud.mjs). One root per layout; the root
-  carries the character's sheet-design classes, so the sheet's colours and fonts apply. Pills use
-  parts/action-pill.hbs, the Combat tab's own pills (same tooltips, costs and dimming). --}}
-{{#*inline "vitals"}}
-<div class="hud-vitals">
-  <div class="hud-id">
-    <img class="hud-portrait" src="{{img}}" alt="">
-    <div class="hud-name"><b>{{name}}</b><span class="muted">Level {{level}}</span></div>
-  </div>
-  <div class="hud-meter hp" data-tooltip-html="{{hp.tip}}"><span class="lbl">HP</span><span class="bar"><i style="width: {{hp.pct}}%"></i></span><span class="val">{{hp.value}} / {{hp.max}}{{#if hp.temp}} (+{{hp.temp}}){{/if}}</span></div>
-  <div class="hud-meter cp" data-tooltip-html="{{cp.tip}}"><span class="lbl">CP</span><span class="bar"><i style="width: {{cp.pct}}%"></i></span><span class="val">{{cp.value}} / {{cp.max}}{{#if cp.temp}} (+{{cp.temp}}){{/if}}</span></div>
-  <div class="hud-chips">
-    <span class="chip">AC {{ac}}</span><span class="chip">DR {{dr}}</span><span class="chip">{{speed}} ft</span>
-    <span class="chip" aria-label="Will of Fire {{willOfFire.value}} of 3">Will of Fire {{#each willOfFire.pips}}<i class="pip {{#if on}}on{{/if}}" aria-hidden="true"></i>{{/each}}</span>
-  </div>
+{{!-- HUD1 token action HUD. Data: hudVM(actor) (view-models/token-hud.mjs). Every layout uses the Shinobi
+  Dossier sheet's formatting (King 2026-12-24): the green band with the leaf and level, bordered stat
+  boxes, bordered meters, brush section heads. The root carries the character's sheet-design classes, so
+  that design's colours and fonts apply. Pills use parts/action-pill.hbs, the Combat tab's own pills. --}}
+{{#*inline "band"}}
+<div class="hud-band"><img src="systems/n5e/assets/journal/leaf.svg" alt=""><b>{{name}}</b><span>Level {{level}}</span>
+  <span class="hud-band-buttons">
+    <button type="button" class="hud-icon" data-action="hudSheet" aria-label="Open the character sheet" data-tooltip="Open sheet"><i class="fa-solid fa-id-card"></i></button>
+    <button type="button" class="hud-icon" data-action="hudClose" aria-label="Close the HUD" data-tooltip="Close"><i class="fa-solid fa-xmark"></i></button>
+  </span>
 </div>
 {{/inline}}
+{{#*inline "meters"}}
+<div class="hud-meters">
+  <div class="hud-meter hp" data-tooltip-html="{{hp.tip}}"><span class="lbl">HP</span><span class="val">{{hp.value}} / {{hp.max}}{{#if hp.temp}} (+{{hp.temp}}){{/if}}</span><span class="track"><i style="width: {{hp.pct}}%"></i></span></div>
+  <div class="hud-meter cp" data-tooltip-html="{{cp.tip}}"><span class="lbl">Chakra</span><span class="val">{{cp.value}} / {{cp.max}}{{#if cp.temp}} (+{{cp.temp}}){{/if}}</span><span class="track"><i style="width: {{cp.pct}}%"></i></span></div>
+</div>
+{{/inline}}
+{{#*inline "stats"}}
+<div class="hud-stats">
+  <div class="hud-stat"><b>{{ac}}</b><span class="lbl">AC</span></div>
+  <div class="hud-stat"><b>{{dr}}</b><span class="lbl">DR</span></div>
+  <div class="hud-stat"><b>{{speed}}</b><span class="lbl">Speed</span></div>
+  <div class="hud-stat" aria-label="Will of Fire {{willOfFire.value}} of 3"><b>{{#each willOfFire.pips}}<i class="pip {{#if on}}on{{/if}}" aria-hidden="true"></i>{{/each}}</b><span class="lbl">Will of Fire</span></div>
+</div>
+{{/inline}}
+{{#*inline "vitals"}}{{> band}}<div class="hud-body">{{> meters}}{{> stats}}</div>{{/inline}}
 {{#*inline "status"}}
 <div class="hud-status">
   {{#if stance}}<span class="chip">Stance: {{stance}}</span>{{/if}}
   {{#each concentration}}<span class="chip conc">Concentrating: {{this}}</span>{{/each}}
   {{#each conditions}}<span class="chip cond" data-tooltip="{{summary}}">{{label}}{{#if ranks}} {{ranks}}{{/if}}</span>{{/each}}
-  {{#if amps.rows.length}}<span class="chip amps" data-tooltip="{{amps.limit}}">Amps: {{#each amps.rows}}{{name}}{{#if remaining}} ({{remaining}}){{/if}}{{#unless @last}}, {{/unless}}{{/each}}</span>{{/if}}
+  {{#each amps.rows}}<span class="chip amp" data-tooltip-html="{{tip}}">{{name}}{{#if rounds}} · {{rounds}}{{/if}}</span>{{/each}}
 </div>
 {{/inline}}
 {{#*inline "economy"}}
 <div class="hud-economy" role="group" aria-label="This turn">
   {{#each economy}}<button type="button" class="eco {{#if used}}used{{/if}}" data-action="toggleEconomy" data-key="{{key}}" aria-pressed="{{used}}"
     data-tooltip="{{#if used}}Used: click to mark it available{{else}}Available: click to mark it used{{/if}}">{{label}}</button>{{/each}}
+  {{#if canEndTurn}}<button type="button" class="hud-end" data-action="hudEndTurn">End turn</button>{{/if}}
 </div>
 {{/inline}}
-{{#*inline "controls"}}
-<div class="hud-controls">
-  {{#if canEndTurn}}<button type="button" class="hud-end" data-action="hudEndTurn">End turn</button>{{/if}}
-  <button type="button" class="hud-icon" data-action="hudSheet" aria-label="Open the character sheet" data-tooltip="Open sheet"><i class="fa-solid fa-id-card"></i></button>
-  <button type="button" class="hud-icon" data-action="hudClose" aria-label="Close the HUD" data-tooltip="Close"><i class="fa-solid fa-xmark"></i></button>
+{{#*inline "card"}}
+<div class="hud-card {{economy}} {{#if dim}}dim{{/if}}" {{#if id}}data-item-id="{{id}}"{{/if}} data-tooltip-html="{{tip}}" data-tooltip-direction="UP" style="--rot: {{rot}}deg; --drop: {{drop}}px;{{#if gradient}} --card-bg: {{gradient}};{{/if}}">
+  <a class="pill-main" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}}>
+    <span class="hud-card-top">{{{glyph}}}{{#if rank}}<span class="rank">{{rank}}</span>{{/if}}</span>
+    <span class="nm">{{name}}</span>
+    {{#if cost}}<span class="cost">{{cost}}</span>{{/if}}{{#if sub}}<span class="sub">{{sub}}</span>{{/if}}
+    {{#each badges}}<span class="kw {{key}}">{{label}}</span>{{/each}}
+  </a>
 </div>
 {{/inline}}
 
 <section class="n5e-token-hud {{theme}} layout-{{layout}}" aria-label="{{name}} action HUD">
 {{#if is.bar}}
-  <div class="hud-panel hud-left">{{> vitals}}{{> status}}</div>
+  <div class="hud-panel hud-left">{{> vitals}}</div>
   <div class="hud-panel hud-mid">
     <div class="hud-tabs" role="tablist">{{#each groups}}<button type="button" role="tab" class="tab {{key}} {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="hudTab" data-tab="{{key}}">{{label}}</button>{{/each}}</div>
     {{#if activeTab}}<div class="hud-pills pills">{{#each activeTab.pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div>
     {{else}}<p class="muted">Nothing to use.</p>{{/if}}
+    {{> status}}
   </div>
-  <div class="hud-panel hud-right">{{> economy}}{{> controls}}</div>
+  <div class="hud-panel hud-right"><h3 class="hud-brush">This turn</h3>{{> economy}}</div>
+{{else if is.radial}}
+  <div class="hud-ring" aria-hidden="true"></div>
+  {{#each radial}}<button type="button" class="hud-seg {{key}} {{#if active}}active{{/if}}" style="left: {{x}}px; top: {{y}}px" data-action="hudTab" data-tab="{{key}}" aria-pressed="{{active}}">
+    <b>{{label}}</b><span>{{count}}</span></button>{{/each}}
+  <div class="hud-panel hud-radial-vitals">{{> vitals}}{{> economy}}{{> status}}</div>
+  {{#if activeTab}}<div class="hud-panel hud-radial-list"><h3 class="hud-brush">{{activeTab.label}}</h3>
+    <div class="pills">{{#each activeTab.pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div></div>{{/if}}
 {{else if is.dock}}
   <div class="hud-panel">
-    <div class="hud-head">{{> vitals}}{{> controls}}</div>
+    {{> vitals}}
     {{> status}}
     {{> economy}}
     <div class="hud-scroll">
-      {{#each byCost}}<div class="hud-cost {{key}}"><h3>{{label}}</h3><div class="pills">{{#each pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div></div>
+      {{#each byCost}}<div class="hud-cost {{key}}"><h3 class="hud-brush">{{label}}</h3><div class="pills">{{#each pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div></div>
       {{else}}<p class="muted">Nothing to use.</p>{{/each}}
     </div>
   </div>
 {{else if is.hotbar}}
-  <div class="hud-panel hud-top">{{> vitals}}{{> economy}}{{> controls}}</div>
-  {{> status}}
+  <div class="hud-panel hud-top">{{> band}}<div class="hud-body hud-row">{{> meters}}{{> stats}}{{> economy}}</div>{{> status}}</div>
   <div class="hud-panel hud-slots" role="list">
     {{#each slots}}<div class="hud-slot" role="listitem"><span class="key" aria-hidden="true">{{slotKey}}</span>{{> "systems/n5e/templates/parts/action-pill.hbs"}}</div>{{/each}}
   </div>
   {{#if multiPage}}<div class="hud-pages">{{#each pages}}<button type="button" class="{{#if active}}active{{/if}}" data-action="hudPage" data-page="{{index}}" aria-pressed="{{active}}">Page {{label}}</button>{{/each}}</div>{{/if}}
+{{else if is.fan}}
+  <div class="hud-panel hud-fan-vitals">{{> vitals}}{{> status}}</div>
+  <div class="hud-fan-area">
+    <div class="hud-tabs" role="tablist">{{#each fan.filters}}<button type="button" role="tab" class="tab {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="hudTab" data-tab="{{key}}">{{label}} ({{count}})</button>{{/each}}</div>
+    <div class="hud-fan">{{#each fan.cards}}{{> card}}{{else}}<p class="muted">Nothing to use.</p>{{/each}}</div>
+  </div>
+  <div class="hud-panel hud-fan-turn"><h3 class="hud-brush">This turn</h3>{{> economy}}</div>
 {{else}}
   <div class="hud-panel">
-    <div class="hud-row">{{> vitals}}{{> controls}}</div>
-    <div class="hud-row">{{> economy}}
+    {{> band}}
+    <div class="hud-body hud-row">{{> meters}}{{> stats}}{{> economy}}</div>
+    <div class="hud-row">
       <div class="hud-pills pills">{{#each strip.first}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}
         {{#if strip.rest.length}}<button type="button" class="hud-more" data-action="hudMore" aria-expanded="{{strip.more}}">More ({{strip.rest.length}})</button>{{/if}}</div>
     </div>

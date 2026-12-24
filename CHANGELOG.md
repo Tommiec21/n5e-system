@@ -1,3 +1,12 @@
+## 0.115.0-alpha.1 — Token action HUD: all six layouts (HUD1b)
+
+- **Two new layouts** (Settings → N5e → "Token action HUD layout"):
+  - **Hand-sign radial:** a ring around your token with a button per group (Actions, Strikes, Features, Items, each discipline). Click one to list its options beside the ring. It follows the token as you move it or pan the map.
+  - **Scroll fan:** your options as fanned cards along the bottom, filtered by Action, Bonus action, Reaction or Free & special. The card under the pointer rises; click it to use it.
+- **Dossier formatting in every layout:** the green band with the leaf, name and level; bordered HP and Chakra meters; AC, DR, Speed and Will of Fire in bordered boxes; brush headings. Colours and fonts still follow the character's sheet design.
+- **Amps:** each Amp is its own chip, with its time left in rounds (1 round = 6 seconds), so long lists no longer run off the panel.
+- **Smart hotbar:** the actions are the sheet's normal pill size, with the slot number on each.
+
 ## 0.114.0-alpha.1 — Token action HUD (HUD1a)
 
 - **N5e action HUD:** a panel with your character's HP, Chakra, AC, DR, speed, Will of Fire, stance, concentration, conditions and Amps, the turn economy, and every action from the Combat tab (strikes, jutsu by discipline, features, items, core and skill actions). Clicking an action uses it exactly as the sheet does.
