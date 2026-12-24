@@ -46,7 +46,7 @@
 {{/inline}}
 {{#*inline "filters"}}
 <div class="hud-tabs" role="tablist" aria-label="Groups">{{#each tabs}}<button type="button" role="tab" class="tab {{key}} {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="hudTab" data-tab="{{key}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
-<div class="hud-costs" role="group" aria-label="Action types">{{#each costs}}<button type="button" class="cost {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
+<div class="hud-costs" role="group" aria-label="Action types">{{#each costs}}<button type="button" class="type-btn {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
 {{/inline}}
 {{#*inline "pillList"}}
 {{#if pills.length}}<div class="hud-pills pills">{{#each pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div>
@@ -74,7 +74,7 @@
     <b>{{label}}</b><span>{{count}}</span></button>{{/each}}
   <div class="hud-panel hud-radial-vitals">{{> vitals}}{{> economy}}{{> status}}</div>
   <div class="hud-panel hud-radial-list"><h3 class="hud-brush">{{activeTab.label}}</h3>
-    <div class="hud-costs" role="group" aria-label="Action types">{{#each costs}}<button type="button" class="cost {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
+    <div class="hud-costs" role="group" aria-label="Action types">{{#each costs}}<button type="button" class="type-btn {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
     {{> pillList}}</div>
 {{else if is.dock}}
   <div class="hud-panel">

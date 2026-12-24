@@ -145,3 +145,10 @@ test("HUD1c: Class, Clan and Feats tabs by feature category; Skills in one tab; 
   assert.ok(vm.pills.every(p => p.economy === "bonus"));
   assert.equal(vm.tabs[0].key, "all");
 });
+
+test("HUD1: the action-type buttons don't restyle the pills' cost", () => {
+  const css = fs.readFileSync(path.join(ROOT, "styles/token-hud.css"), "utf8");
+  assert.doesNotMatch(css, /\.n5e-token-hud \.cost[ .:{]/, "no HUD rule on .cost outside the fan cards");
+  assert.match(css, /\.n5e-token-hud \.act-pill \{ font-size: 13px; line-height: 1\.2; \}/);
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "templates/hud/token-hud.hbs"), "utf8"), /class="cost /);
+});

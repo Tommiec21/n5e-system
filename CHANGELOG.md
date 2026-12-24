@@ -1,3 +1,7 @@
+## 0.116.1-alpha.1 — Token action HUD: pills at the sheet's size
+
+- **Fixed:** the HUD's pills were taller than the sheet's. The chakra cost ("5 CP") had picked up the border and padding of the HUD's action-type buttons, and the pills took a taller line height than in a sheet window. They now match the Combat tab's pills.
+
 ## 0.116.0-alpha.1 — Quick Reference window (QREF1)
 
 - **Quick Reference:** a small window listing everything the character has (strikes, class features, clan features, feats, jutsu by discipline, usable items), each as its name and one plain line of what it does, for example "5d4+10 slashing · CON save or Lacerated, Weakened". Rank, how it's used and its cost sit beside the name.

@@ -26,3 +26,4 @@ Plan: Claude Docs "Plan: closing N5e's gaps" (batch 3). Mockups: Design canvas "
 - 2026-12-24 Claude: HUD1b built (0.115.0-alpha.1): radial (placed on the token, follows pans and moves), scroll fan (cards by cost), Dossier formatting (band, stat boxes, meters, brush heads) in all layouts with each design's colours and fonts.
 - 2026-12-24 King: the character panel shows class and clan resources. Claude: built (0.115.1-alpha.1), from the sheet rail's resource pools.
 - 2026-12-24 King: every layout gets the other tabs and action types; Class, Clan and Jutsu under their own tabs; End turn in the Command bar; Dossier strip as compact as the mockup. Claude: built (0.115.2-alpha.1).
+- 2026-12-24 King: pills still thicker than the sheet's. Claude: fixed (0.116.1-alpha.1): the action-type buttons' class (cost) restyled the pills' cost; HUD pills now use the window's font size and line height.

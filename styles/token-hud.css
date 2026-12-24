@@ -20,6 +20,9 @@
 .n5e-token-hud button { font: inherit; color: inherit; cursor: pointer; width: auto; height: auto; line-height: 1.2; margin: 0; }
 .n5e-token-hud button:focus-visible, .n5e-token-hud .pill-main:focus-visible { outline: 2px solid var(--n5e-accent); outline-offset: 2px; }
 .n5e-token-hud .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Pills: the sheet's own size. The HUD sits outside a sheet window, so set the window's line height and font size. */
+.n5e-token-hud .act-pill { font-size: 13px; line-height: 1.2; }
+.n5e-token-hud .act-pill .pill-main { line-height: 1.2; }
 
 /* Dossier pieces */
 .n5e-token-hud .hud-band { display: flex; align-items: center; gap: 8px; margin: 0 -10px 8px; padding: 5px 10px; min-height: 34px;
@@ -62,11 +65,11 @@
   border: 1px solid var(--n5e-line); border-bottom: 3px solid transparent; border-radius: 4px 4px 0 0; background: var(--n5e-card); }
 .n5e-token-hud .tab.active, .n5e-token-hud .hud-pages button.active { background: var(--n5e-paper); border-bottom-color: var(--n5e-accent); }
 .n5e-token-hud .hud-tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--n5e-line); pointer-events: auto; }
-.n5e-token-hud .tab .n, .n5e-token-hud .cost .n { font-family: var(--n5e-body); font-weight: 400; font-size: 10px; color: var(--n5e-muted); }
+.n5e-token-hud .tab .n, .n5e-token-hud .type-btn .n { font-family: var(--n5e-body); font-weight: 400; font-size: 10px; color: var(--n5e-muted); }
 .n5e-token-hud .hud-costs { display: flex; flex-wrap: wrap; gap: 4px; pointer-events: auto; }
-.n5e-token-hud .cost { padding: 2px 8px; border-radius: 3px; border: 1px solid var(--n5e-line); background: var(--n5e-card); font-size: 11px; }
-.n5e-token-hud .cost.active { border-color: var(--n5e-accent); background: var(--n5e-accent-soft); font-weight: 700; }
-.n5e-token-hud .cost:disabled, .n5e-token-hud .hud-end:disabled { opacity: .45; cursor: default; }
+.n5e-token-hud .type-btn { padding: 2px 8px; border-radius: 3px; border: 1px solid var(--n5e-line); background: var(--n5e-card); font-size: 11px; }
+.n5e-token-hud .type-btn.active { border-color: var(--n5e-accent); background: var(--n5e-accent-soft); font-weight: 700; }
+.n5e-token-hud .type-btn:disabled, .n5e-token-hud .hud-end:disabled { opacity: .45; cursor: default; }
 .n5e-token-hud .hud-none { margin: 4px 0; font-size: 12px; }
 
 /* A · Command bar along the bottom, above the macro bar */
