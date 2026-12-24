@@ -2,6 +2,8 @@
 <div class="d-head-buttons">
   {{!-- QREF1: the Quick Reference window (anyone who can see the sheet). --}}
   <button type="button" class="d-btn quick-ref" data-action="quickRef" data-tooltip="Quick Reference: every feature and jutsu in one plain line" aria-label="Quick Reference"><i class="fa-solid fa-book-open"></i><span class="txt">Quick Ref</span></button>
+  {{!-- BUG1: report a bug or request (anyone). --}}
+  <button type="button" class="d-btn report" data-action="report" data-tooltip="Report an N5e bug or request" aria-label="Report a bug or request"><i class="fa-solid fa-bug"></i><span class="txt">Report</span></button>
   {{#if @root.editable}}{{#if h.canLevelUp}}
     <button type="button" class="d-btn level-up {{#if h.levelUp.ready}}ready{{/if}}" data-action="levelUp" data-class-id="{{h.classId}}" data-tooltip="Gain level {{h.nextLevel}}: {{h.levelUp.reason}}" {{#unless h.levelUp.allowed}}disabled{{/unless}}><i class="fa-solid fa-arrow-up"></i><span class="txt">Level Up</span></button>
   {{/if}}{{#if h.classId}}

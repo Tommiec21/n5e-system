@@ -192,6 +192,9 @@ registerItemIntegrity();
 void dice.registerResolution().catch(error => console.error("n5e | resolution", error));
 // Opportunity Attack reminders (POS1).
 void import("./module/workflow/positioning.mjs").then(m => m.registerPositioningHooks());
+// BUG1: in-game bug and request reports (King 2026-12-24): recent-error log + Game Settings button.
+void import("./module/workflow/error-log.mjs").then(m => m.installErrorLog());
+void import("./module/applications/report-form.mjs").then(m => m.registerReportButton());
 // HUD1: the token action HUD (King 2026-12-24).
 void import("./module/applications/token-hud.mjs").then(m => m.registerTokenHud());
 // Jutsu areas: concentration areas leave the map when concentration ends (workflow/areas.mjs).

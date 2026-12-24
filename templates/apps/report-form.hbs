@@ -1,0 +1,32 @@
+{{!-- BUG1 Report window (applications/report-form.mjs). --}}
+<div class="n5e-report">
+  {{#if sent}}
+    <p class="report-sent"><i class="fa-solid fa-circle-check"></i> Report <strong>#{{sent.number}}</strong> sent. Thank you!
+      <a href="{{sent.url}}" target="_blank" rel="noopener">View it on GitHub</a></p>
+  {{/if}}
+  <div class="report-type" role="group" aria-label="Report type">
+    {{#each types}}<button type="button" class="{{#if selected}}active{{/if}}" data-action="reportType" data-type="{{key}}" aria-pressed="{{selected}}">{{label}}</button>{{/each}}
+    <input type="hidden" name="type" value="{{v.type}}">
+  </div>
+  <label class="report-field"><span>Title</span>
+    <input type="text" name="title" value="{{v.title}}" maxlength="120" placeholder="{{#if bug}}e.g. Rasengan doesn't spend chakra{{else}}e.g. Show amps on the token{{/if}}" required></label>
+  <label class="report-field"><span>{{#if bug}}What happened{{else}}What you'd like{{/if}}</span>
+    <textarea name="what" rows="4">{{v.what}}</textarea></label>
+  {{#if bug}}
+    <label class="report-field"><span>What you expected</span><textarea name="expected" rows="2">{{v.expected}}</textarea></label>
+    <label class="report-field"><span>Steps to reproduce</span><textarea name="steps" rows="3" placeholder="1. Open… 2. Click… 3. …">{{v.steps}}</textarea></label>
+  {{else}}
+    <label class="report-field"><span>Why it would help</span><textarea name="steps" rows="3">{{v.steps}}</textarea></label>
+  {{/if}}
+  <label class="report-field"><span>Severity</span>
+    <select name="severity">{{#each severities}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+  <label class="report-check"><input type="checkbox" name="includeErrors" {{#if v.includeErrors}}checked{{/if}}>
+    Include recent console errors ({{errorCount}})</label>
+  <details class="report-details"><summary>Details sent with the report</summary>
+    <dl>{{#each details}}<dt>{{k}}</dt><dd>{{v}}</dd>{{/each}}</dl></details>
+  <p class="report-note"><i class="fa-solid fa-earth-americas"></i> Reports are public on GitHub. Don't include personal information.</p>
+  <footer class="report-buttons">
+    <button type="button" data-action="reportCopy"><i class="fa-solid fa-copy"></i> Copy report</button>
+    <button type="submit" {{#if sending}}disabled{{/if}}><i class="fa-solid {{#if sending}}fa-spinner fa-spin{{else}}fa-paper-plane{{/if}}"></i> {{#if sending}}Sending…{{else}}Send report{{/if}}</button>
+  </footer>
+</div>

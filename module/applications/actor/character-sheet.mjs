@@ -95,6 +95,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       deathSave: CharacterSheet.#onDeathSave,
       rest: CharacterSheet.#onRest,
       quickRef: CharacterSheet.#onQuickRef,
+      report: CharacterSheet.#onReport,
       tryEndCondition: CharacterSheet.#onTryEndCondition,
       changeFury: CharacterSheet.#onChangeFury,
       openGate: CharacterSheet.#onOpenGate,
@@ -870,6 +871,11 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   /** QREF1: the Quick Reference window (applications/quick-ref.mjs). */
   static async #onQuickRef() {
     return (await import("../quick-ref.mjs")).default.open(this.actor);
+  }
+
+  /** BUG1: the Report window, noting which character it came from. */
+  static async #onReport() {
+    return (await import("../report-form.mjs")).default.open(`Character sheet: ${this.actor.name} (${this.actor.uuid})`);
   }
 
   static async #onRest(event, target) {

@@ -158,6 +158,7 @@ class TokenActionHud {
         case "hudPage": this.ui.page = Number(target.dataset.page) || 0; return this.render();
         case "hudSheet": return actor.sheet.render(true);
         case "hudQuickRef": return (await import("./quick-ref.mjs")).default.open(actor);
+        case "hudReport": return (await import("./report-form.mjs")).default.open(`Token HUD: ${actor.name} (${actor.uuid})`);
         case "hudClose": return this.hide();
         case "hudEndTurn": return target.disabled ? undefined : await G().combat?.nextTurn();
       }

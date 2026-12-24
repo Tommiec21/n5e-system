@@ -212,3 +212,22 @@
 .n5e-item-tab .qr-edit { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; margin-bottom: 10px; }
 .n5e-item-tab .qr-edit label { font-weight: 700; }
 .n5e-item-tab .qr-edit .hint { grid-column: 1 / -1; margin: 0; font-size: 11px; color: var(--n5e-muted, #666); }
+
+/* BUG1 Report window */
+.n5e-report-window .n5e-report { display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; }
+.n5e-report .report-type { display: flex; gap: 6px; }
+.n5e-report .report-type button { flex: 1; }
+.n5e-report .report-type button.active { font-weight: 700; outline: 2px solid var(--color-border-highlight, #ff6400); }
+.n5e-report .report-field { display: flex; flex-direction: column; gap: 2px; }
+.n5e-report .report-field > span { font-weight: 700; font-size: 12px; }
+.n5e-report textarea { resize: vertical; min-height: 2.6em; }
+.n5e-report .report-check { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.n5e-report .report-details { font-size: 11px; }
+.n5e-report .report-details dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 4px 0 0; }
+.n5e-report .report-details dt { font-weight: 700; }
+.n5e-report .report-details dd { margin: 0; overflow-wrap: anywhere; }
+.n5e-report .report-note { font-size: 11px; opacity: .8; margin: 0; }
+.n5e-report .report-sent { padding: 6px 8px; border-radius: 4px; background: rgba(60, 140, 60, .18); margin: 0; }
+.n5e-report .report-buttons { display: flex; gap: 6px; }
+.n5e-report .report-buttons button { flex: 1; }
+.n5e-report-open { margin-top: 4px; width: 100%; }

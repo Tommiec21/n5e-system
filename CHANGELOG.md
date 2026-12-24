@@ -1,3 +1,9 @@
+## 0.117.0-alpha.1 — In-game bug and request reports (BUG1a)
+
+- **Report window:** send a bug report or a request from inside Foundry. Open it from the character sheet header (**Report**), the token HUD (bug icon) or **Game Settings → Report an N5e bug or request**. Fill in a title, what happened, what you expected, steps and severity; the window lists the details it attaches (N5e, Foundry and browser versions, sheet design, HUD layout, changed rule settings, active modules, where it was opened from) and, if ticked, the last 20 console errors. **Copy report** copies it as text if sending fails.
+- Reports go through the N5e report service and arrive as GitHub issues on the system's repository, then as Markdown files in `docs/reports/` with an index. Reports are public; the window says not to include personal information.
+- Works for every group using N5e; no GitHub account needed.
+
 ## 0.116.2-alpha.1 — Token action HUD: Smart hotbar as designed
 
 - **Smart hotbar** rebuilt to its design: a slim row with the HP bar, the turn buttons and End turn, the Chakra bar, and the Quick Reference, sheet and close buttons; then one row of ten equal slots, each showing its key (1–0), the name, and a short tag (discipline letter · rank · cost, uses or damage), tinted in the jutsu's colours, with a gold edge for Bonus actions and a blue edge for Reactions; then one small row of page, tab and action-type chips, and the status chips.
