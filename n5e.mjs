@@ -145,10 +145,11 @@ Hooks.once("init", () => {
 
   // Sheets: character, NPC, item, effect. The Phase 1 placeholder stays available (not default) as a raw data view.
   const { Actors, Items } = foundry.documents.collections;
-  Actors.registerSheet("n5e", CharacterSheet, { types: ["character"], makeDefault: true, label: "N5E.SheetCharacter" });
+  // King 2026-12-24: Shinobi Dossier is the default character sheet; the base design stays selectable.
+  Actors.registerSheet("n5e", CharacterSheet, { types: ["character"], makeDefault: false, label: "N5E.SheetCharacter" });
   // SHEETS1: optional designs of the same sheet, chosen per character from its Sheet menu.
   for ( const [id, design] of Object.entries(SHEET_DESIGNS) ) {
-    Actors.registerSheet("n5e", designSheet(id), { types: ["character"], makeDefault: false, label: design.label });
+    Actors.registerSheet("n5e", designSheet(id), { types: ["character"], makeDefault: id === "dossier", label: design.label });
   }
   Actors.registerSheet("n5e", NPCSheet, { types: ["npc"], makeDefault: true, label: "N5E.SheetNPC" });
   Actors.registerSheet("n5e", LootSheet, { types: ["loot"], makeDefault: true, label: "N5E.SheetLoot" });

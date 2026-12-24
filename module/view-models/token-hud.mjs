@@ -134,7 +134,7 @@ const pips = (value, max) => Array.from({ length: max }, (_, i) => ({ on: i < va
  * @param {{layout?: string, tab?: string, cost?: string, page?: number, more?: boolean, combat?: object}} [state]
  *   tab: "all" or a group key; cost: "all" or action|bonus|reaction|other.
  */
-export function hudVM(actor, { layout = "bar", tab = "all", cost = "all", page = 0, combat = null } = {}) {
+export function hudVM(actor, { layout = "radial", tab = "all", cost = "all", page = 0, combat = null } = {}) {
   const c = combat ?? combatVM(actor);
   const r = railVM(actor);
   const { groups, byCost, slots } = hudGroups(c, id => actor.items?.get?.(id)?.system?.category ?? "feat");
@@ -147,7 +147,7 @@ export function hudVM(actor, { layout = "bar", tab = "all", cost = "all", page =
   const pageIndex = Math.min(Math.max(0, page), pages.length - 1);
   const wof = Math.max(0, Math.min(3, Number(actor.system?.willOfFire?.value) || 0));
   const design = designOf(actor);
-  const layoutKey = HUD_LAYOUTS[layout] ? layout : "bar";
+  const layoutKey = HUD_LAYOUTS[layout] ? layout : "radial";
   const ring = ringPositions(groups.length);
   const spread = fanSpread(shown.length);
   const amps = (c.amps?.rows ?? []).map(a => {

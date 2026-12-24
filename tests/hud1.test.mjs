@@ -60,7 +60,7 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
   assert.ok(vm.groups.some(g => g.key === "nin" && g.jutsu));
   assert.equal(vm.activeTab.key, "all", "All opens first");
   assert.deepEqual(vm.byCost.map(r => r.key).filter(k => k !== "other"), ["action", "bonus", "reaction"]);
-  assert.equal(hudVM(actor, { layout: "nope" }).layout, "bar");
+  assert.equal(hudVM(actor, { layout: "nope" }).layout, "radial", "King 2026-12-24: radial is the default");
   const hbs = Handlebars.create();
   registerHelpers(hbs);
   hbs.registerPartial("systems/n5e/templates/parts/action-pill.hbs", fs.readFileSync(path.join(ROOT, "templates/parts/action-pill.hbs"), "utf8"));
@@ -81,6 +81,7 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
 test("HUD1: settings, registration, styles", () => {
   const settings = fs.readFileSync(path.join(ROOT, "module/settings.mjs"), "utf8");
   assert.match(settings, /"tokenHudLayout", \{[^}]*scope: "client"/);
+  assert.match(settings, /"tokenHudLayout", \{[^}]*default: "radial"/);
   assert.match(settings, /"tokenHudInCombat", \{[^}]*type: Boolean, default: true/);
   assert.match(fs.readFileSync(path.join(ROOT, "n5e.mjs"), "utf8"), /token-hud\.mjs"\)\.then\(m => m\.registerTokenHud\(\)\)/);
   assert.ok(JSON.parse(fs.readFileSync(path.join(ROOT, "system.json"), "utf8")).styles.includes("styles/token-hud.css"));

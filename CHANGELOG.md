@@ -1,3 +1,8 @@
+## 0.117.1-alpha.1 — New defaults
+
+- **Shinobi Dossier** is now the default character sheet. The base design and the other designs stay selectable from each character's Sheet menu; characters already set to a design keep it.
+- **Hand-sign radial** is now the default token action HUD layout. Anyone who already picked a layout in the settings keeps their choice.
+
 ## 0.117.0-alpha.1 — In-game bug and request reports (BUG1a)
 
 - **Report window:** send a bug report or a request from inside Foundry. Open it from the character sheet header (**Report**), the token HUD (bug icon) or **Game Settings → Report an N5e bug or request**. Fill in a title, what happened, what you expected, steps and severity; the window lists the details it attaches (N5e, Foundry and browser versions, sheet design, HUD layout, changed rule settings, active modules, where it was opened from) and, if ticked, the last 20 console errors. **Copy report** copies it as text if sending fails.

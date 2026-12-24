@@ -97,7 +97,7 @@ class TokenActionHud {
   async render() {
     const token = this.token, actor = this.actor;
     if ( !token || !actor ) return this.hide();
-    const layout = setting("tokenHudLayout", "bar");
+    const layout = setting("tokenHudLayout", "radial");
     const vm = hudVM(actor, { layout, ...this.ui });
     const combat = G().combat;
     // King 2026-12-24: End turn shows in every layout; it works on your own turn in a started combat.

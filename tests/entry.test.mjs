@@ -50,6 +50,9 @@ test("init hook registers models, documents, sheets, settings, statuses", async 
   assert.ok(CONFIG.statusEffects.find(s => s.id === "prone"), "states on the HUD");
   assert.equal(CONFIG.Combat.initiative.formula, "1d20 + @init");
   assert.equal(registered.sheets.length, 8 + Object.keys(SHEET_DESIGNS).length, "base sheets plus registered optional character designs");
+  // King 2026-12-24: one default character sheet, the Shinobi Dossier design.
+  const charSheets = registered.sheets.filter(([doc]) => doc === "Actor").slice(0, 1 + Object.keys(SHEET_DESIGNS).length);
+  assert.deepEqual(charSheets.map(([, , d]) => d), [false, ...Object.keys(SHEET_DESIGNS).map(id => id === "dossier")]);
   assert.ok(registered.actorSheetNames.includes("CharacterSheetDossier"), "Dossier is registered");
   // Foundry saves a chosen sheet as "n5e.<class name>": every design needs its own, stable name.
   for ( const n of ["Classic", "Glass", "Ink", "Scroll", "Oneui"] ) assert.ok(registered.actorSheetNames.includes(`CharacterSheet${n}`), n);
