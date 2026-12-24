@@ -1,3 +1,12 @@
+## 0.114.0-alpha.1 — Token action HUD (HUD1a)
+
+- **N5e action HUD:** a panel with your character's HP, Chakra, AC, DR, speed, Will of Fire, stance, concentration, conditions and Amps, the turn economy, and every action from the Combat tab (strikes, jutsu by discipline, features, items, core and skill actions). Clicking an action uses it exactly as the sheet does.
+  - **In combat** it opens by itself for the token you control (Settings → N5e → "Open the action HUD in combat").
+  - **Any time:** right-click your token and press the new hand button in the left column to open or close it.
+  - **End turn** shows on your own turn; there are also buttons to open the sheet and close the HUD.
+- **Four layouts**, each user's own choice (Settings → N5e → "Token action HUD layout"): Command bar (bottom), Side dock (right, grouped by Action, Bonus, Reaction, Free & special), Smart hotbar (numbered slots, 10 a page), Dossier strip (top). The radial and scroll-fan layouts come next.
+- **Matches the sheet:** the HUD uses the colours and fonts of the character's sheet design (Default, Dossier, Classic, Glass, Ink, Scroll, One UI); Glass also uses your accent colour and blur setting.
+
 ## 0.113.0-alpha.1 — Target reaction prompts (REACT1a)
 
 - **Reaction mode (N5e Rules → Casting):** the GM picks **Hit and damage windows** (the existing reaction windows), **Target reaction prompts** (new) or **Off**. Worlds that had "Reaction decision windows" on start in Hit and damage windows.

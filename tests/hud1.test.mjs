@@ -1,0 +1,87 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import Handlebars from "handlebars";
+import { makeActor, load, baseAbilities, taiSpec } from "./helpers/actor.mjs";
+import { hudVM, hudGroups, hotbarPages, themeClasses, HUD_LAYOUTS, COST_ROWS } from "../module/view-models/token-hud.mjs";
+import { registerHelpers } from "../module/applications/helpers.mjs";
+import N5E from "../module/config/index.mjs";
+
+globalThis.CONFIG ??= {};
+CONFIG.N5E ??= N5E;
+const ROOT = path.join(import.meta.dirname, "..");
+
+const jutsu = (id, name, discipline, rank, activation = "action") => ({ _id: id, name, type: "jutsu",
+  system: { discipline, rank, keywords: [], cost: { mode: "chakra", value: 3 }, activation: { type: activation } } });
+
+const make = () => {
+  const kunai = load("equipment", "Kunai");
+  kunai.system.equipped = true;
+  return makeActor({ name: "Himari", system: { ...baseAbilities }, items: [taiSpec(3), kunai,
+    jutsu("nin0000000000001", "Zephyr Strike", "nin", "D"), jutsu("gen0000000000001", "Hiding in Shadow", "gen", "D", "bonus"),
+    jutsu("tai0000000000001", "Dempsey Roll", "tai", "C", "reaction")] });
+};
+
+test("HUD1: groups follow the Combat tab; cost rows and hotbar slots", () => {
+  const combat = { basic: { sections: [{ key: "core", label: "Actions", pills: [{ name: "Dodge", economy: "action" }] },
+    { key: "strikes", label: "Strikes", pills: [{ name: "Katana", economy: "action" }] }] },
+    jutsu: [{ key: "nin", label: "Ninjutsu", rows: [{ pills: [{ name: "Zephyr", economy: "action" }, { name: "Barrier", economy: "reaction" }] }] },
+      { key: "gen", label: "Genjutsu", rows: [] }] };
+  const { groups, byCost, slots } = hudGroups(combat);
+  assert.deepEqual(groups.map(g => g.key), ["core", "strikes", "nin"], "empty disciplines are dropped");
+  assert.deepEqual(byCost.map(r => r.key), ["action", "reaction"], "core actions stay out of the cost view");
+  assert.deepEqual(byCost[0].pills.map(p => p.name), ["Katana", "Zephyr"]);
+  assert.deepEqual(slots.map(p => p.name), ["Katana", "Zephyr", "Barrier", "Dodge"], "strikes, jutsu, then core");
+  assert.deepEqual(COST_ROWS.map(r => r[0]), ["action", "bonus", "reaction", "other"]);
+});
+
+test("HUD1: hotbar pages of ten, keys 1–9 then 0", () => {
+  const pages = hotbarPages(Array.from({ length: 12 }, (_, i) => ({ name: `p${i}` })));
+  assert.equal(pages.length, 2);
+  assert.deepEqual(pages[0].map(p => p.slotKey), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]);
+  assert.deepEqual(pages[1].map(p => p.slotKey), ["1", "2"]);
+  assert.deepEqual(hotbarPages([]), [[]]);
+});
+
+test("HUD1: the theme is the sheet design's own scope", () => {
+  assert.deepEqual(themeClasses("default"), ["n5e-v2"]);
+  assert.deepEqual(themeClasses("glass"), ["n5e-v2", "n5e-design-glass", "n5e-design"]);
+  assert.deepEqual(Object.keys(HUD_LAYOUTS), ["bar", "dock", "hotbar", "strip"]);
+});
+
+test("HUD1: hudVM for a character, and every layout renders", () => {
+  const actor = make();
+  const vm = hudVM(actor, { layout: "dock" });
+  assert.equal(vm.layout, "dock");
+  assert.ok(vm.is.dock);
+  assert.equal(vm.name, "Himari");
+  assert.ok(vm.groups.some(g => g.key === "strikes"));
+  assert.ok(vm.groups.some(g => g.key === "nin" && g.jutsu));
+  assert.equal(vm.activeTab.key, "strikes", "Strikes open first");
+  assert.deepEqual(vm.byCost.map(r => r.key).filter(k => k !== "other"), ["action", "bonus", "reaction"]);
+  assert.equal(hudVM(actor, { layout: "nope" }).layout, "bar");
+  const hbs = Handlebars.create();
+  registerHelpers(hbs);
+  hbs.registerPartial("systems/n5e/templates/parts/action-pill.hbs", fs.readFileSync(path.join(ROOT, "templates/parts/action-pill.hbs"), "utf8"));
+  const tpl = hbs.compile(fs.readFileSync(path.join(ROOT, "templates/hud/token-hud.hbs"), "utf8"));
+  for ( const layout of Object.keys(HUD_LAYOUTS) ) {
+    const html = tpl({ ...hudVM(actor, { layout, more: true }), editable: false, canEndTurn: true });
+    assert.match(html, new RegExp(`layout-${layout}`));
+    assert.match(html, /data-action="hudClose"/);
+    assert.match(html, /data-action="toggleEconomy"|Will of Fire/);
+    assert.match(html, /Zephyr Strike|data-action="hudMore"|data-tab="nin"/, `${layout} offers the jutsu`);
+    assert.doesNotMatch(html, /toggleConcentration/, "the HUD has no edit controls");
+  }
+});
+
+test("HUD1: settings, registration, styles", () => {
+  const settings = fs.readFileSync(path.join(ROOT, "module/settings.mjs"), "utf8");
+  assert.match(settings, /"tokenHudLayout", \{[^}]*scope: "client"/);
+  assert.match(settings, /"tokenHudInCombat", \{[^}]*type: Boolean, default: true/);
+  assert.match(fs.readFileSync(path.join(ROOT, "n5e.mjs"), "utf8"), /token-hud\.mjs"\)\.then\(m => m\.registerTokenHud\(\)\)/);
+  assert.ok(JSON.parse(fs.readFileSync(path.join(ROOT, "system.json"), "utf8")).styles.includes("styles/token-hud.css"));
+  const app = fs.readFileSync(path.join(ROOT, "module/applications/token-hud.mjs"), "utf8");
+  assert.match(app, /Hooks\.on\("renderTokenHUD", addTokenHudButton\)/);
+  assert.match(app, /combat\?\.started/);
+});

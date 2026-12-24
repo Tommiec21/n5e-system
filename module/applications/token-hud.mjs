@@ -1,0 +1,209 @@
+/**
+ * HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). View model:
+ * view-models/token-hud.mjs. Template: templates/hud/token-hud.hbs. Styles: styles/token-hud.css.
+ *
+ *   When it shows   In combat, for the token the user controls when it is a combatant they own
+ *                   (client setting "tokenHudInCombat"). At any time, from the N5e button on the
+ *                   token's right-click HUD (King: "a button that appears around their token").
+ *   What it does    The Combat tab's own actions, run the same way the sheet runs them: jutsu open
+ *                   the cast dialog, weapons attack, features pay their cost, core actions post their
+ *                   card. Turn economy toggles, End turn (on your own turn), open sheet, close.
+ *   Theme           The character's sheet design (Default, Dossier, Classic, Glass, Ink, Scroll, One UI).
+ *   Layout          Each user's own (client setting "tokenHudLayout").
+ */
+import { hudVM } from "../view-models/token-hud.mjs";
+import { castJutsu } from "../workflow/cast.mjs";
+import { attackWithWeapon, unjamWeapon } from "../workflow/attack.mjs";
+import { useFeature } from "../workflow/use-feature.mjs";
+import { rollD20 } from "../dice/roll.mjs";
+import { postItemCard, postActionCard } from "../chat/card.mjs";
+
+const TEMPLATE = "systems/n5e/templates/hud/token-hud.hbs";
+const G = () => globalThis.game;
+
+const setting = (key, fallback) => { try { return G().settings.get("n5e", key); } catch { return fallback; } };
+
+/** Can this user's HUD show this token? Characters they own. */
+export function hudEligible(token) {
+  const actor = token?.actor;
+  return !!actor && actor.type === "character" && actor.isOwner;
+}
+
+/** Should the HUD open by itself for this token? (in a started combat, as a combatant) */
+export function autoShows(token) {
+  if ( !setting("tokenHudInCombat", true) || !hudEligible(token) ) return false;
+  const combat = G().combat;
+  return !!combat?.started && !!combat.combatants?.some?.(c => c.tokenId === (token.document?.id ?? token.id));
+}
+
+/** Run one HUD action the way the character sheet runs it (character-sheet.mjs #onUseItem/#onUseAction). */
+export async function runPill(actor, target, event) {
+  const main = target.closest(".pill-main") ?? target;
+  const id = main.closest("[data-item-id]")?.dataset.itemId;
+  if ( main.dataset.action === "useAction" ) {
+    if ( main.dataset.kind === "skill" ) return rollD20(actor, "skillAction", main.dataset.key, { event });
+    if ( main.dataset.key === "unarmed" ) return attackWithWeapon(actor, null, { event });
+    return postActionCard(actor, main.dataset.kind, main.dataset.key);
+  }
+  const item = id ? actor.items.get(id) : null;
+  if ( !item ) return;
+  const mode = main.dataset.attackMode ?? "";
+  if ( item.type === "jutsu" ) return castJutsu(actor, item);
+  if ( item.type === "weapon" && mode === "unjam" ) return unjamWeapon(actor, item);
+  if ( item.type === "weapon" && mode.startsWith("skill:") ) return rollD20(actor, "skillAction", mode.slice(6), { event, weaponId: item.id });
+  if ( item.type === "weapon" ) return attackWithWeapon(actor, item, { event, mode });
+  if ( item.type === "feat" ) return useFeature(actor, item);
+  return postItemCard(item);
+}
+
+class TokenActionHud {
+  /** @type {HTMLElement|null} */ element = null;
+  tokenId = null;
+  pinned = false;
+  ui = { tab: null, page: 0, more: false };
+  #timer = null;
+
+  get token() { return this.tokenId ? globalThis.canvas?.tokens?.get(this.tokenId) ?? null : null; }
+  get actor() { return this.token?.actor ?? null; }
+
+  /** Show the HUD for a token. pinned: opened by hand (stays until closed or another token is opened). */
+  show(token, { pinned = false } = {}) {
+    if ( !hudEligible(token) ) return;
+    if ( this.tokenId !== token.id ) this.ui = { tab: null, page: 0, more: false };
+    this.tokenId = token.id;
+    this.pinned = pinned || (this.pinned && this.tokenId === token.id);
+    return this.render();
+  }
+
+  hide() {
+    this.tokenId = null;
+    this.pinned = false;
+    this.element?.remove();
+    this.element = null;
+  }
+
+  toggle(token) {
+    if ( this.element && this.tokenId === token.id ) return this.hide();
+    return this.show(token, { pinned: true });
+  }
+
+  /** Re-draw soon (many updates arrive together). */
+  refresh() {
+    clearTimeout(this.#timer);
+    this.#timer = setTimeout(() => this.render(), 50);
+  }
+
+  async render() {
+    const token = this.token, actor = this.actor;
+    if ( !token || !actor ) return this.hide();
+    const layout = setting("tokenHudLayout", "bar");
+    const vm = hudVM(actor, { layout, ...this.ui });
+    const combat = G().combat;
+    vm.canEndTurn = !!combat?.started && combat.combatant?.tokenId === token.id && actor.isOwner;
+    vm.editable = false;
+    const html = await foundry.applications.handlebars.renderTemplate(TEMPLATE, vm);
+    if ( !this.element ) {
+      this.element = document.createElement("div");
+      this.element.id = "n5e-token-hud";
+      this.element.addEventListener("click", ev => this.#onClick(ev));
+      document.body.append(this.element);
+    }
+    this.element.innerHTML = html;
+    this.#applyGlassAccent(vm.design);
+  }
+
+  /** The Glass design's accent and blur are each user's settings (as character-designs.mjs applies them). */
+  #applyGlassAccent(design) {
+    const root = this.element?.querySelector(".n5e-token-hud");
+    if ( !root || design !== "glass" ) return;
+    let accent = String(setting("glassAccent", "#E07A3A") || "#E07A3A");
+    if ( !/^#[0-9a-f]{6}$/i.test(accent) ) accent = "#E07A3A";
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(accent.slice(i, i + 2), 16));
+    root.style.setProperty("--n5e-accent", accent);
+    root.style.setProperty("--n5e-accent-soft", `rgba(${r}, ${g}, ${b}, .20)`);
+    root.classList.toggle("no-blur", setting("glassBlur", true) === false);
+  }
+
+  async #onClick(event) {
+    const target = event.target.closest("[data-action]");
+    const actor = this.actor;
+    if ( !target || !actor ) return;
+    event.preventDefault();
+    const action = target.dataset.action;
+    try {
+      switch ( action ) {
+        case "useItem": case "useAction": return await runPill(actor, target, event);
+        case "toggleEconomy": {
+          const used = !!actor.getFlag("n5e", "economy")?.[target.dataset.key];
+          return await actor.update({ [`flags.n5e.economy.${target.dataset.key}`]: !used });
+        }
+        case "hudTab": this.ui.tab = target.dataset.tab; return this.render();
+        case "hudPage": this.ui.page = Number(target.dataset.page) || 0; return this.render();
+        case "hudMore": this.ui.more = !this.ui.more; return this.render();
+        case "hudSheet": return actor.sheet.render(true);
+        case "hudClose": return this.hide();
+        case "hudEndTurn": return await G().combat?.nextTurn();
+      }
+    } catch (error) {
+      console.error("n5e | token HUD", error);
+      globalThis.ui?.notifications?.warn(error.message);
+    }
+  }
+}
+
+export const tokenActionHud = new TokenActionHud();
+
+/** The N5e button on the token's right-click HUD. */
+function addTokenHudButton(app, html) {
+  const token = app.object;
+  if ( !hudEligible(token) ) return;
+  const root = html instanceof HTMLElement ? html : html?.[0];
+  const col = root?.querySelector(".col.left");
+  if ( !col || col.querySelector(".n5e-hud-toggle") ) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "control-icon n5e-hud-toggle";
+  const open = tokenActionHud.element && tokenActionHud.tokenId === token.id;
+  button.classList.toggle("active", !!open);
+  button.dataset.tooltip = open ? "Close the N5e action HUD" : "Open the N5e action HUD";
+  button.setAttribute("aria-label", button.dataset.tooltip);
+  button.innerHTML = '<i class="fa-solid fa-hand-sparkles"></i>';
+  button.addEventListener("click", ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    tokenActionHud.toggle(token);
+    app.close?.();
+  });
+  col.append(button);
+}
+
+/** Show, hide or re-draw after a change. */
+function sync() {
+  const hud = tokenActionHud;
+  const controlled = globalThis.canvas?.tokens?.controlled ?? [];
+  const auto = controlled.find(t => autoShows(t));
+  if ( hud.pinned ) {
+    if ( !hud.token ) hud.hide();
+    else hud.refresh();
+    return;
+  }
+  if ( auto ) return hud.show(auto);
+  if ( hud.element ) hud.hide();
+}
+
+export function registerTokenHud() {
+  Hooks.on("renderTokenHUD", addTokenHudButton);
+  Hooks.on("controlToken", () => sync());
+  for ( const hook of ["combatStart", "updateCombat", "deleteCombat", "createCombatant", "deleteCombatant"] ) Hooks.on(hook, () => sync());
+  Hooks.on("canvasReady", () => { tokenActionHud.hide(); sync(); });
+  Hooks.on("deleteToken", doc => { if ( doc.id === tokenActionHud.tokenId ) tokenActionHud.hide(); });
+  const mine = doc => {
+    const actor = tokenActionHud.actor;
+    if ( !actor || !tokenActionHud.element ) return;
+    const owner = doc?.documentName === "Actor" ? doc : doc?.parent;
+    if ( owner === actor || owner?.uuid === actor.uuid ) tokenActionHud.refresh();
+  };
+  for ( const hook of ["updateActor", "createItem", "updateItem", "deleteItem", "createActiveEffect", "updateActiveEffect", "deleteActiveEffect"] ) Hooks.on(hook, mine);
+  Hooks.on("n5e.tokenHudSetting", () => sync());
+  Hooks.on("updateSetting", s => { if ( String(s.key).startsWith("n5e.glass") ) tokenActionHud.refresh(); });
+}

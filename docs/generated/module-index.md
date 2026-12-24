@@ -24,7 +24,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | --- | ---: | --- | --- |
 | `api.mjs` | 176 | Optional integration check, loaded lazily so normal system startup does not load test UI. | `runSmokeTests`, `registerCondition`, `registerKeyword`, `registerSkillAction`, `registerDamageType`, `registerWeaponProperty`, `registerClanData`, `fall`, `automationAudit`, `socialEncounter`, `missionPlanner`, `indirectExposure`, `makeScroll`, `applyConditionCard`, `applyAmp`, `endAmp`, `journalDesk` |
 | `rules-settings.mjs` | 15 | System adapter for optional rules (SHARED1). | `rule` |
-| `settings.mjs` | 121 | World settings. | `registerSettings` |
+| `settings.mjs` | 129 | World settings. | `registerSettings` |
 
 ## module/applications/actor
 
@@ -54,6 +54,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `level-up.mjs` | 655 | Level-up dialog: one page listing what the new level grants, with a card for every choice (dnd5e's advancement flow, flattened). | `LevelUpDialog` |
 | `schema-form.mjs` | 76 | Builds simple form rows from a data model schema, so the Phase 1 placeholder sheets show and edit every stored field without hand-written templates. | `buildRows`, `collapseDuplicates`, `coerceListInputs` |
 | `sheets.mjs` | 207 | Phase 1 placeholder sheets (ApplicationV2). | `TEMPLATE_PATHS`, `N5eActorSheet`, `N5eItemSheet` |
+| `token-hud.mjs` | 210 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `hudEligible`, `autoShows`, `runPill`, `tokenActionHud`, `registerTokenHud` |
 
 ## module/applications/effect
 
@@ -349,6 +350,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `npc-statblock.mjs` | 148 | NPC sheet view models (NPCUI1; King 2026-11-15, design canvas "N5e NPC Sheet Redesign"): npcSheetHeaderVM  identity line, HP and CP trackers, conditions npcS... | `npcSheetHeaderVM`, `summonVM`, `featureStrike`, `npcJutsuGroups`, `jutsuLegendVM`, `npcStatBlockVM`, `npcPlayerVM` |
 | `npc.mjs` | 282 | NPC view models (NPC1b): the stat block in the Bingo Book's layout, and the Build tab. | `statBlockVM`, `npcHeaderVM`, `npcBuildVM`, `npcSimpleVM`, `npcDefensesVM`, `KNOWABLE_STATS`, `knowledgeEntryView`, `npcKnowledgeVM`, `learnedVM`, `attackLine` |
 | `party.mjs` | 37 | GM Party Overview rows (pure): HP, CP, conditions, concentration, Fury, open Gate, Amps. | `partyRowVM` |
+| `token-hud.mjs` | 102 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `HUD_LAYOUTS`, `COST_ROWS`, `designOf`, `themeClasses`, `hudGroups`, `hotbarPages`, `hudVM` |
 
 ## module/workflow
 

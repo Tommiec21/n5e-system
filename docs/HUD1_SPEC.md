@@ -1,0 +1,24 @@
+# HUD1 — N5e token action HUD
+
+Status: **HUD1a built (0.114.0-alpha.1); HUD1b (radial, scroll fan) next.**
+Plan: Claude Docs "Plan: closing N5e's gaps" (batch 3). Mockups: Design canvas "N5e token action HUD layouts" (A–F).
+
+## King's direction (2026-12-24)
+
+- Build the HUD layouts and their functionality.
+- The HUD loads during combat. Outside combat a player opens it from a button that appears around their token when they click it.
+- Each HUD's look matches the character's sheet design (Default, Dossier, Classic, Glass, Ink, Scroll, One UI).
+
+## Decisions taken for the build (open to King's change)
+
+- **Who:** characters the user owns (Q-G3, NPCs, still open; NPCs come later if King wants them).
+- **When:** in a started combat, for the controlled token when it is a combatant (client setting "Open the action HUD in combat", default on). Any time: the N5e button (hand icon) in the token's right-click HUD's left column opens or closes it; an opened-by-hand HUD stays until closed.
+- **Layout:** each user's client setting "Token action HUD layout". HUD1a: A Command bar, C Side dock, D Smart hotbar, F Dossier strip. HUD1b: B Hand-sign radial and E Scroll fan (they follow the token on the canvas).
+- **Theme:** the root carries the character's sheet-design classes (`n5e-v2 n5e-design-<id>`), so the design's tokens (colours, fonts) apply; Glass also takes each user's accent and blur.
+- **Options:** the Combat tab's own pills (combatVM): same costs, tooltips, dimming and use path (jutsu → cast dialog, weapons → attack, features → use, core and skill actions). The dock groups them by cost (Action, Bonus, Reaction, Free & special); the hotbar orders them strikes, jutsu, features, items, core actions, 10 a page.
+- **Controls:** turn economy toggles (as the Combat tab), End turn on your own turn, open sheet, close.
+- Hotbar number keys are not bound in HUD1a (Foundry's macro bar owns 1–0); keybindings come with A11Y1.
+
+## Progress log
+
+- 2026-12-24 Claude: HUD1a built (0.114.0-alpha.1): view model, controller, template, styles, settings, token-HUD button; layouts A, C, D, F.

@@ -77,6 +77,14 @@ export function registerSettings() {
     type: RulesConfig,
     restricted: false
   });
+  // HUD1 (King 2026-12-24): the token action HUD, each user's own choice.
+  game.settings.register("n5e", "tokenHudLayout", { name: "Token action HUD layout", scope: "client", config: true, type: String, default: "bar",
+    hint: "Where the N5e action HUD sits. Its colours follow the character's sheet design.",
+    choices: { bar: "Command bar (bottom)", dock: "Side dock (right, by action cost)", hotbar: "Smart hotbar (bottom, numbered slots)", strip: "Dossier strip (top)" },
+    onChange: () => Hooks.callAll("n5e.tokenHudSetting") });
+  game.settings.register("n5e", "tokenHudInCombat", { name: "Open the action HUD in combat", scope: "client", config: true, type: Boolean, default: true,
+    hint: "In a started combat, the HUD opens for the token you control. Outside combat, open it from the N5e button on the token's right-click menu.",
+    onChange: () => Hooks.callAll("n5e.tokenHudSetting") });
   // REACT1: the pre-REACT1 "Reaction decision windows" switch, kept hidden so worlds that had it on
   // move to Reaction mode "hit and damage windows" (workflow/reaction-prompts.mjs, on ready).
   game.settings.register("n5e", "reactionWindows", { scope: "world", config: false, type: Boolean, default: false });
