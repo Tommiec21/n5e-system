@@ -1,3 +1,11 @@
+## 0.115.2-alpha.1 — Token action HUD: every tab in every layout
+
+- **Tabs in every layout:** All, Actions, Strikes, Class, Clan, Feats, Items, Skills, Ninjutsu, Genjutsu, Taijutsu and Bukijutsu (each shown when the character has something in it, with a count). The radial's ring buttons are these tabs; click an open one again to go back to All.
+- **Action types in every layout:** All types, Action, Bonus action, Reaction, and Free & special filter whatever tab is open; types with nothing in them are greyed out.
+- **Class, Clan and Feats** are now separate tabs, sorted by each feature's own category (class features and options, clan features and options, everything else). Jutsu stay under their discipline's tab, and skill actions are one Skills tab.
+- **End turn** is in every layout, including the Command bar. It works on your token's turn in a started combat and is greyed out otherwise (hover to see why).
+- **Dossier strip** rebuilt to the layout shown: one row of bordered cells (name and level, HP, Chakra, AC · DR, Speed, Will of Fire, each class or clan resource, then Amps and status), then the turn, then the tabs and action types, then the pills. The old "More" list is gone.
+
 ## 0.115.1-alpha.1 — Token action HUD: class and clan resources
 
 - The HUD's character panel (Command bar, Scroll fan, Hand-sign radial, Side dock) now shows the character's class and clan resources, each as a meter with its current and maximum value, under the AC, DR, Speed and Will of Fire boxes. Hover one to see when it recovers. Characters without any show nothing extra.

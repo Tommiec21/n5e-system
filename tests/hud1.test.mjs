@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Handlebars from "handlebars";
 import { makeActor, load, baseAbilities, taiSpec } from "./helpers/actor.mjs";
-import { hudVM, hudGroups, hotbarPages, themeClasses, HUD_LAYOUTS, COST_ROWS, roundsLeft, ringPositions, fanSpread } from "../module/view-models/token-hud.mjs";
+import { hudVM, hudGroups, hotbarPages, themeClasses, HUD_LAYOUTS, COST_ROWS, roundsLeft, ringPositions, fanSpread, featureTab } from "../module/view-models/token-hud.mjs";
 import { registerHelpers } from "../module/applications/helpers.mjs";
 import N5E from "../module/config/index.mjs";
 
@@ -58,7 +58,7 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
   assert.equal(vm.name, "Himari");
   assert.ok(vm.groups.some(g => g.key === "strikes"));
   assert.ok(vm.groups.some(g => g.key === "nin" && g.jutsu));
-  assert.equal(vm.activeTab.key, "strikes", "Strikes open first");
+  assert.equal(vm.activeTab.key, "all", "All opens first");
   assert.deepEqual(vm.byCost.map(r => r.key).filter(k => k !== "other"), ["action", "bonus", "reaction"]);
   assert.equal(hudVM(actor, { layout: "nope" }).layout, "bar");
   const hbs = Handlebars.create();
@@ -71,7 +71,9 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
     assert.match(html, /data-action="hudClose"/);
     assert.match(html, /data-action="toggleEconomy"|Will of Fire/);
     assert.match(html, /Zephyr Strike|data-action="hudMore"|data-tab="nin"|data-tab="action"/, `${layout} offers the jutsu`);
-    assert.match(html, /class="hud-band"/, `${layout} uses the Dossier band`);
+    assert.match(html, /class="hud-band"|class="hud-strip-id"/, `${layout} uses the Dossier band`);
+    assert.match(html, /data-action="hudEndTurn"/, `${layout} has End turn`);
+    assert.match(html, /data-action="hudTab"/, `${layout} has the tabs`);
     assert.doesNotMatch(html, /toggleConcentration/, "the HUD has no edit controls");
   }
 });
@@ -119,4 +121,27 @@ test("HUD1c: class and clan resource pools in the vitals", () => {
   assert.ok(!hudVM(make(), { layout: "bar" }).pools.length, "none when the character has none");
   const tpl = fs.readFileSync(path.join(ROOT, "templates/hud/token-hud.hbs"), "utf8");
   assert.match(tpl, /\{\{> stats\}\}\{\{> pools\}\}/);
+});
+
+test("HUD1c: Class, Clan and Feats tabs by feature category; Skills in one tab; every action type offered", () => {
+  assert.equal(featureTab("classFeature"), "class");
+  assert.equal(featureTab("classFeatureOption"), "class");
+  assert.equal(featureTab("clanFeature"), "clan");
+  assert.equal(featureTab("clanFeatureOption"), "clan");
+  assert.equal(featureTab("feat"), "feats");
+  const cats = { a: "classFeature", b: "clanFeature", c: "feat" };
+  const combat = { basic: { sections: [
+    { key: "features", label: "Features", pills: [{ id: "a", name: "Chakra Surge", economy: "bonus" }, { id: "b", name: "Byakugan", economy: "action" }, { id: "c", name: "Alert", economy: "reaction" }] },
+    { key: "skills-action", label: "Skill Action", skill: true, pills: [{ name: "Grapple", economy: "action" }] },
+    { key: "skills-bonus", label: "Skill Bonus", skill: true, pills: [{ name: "Hide", economy: "bonus" }] }] },
+    jutsu: [{ key: "tai", label: "Taijutsu", rows: [{ pills: [{ name: "Leaf Gale", economy: "action" }] }] }] };
+  const { groups } = hudGroups(combat, id => cats[id]);
+  assert.deepEqual(groups.map(g => [g.key, g.pills.map(p => p.name)]), [["class", ["Chakra Surge"]], ["clan", ["Byakugan"]], ["feats", ["Alert"]],
+    ["skills", ["Grapple", "Hide"]], ["tai", ["Leaf Gale"]]]);
+  const actor = make();
+  const vm = hudVM(actor, { tab: "nin", cost: "bonus" });
+  assert.deepEqual(vm.costs.map(c => c.key), ["all", "action", "bonus", "reaction", "other"], "all four action types are always offered");
+  assert.equal(vm.activeTab.key, "nin");
+  assert.ok(vm.pills.every(p => p.economy === "bonus"));
+  assert.equal(vm.tabs[0].key, "all");
 });

@@ -61,7 +61,7 @@ class TokenActionHud {
   /** @type {HTMLElement|null} */ element = null;
   tokenId = null;
   pinned = false;
-  ui = { tab: null, page: 0, more: false };
+  ui = { tab: "all", cost: "all", page: 0 };
   #timer = null;
 
   get token() { return this.tokenId ? globalThis.canvas?.tokens?.get(this.tokenId) ?? null : null; }
@@ -70,7 +70,7 @@ class TokenActionHud {
   /** Show the HUD for a token. pinned: opened by hand (stays until closed or another token is opened). */
   show(token, { pinned = false } = {}) {
     if ( !hudEligible(token) ) return;
-    if ( this.tokenId !== token.id ) this.ui = { tab: null, page: 0, more: false };
+    if ( this.tokenId !== token.id ) this.ui = { tab: "all", cost: "all", page: 0 };
     this.tokenId = token.id;
     this.pinned = pinned || (this.pinned && this.tokenId === token.id);
     return this.render();
@@ -100,7 +100,9 @@ class TokenActionHud {
     const layout = setting("tokenHudLayout", "bar");
     const vm = hudVM(actor, { layout, ...this.ui });
     const combat = G().combat;
+    // King 2026-12-24: End turn shows in every layout; it works on your own turn in a started combat.
     vm.canEndTurn = !!combat?.started && combat.combatant?.tokenId === token.id && actor.isOwner;
+    vm.endTurnTip = vm.canEndTurn ? "End your turn" : !combat?.started ? "No combat has started" : "It isn't this token's turn";
     vm.editable = false;
     const html = await foundry.applications.handlebars.renderTemplate(TEMPLATE, vm);
     if ( !this.element ) {
@@ -151,12 +153,12 @@ class TokenActionHud {
           const used = !!actor.getFlag("n5e", "economy")?.[target.dataset.key];
           return await actor.update({ [`flags.n5e.economy.${target.dataset.key}`]: !used });
         }
-        case "hudTab": this.ui.tab = target.dataset.tab; return this.render();
+        case "hudTab": this.ui.tab = target.dataset.tab; this.ui.page = 0; return this.render();
+        case "hudCost": this.ui.cost = target.dataset.cost; this.ui.page = 0; return this.render();
         case "hudPage": this.ui.page = Number(target.dataset.page) || 0; return this.render();
-        case "hudMore": this.ui.more = !this.ui.more; return this.render();
         case "hudSheet": return actor.sheet.render(true);
         case "hudClose": return this.hide();
-        case "hudEndTurn": return await G().combat?.nextTurn();
+        case "hudEndTurn": return target.disabled ? undefined : await G().combat?.nextTurn();
       }
     } catch (error) {
       console.error("n5e | token HUD", error);

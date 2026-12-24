@@ -69,21 +69,42 @@ export function themeClasses(design) {
   return ["n5e-v2", design && design !== "default" ? `n5e-design-${design}` : "", design && design !== "default" ? "n5e-design" : ""].filter(Boolean);
 }
 
+/** Where a feature goes: its item's category (classFeature, clanFeature...; CONFIG.N5E.featureKinds). */
+export function featureTab(category) {
+  if ( category === "classFeature" || category === "classFeatureOption" ) return "class";
+  if ( category === "clanFeature" || category === "clanFeatureOption" ) return "clan";
+  return "feats";
+}
+
+/** The tabs, in the sheet's order (King 2026-12-24: every layout gets every tab). */
+export const TAB_ORDER = Object.freeze([["core", "Actions"], ["strikes", "Strikes"], ["class", "Class"], ["clan", "Clan"], ["feats", "Feats"],
+  ["items", "Items"], ["skills", "Skills"], ["nin", "Ninjutsu"], ["gen", "Genjutsu"], ["tai", "Taijutsu"], ["buki", "Bukijutsu"]]);
+
+const costOf = p => ECONOMY_KEY[p.economy] ?? "other";
+
 /**
  * Groups, cost rows and hotbar slots from a combatVM-shaped object.
  * @param {{basic: {sections: object[]}, jutsu: object[]}} combat
+ * @param {(id: string) => string} [categoryOf]   a feature pill's item category
  */
-export function hudGroups(combat) {
-  const sections = combat?.basic?.sections ?? [];
-  const groups = sections.filter(s => s.pills?.length).map(s => ({ key: s.key, label: s.label, pills: s.pills }));
-  for ( const g of combat?.jutsu ?? [] ) {
-    const pills = (g.rows ?? []).flatMap(r => r.pills ?? []);
-    if ( pills.length ) groups.push({ key: g.key, label: g.label, sub: g.sub ?? "", pills, jutsu: true });
+export function hudGroups(combat, categoryOf = () => "feat") {
+  const bins = new Map(TAB_ORDER.map(([key, label]) => [key, { key, label, pills: [] }]));
+  for ( const s of combat?.basic?.sections ?? [] ) {
+    if ( s.key === "features" ) for ( const p of s.pills ?? [] ) bins.get(featureTab(categoryOf(p.id))).pills.push(p);
+    else if ( s.skill || String(s.key).startsWith("skills") ) bins.get("skills").pills.push(...(s.pills ?? []));
+    else if ( bins.has(s.key) ) bins.get(s.key).pills.push(...(s.pills ?? []));
   }
+  for ( const g of combat?.jutsu ?? [] ) {
+    const bin = bins.get(g.key);
+    if ( !bin ) continue;
+    bin.pills.push(...(g.rows ?? []).flatMap(r => r.pills ?? []));
+    bin.sub = g.sub ?? "";
+    bin.jutsu = true;
+  }
+  const groups = [...bins.values()].filter(g => g.pills.length);
   const byCost = COST_ROWS.map(([key, label]) => ({ key, label,
-    pills: groups.filter(g => g.key !== "core").flatMap(g => g.pills).filter(p => (ECONOMY_KEY[p.economy] ?? "other") === key) }))
-    .filter(r => r.pills.length);
-  const order = ["strikes", ...groups.filter(g => g.jutsu).map(g => g.key), "features", "items", "core"];
+    pills: groups.filter(g => g.key !== "core").flatMap(g => g.pills).filter(p => costOf(p) === key) })).filter(r => r.pills.length);
+  const order = ["strikes", ...groups.filter(g => g.jutsu).map(g => g.key), "class", "clan", "feats", "items", "skills", "core"];
   const slots = order.flatMap(k => groups.find(g => g.key === k)?.pills ?? []);
   return { groups, byCost, slots };
 }
@@ -100,20 +121,31 @@ const pips = (value, max) => Array.from({ length: max }, (_, i) => ({ on: i < va
 /**
  * Everything the HUD prints for one character.
  * @param {Actor} actor
- * @param {{layout?: string, tab?: string, page?: number, more?: boolean, combat?: object}} [state]
+ * @param {{layout?: string, tab?: string, cost?: string, page?: number, more?: boolean, combat?: object}} [state]
+ *   tab: "all" or a group key; cost: "all" or action|bonus|reaction|other.
  */
-export function hudVM(actor, { layout = "bar", tab = null, page = 0, more = false, combat = null } = {}) {
+export function hudVM(actor, { layout = "bar", tab = "all", cost = "all", page = 0, combat = null } = {}) {
   const c = combat ?? combatVM(actor);
   const r = railVM(actor);
-  const { groups, byCost, slots } = hudGroups(c);
-  const activeTab = groups.find(g => g.key === tab) ?? groups.find(g => g.key === "strikes") ?? groups[0] ?? null;
-  const pages = hotbarPages(slots);
+  const { groups, byCost, slots } = hudGroups(c, id => actor.items?.get?.(id)?.system?.category ?? "feat");
+  const activeGroup = groups.find(g => g.key === tab) ?? null;
+  const tabKey = activeGroup ? activeGroup.key : "all";
+  const inTab = activeGroup ? activeGroup.pills : slots;
+  const costKey = COST_ROWS.some(([k]) => k === cost) ? cost : "all";
+  const shown = costKey === "all" ? inTab : inTab.filter(p => costOf(p) === costKey);
+  const pages = hotbarPages(shown);
   const pageIndex = Math.min(Math.max(0, page), pages.length - 1);
   const wof = Math.max(0, Math.min(3, Number(actor.system?.willOfFire?.value) || 0));
   const design = designOf(actor);
-  const shown = HUD_LAYOUTS[layout] ? layout : "bar";
+  const layoutKey = HUD_LAYOUTS[layout] ? layout : "bar";
+  const ring = ringPositions(groups.length);
+  const spread = fanSpread(shown.length);
+  const amps = (c.amps?.rows ?? []).map(a => {
+    const rounds = roundsLeft(actor.effects?.get?.(a.id)?.duration);
+    return { id: a.id, name: a.name ?? a.label ?? "Amp", rounds: rounds == null ? "" : `${rounds} rd`, tip: a.tip ?? "" };
+  });
   return {
-    layout: shown, is: { [shown]: true },
+    layout: layoutKey, is: { [layoutKey]: true },
     design, theme: themeClasses(design).join(" "),
     name: r.name, img: r.img, level: r.level,
     hp: r.hp, cp: r.cp, ac: r.ac.value, dr: r.dr.value, speed: r.speed.value,
@@ -124,24 +156,22 @@ export function hudVM(actor, { layout = "bar", tab = null, page = 0, more = fals
     conditions: r.conditions.map(x => ({ id: x.id, label: x.label, ranks: x.ranked ? x.ranks : null, summary: x.summary })),
     concentration: (c.concentration?.rows ?? []).map(x => x.name),
     // King 2026-12-24: one chip per Amp, its time left in rounds.
-    amps: { rows: (c.amps?.rows ?? []).map(a => {
-      const rounds = roundsLeft(actor.effects?.get?.(a.id)?.duration);
-      return { id: a.id, name: a.name ?? a.label ?? "Amp", rounds: rounds == null ? "" : `${rounds} rd`, tip: a.tip ?? "" };
-    }), limit: c.amps?.limit ?? "" },
+    amps: { rows: amps, limit: c.amps?.limit ?? "" },
     economy: c.economy ?? [],
-    groups: groups.map(g => ({ ...g, active: g === activeTab })),
-    activeTab,
-    byCost,
+    // Every layout: the same tabs (All plus each non-empty group) and the four action types.
+    tabs: [{ key: "all", label: "All", count: slots.length, active: tabKey === "all" },
+      ...groups.map(g => ({ key: g.key, label: g.label, count: g.pills.length, active: g.key === tabKey }))],
+    costs: [{ key: "all", label: "All types", active: costKey === "all", count: inTab.length },
+      ...COST_ROWS.map(([key, label]) => ({ key, label, count: inTab.filter(p => costOf(p) === key).length, active: key === costKey }))],
+    activeTab: { key: tabKey, label: activeGroup?.label ?? "All", sub: activeGroup?.sub ?? "", pills: shown },
+    pills: shown,
+    groups,
+    byCost: COST_ROWS.map(([key, label]) => ({ key, label, pills: inTab.filter(p => costOf(p) === key) })).filter(x => x.pills.length),
+    allByCost: byCost,
     pages: pages.map((p, i) => ({ index: i, label: String(i + 1), active: i === pageIndex })),
     slots: pages[pageIndex], multiPage: pages.length > 1,
-    strip: { first: slots.slice(0, 6), rest: slots.slice(6), more: !!more && slots.length > 6 },
-    radial: (() => { const pos = ringPositions(groups.length); return groups.map((g, i) => ({ key: g.key, label: g.label, count: g.pills.length, active: g === activeTab, ...pos[i] })); })(),
-    fan: (() => {
-      const row = byCost.find(r => r.key === tab) ?? byCost[0] ?? { key: "", pills: [] };
-      const spread = fanSpread(row.pills.length);
-      return { key: row.key, filters: byCost.map(r => ({ key: r.key, label: r.label, count: r.pills.length, active: r === row })),
-        cards: row.pills.map((p, i) => ({ ...p, ...spread[i] })) };
-    })(),
+    radial: groups.map((g, i) => ({ key: g.key, label: g.label, count: g.pills.length, active: g.key === tabKey, ...ring[i] })),
+    fan: { cards: shown.map((p, i) => ({ ...p, ...spread[i] })) },
     empty: !groups.length
   };
 }

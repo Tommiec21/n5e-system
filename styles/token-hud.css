@@ -58,15 +58,21 @@
 .n5e-token-hud .eco { padding: 3px 8px; border-radius: 3px; border: 1px solid var(--n5e-accent); background: var(--n5e-accent-soft); font-size: 12px; font-weight: 600; }
 .n5e-token-hud .eco.used { border-style: dashed; border-color: var(--n5e-line); background: none; color: var(--n5e-faint); text-decoration: line-through; }
 .n5e-token-hud .hud-end { padding: 4px 12px; border-radius: 3px; border: none; background: var(--n5e-accent); color: #fff8e8; font-weight: 700; }
-.n5e-token-hud .tab, .n5e-token-hud .hud-pages button, .n5e-token-hud .hud-more { padding: 4px 10px; font-size: 12px; font-family: var(--n5e-head); font-weight: 700;
+.n5e-token-hud .tab, .n5e-token-hud .hud-pages button { padding: 4px 10px; font-size: 12px; font-family: var(--n5e-head); font-weight: 700;
   border: 1px solid var(--n5e-line); border-bottom: 3px solid transparent; border-radius: 4px 4px 0 0; background: var(--n5e-card); }
 .n5e-token-hud .tab.active, .n5e-token-hud .hud-pages button.active { background: var(--n5e-paper); border-bottom-color: var(--n5e-accent); }
 .n5e-token-hud .hud-tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--n5e-line); pointer-events: auto; }
+.n5e-token-hud .tab .n, .n5e-token-hud .cost .n { font-family: var(--n5e-body); font-weight: 400; font-size: 10px; color: var(--n5e-muted); }
+.n5e-token-hud .hud-costs { display: flex; flex-wrap: wrap; gap: 4px; pointer-events: auto; }
+.n5e-token-hud .cost { padding: 2px 8px; border-radius: 3px; border: 1px solid var(--n5e-line); background: var(--n5e-card); font-size: 11px; }
+.n5e-token-hud .cost.active { border-color: var(--n5e-accent); background: var(--n5e-accent-soft); font-weight: 700; }
+.n5e-token-hud .cost:disabled, .n5e-token-hud .hud-end:disabled { opacity: .45; cursor: default; }
+.n5e-token-hud .hud-none { margin: 4px 0; font-size: 12px; }
 
 /* A · Command bar along the bottom, above the macro bar */
 .n5e-token-hud.layout-bar { left: 110px; right: calc(var(--sidebar-width, 300px) + 24px); bottom: 76px; display: flex; gap: 10px; align-items: flex-end; }
 .n5e-token-hud.layout-bar .hud-left { width: 270px; flex-shrink: 0; }
-.n5e-token-hud.layout-bar .hud-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; max-height: 280px; padding-top: 10px; }
+.n5e-token-hud.layout-bar .hud-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; max-height: 320px; padding-top: 10px; }
 .n5e-token-hud.layout-bar .hud-pills { overflow-y: auto; }
 .n5e-token-hud.layout-bar .hud-right { width: 190px; flex-shrink: 0; padding-top: 10px; }
 
@@ -82,11 +88,12 @@
 .n5e-token-hud.layout-radial .hud-seg.active { border: 2px solid var(--n5e-accent); background: var(--n5e-accent-soft); }
 .n5e-token-hud.layout-radial .hud-radial-vitals { position: absolute; right: 250px; top: -120px; width: 270px; }
 .n5e-token-hud.layout-radial .hud-radial-vitals .hud-economy { margin-top: 8px; }
-.n5e-token-hud.layout-radial .hud-radial-list { position: absolute; left: 250px; top: -120px; width: 320px; max-height: 300px; overflow-y: auto; padding-top: 10px; }
+.n5e-token-hud.layout-radial .hud-radial-list { position: absolute; left: 250px; top: -120px; width: 320px; max-height: 320px; overflow-y: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 
 /* C · Side dock, by action cost */
 .n5e-token-hud.layout-dock { right: calc(var(--sidebar-width, 300px) + 16px); top: 70px; bottom: 90px; width: 340px; }
 .n5e-token-hud.layout-dock .hud-panel { height: 100%; display: flex; flex-direction: column; gap: 8px; }
+.n5e-token-hud .hud-filters { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 .n5e-token-hud.layout-dock .hud-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 
 /* D · Smart hotbar above Foundry's macro bar; pills keep the sheet's size */
@@ -105,7 +112,7 @@
 .n5e-token-hud.layout-fan .hud-fan-vitals { width: 260px; flex-shrink: 0; }
 .n5e-token-hud.layout-fan .hud-fan-turn { width: 180px; flex-shrink: 0; padding-top: 10px; }
 .n5e-token-hud.layout-fan .hud-fan-area { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.n5e-token-hud.layout-fan .hud-tabs { border-bottom: 0; }
+.n5e-token-hud.layout-fan .hud-fan-filters { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
 .n5e-token-hud.layout-fan .hud-fan { display: flex; justify-content: center; align-items: flex-end; padding: 30px 30px 0; max-width: 100%; overflow-x: auto; pointer-events: auto; }
 .n5e-token-hud .hud-card { flex: 0 0 auto; width: 108px; height: 150px; margin-left: -24px; box-sizing: border-box; border-radius: 6px;
   border: 1px solid var(--n5e-line); background: var(--card-bg, var(--n5e-card)); color: #1d1b17; box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
@@ -122,13 +129,31 @@
 .n5e-token-hud .hud-card .cost { font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .n5e-token-hud .hud-card { transition: none; } }
 
-/* F · Dossier strip along the top */
+/* F · Dossier strip along the top: one row of bordered cells, then the turn, the tabs and the pills */
 .n5e-token-hud.layout-strip { left: 110px; right: calc(var(--sidebar-width, 300px) + 24px); top: 12px; }
-.n5e-token-hud.layout-strip .hud-body.hud-row .hud-meters { flex-direction: row; gap: 12px; }
-.n5e-token-hud.layout-strip .hud-body.hud-row .hud-meter { width: 150px; }
-.n5e-token-hud.layout-strip .hud-body.hud-row .hud-stats { width: 240px; }
-.n5e-token-hud.layout-strip .hud-row + .hud-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--n5e-line); }
-.n5e-token-hud.layout-strip .hud-dropdown { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--n5e-line); }
+.n5e-token-hud .hud-strip { padding: 0 0 8px; display: flex; flex-direction: column; gap: 6px; }
+.n5e-token-hud .hud-strip-top { display: flex; align-items: stretch; border-bottom: 1px solid var(--n5e-line); }
+.n5e-token-hud .hud-strip-id { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--hud-band); color: #f7efd8; font-family: var(--n5e-head); flex-shrink: 0; }
+.n5e-token-hud .hud-strip-id img { width: 24px; height: 21px; border: 0; }
+.n5e-token-hud .hud-strip-id > div { display: flex; flex-direction: column; line-height: 1.15; }
+.n5e-token-hud .hud-strip-id b { font-size: 15px; max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.n5e-token-hud .hud-strip-id span { font-size: 11px; opacity: .9; }
+.n5e-token-hud .hud-strip-id .hud-band-buttons { margin-left: 8px; }
+.n5e-token-hud .hud-cell { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 4px 10px; border-right: 1px solid var(--n5e-line); min-width: 0; }
+.n5e-token-hud .hud-cell .lbl { font-size: 9px; text-transform: uppercase; letter-spacing: .06em; color: var(--n5e-muted); white-space: nowrap; }
+.n5e-token-hud .hud-cell b { font-family: var(--n5e-head); font-size: 15px; white-space: nowrap; }
+.n5e-token-hud .hud-cell.hp b { color: var(--n5e-hp); }
+.n5e-token-hud .hud-cell.cp b { color: var(--n5e-chakra); }
+.n5e-token-hud .hud-cell .track { height: 4px; border: 1px solid var(--n5e-line); background: var(--n5e-line-soft); }
+.n5e-token-hud .hud-cell .track i { display: block; height: 100%; background: var(--n5e-hp); }
+.n5e-token-hud .hud-cell.cp .track i { background: var(--n5e-chakra); }
+.n5e-token-hud .hud-cell.pool .track i { background: var(--n5e-gold, var(--n5e-accent)); }
+.n5e-token-hud .hud-cell.wide { flex: 1; border-right: 0; }
+.n5e-token-hud .hud-cell.wide .hud-status { margin-top: 0; flex-wrap: nowrap; overflow: hidden; }
+.n5e-token-hud .hud-strip-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 10px; }
+.n5e-token-hud .hud-strip-label { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--n5e-muted); }
+.n5e-token-hud .hud-strip > .hud-pills, .n5e-token-hud .hud-strip > .hud-none { padding: 0 10px; }
+.n5e-token-hud .hud-strip .hud-tabs { flex: 1; }
 
 /* The N5e button on the token's right-click HUD */
 #token-hud .n5e-hud-toggle.active { color: var(--color-warm-1, #ff6400); }
