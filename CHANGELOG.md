@@ -1,3 +1,7 @@
+## 0.116.2-alpha.1 — Token action HUD: Smart hotbar as designed
+
+- **Smart hotbar** rebuilt to its design: a slim row with the HP bar, the turn buttons and End turn, the Chakra bar, and the Quick Reference, sheet and close buttons; then one row of ten equal slots, each showing its key (1–0), the name, and a short tag (discipline letter · rank · cost, uses or damage), tinted in the jutsu's colours, with a gold edge for Bonus actions and a blue edge for Reactions; then one small row of page, tab and action-type chips, and the status chips.
+
 ## 0.116.1-alpha.1 — Token action HUD: pills at the sheet's size
 
 - **Fixed:** the HUD's pills were taller than the sheet's. The chakra cost ("5 CP") had picked up the border and padding of the HUD's action-type buttons, and the pills took a taller line height than in a sheet window. They now match the Combat tab's pills.

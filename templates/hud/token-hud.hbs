@@ -88,12 +88,29 @@
     </div>
   </div>
 {{else if is.hotbar}}
-  <div class="hud-panel hud-top">{{> band}}<div class="hud-body hud-row">{{> meters}}{{> stats}}{{> economy}}</div>{{> status}}<div class="hud-filters">{{> filters}}</div></div>
-  <div class="hud-panel hud-slots" role="list">
-    {{#each slots}}<div class="hud-slot" role="listitem"><span class="key" aria-hidden="true">{{slotKey}}</span>{{> "systems/n5e/templates/parts/action-pill.hbs"}}</div>
+  <div class="hud-hb-top">
+    <div class="hud-hb-meter hp" data-tooltip-html="{{hp.tip}}"><span class="track"><i style="width: {{hp.pct}}%"></i></span><span class="val">HP {{hp.value}} / {{hp.max}}{{#if hp.temp}} (+{{hp.temp}}){{/if}}</span></div>
+    {{> economy}}
+    <div class="hud-hb-meter cp" data-tooltip-html="{{cp.tip}}"><span class="track"><i style="width: {{cp.pct}}%"></i></span><span class="val">Chakra {{cp.value}} / {{cp.max}}</span></div>
+    <div class="hud-hb-buttons">
+      <button type="button" class="hud-icon" data-action="hudQuickRef" aria-label="Open the Quick Reference" data-tooltip="Quick Reference"><i class="fa-solid fa-book-open"></i></button>
+      <button type="button" class="hud-icon" data-action="hudSheet" aria-label="Open the character sheet" data-tooltip="Open sheet"><i class="fa-solid fa-id-card"></i></button>
+      <button type="button" class="hud-icon" data-action="hudClose" aria-label="Close the HUD" data-tooltip="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+  <div class="hud-panel hud-hb-slots" role="list" aria-label="{{name}}: slots 1 to 0">
+    {{#each slots}}<div class="hud-tile {{economy}} {{#if dim}}dim{{/if}}" role="listitem" {{#if id}}data-item-id="{{id}}"{{/if}} data-tooltip-html="{{tip}}" data-tooltip-direction="UP" {{#if gradient}}style="--tile-bg: {{gradient}}"{{/if}}>
+      <a class="pill-main" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}} aria-label="Slot {{slotKey}}: {{name}}">
+        <span class="key">{{slotKey}}</span><span class="nm">{{name}}</span><span class="tag">{{tag}}</span></a></div>
     {{else}}<p class="muted hud-none">Nothing of this kind to use.</p>{{/each}}
   </div>
-  {{#if multiPage}}<div class="hud-pages">{{#each pages}}<button type="button" class="{{#if active}}active{{/if}}" data-action="hudPage" data-page="{{index}}" aria-pressed="{{active}}">Page {{label}}</button>{{/each}}</div>{{/if}}
+  <div class="hud-hb-bottom">
+    {{#if multiPage}}{{#each pages}}<button type="button" class="hb-chip {{#if active}}active{{/if}}" data-action="hudPage" data-page="{{index}}" aria-pressed="{{active}}">Page {{label}}</button>{{/each}}<span class="hb-sep" aria-hidden="true"></span>{{/if}}
+    {{#each tabs}}<button type="button" class="hb-chip {{#if active}}active{{/if}}" data-action="hudTab" data-tab="{{key}}" aria-pressed="{{active}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}
+    <span class="hb-sep" aria-hidden="true"></span>
+    {{#each costs}}<button type="button" class="hb-chip {{#if active}}active{{/if}}" data-action="hudCost" data-cost="{{key}}" aria-pressed="{{active}}" {{#unless count}}disabled{{/unless}}>{{label}}</button>{{/each}}
+  </div>
+  {{> status}}
 {{else if is.fan}}
   <div class="hud-panel hud-fan-vitals">{{> vitals}}{{> status}}</div>
   <div class="hud-fan-area">

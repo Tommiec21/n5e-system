@@ -116,6 +116,16 @@ export function hotbarPages(slots, size = 10) {
   return pages.length ? pages : [[]];
 }
 
+const DISC_LETTER = { nin: "N", gen: "G", tai: "T", buki: "B" };
+const ECONOMY_TAG = { bonus: "Bonus", reaction: "Reaction" };
+
+/** A hotbar tile's short tag: discipline letter, rank, then cost (or uses, or the strike's damage). */
+export function slotTag(pill, item = null) {
+  const disc = DISC_LETTER[item?.system?.discipline] ?? "";
+  const tail = pill.cost || pill.sub || ECONOMY_TAG[pill.economy] || (item?.type === "weapon" ? "Strike" : "");
+  return [disc, pill.rank ?? "", tail].filter(Boolean).join(" · ");
+}
+
 const pips = (value, max) => Array.from({ length: max }, (_, i) => ({ on: i < value }));
 
 /**
@@ -169,7 +179,8 @@ export function hudVM(actor, { layout = "bar", tab = "all", cost = "all", page =
     byCost: COST_ROWS.map(([key, label]) => ({ key, label, pills: inTab.filter(p => costOf(p) === key) })).filter(x => x.pills.length),
     allByCost: byCost,
     pages: pages.map((p, i) => ({ index: i, label: String(i + 1), active: i === pageIndex })),
-    slots: pages[pageIndex], multiPage: pages.length > 1,
+    // King 2026-12-24: the hotbar's tiles (mockup D): key, name and a short tag (discipline · rank · cost).
+    slots: pages[pageIndex].map(p => ({ ...p, tag: slotTag(p, actor.items?.get?.(p.id)) })), multiPage: pages.length > 1,
     radial: groups.map((g, i) => ({ key: g.key, label: g.label, count: g.pills.length, active: g.key === tabKey, ...ring[i] })),
     fan: { cards: shown.map((p, i) => ({ ...p, ...spread[i] })) },
     empty: !groups.length

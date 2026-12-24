@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Handlebars from "handlebars";
 import { makeActor, load, baseAbilities, taiSpec } from "./helpers/actor.mjs";
-import { hudVM, hudGroups, hotbarPages, themeClasses, HUD_LAYOUTS, COST_ROWS, roundsLeft, ringPositions, fanSpread, featureTab } from "../module/view-models/token-hud.mjs";
+import { hudVM, hudGroups, hotbarPages, themeClasses, HUD_LAYOUTS, COST_ROWS, roundsLeft, ringPositions, fanSpread, featureTab, slotTag } from "../module/view-models/token-hud.mjs";
 import { registerHelpers } from "../module/applications/helpers.mjs";
 import N5E from "../module/config/index.mjs";
 
@@ -71,7 +71,7 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
     assert.match(html, /data-action="hudClose"/);
     assert.match(html, /data-action="toggleEconomy"|Will of Fire/);
     assert.match(html, /Zephyr Strike|data-action="hudMore"|data-tab="nin"|data-tab="action"/, `${layout} offers the jutsu`);
-    assert.match(html, /class="hud-band"|class="hud-strip-id"/, `${layout} uses the Dossier band`);
+    assert.match(html, /class="hud-band"|class="hud-strip-id"|class="hud-hb-top"/, `${layout} has its header`);
     assert.match(html, /data-action="hudEndTurn"/, `${layout} has End turn`);
     assert.match(html, /data-action="hudTab"/, `${layout} has the tabs`);
     assert.doesNotMatch(html, /toggleConcentration/, "the HUD has no edit controls");
@@ -151,4 +151,17 @@ test("HUD1: the action-type buttons don't restyle the pills' cost", () => {
   assert.doesNotMatch(css, /\.n5e-token-hud \.cost[ .:{]/, "no HUD rule on .cost outside the fan cards");
   assert.match(css, /\.n5e-token-hud \.act-pill \{ font-size: 13px; line-height: 1\.2; \}/);
   assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "templates/hud/token-hud.hbs"), "utf8"), /class="cost /);
+});
+
+test("HUD1: the Smart hotbar follows mockup D (ten tiles with key, name and tag)", () => {
+  assert.equal(slotTag({ rank: "D", cost: "4 CP" }, { system: { discipline: "nin" } }), "N · D · 4 CP");
+  assert.equal(slotTag({ sub: "1d4 +5" }, { type: "weapon", system: {} }), "1d4 +5");
+  assert.equal(slotTag({ economy: "reaction" }, null), "Reaction");
+  assert.equal(slotTag({ name: "Dodge" }, null), "");
+  const vm = hudVM(make(), { layout: "hotbar" });
+  assert.ok(vm.slots.length <= 10 && vm.slots.every(s => "tag" in s && s.slotKey));
+  const tpl = fs.readFileSync(path.join(ROOT, "templates/hud/token-hud.hbs"), "utf8");
+  assert.match(tpl, /class="hud-tile /);
+  const css = fs.readFileSync(path.join(ROOT, "styles/token-hud.css"), "utf8");
+  assert.match(css, /\.hud-hb-slots \{ display: grid; grid-template-columns: repeat\(10, minmax\(0, 1fr\)\)/);
 });
