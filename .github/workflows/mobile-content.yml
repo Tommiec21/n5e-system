@@ -1,0 +1,47 @@
+# After each release, publish its compendium content for the N5e Character Builder phone app (MOB3b).
+# The mobile-content branch holds only generated files: manifest.json and one JSON file per compendium.
+# It never changes main or the release. Run it by hand from the Actions tab if a release was missed.
+name: Mobile content
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: n5e-mobile-content
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: latest
+        run: echo "tag=$(gh release view --json tagName --jq .tagName)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.latest.outputs.tag }}
+          path: release
+      - name: Build and publish
+        env:
+          TAG: ${{ steps.latest.outputs.tag }}
+        run: |
+          node tools/build-mobile-content.mjs --src release --out "$RUNNER_TEMP/new"
+          if git fetch -q --depth 1 origin mobile-content 2>/dev/null; then
+            git worktree add -q "$RUNNER_TEMP/old" FETCH_HEAD
+            if cmp -s "$RUNNER_TEMP/old/manifest.json" "$RUNNER_TEMP/new/manifest.json"; then echo "Already published for $TAG."; exit 0; fi
+            # Keep the files the last manifest names, so a download already under way can finish.
+            node -e 'for (const p of JSON.parse(require("fs").readFileSync(process.argv[1])).packs) console.log(p.file)' "$RUNNER_TEMP/old/manifest.json" \
+              | while read -r f; do cp -n "$RUNNER_TEMP/old/$f" "$RUNNER_TEMP/new/" || true; done
+          fi
+          cd "$RUNNER_TEMP/new"
+          git init -q -b mobile-content
+          git add -A
+          git -c user.name="n5e-mobile-content" -c user.email="actions@users.noreply.github.com" commit -qm "Content for $TAG"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" mobile-content
