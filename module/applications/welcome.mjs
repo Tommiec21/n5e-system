@@ -4,7 +4,7 @@
  * the system's "N5e 4.0 Guide" compendium; the active GM also keeps a world copy, refreshed on each update,
  * that every player can see. Also opened from the Game Settings sidebar ("N5e Guide").
  */
-import { t } from "../i18n.mjs";
+import { t as tr } from "../i18n.mjs";
 import { guidePage } from "../guide/markdown.mjs";
 import { changesSince, splashDue } from "../guide/whats-new.mjs";
 
@@ -25,7 +25,7 @@ export async function guideEntry() {
 /** Open the guide journal, at a page when given. */
 export async function openGuide(pageId = null) {
   const entry = await guideEntry();
-  if ( !entry ) return globalThis.ui?.notifications?.warn(t("N5E.Apps.Welcome.GuideMissing"));
+  if ( !entry ) return globalThis.ui?.notifications?.warn(tr("N5E.Apps.Welcome.GuideMissing"));
   return entry.sheet.render(true, pageId ? { pageId } : {});
 }
 
@@ -119,7 +119,7 @@ export function registerWelcome() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "n5e-guide-open";
-    button.innerHTML = `<i class="fa-solid fa-scroll" aria-hidden="true"></i> ${t("N5E.Apps.Welcome.GuideButton")}`;
+    button.innerHTML = `<i class="fa-solid fa-scroll" aria-hidden="true"></i> ${tr("N5E.Apps.Welcome.GuideButton")}`;
     button.addEventListener("click", () => WelcomeSplash.show());
     const place = root.querySelector("section.documentation, #settings-documentation, section") ?? root;
     place.append(button);

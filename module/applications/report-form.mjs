@@ -5,7 +5,7 @@
  * a GitHub Action then writes it to docs/reports/. Opens from the character sheet header, the token
  * HUD band and the Game Settings sidebar.
  */
-import { t } from "../i18n.mjs";
+import { t as tr } from "../i18n.mjs";
 import { REPORT_RELAY, REPORT_TYPES, REPORT_SEVERITIES, buildReport, reportProblem, contextRows } from "../rules/report.mjs";
 import { rules } from "../config/rules.mjs";
 import { rule } from "../rules/settings.mjs";
@@ -70,7 +70,7 @@ export default class ReportForm extends HandlebarsApplicationMixin(ApplicationV2
     const ctx = this.context();
     const v = this.values;
     // I18N1: the form's labels from lang/en.json; the report itself is sent in English for the developers.
-    const opt = (map, sel, area) => Object.entries(map).map(([key, label]) => ({ key, label: t(`N5E.Report.${area}.${key}`, null, label), selected: key === sel }));
+    const opt = (map, sel, area) => Object.entries(map).map(([key, label]) => ({ key, label: tr(`N5E.Report.${area}.${key}`, null, label), selected: key === sel }));
     return {
       v, sent: this.sent, sending: this.sending, bug: v.type === "bug",
       types: opt(REPORT_TYPES, v.type, "Types"), severities: opt(REPORT_SEVERITIES, v.severity, "Severities"),
@@ -95,7 +95,7 @@ export default class ReportForm extends HandlebarsApplicationMixin(ApplicationV2
   static async #onCopy() {
     const report = buildReport(this.#read(), this.context());
     await globalThis.game.clipboard.copyPlainText(`# ${report.title}\n\n${report.body}`);
-    ui.notifications.info(t("N5E.Apps.Report.Copied"));
+    ui.notifications.info(tr("N5E.Apps.Report.Copied"));
   }
 
   static async #onSubmit() {
@@ -114,10 +114,10 @@ export default class ReportForm extends HandlebarsApplicationMixin(ApplicationV2
       const data = await res.json().catch(() => ({}));
       if ( !res.ok || !data.ok ) throw new Error(data.error ?? `The report service answered ${res.status}.`);
       this.sent = { number: data.number, url: data.url };
-      ui.notifications.info(t("N5E.Apps.Report.Sent", { number: data.number }));
+      ui.notifications.info(tr("N5E.Apps.Report.Sent", { number: data.number }));
     } catch (error) {
       console.warn("n5e | report not sent", error);
-      ui.notifications.error(t("N5E.Apps.Report.NotSent", { error: error.message }));
+      ui.notifications.error(tr("N5E.Apps.Report.NotSent", { error: error.message }));
     } finally {
       this.sending = false;
       await this.render();

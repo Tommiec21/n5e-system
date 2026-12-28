@@ -1,5 +1,5 @@
 /**
- * I18N1: user-facing literals in code to t("KEY", data, "English") (module/i18n.mjs), English added to lang/en.json.
+ * I18N1: user-facing literals in code to tr("KEY", data, "English") (t imported as tr) (module/i18n.mjs), English added to lang/en.json.
  * Converts the literals hardCodedInCode finds: notifications and name / hint / label / title values. A template
  * literal's ${expr} becomes {name} with {name: expr}. The English stays inline as the fallback.
  * Usage: node tools/i18n/convert-code.mjs N5E.<Area> <file.mjs> [...]   (prints what it changed; review the diff:
@@ -85,7 +85,7 @@ export function convertCode(src, keyFor) {
     const key = keyFor(english);
     strings[key] = english;
     const dataJs = data.length ? `{ ${data.map(([n, e]) => (n === e ? n : `${n}: ${e}`)).join(", ")} }` : "null";
-    out += src.slice(last, start) + `t(${jsString(key)}, ${dataJs}, ${jsString(english)})`;
+    out += src.slice(last, start) + `tr(${jsString(key)}, ${dataJs}, ${jsString(english)})`;
     last = end + 1;
   }
   return { out: out + src.slice(last), strings };
@@ -93,10 +93,11 @@ export function convertCode(src, keyFor) {
 
 /** Add `import { t } from ".../i18n.mjs";` to a module file when it isn't there. */
 export function withImport(src, file) {
-  if ( /import \{[^}]*\bt\b[^}]*\} from "[^"]*i18n\.mjs"/.test(src) ) return src;
+  if ( /import \{[^}]*\btr\b[^}]*\} from "[^"]*i18n\.mjs"/.test(src) ) return src;
   let rel = path.relative(path.dirname(file), path.join(ROOT, "module/i18n.mjs")).replaceAll("\\", "/");
   if ( !rel.startsWith(".") ) rel = `./${rel}`;
-  const line = `import { t } from "${rel}";\n`;
+  // Imported as tr: many files already use a local `t` (traits, targets, callbacks), which would hide it.
+  const line = `import { t as tr } from "${rel}";\n`;
   const i = src.search(/^import /m);
   return i < 0 ? line + src : src.slice(0, i) + line + src.slice(i);
 }

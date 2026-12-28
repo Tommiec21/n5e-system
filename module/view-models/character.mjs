@@ -11,7 +11,7 @@
  * result in the template's `vm`. To show something new: compute it in the actor's data model,
  * expose it here, print it in the template. Keep decisions out of templates.
  */
-import { t } from "../i18n.mjs";
+import { t as tr } from "../i18n.mjs";
 import { freeFeatCount } from "../rules/progression.mjs";
 import { rule } from "../rules-settings.mjs";
 import { ampEffectView, effectLines } from "../rules/amp-cards.mjs";
@@ -58,7 +58,7 @@ export function headerVM(actor) {
   const affinities = [...(sys.grants?.affinities ?? [])].join(", ");
   const bubble = (kind, label, item, sub) => (item
     ? { kind, label, id: item.id, name: item.name, img: item.img, sub }
-    : { kind, label, empty: true, name: t("N5E.Sheet.No", { value: label.toLowerCase() }, "No {value}") });
+    : { kind, label, empty: true, name: tr("N5E.Sheet.No", { value: label.toLowerCase() }, "No {value}") });
   return {
     name: actor.name,
     img: actor.img,
@@ -113,7 +113,7 @@ const segments = (value, max) => (max > 0 && max <= 12 ? pips(value, max) : null
 export function resourcesVM(actor) {
   const sys = actor.system;
   const out = [{
-    kind: "wof", id: "willOfFire", label: t("N5E.Sheet.WillOfFire", null, "Will of Fire"), value: sys.willOfFire?.value ?? 0, max: 3,
+    kind: "wof", id: "willOfFire", label: tr("N5E.Sheet.WillOfFire", null, "Will of Fire"), value: sys.willOfFire?.value ?? 0, max: 3,
     segments: pips(sys.willOfFire?.value ?? 0, 3), note: "", action: "setWillOfFire"
   }];
   for ( const [id, p] of Object.entries(sys.resources ?? {}).sort(([, a], [, b]) => (a.sort ?? 0) - (b.sort ?? 0)) ) {
@@ -179,13 +179,13 @@ export function railVM(actor, registry = coreConditions) {
         ` · ${AC_FORMULAS[sys.ac.calc]?.label?.split(" (")[0] ?? sys.ac.calc}</h4>`) },
     dr: { value: sys.dr, pierce: sys.pierce, tip: bd(actor, "dr", { signedTotal: false }) },
     initiative: { value: signed(sys.initiative.total), tip: bd(actor, "initiative") },
-    profTip: breakdownTooltip({ label: t("N5E.Sheet.ProficiencyBonus", null, "Proficiency Bonus"), total: sys.prof,
-      parts: [{ label: t("N5E.Sheet.CharacterLevel", { level: sys.level }, "Character level {level}"), value: sys.prof, base: true }] }),
+    profTip: breakdownTooltip({ label: tr("N5E.Sheet.ProficiencyBonus", null, "Proficiency Bonus"), total: sys.prof,
+      parts: [{ label: tr("N5E.Sheet.CharacterLevel", { level: sys.level }, "Character level {level}"), value: sys.prof, base: true }] }),
     speed: { value: sys.speed?.walk ?? 0,
-      tip: breakdownTooltip({ label: t("N5E.Sheet.SpeedFt", null, "Speed (ft)"), total: sys.speed?.walk ?? 0,
+      tip: breakdownTooltip({ label: tr("N5E.Sheet.SpeedFt", null, "Speed (ft)"), total: sys.speed?.walk ?? 0,
         parts: Object.entries(sys.speed ?? {}).filter(([, v]) => v)
           .map(([k, v]) => ({ label: k === "walk" ? "Walk" : `${k[0].toUpperCase()}${k.slice(1)}`, value: v, base: true }))
-          .concat(sys.inventory?.encumbered || sys.conditionPenalties?.flags?.speedMultiplier ? [{ label: t("N5E.Sheet.Halved", null, "Halved"), value: 0, base: true }] : []) },
+          .concat(sys.inventory?.encumbered || sys.conditionPenalties?.flags?.speedMultiplier ? [{ label: tr("N5E.Sheet.Halved", null, "Halved"), value: 0, base: true }] : []) },
       { signedTotal: false }), halved: !!sys.inventory?.encumbered || !!sys.conditionPenalties?.flags?.speedMultiplier,
       other: Object.entries(sys.speed ?? {}).filter(([k, v]) => k !== "walk" && v).map(([k, v]) => `${k} ${v}`).join(", ") },
     hitDice: { value: sys.hitDice.value, max: sys.hitDice.max, die: sys.hitDice.die || "—", pct: pct(sys.hitDice.value, sys.hitDice.max) },
@@ -384,7 +384,7 @@ export function jutsuVM(actor, { discipline = "", search = "", expanded = new Se
     view, pills: view === "pills",
     empty: all.length === 0,
     noMatches: all.length > 0 && groups.length === 0,
-    filters: [{ key: "", label: t("N5E.Sheet.All", null, "All") }, ...["nin", "tai", "gen", "buki"].map(k => ({ key: k, label: disciplines[k].label }))]
+    filters: [{ key: "", label: tr("N5E.Sheet.All", null, "All") }, ...["nin", "tai", "gen", "buki"].map(k => ({ key: k, label: disciplines[k].label }))]
       .map(f => ({ ...f, active: f.key === discipline })),
     search,
     known, knownMax,
@@ -457,12 +457,12 @@ export function inventoryVM(actor) {
     meter: Array.from({ length: meterCount }, (_, i) => ({ filled: i < used, over: i >= slots })),
     slotsTip: bd(actor, "inventory.slots", { signedTotal: false }),
     sections: [
-      { key: "equipped", label: t("N5E.Sheet.Equipped", null, "Equipped"), rows: physical.filter(i => ["weapon", "armor"].includes(i.type) && i.system.equipped).map(i => byId(i.id)) },
-      { key: "carried", label: t("N5E.Sheet.WeaponsArmor", null, "Weapons & Armor"), rows: physical.filter(i => ["weapon", "armor"].includes(i.type) && !i.system.equipped).map(i => byId(i.id)) },
-      { key: "storage", label: t("N5E.Sheet.Storage", null, "Storage"), rows: physical.filter(i => i.type === "container").map(i => byId(i.id)) },
-      { key: "toolkits", label: t("N5E.Sheet.Toolkits", null, "Toolkits"), rows: physical.filter(i => i.type === "toolkit").map(i => byId(i.id)) },
-      { key: "consumables", label: t("N5E.Sheet.ConsumablesNinjaTools", null, "Consumables & Ninja Tools"), rows: physical.filter(i => i.type === "consumable").map(i => byId(i.id)) },
-      { key: "loot", label: t("N5E.Sheet.Loot", null, "Loot"), rows: physical.filter(i => i.type === "loot").map(i => byId(i.id)) }
+      { key: "equipped", label: tr("N5E.Sheet.Equipped", null, "Equipped"), rows: physical.filter(i => ["weapon", "armor"].includes(i.type) && i.system.equipped).map(i => byId(i.id)) },
+      { key: "carried", label: tr("N5E.Sheet.WeaponsArmor", null, "Weapons & Armor"), rows: physical.filter(i => ["weapon", "armor"].includes(i.type) && !i.system.equipped).map(i => byId(i.id)) },
+      { key: "storage", label: tr("N5E.Sheet.Storage", null, "Storage"), rows: physical.filter(i => i.type === "container").map(i => byId(i.id)) },
+      { key: "toolkits", label: tr("N5E.Sheet.Toolkits", null, "Toolkits"), rows: physical.filter(i => i.type === "toolkit").map(i => byId(i.id)) },
+      { key: "consumables", label: tr("N5E.Sheet.ConsumablesNinjaTools", null, "Consumables & Ninja Tools"), rows: physical.filter(i => i.type === "consumable").map(i => byId(i.id)) },
+      { key: "loot", label: tr("N5E.Sheet.Loot", null, "Loot"), rows: physical.filter(i => i.type === "loot").map(i => byId(i.id)) }
     ].map(sec => ({ ...sec, empty: sec.rows.length === 0 })),
     ryo: sys.currency?.ryo ?? 0
   };
@@ -535,7 +535,7 @@ export function featuresVM(actor) {
         const d = k.slice("discipline:".length);
         const own = sys.disciplines?.[d]?.ability;
         const picked = cls.flags?.n5e?.abilityChoice?.[d] ?? "";
-        return { field: `flags.n5e.abilityChoice.${d}`, itemId: cls.id, label: t("N5E.Sheet.Ability", { d: disciplines[d]?.label ?? d }, "{d} ability"), picked,
+        return { field: `flags.n5e.abilityChoice.${d}`, itemId: cls.id, label: tr("N5E.Sheet.Ability", { d: disciplines[d]?.label ?? d }, "{d} ability"), picked,
           options: [...new Set([...(own ? [own] : []), ...alts])].map(a => ({ value: a, label: abilities[a]?.abbr ?? a, selected: picked === a })) };
       }) } : null,
     clanCard: clan ? { id: clan.id, name: clan.name, affinities: [...(sys.grants?.affinities ?? [])].join(", "),
@@ -550,7 +550,7 @@ export function featuresVM(actor) {
       { key: "clan", label: clan?.name ?? "Clan features", clan: true,
         // Background features are Clan Features (King 2026-11-13).
         subgroups: [sub("clan", "Clan features and options", feats.filter(i => ["clanFeature", "clanFeatureOption"].includes(kind(i)) || i.system.category === "clan").map(featRow).sort(byLevel))] },
-      { key: "feats", label: t("N5E.Sheet.Feats", null, "Feats"), subgroups: featSubs.length ? featSubs : [sub("none", "", [])] }
+      { key: "feats", label: tr("N5E.Sheet.Feats", null, "Feats"), subgroups: featSubs.length ? featSubs : [sub("none", "", [])] }
     ]
   };
   vm.groups[0].abilityChoices = vm.classCard?.abilityChoices?.length ? vm.classCard.abilityChoices : null;
@@ -593,13 +593,13 @@ export function biographyVM(actor) {
   const d = actor.system.details ?? {};
   return {
     fields: [
-      { key: "ambition", label: t("N5E.Sheet.Ambition", null, "Ambition"), value: d.ambition ?? "" },
-      { key: "drive", label: t("N5E.Sheet.Drive", null, "Drive"), value: d.drive ?? "" },
-      { key: "goals", label: t("N5E.Sheet.Goals", null, "Goals"), value: d.goals ?? "" },
-      { key: "fears", label: t("N5E.Sheet.Fears", null, "Fears"), value: d.fears ?? "" },
-      { key: "age", label: t("N5E.Sheet.Age", null, "Age"), value: d.age ?? "" },
-      { key: "village", label: t("N5E.Sheet.Village", null, "Village"), value: d.village ?? "" },
-      { key: "ninjaRank", label: t("N5E.Sheet.NinjaRank", null, "Ninja rank"), value: d.ninjaRank ?? "" }
+      { key: "ambition", label: tr("N5E.Sheet.Ambition", null, "Ambition"), value: d.ambition ?? "" },
+      { key: "drive", label: tr("N5E.Sheet.Drive", null, "Drive"), value: d.drive ?? "" },
+      { key: "goals", label: tr("N5E.Sheet.Goals", null, "Goals"), value: d.goals ?? "" },
+      { key: "fears", label: tr("N5E.Sheet.Fears", null, "Fears"), value: d.fears ?? "" },
+      { key: "age", label: tr("N5E.Sheet.Age", null, "Age"), value: d.age ?? "" },
+      { key: "village", label: tr("N5E.Sheet.Village", null, "Village"), value: d.village ?? "" },
+      { key: "ninjaRank", label: tr("N5E.Sheet.NinjaRank", null, "Ninja rank"), value: d.ninjaRank ?? "" }
     ],
     biography: d.biography ?? ""
   };

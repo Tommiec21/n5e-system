@@ -4,7 +4,7 @@
  * cards. Vehicles: hardness, piloting, collision, crew and passengers (drop an actor on the sheet).
  * Rules: rules/hazards.mjs.
  */
-import { t } from "../../i18n.mjs";
+import { t as tr } from "../../i18n.mjs";
 import NPCSheet from "./npc-sheet.mjs";
 import { HAZARD_KINDS, checkChoices, hazardLines, vehicleLines, board, leave } from "../../rules/hazards.mjs";
 import { abilities } from "../../config/core.mjs";
@@ -79,8 +79,8 @@ export class VehicleSheet extends NPCSheet {
   /** Drop an actor on the sheet: crew or passenger. */
   async _onDropActor(event, actor) {
     if ( !this.isEditable || !actor || actor === this.actor ) return null;
-    const as = await foundry.applications.api.DialogV2.wait({ window: { title: t("N5E.NpcSheet.Boards", { actorName: actor.name, actorName2: this.actor.name }, "{actorName} boards {actorName2}") },
-      content: "<p>Crew or passenger?</p>", buttons: [{ action: "crew", label: t("N5E.NpcSheet.Crew", null, "Crew") }, { action: "passengers", label: t("N5E.NpcSheet.Passenger", null, "Passenger") }], rejectClose: false });
+    const as = await foundry.applications.api.DialogV2.wait({ window: { title: tr("N5E.NpcSheet.Boards", { actorName: actor.name, actorName2: this.actor.name }, "{actorName} boards {actorName2}") },
+      content: "<p>Crew or passenger?</p>", buttons: [{ action: "crew", label: tr("N5E.NpcSheet.Crew", null, "Crew") }, { action: "passengers", label: tr("N5E.NpcSheet.Passenger", null, "Passenger") }], rejectClose: false });
     if ( !as ) return null;
     try {
       const next = board(this.actor.system.vehicle, actor.uuid, as);

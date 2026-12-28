@@ -33,10 +33,10 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
 | `character-designs.mjs` | 75 | Optional character sheet designs (SHEETS1; docs/SHEETS1_SPEC.md). | `designSheet`, `SHEET_DESIGNS`, `DESIGN_PARTS`, `DESIGN_TEMPLATE_PATHS` |
-| `character-sheet.mjs` | 977 | N5e character sheet (Phase 2). | `CHARACTER_TEMPLATE_PATHS`, `CharacterSheet` |
-| `hazard-sheet.mjs` | 103 | Hazard and vehicle sheets (PRESTD1 Part D-ii): the NPC sheet with one more tab. | `HazardSheet`, `VehicleSheet` |
+| `character-sheet.mjs` | 978 | N5e character sheet (Phase 2). | `CHARACTER_TEMPLATE_PATHS`, `CharacterSheet` |
+| `hazard-sheet.mjs` | 104 | Hazard and vehicle sheets (PRESTD1 Part D-ii): the NPC sheet with one more tab. | `HazardSheet`, `VehicleSheet` |
 | `loot-sheet.mjs` | 86 | Loot actor sheet (PRESTD1 Part C): a pile, a merchant or the party stash. | `LootSheet` |
-| `npc-sheet.mjs` | 399 | NPC sheet (NPCUI1; King 2026-11-15, design canvas "N5e NPC Sheet Redesign"). | `NPC_TEMPLATE_PATHS`, `NPCSheet` |
+| `npc-sheet.mjs` | 400 | NPC sheet (NPCUI1; King 2026-11-15, design canvas "N5e NPC Sheet Redesign"). | `NPC_TEMPLATE_PATHS`, `NPCSheet` |
 | `sheet-designs.mjs` | 23 | The optional character sheet designs (SHEETS1), as data: no Foundry imports, so tests can read it. | `SHEET_DESIGNS`, `DESIGN_PARTS`, `DESIGN_TEMPLATE_PATHS` |
 
 ## module/applications/browser
@@ -70,7 +70,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `effect-config.mjs` | 201 | Expanded authoring on Foundry's supported effect sheet. | `EffectConfig` |
+| `effect-config.mjs` | 202 | Expanded authoring on Foundry's supported effect sheet. | `EffectConfig` |
 
 ## module/applications/gm
 
@@ -94,8 +94,8 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `item-sheet.mjs` | 274 | N5e item sheet (all 13 item types). | `ITEM_TEMPLATE_PATHS`, `ItemSheet` |
-| `reaction-editor.mjs` | 36 |  | `editReaction` |
+| `item-sheet.mjs` | 275 | N5e item sheet (all 13 item types). | `ITEM_TEMPLATE_PATHS`, `ItemSheet` |
+| `reaction-editor.mjs` | 37 |  | `editReaction` |
 
 ## module/applications/migration
 
@@ -107,10 +107,10 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `adversary-builder.mjs` | 293 | The Adversary Builder (NPC2; King 2026-11-14): the Bingo Book's build steps in one window, with a step list (any step can be opened at any time), a live stat... | `AdversaryBuilder`, `promptBuilder`, `addBuilderButton` |
+| `adversary-builder.mjs` | 294 | The Adversary Builder (NPC2; King 2026-11-14): the Bingo Book's build steps in one window, with a step list (any step can be opened at any time), a live stat... | `AdversaryBuilder`, `promptBuilder`, `addBuilderButton` |
 | `freeform-jutsu.mjs` | 16 | The Freeform Jutsu window (NPC3d D1): the book's steps in order with the effective level and damage live. | `FreeformJutsuWindow` |
 | `freeform-strike.mjs` | 16 | The Freeform Strike window (NPC3d D2): the book's five decisions with the table's damage live. | `FreeformStrikeWindow` |
-| `freeform-window.mjs` | 90 | The shared window behind the Freeform Strike and Freeform Jutsu windows (NPC3d; King 2026-11-14): a small form whose every change updates the choices and re-... | `FreeformWindow` |
+| `freeform-window.mjs` | 91 | The shared window behind the Freeform Strike and Freeform Jutsu windows (NPC3d; King 2026-11-14): a small form whose every change updates the choices and re-... | `FreeformWindow` |
 
 ## module/applications/settings
 
@@ -393,15 +393,15 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
 | `adversary-builder.mjs` | 75 | The Adversary Builder's view model (pure; NPC2). | `STEPS`, `builderVM` |
-| `character.mjs` | 654 | Character sheet view models: actor in, plain data out. | `headerVM`, `resourcesVM`, `railVM`, `setManualMastery`, `mainVM`, `jutsuVM`, `inventoryVM`, `OPTION_GROUPS`, `featuresVM`, `effectsVM`, `biographyVM`, `xpTable`, `DEFENSE_TEXT`, `defenseChipsVM`, `defenseRowsVM` |
-| `combat.mjs` | 465 | Combat tab view model: every option the character has in a fight, plus the trackers (Chain, concentration and upkeep, stance, Combo/Finisher). | `jutsuLegend`, `tipHTML`, `jutsuPill`, `jutsuTipParts`, `ampsVM`, `combatVM` |
+| `character.mjs` | 655 | Character sheet view models: actor in, plain data out. | `headerVM`, `resourcesVM`, `railVM`, `setManualMastery`, `mainVM`, `jutsuVM`, `inventoryVM`, `OPTION_GROUPS`, `featuresVM`, `effectsVM`, `biographyVM`, `xpTable`, `DEFENSE_TEXT`, `defenseChipsVM`, `defenseRowsVM` |
+| `combat.mjs` | 466 | Combat tab view model: every option the character has in a fight, plus the trackers (Chain, concentration and upkeep, stance, Combo/Finisher). | `jutsuLegend`, `tipHTML`, `jutsuPill`, `jutsuTipParts`, `ampsVM`, `combatVM` |
 | `common.mjs` | 155 | Shared view-model helpers: signed numbers, breakdown tooltips, action glyphs, rule chips. | `esc`, `breakdownTooltip`, `glyph`, `keywordChip`, `componentChips`, `propertyChips`, `conditionSummary`, `pips`, `signed` |
 | `damage-trace.mjs` | 24 | Minimal fallback for legacy roll data; normal cards use Foundry's Roll renderer. | `damageRollHTML`, `renderDamageRolls` |
 | `effect-editor.mjs` | 102 | Effect editor view model (UX1; docs/UX1_SPEC.md), pure. | `pickerGroups`, `normalizeModes`, `changeCards`, `ruleRows` |
 | `freeform.mjs` | 182 | The Freeform Strike and Freeform Jutsu windows (NPC3d): blank choices, form data -> choices, and the view models with the live numbers. | `blankStrike`, `strikeFromForm`, `strikeVM`, `blankJutsu`, `jutsuFromForm`, `jutsuVM` |
-| `item.mjs` | 612 | Item sheet view model (pure). | `advancementVM`, `itemVM`, `DETAILS`, `HTML_FIELDS` |
+| `item.mjs` | 613 | Item sheet view model (pure). | `advancementVM`, `itemVM`, `DETAILS`, `HTML_FIELDS` |
 | `npc-statblock.mjs` | 148 | NPC sheet view models (NPCUI1; King 2026-11-15, design canvas "N5e NPC Sheet Redesign"): npcSheetHeaderVM  identity line, HP and CP trackers, conditions npcS... | `npcSheetHeaderVM`, `summonVM`, `featureStrike`, `npcJutsuGroups`, `jutsuLegendVM`, `npcStatBlockVM`, `npcPlayerVM` |
-| `npc.mjs` | 282 | NPC view models (NPC1b): the stat block in the Bingo Book's layout, and the Build tab. | `statBlockVM`, `npcHeaderVM`, `npcBuildVM`, `npcSimpleVM`, `npcDefensesVM`, `KNOWABLE_STATS`, `knowledgeEntryView`, `npcKnowledgeVM`, `learnedVM`, `attackLine` |
+| `npc.mjs` | 284 | NPC view models (NPC1b): the stat block in the Bingo Book's layout, and the Build tab. | `statBlockVM`, `npcHeaderVM`, `npcBuildVM`, `npcSimpleVM`, `npcDefensesVM`, `KNOWABLE_STATS`, `knowledgeEntryView`, `npcKnowledgeVM`, `learnedVM`, `attackLine` |
 | `party.mjs` | 37 | GM Party Overview rows (pure): HP, CP, conditions, concentration, Fury, open Gate, Amps. | `partyRowVM` |
 | `quick-ref.mjs` | 81 | QREF1 quick reference window (King 2026-12-24, docs/QREF1_SPEC.md): every feature, jutsu, strike and usable item the character has, each as its name and one ... | `QREF_TABS`, `effectLabel`, `itemRow`, `quickRefVM` |
 | `token-hud.mjs` | 189 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `HUD_LAYOUTS`, `ROUND_SECONDS`, `roundsLeft`, `ringPositions`, `fanSpread`, `COST_ROWS`, `designOf`, `themeClasses`, `featureTab`, `TAB_ORDER`, `hudGroups`, `hotbarPages`, `slotTag`, `hudVM` |

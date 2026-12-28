@@ -6,7 +6,7 @@
  * Logic: rules/adversary-builder.mjs (draft in and out, notes). View: view-models/adversary-builder.mjs.
  * Template: templates/apps/adversary-builder.hbs.
  */
-import { t } from "../../i18n.mjs";
+import { t as tr } from "../../i18n.mjs";
 import { blankDraft, draftFromActor, draftToUpdate, assignLine, rebaseMods, suggestedRanksFor } from "../../rules/adversary-builder.mjs";
 import { builderVM, STEPS } from "../../view-models/adversary-builder.mjs";
 import { statBlockVM } from "../../view-models/npc.mjs";
@@ -117,7 +117,7 @@ export default class AdversaryBuilder extends HandlebarsApplicationMixin(Applica
   /** @override  Closing with unsaved changes asks first. */
   async close(options = {}) {
     if ( this.dirty && !options.force ) {
-      const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: t("N5E.NpcSheet.DiscardChanges", null, "Discard changes?") },
+      const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: tr("N5E.NpcSheet.DiscardChanges", null, "Discard changes?") },
         content: "<p>Close the Adversary Builder without saving?</p>" });
       if ( !ok ) return this;
     }
@@ -177,7 +177,7 @@ export default class AdversaryBuilder extends HandlebarsApplicationMixin(Applica
 
   static #onAddEntry(event, target) {
     const { list, uuid, name, rank, discipline } = target.dataset;
-    if ( this.draft[list].some(e => e.uuid === uuid || e.name === name) ) return ui.notifications.info(t("N5E.NpcSheet.IsAlreadyOnTheAdversary", { name }, "{name} is already on the adversary."));
+    if ( this.draft[list].some(e => e.uuid === uuid || e.name === name) ) return ui.notifications.info(tr("N5E.NpcSheet.IsAlreadyOnTheAdversary", { name }, "{name} is already on the adversary."));
     this.draft[list].push(list === "jutsu" ? { uuid, name, rank, discipline } : { uuid, name });
     this.dirty = true;
     return this.render();
@@ -273,7 +273,7 @@ export default class AdversaryBuilder extends HandlebarsApplicationMixin(Applica
 /** Foundry's Create Actor for an NPC asks whether to open the builder (King Q-N25). */
 export async function promptBuilder(actor) {
   if ( actor?.type !== "npc" ) return null;
-  const yes = await foundry.applications.api.DialogV2.confirm({ window: { title: t("N5E.NpcSheet.AdversaryBuilder", null, "Adversary Builder") },
+  const yes = await foundry.applications.api.DialogV2.confirm({ window: { title: tr("N5E.NpcSheet.AdversaryBuilder", null, "Adversary Builder") },
     content: `<p>Open the Adversary Builder for ${foundry.utils.escapeHTML?.(actor.name) ?? actor.name}?</p>` });
   return yes ? AdversaryBuilder.open(actor) : null;
 }

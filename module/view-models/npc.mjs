@@ -2,7 +2,7 @@
  * NPC view models (NPC1b): the stat block in the Bingo Book's layout, and the Build tab.
  * Pure: they read prepared data and return plain objects for the templates.
  */
-import { t } from "../i18n.mjs";
+import { t as tr } from "../i18n.mjs";
 import { abilities, skills, ranks, rankOrder } from "../config/core.mjs";
 import { npcTemplates, damageTypes, sizes, senses as senseLabels } from "../config/combat.mjs";
 import { languages as languageLabels } from "../config/character.mjs";
@@ -13,7 +13,7 @@ import { states as stateDefs } from "../config/conditions.mjs";
 // Condition resistances can name a whole group (King 2026-11-16): "All Physical conditions".
 const resistStates = Object.fromEntries(RESISTIBLE_STATES.map(k => [k, stateDefs[k] ?? { label: k }]));
 // I18N1: built when used, after the language file has loaded.
-const resistDefsNow = () => ({ ...Object.fromEntries(Object.entries(CONDITION_GROUPS).map(([k, v]) => [`group:${k}`, { label: t("N5E.NpcSheet.AllConditions", { group: v }, "All {group} conditions") }])), ...conditionDefs });
+const resistDefsNow = () => ({ ...Object.fromEntries(Object.entries(CONDITION_GROUPS).map(([k, v]) => [`group:${k}`, { label: tr("N5E.NpcSheet.AllConditions", { group: v }, "All {group} conditions") }])), ...conditionDefs });
 import { weaponAttackSpec } from "../workflow/attack.mjs";
 import { reachOf, attackRange } from "../rules/weapon-properties.mjs";
 import { adversaryClasses, adversaryRoles, adversaryArmor, adversaryBuilds, hpSources } from "../config/adversary.mjs";
@@ -70,7 +70,7 @@ export function statBlockVM(actor) {
     senses: [...specialSenses, `passive Perception ${sys.skills.prc?.passive ?? 10}`].join(", "),
     languages: names(t.languages, languageLabels),
     lines,
-    freeform: freeform ? { label: t("N5E.NpcSheet.WeaponFreeform", null, "Weapon/Freeform"), ability: freeform.ability.toUpperCase(), attack: signed(freeform.attack), dc: freeform.dc,
+    freeform: freeform ? { label: tr("N5E.NpcSheet.WeaponFreeform", null, "Weapon/Freeform"), ability: freeform.ability.toUpperCase(), attack: signed(freeform.attack), dc: freeform.dc,
       attackTip: tip("freeform.attack"), dcTip: tip("freeform.dc") } : null
   };
 }
@@ -142,7 +142,7 @@ export function npcBuildVM(actor, { partyManual = false } = {}) {
     lines: [...DISC.map(([key, label]) => ({ label, key,
       attack: row(`${label} attack`, `adversary.overrides.attack.${key}`, sys.disciplines[key].attack, `${key}.attack`),
       dc: row(`${label} save DC`, `adversary.overrides.dc.${key}`, sys.disciplines[key].dc, `${key}.dc`, { plain: true }) })),
-    { label: t("N5E.NpcSheet.WeaponFreeform", null, "Weapon/Freeform"), key: "freeform",
+    { label: tr("N5E.NpcSheet.WeaponFreeform", null, "Weapon/Freeform"), key: "freeform",
       attack: row("Weapon/Freeform attack", "adversary.overrides.attack.freeform", build.freeform?.attack ?? 0, "freeform.attack"),
       dc: row("Freeform save DC", "adversary.overrides.dc.freeform", build.freeform?.dc ?? 0, "freeform.dc", { plain: true }) }],
     skills: Object.entries(sys.skills).map(([key, s]) => ({ key, label: skills[key]?.label ?? key, total: signed(s.total),

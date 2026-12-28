@@ -1,4 +1,4 @@
-import { t } from "../../i18n.mjs";
+import { t as tr } from "../../i18n.mjs";
 import { validateReactionRecipe } from "../../rules/authored-reactions.mjs";
 import { n5eRollFormula } from "../../dice/n5e-roll.mjs";
 import { esc } from "../../view-models/common.mjs";
@@ -7,7 +7,7 @@ export async function editReaction(item) {
   if ( !game.user.isGM || !item.isOwner ) throw new Error("A GM must configure reaction automation.");
   const value = item.flags?.n5e?.reaction ?? { version: 1, enabled: false, reduction: "", multiplier: 1, pool: "", cost: 0, requireSight: false, spendReaction: true };
   const check = key => value[key] ? "checked" : "";
-  const result = await foundry.applications.api.DialogV2.prompt({ window: { title: t("N5E.ItemSheet.DamageReaction", { itemName: item.name }, "{itemName}: damage reaction") },
+  const result = await foundry.applications.api.DialogV2.prompt({ window: { title: tr("N5E.ItemSheet.DamageReaction", { itemName: item.name }, "{itemName}: damage reaction") },
     content: `<p>Configure this ability's existing rules. Offered before damage in active combat. Flat reduction follows DR rules; a creature chooses its damage type allocation. One accepted reaction is resolved per damage command.</p>
       <label><input type="checkbox" name="enabled" ${check("enabled")}> Enable</label>
       <label>DR formula (optional)<input name="reduction" value="${esc(value.reduction)}" placeholder="1d12"></label>
@@ -21,7 +21,7 @@ export async function editReaction(item) {
       <label><input type="checkbox" name="allyIncludeSelf" ${value.ally?.includeSelf ? "checked" : ""}> Also itself</label>
       <label>Only in this state (optional)<input name="requiresState" value="${esc(value.requiresState ?? "")}" placeholder="ascension"></label>
       <p>Does not implement attack redirection, free-use turn limits or additional targets. Leave unsupported abilities disabled. Do not duplicate a built-in reaction on the same ability.</p>`,
-    ok: { label: t("N5E.ItemSheet.Save", null, "Save"), callback: (event, button) => {
+    ok: { label: tr("N5E.ItemSheet.Save", null, "Save"), callback: (event, button) => {
       const form = button.form.elements;
       return validateReactionRecipe({ version: 1, enabled: form.enabled.checked, reduction: form.reduction.value,
         multiplier: Number(form.multiplier.value), pool: form.pool.value.trim(), cost: Number(form.cost.value),

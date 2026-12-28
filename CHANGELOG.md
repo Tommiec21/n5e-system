@@ -1,3 +1,12 @@
+## 0.131.0-alpha.1 — Translation-ready, part 2: the sheets (I18N1b)
+
+- Nothing changes in English. The text of every sheet now comes from `lang/en.json` (about 1,050 strings):
+  - the six character sheet designs and their shared parts, including tab names;
+  - the NPC, hazard, loot and vehicle sheets, the Adversary Builder and Freeform window;
+  - item sheets and the effect editor.
+- For developers: `tools/i18n/convert-code.mjs` converts code literals to `tr("KEY", data, "English")` (`t` imported as `tr`, since many files use a local `t`); a test checks every inline English matches `lang/en.json`.
+- Next: I18N1c (HUD and windows).
+
 ## 0.130.0-alpha.1 — Translation-ready, part 1: foundations and settings (I18N1a)
 
 - Nothing changes in English. The text below now comes from `lang/en.json`, so a translator can add another language file:

@@ -6,7 +6,7 @@
  *
  * Subclasses: freeform-strike.mjs, freeform-jutsu.mjs. Logic: rules/freeform.mjs, view-models/freeform.mjs.
  */
-import { t } from "../../i18n.mjs";
+import { t as tr } from "../../i18n.mjs";
 import { adversaryOf } from "../../rules/freeform.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -67,7 +67,7 @@ export default class FreeformWindow extends HandlebarsApplicationMixin(Applicati
   }
 
   static async #onSave() {
-    if ( !this.choices.name?.trim() ) return ui.notifications.warn(t("N5E.NpcSheet.GiveTheAName", { LABEL: this.constructor.LABEL }, "Give the {LABEL} a name."));
+    if ( !this.choices.name?.trim() ) return ui.notifications.warn(tr("N5E.NpcSheet.GiveTheAName", { LABEL: this.constructor.LABEL }, "Give the {LABEL} a name."));
     if ( this.options.onSave ) {
       await this.options.onSave(structuredClone(this.choices));
       return this.close();
