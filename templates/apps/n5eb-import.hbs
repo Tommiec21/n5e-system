@@ -22,7 +22,7 @@
       <thead><tr><th>Brought over now</th><th>New</th><th>Already here</th></tr></thead>
       <tbody>{{#each preview.collections}}<tr><td>{{label}}</td><td>{{fresh}}</td><td>{{skip}}</td></tr>{{/each}}</tbody>
     </table>
-    <p class="mig-note">Actors: {{preview.actorsFresh}} to convert ({{preview.characters.length}} characters rebuilt in 4.0; {{preview.npcs}} NPCs and summons with their numbers, their attacks and features as text features). World items and everything that doesn't translate will be listed in Conversion Notes (next update).</p>
+    <p class="mig-note">Actors: {{preview.actorsFresh}} to convert ({{preview.characters.length}} characters rebuilt in 4.0; {{preview.npcs}} NPCs and summons with their numbers, their attacks and features as text features). World items and everything that doesn't translate are listed in the <strong>Conversion Notes</strong> journal: a page per player, and a GM page.</p>
     {{#if preview.characters.length}}
     <table class="mig-table">
       <thead><tr><th>Character</th><th>Player</th><th>Level</th><th>N5eB</th><th>Becomes in 4.0</th><th></th></tr></thead>
@@ -49,6 +49,7 @@
       <tbody>{{#each result.rows}}<tr><td>{{label}}</td><td>{{created}}</td><td>{{skipped}}</td></tr>{{/each}}</tbody></table>
     {{#if result.characters.length}}<table class="mig-table"><thead><tr><th>Converted character</th><th>Level</th><th>Still to do</th></tr></thead>
       <tbody>{{#each result.characters}}<tr><td>{{name}}</td><td>{{level}}</td><td>{{#if missing.length}}No 4.0 {{#each missing}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}. {{/if}}{{pending.length}} choices to make</td></tr>{{/each}}</tbody></table>{{/if}}
+    {{#if result.notes}}<p><i class="fa-solid fa-book"></i> <strong>{{result.notes.name}}</strong> written: {{result.notes.pages}} pages (a page per player, and a GM page). Open it from the Journal sidebar.</p>{{/if}}
     <p>{{result.npcs}} NPCs and summons converted{{#if result.actorsSkipped}}; {{result.actorsSkipped}} actors already here{{/if}}.</p>
     {{#if result.createdPlayers}}<p>New players (set their passwords in User Management): {{result.createdPlayers}}</p>{{/if}}
     {{#each result.failed}}<p class="mig-error">{{key}}: {{name}} — {{error}}</p>{{/each}}

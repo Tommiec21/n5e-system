@@ -5,12 +5,14 @@
  *    subclass, clan and level (and whether each has a 4.0 version), and players missing from this world.
  * 3. Import: Foundry's own documents keep their ids; ids already here are skipped; missing players are
  *    created without passwords. Then characters convert to 4.0 and NPCs keep their numbers (MIG1c,
- *    migration/n5eb/convert.mjs). The Conversion Notes come in MIG1d.
+ *    migration/n5eb/convert.mjs). Finally the Conversion Notes journal (MIG1d, migration/n5eb/notes.mjs) is
+ *    written or rewritten from every converted actor in the world.
  */
 import { EXPORT_MACRO, validateBundle, previewBundle, importFoundryDocuments, FOUNDRY_COLLECTIONS } from "../../migration/n5eb/bundle.mjs";
 import { convertActors } from "../../migration/n5eb/convert.mjs";
 import { freshClassData, applyLevel } from "../../advancement/manager.mjs";
 import { stepsForLevel, subclassSteps } from "../../advancement/steps.mjs";
+import { notesPages, noteEntry, NOTES_NAME } from "../../migration/n5eb/notes.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -81,6 +83,7 @@ export default class N5ebImport extends HandlebarsApplicationMixin(ApplicationV2
       ctx.result = {
         rows: FOUNDRY_COLLECTIONS.map(([key]) => ({ label: LABELS[key], created: this.result.created[key] ?? 0, skipped: this.result.skipped[key] ?? 0 })),
         createdPlayers: this.result.createdPlayers.join(", "), failed: this.result.failed,
+        notes: this.result.notes ?? null,
         characters: this.result.actors?.characters ?? [], npcs: this.result.actors?.npcs.length ?? 0, actorsSkipped: this.result.actors?.skipped ?? 0
       };
     }
@@ -143,6 +146,8 @@ export default class N5ebImport extends HandlebarsApplicationMixin(ApplicationV2
       };
       this.result.actors = await convertActors(this.bundle, actorApi, { ids: this.result.ids, ours: await this.#ours(), map: await this.#map() });
       this.result.failed.push(...this.result.actors.failed);
+      // MIG1d: the Conversion Notes journal.
+      this.result.notes = await writeConversionNotes(this.bundle);
       const made = Object.values(this.result.created).reduce((a, b) => a + b, 0) + this.result.actors.characters.length + this.result.actors.npcs.length;
       ui.notifications.info(`Imported ${made} documents from ${this.bundle.world?.title ?? "the N5eB world"}.`);
     } catch (error) {
@@ -153,6 +158,35 @@ export default class N5ebImport extends HandlebarsApplicationMixin(ApplicationV2
       await this.render();
     }
   }
+}
+
+/**
+ * MIG1d: write (or rewrite) the Conversion Notes journal from every converted actor in this world.
+ * Everyone can read it; the GM page is GM only. Found again by flags.n5e.n5ebNotes (the N5eB world id);
+ * its world-item list is kept on the journal so a later import without them still has it.
+ */
+export async function writeConversionNotes(bundle) {
+  const worldId = bundle.world?.id ?? "n5eb";
+  const ownerName = actor => {
+    const id = Object.entries(actor.ownership ?? {}).find(([k, v]) => k !== "default" && v >= 3 && !game.users.get(k)?.isGM)?.[0];
+    return id ? game.users.get(id)?.name ?? "" : "";
+  };
+  const converted = game.actors.filter(a => a.flags?.n5e?.n5ebImport);
+  const entries = converted.map(a => noteEntry(a, ownerName(a)));
+  let journal = game.journal.find(j => j.flags?.n5e?.n5ebNotes === worldId);
+  const worldItems = bundle.items?.length ? bundle.items : journal?.flags?.n5e?.n5ebWorldItems ?? [];
+  const pages = notesPages({ characters: entries.filter(e => !e.npc), npcs: entries.filter(e => e.npc), worldItems });
+  const pageData = pages.map((p, i) => ({ name: p.name, type: "text", sort: (i + 1) * 100000, text: { format: 1, content: p.html },
+    ownership: p.gm ? { default: 0 } : { default: -1 } }));
+  const flags = { n5e: { n5ebNotes: worldId, n5ebWorldItems: worldItems.map(i => ({ name: i.name, type: i.type, system: { quantity: i.system?.quantity ?? null, type: i.system?.type ?? null } })) } };
+  if ( journal ) {
+    await journal.deleteEmbeddedDocuments("JournalEntryPage", journal.pages.map(p => p.id));
+    await journal.update({ flags });
+    await journal.createEmbeddedDocuments("JournalEntryPage", pageData);
+  } else {
+    journal = await foundry.utils.getDocumentClass("JournalEntry").create({ name: NOTES_NAME, ownership: { default: 2 }, pages: pageData, flags });
+  }
+  return { name: journal.name, pages: pageData.length, uuid: journal.uuid };
 }
 
 /** MIG1b: "Import an N5eB world" in the Game Settings sidebar (GM only). */

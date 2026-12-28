@@ -48,7 +48,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
 | `clan-setup.mjs` | 175 | Clan setup window (King 2026-11-25): the same look as the level-up window. | `ClanSetupWindow` |
-| `enrichers.mjs` | 180 | Shortcuts in text (Foundry side): turns [[/save ...]], [[/check ...]], [[/damage ...]], [[/heal ...]], @Condition[...] and @State[...] into clickable links w... | `registerEnrichers`, `onLinkClick` |
+| `enrichers.mjs` | 200 | Shortcuts in text (Foundry side): turns [[/save ...]], [[/check ...]], [[/damage ...]], [[/heal ...]], @Condition[...] and @State[...] into clickable links w... | `registerEnrichers`, `onLinkClick` |
 | `helpers.mjs` | 17 | Handlebars helpers used by N5e templates (registered by the system so templates don't depend on which helpers core happens to ship). | `HELPERS`, `registerHelpers` |
 | `level-history.mjs` | 68 | LVL1 L5 (King 2026-11-24): Level History. | `levelHistory`, `LevelHistory` |
 | `level-up.mjs` | 655 | Level-up dialog: one page listing what the new level grants, with a card for every choice (dnd5e's advancement flow, flattened). | `LevelUpDialog` |
@@ -93,7 +93,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `n5eb-import.mjs` | 172 | MIG1b "Import an N5eB world" window (docs/migration/MIG1B_SPEC.md). | `N5ebImport`, `registerN5ebImport` |
+| `n5eb-import.mjs` | 206 | MIG1b "Import an N5eB world" window (docs/migration/MIG1B_SPEC.md). | `N5ebImport`, `writeConversionNotes`, `registerN5ebImport` |
 
 ## module/applications/npc
 
@@ -243,6 +243,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `bundle.mjs` | 220 | MIG1b (docs/migration/MIG1B_SPEC.md): the N5eB export bundle. | `BUNDLE_FORMAT`, `BUNDLE_VERSION`, `FOUNDRY_COLLECTIONS`, `LATER_COLLECTIONS`, `EXPORT_MACRO`, `validateBundle`, `mapUsers`, `remapOwnership`, `ownerOf`, `characterSummary`, `previewBundle`, `folderLevels`, `prepareDocument`, `importFoundryDocuments` |
 | `convert.mjs` | 117 | MIG1c (docs/migration/MIG1C_SPEC.md): create the converted characters and NPCs in the N5e world. | `convertActors` |
 | `names.mjs` | 104 | MIG1 (N5eB → N5e 4.0 conversion, docs/migration/MIG1_PLAN.md): name rules shared by the offline match tool (tools/migration/n5eb-match.mjs) and the in-Foundr... | `normName`, `NAME_ALIASES`, `nameVariants`, `matchKeys`, `compactKey`, `editDistance`, `coreKey`, `TYPE_TARGETS`, `targetTypes`, `similarity`, `pathWords` |
+| `notes.mjs` | 110 | MIG1d (docs/migration/MIG1D_SPEC.md): the Conversion Notes journal (King 2026-12-28). | `CATEGORY_TABS`, `NOTES_NAME`, `browseLink`, `characterBlock`, `worldItemSections`, `notesPages`, `noteEntry` |
 
 ## module/rules
 

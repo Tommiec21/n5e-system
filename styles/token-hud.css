@@ -244,3 +244,7 @@
 .n5e-n5eb-import .mig-check { display: flex; gap: 6px; align-items: center; font-size: 12px; margin: 6px 0; }
 .n5e-n5eb-import .mig-go { width: 100%; margin-top: 6px; }
 .n5e-n5eb-open, .n5e-n5eb-import-open { margin-top: 4px; width: 100%; }
+
+/* MIG1d Conversion Notes: @N5eBrowse links */
+a.n5e-browse-link { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border: 1px solid var(--color-border-light-tertiary, #999); border-radius: 4px; background: rgba(0, 0, 0, .05); cursor: pointer; white-space: nowrap; }
+a.n5e-browse-link:hover { border-color: var(--color-border-highlight, #ff6400); }

@@ -80,6 +80,19 @@ export function registerEnrichers() {
       }
     },
     {
+      // MIG1d: @N5eBrowse[jutsu]{Jutsu} opens the Compendium Browser on a tab (Conversion Notes).
+      id: "n5eBrowse",
+      pattern: /@N5eBrowse\[([^\]]+)\](?:\{([^}]+)\})?/g,
+      enricher: async match => {
+        const a = document.createElement("a");
+        a.className = "n5e-browse-link";
+        a.dataset.tab = match[1].trim();
+        a.innerHTML = `<i class="fa-solid fa-book-open"></i> ${foundry.utils.escapeHTML?.(match[2] ?? "Compendium Browser") ?? (match[2] ?? "Compendium Browser")}`;
+        a.dataset.tooltip = "Open the N5e Compendium Browser";
+        return a;
+      }
+    },
+    {
       id: "n5eCondition",
       pattern: /@(Condition|State)\[([^\]]+)\](?:\{([^}]+)\})?/g,
       enricher: async (match, options) => {
@@ -97,6 +110,13 @@ export function registerEnrichers() {
       const actors = (canvas?.tokens?.controlled ?? []).map(t => t.actor).filter(Boolean);
       import("../workflow/roll-request.mjs").then(m => m.postRollRequest({ ...JSON.parse(request.dataset.n5eRequest), actors }))
         .catch(error => ui.notifications.warn(error.message));
+      return;
+    }
+    const browse = event.target?.closest?.("a.n5e-browse-link");
+    if ( browse ) {
+      event.preventDefault();
+      event.stopPropagation();
+      import("./browser/compendium-browser.mjs").then(m => m.default.open(browse.dataset.tab === "any" ? undefined : browse.dataset.tab));
       return;
     }
     const link = event.target?.closest?.("a.n5e-link[data-n5e-link]");

@@ -37,3 +37,6 @@ See docs/migration/MIG1B_SPEC.md.
 
 ## MIG1c: characters and NPCs (0.120.0-alpha.1)
 See docs/migration/MIG1C_SPEC.md. King 2026-12-28: the Conversion Notes also show each character's N5eB level-up picks as readable text ("Original picks"), recorded by MIG1c.
+
+## MIG1d: Conversion Notes (0.121.0-alpha.1)
+See docs/migration/MIG1D_SPEC.md. MIG1 complete (pending King's in-game testing).
