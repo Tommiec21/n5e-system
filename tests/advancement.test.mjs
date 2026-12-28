@@ -19,6 +19,7 @@ for ( const pack of fs.readdirSync(SRC) ) {
   for ( const f of fs.readdirSync(path.join(SRC, pack), { recursive: true }).filter(f => f.endsWith(".json")) ) {
     const d = JSON.parse(fs.readFileSync(path.join(SRC, pack, f), "utf8"));
     if ( d._key.startsWith("!folders!") ) continue;
+    if ( !d.type ) continue; // WELCOME1: the guide journal pack has no item type.
     all[`Compendium.n5e.${pack}.Item.${d._id}`] = { ...d, uuid: `Compendium.n5e.${pack}.Item.${d._id}` };
   }
 }

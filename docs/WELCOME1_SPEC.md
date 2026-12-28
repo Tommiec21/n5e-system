@@ -40,6 +40,9 @@ A journal entry, one page per area, bullet point by bullet point, player side on
 - Every bullet is checked against the system as built (no feature listed that isn't in).
 - Every release that adds a player feature also adds its bullet (the release checklist gets this step).
 
-## Open questions
-- Q-W1 When the splash opens.
-- Q-W2 Where the guide note lives.
+## King's answers (2026-12-28)
+- Q-W1: each new version (first join after every update), with the per-user checkbox.
+- Q-W2: both: the system compendium (N5e 4.0 Guide) and a world journal copy the active GM makes and refreshes on each update.
+
+## Progress log
+- 2026-12-28 Claude: built WELCOME1 (0.127.0-alpha.1). Guide source docs/guide/*.md → tools/guide/build-guide.mjs → packs/_source/guide. welcome1 tests passed on attempt 1.

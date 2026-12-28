@@ -291,3 +291,16 @@ a.n5e-browse-link:hover { border-color: var(--color-border-highlight, #ff6400); 
 /* COMBO1d A11Y1: not only colour or fading: a mark on what can't be used now, and a visible focus ring. */
 .n5e-token-hud .hud-tile.dim .nm::after, .n5e-token-hud .hud-card.dim .nm::after { content: " ⊘"; }
 .n5e-token-hud .pill-main:focus-visible, .n5e-token-hud button:focus-visible { outline: 2px solid var(--n5e-accent, #ff6400); outline-offset: 2px; }
+
+/* WELCOME1 splash */
+.n5e-welcome .window-content { display: flex; flex-direction: column; gap: 8px; }
+.n5e-welcome .welcome-body { flex: 1; overflow-y: auto; }
+.n5e-welcome .welcome-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid #7a1f1f; margin-bottom: 6px; }
+.n5e-welcome .welcome-head h2 { margin: 0; border: 0; color: #7a1f1f; }
+.n5e-welcome .welcome-version { font-size: 12px; opacity: .8; }
+.n5e-welcome .welcome-pages { columns: 2; margin: 0 0 8px; padding-left: 22px; }
+.n5e-welcome .welcome-pages button.link { background: none; border: 0; padding: 1px 0; text-align: left; text-decoration: underline; cursor: pointer; width: auto; line-height: 1.4; }
+.n5e-welcome .welcome-changes summary { cursor: pointer; font-weight: 700; }
+.n5e-welcome .welcome-changes h4 { margin: 6px 0 2px; }
+.n5e-welcome .welcome-foot { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(0,0,0,.2); padding-top: 6px; }
+.n5e-welcome .welcome-buttons { display: flex; gap: 6px; }

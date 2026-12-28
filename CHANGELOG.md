@@ -1,3 +1,10 @@
+## 0.127.0-alpha.1 — What's included: the N5e 4.0 guide and splash screen (WELCOME1)
+
+- **Splash screen**: opens for each player on their first join after every update, with the guide beside it. It lists the guide's pages (click one to jump there), what's new since you last looked, and buttons to open the full guide or report a bug. "Don't show this again until the next update" starts ticked; untick it to see the splash every time you join.
+- **N5e 4.0: What's Included**: a 16-page player guide, bullet by bullet: making a character, the sheet, rolling, combat, reactions, jutsu, Amps and conditions, gear and ryo, summons, rests, the action HUD, Quick Reference and the Compendium Browser, keys, reporting, and coming from N5eB.
+- The guide ships in the new **N5e 4.0 Guide** compendium, and the GM's first load after each update puts a fresh copy in the world's journal for every player. Edits to the world copy are replaced at the next update.
+- **N5e Guide** button in the Game Settings sidebar opens the splash any time.
+
 ## 0.126.0-alpha.1 — Keyboard and accessibility (COMBO1d: A11Y1)
 
 - **Keybindings** (Configure Controls → N5e; every key can be changed or cleared):

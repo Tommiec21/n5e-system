@@ -113,3 +113,7 @@ world, then check an existing character's migrated resource-gain buttons. Keep a
 ### Single verification publication gate (alpha8)
 
 Main-branch CI runs npm run release once (including verify), then uploads verified-release. The Release workflow is triggered only by successful same-repository push CI and downloads that exact run's artifacts. It checks source/package versions and current main before publishing. It never rebuilds or retests the package. PRs still verify. Bump system/package/lock versions together before pushing; do not run a redundant local full suite if prior unchanged-scenario attempts are exhausted. Count any focused local tests and CI executions against the user's attempt cap. Tag-only/manual release triggering was replaced by this verified-main-artifact path.
+
+## The player guide (WELCOME1)
+- A release that adds or changes a player-side feature also updates its bullet in `docs/guide/*.md`, then runs
+  `node tools/guide/build-guide.mjs` (the guide compendium's source). `tests/welcome1.test.mjs` fails when they differ.

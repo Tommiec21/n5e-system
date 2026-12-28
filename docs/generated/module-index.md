@@ -52,7 +52,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `effects-panel.mjs` | 121 | EFFP1 effects panel (COMBO1c). | `EffectsPanel`, `registerEffectsPanel` |
 | `enrichers.mjs` | 211 | Shortcuts in text (Foundry side): turns [[/save ...]], [[/check ...]], [[/damage ...]], [[/heal ...]], @Condition[...] and @State[...] into clickable links w... | `registerEnrichers`, `onLinkClick` |
 | `helpers.mjs` | 17 | Handlebars helpers used by N5e templates (registered by the system so templates don't depend on which helpers core happens to ship). | `HELPERS`, `registerHelpers` |
-| `keybindings.mjs` | 66 | A11Y1 keybindings (COMBO1d), registered at init. | `registerKeybindings`, `stepKey` |
+| `keybindings.mjs` | 67 | A11Y1 keybindings (COMBO1d), registered at init. | `registerKeybindings`, `stepKey` |
 | `level-history.mjs` | 68 | LVL1 L5 (King 2026-11-24): Level History. | `levelHistory`, `LevelHistory` |
 | `level-up.mjs` | 655 | Level-up dialog: one page listing what the new level grants, with a card for every choice (dnd5e's advancement flow, flattened). | `LevelUpDialog` |
 | `quick-ref.mjs` | 80 | QREF1 quick reference window (King 2026-12-24, docs/QREF1_SPEC.md). | `QuickReference` |
@@ -61,6 +61,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `schema-form.mjs` | 76 | Builds simple form rows from a data model schema, so the Phase 1 placeholder sheets show and edit every stored field without hand-written templates. | `buildRows`, `collapseDuplicates`, `coerceListInputs` |
 | `sheets.mjs` | 207 | Phase 1 placeholder sheets (ApplicationV2). | `TEMPLATE_PATHS`, `N5eActorSheet`, `N5eItemSheet` |
 | `token-hud.mjs` | 273 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `hudEligible`, `autoShows`, `runPill`, `tokenActionHud`, `registerTokenHud` |
+| `welcome.mjs` | 131 | WELCOME1 (King 2026-12-28): the "What's included" splash. | `guideEntry`, `openGuide`, `syncWorldGuide`, `WelcomeSplash`, `registerWelcome` |
 
 ## module/applications/effect
 
@@ -230,6 +231,13 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `combat.mjs` | 73 | N5e Combat (TURN1). | `N5eCombat` |
 | `item.mjs` | 67 | N5e Item document. | `N5eItem` |
 | `token.mjs` | 27 | Token document: senses from the actor become vision and detection modes every prepare (nothing saved; the rule is module/rules/senses.mjs). | `N5eTokenDocument` |
+
+## module/guide
+
+| File | Lines | Purpose | Exports |
+| --- | ---: | --- | --- |
+| `markdown.mjs` | 50 | WELCOME1: the small Markdown the guide pages are written in (docs/guide/*.md), to HTML. | `guidePage` |
+| `whats-new.mjs` | 35 | WELCOME1: "What's new since you last looked", from CHANGELOG.md. | `compareVersions`, `changesSince`, `splashDue` |
 
 ## module/integrations
 

@@ -1,4 +1,5 @@
 // The rules core adapter (SHARED1): rule provider and host hooks, before anything uses the core.
+import { registerWelcome } from "./module/applications/welcome.mjs";
 import { registerKeybindings } from "./module/applications/keybindings.mjs";
 import "./module/adapters/system.mjs";
 import { registerEffectServices } from "./module/automation/effect-services.mjs";
@@ -166,6 +167,8 @@ Hooks.once("init", () => {
   registerSettings();
   // COMBO1d A11Y1: keybindings (Configure Controls, N5e).
   registerKeybindings();
+  // WELCOME1: the What's included splash and the N5e Guide button.
+  registerWelcome();
   registerHelpers();
   // Shortcuts in text: [[/save]], [[/check]], [[/damage]], [[/heal]], @Condition[], @State[] (applications/enrichers.mjs).
   registerEnrichers();

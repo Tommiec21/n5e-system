@@ -1,0 +1,385 @@
+{
+  "_id": "n5eGuideWhatsInc",
+  "name": "N5e 4.0: What's Included",
+  "pages": [
+    {
+      "_id": "n5eGuidePage0001",
+      "name": "Welcome to N5e 4.0",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>N5e 4.0 is a Naruto-themed game built on 5e, rebuilt for Foundry VTT v13 as its own game system. Classes, clans, jutsu, Amps, conditions and combat all run from the 4.0 rules, with the math done for you and shown on every roll.</p><h2>What's in the box</h2><ul><li><strong>7 classes</strong> to level 20, <strong>44 clans</strong>, <strong>16 backgrounds</strong> and <strong>968 jutsu</strong> across Ninjutsu, Genjutsu, Taijutsu and Bukijutsu.</li><li>Compendiums: Classes, Class &amp; Clan Features, Clans, Jutsu, Equipment, Fighting Stances, Feats, Backgrounds, Class &amp; Clan Conditions, Amps, Class &amp; Clan Summons, and this guide.</li><li>Class features, clan features, stances, Amps and jutsu run from data you can read in game (Active Effects), not hidden code.</li></ul><h2>How to use this guide</h2><ul><li>Each page covers one part of the game, bullet by bullet.</li><li>The splash screen opens the first time you join after each update. Untick &quot;Don't show this again until the next update&quot; to see it every time you join.</li><li>Open it again any time from <strong>N5e Guide</strong> in the Game Settings sidebar.</li></ul><h2>Getting help</h2><ul><li><strong>Report a bug or request</strong> sends a report straight to the developers (see &quot;Reporting bugs and requests&quot;).</li><li>Your GM chooses many of the optional rules (Game Settings → N5e Rules), so some features here may be off in your world.</li></ul>"
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "01-welcome.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0001"
+    },
+    {
+      "_id": "n5eGuidePage0002",
+      "name": "Making a character",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Starting ability scores</h2><ul><li>A new character is asked for its starting scores before its first clan, background or class.</li><li>Methods (your GM picks which are allowed): <strong>Point Buy</strong> (30 points, 8–15), <strong>Standard Array</strong> (15, 14, 13, 12, 11, 10) or <strong>Roll</strong> (4d6, drop the lowest, six times). Rolls are posted to chat and kept.</li><li>The sheet's <strong>Ability Scores</strong> button stays highlighted until they're set, and can change them later in edit mode.</li></ul><h2>Clan, background and class</h2><ul><li>Drag a clan, background or class onto the sheet, or add it from the Compendium Browser.</li><li>The <strong>clan setup</strong> window walks through the clan's choices: ability increases, options, Hijutsu and stances.</li><li>The class grants its level 1 features, proficiencies, Hit Dice and Chakra Dice.</li><li>Clans and classes add their own resources (pools) to the sheet.</li></ul><h2>Leveling up</h2><ul><li><strong>Level Up</strong> on the sheet opens the level-up window: every choice for the new level on one screen.</li><li>Choices include new features, ability score increases or feats, subclass picks, jutsu to learn and jutsu or option swaps.</li><li>Feats check their prerequisites, with the reason shown when one isn't met.</li><li>Your GM may require XP or a granted level before you can level up (XP and milestones).</li><li><strong>Remove level</strong> undoes the last level, including the jutsu learned at it.</li></ul><h2>Level History</h2><ul><li>Lists every level you've taken and what you picked.</li><li>You can change a past level's choices.</li></ul><h2>Coming from the original N5e (N5eB)</h2><ul><li>See &quot;Coming from N5eB&quot; for what an imported character keeps.</li></ul>"
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "02-making-a-character.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0002"
+    },
+    {
+      "_id": "n5eGuidePage0003",
+      "name": "The character sheet",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Sheet designs</h2><ul><li>Six designs with the same features: <strong>Shinobi Dossier</strong> (the default), Classic, Glass, Ink, Scroll and One UI.</li><li>Switch from Foundry's sheet settings in the sheet's header. Glass has its own accent colour and blur settings (client settings).</li></ul><h2>Tabs</h2><ul><li><strong>Main</strong>: abilities, saves, skills, disciplines, HP, chakra, AC, DR, speed, senses and Will of Fire.</li><li><strong>Combat</strong>: every action you have as a pill: strikes, Skill Actions, stances, Amps, concentration and each discipline's jutsu. Hover a pill for its full text; click to use it.</li><li><strong>Jutsu</strong>: your jutsu by discipline and rank, as a list or as pills, with Class and Bonus Jutsu.</li><li><strong>Inventory</strong>: weapons, armour, gear, consumables, ryo and the ammunition die.</li><li><strong>Features</strong>: class, clan, background and feat features.</li><li><strong>Effects</strong>: everything affecting you, with buttons to turn effects on or off.</li><li><strong>Biography</strong>: your story and notes.</li></ul><h2>On every sheet</h2><ul><li><strong>Rail</strong>: HP, chakra, class and clan resources, defences, conditions with ranks, stance, and death saves when at 0 HP.</li><li><strong>Will of Fire</strong>: up to 3 points.</li><li><strong>Rest</strong> buttons: Short, Long and Full Rest.</li><li><strong>Quick Ref</strong> opens Quick Reference (see &quot;Quick Reference and the Compendium Browser&quot;).</li><li><strong>Edit mode</strong> unlocks fields and adds and removes items.</li><li>A <strong>Notes</strong> area on features for effects that can't be automated.</li></ul>"
+      },
+      "sort": 300000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "03-character-sheet.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0003"
+    },
+    {
+      "_id": "n5eGuidePage0004",
+      "name": "Rolling",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>The roll dialog</h2><ul><li>Every roll opens a dialog showing the current math. Add your own modifier rows before you roll.</li><li>Advantage, disadvantage and situational bonuses are chosen in the dialog, not with hidden key combinations.</li><li>Dice bonuses such as Bless are added for you, and named.</li></ul><h2>The breakdown</h2><ul><li>Every roll's chat card has a breakdown: each modifier and where it came from.</li><li>A modifier another effect changed shows its old value struck through, and what changed it.</li><li>Your GM chooses who sees roll edits and NPC breakdowns.</li></ul><h2>After the roll</h2><ul><li><strong>Bonus after the roll</strong>: add a bonus to a roll already made (such as a reaction or feature that adds after you see the result). It posts a new roll linked to the first.</li><li>A natural 1 or 20 can award <strong>Will of Fire</strong> (if your GM turned it on).</li></ul><h2>Roll links in text</h2><ul><li>Rules text can hold clickable rolls: <strong>@Check</strong>, <strong>@Save</strong> and <strong>@Damage</strong> links roll for your selected token or character.</li></ul><h2>Dice So Nice</h2><ul><li>With Dice So Nice installed, each discipline's dice can have their own colours (client setting).</li></ul>"
+      },
+      "sort": 400000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "04-rolling.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0004"
+    },
+    {
+      "_id": "n5eGuidePage0005",
+      "name": "Combat",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>The action card</h2><ul><li>Using a strike, jutsu or feature posts <strong>one action card</strong>: attack or save, damage, effects and every target on one card.</li><li>Each target gets its own row: hit or miss, save result, damage and what it inflicts.</li><li><strong>Apply</strong> puts the damage and effects on the target; <strong>Undo</strong> takes back both.</li><li>Damage applies resistances, vulnerabilities and DR, and shows each step.</li><li>Riders (such as &quot;on a failed save, also apply X&quot;) are on the same card, with one save per target per event.</li></ul><h2>Attacks and damage</h2><ul><li>Weapon attacks use your weapon's keywords, properties and Bukijutsu group.</li><li><strong>Unarmed Strike</strong> is an item every character has.</li><li><strong>Critical hits</strong>: the crit range, critical damage and the optional crit and fumble tables follow your world's rules.</li><li><strong>Lethal Attack</strong> is a damage toggle on the card.</li><li>One roll can carry two damage types.</li></ul><h2>Turn and action economy</h2><ul><li>Action, bonus action, reaction and movement are tracked each turn and shown on the sheet and HUD; click one to mark it used or free.</li><li><strong>End turn</strong> is on the HUD on your turn.</li><li>Concentration upkeep is charged at the start of your turn.</li></ul><h2>Positioning</h2><ul><li>Leaving an enemy's reach sends an <strong>Opportunity Attack</strong> reminder with a button (nothing rolls by itself).</li><li><strong>Disengage</strong> and <strong>Dodge</strong> set their state when used.</li><li>Optional: flanking, extra movement cost for climbing, swimming and crawling, and a ruler coloured by your speed.</li><li>Areas: casting an area jutsu can place its template and target the tokens inside.</li></ul><h2>Skill Actions</h2><ul><li>Skill Actions against a target compare to their passive score or DC, or ask them for a contest roll.</li><li>An outcome card lets the target's owner (or the GM) apply the result.</li></ul><h2>Combos, Chains and Clashes</h2><ul><li><strong>Combo and Finisher</strong>: Combo jutsu open a window for Finishers; the window closes at your next turn start.</li><li><strong>Chain</strong> for Bukijutsu resets automatically (if your GM keeps it on).</li><li><strong>Jutsu Clash</strong>: on an enemy's cast card, click <strong>Clash</strong> and pick one of your Clash jutsu. Both sides roll; the loser's result is one Apply button.</li></ul><h2>Stances</h2><ul><li>Fighting stances are their own items. Switch from the Combat tab; stance strikes use the stance's weapon or Unarmed Strike.</li></ul><h2>Surroundings</h2><ul><li><strong>Hostile terrain</strong> asks for a Con save at the start of your turn there.</li><li>Holding your breath counts down while suffocating.</li></ul><h2>Death and dying</h2><ul><li>Death saves at 0 HP, instant death from massive damage, and exhaustion follow your world's rules.</li><li>The bloodied marker shows on tokens at half HP or lower.</li></ul>"
+      },
+      "sort": 500000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "05-combat.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0005"
+    },
+    {
+      "_id": "n5eGuidePage0006",
+      "name": "Reactions",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Your GM picks the <strong>reaction mode</strong> for the world.</p><h2>Target reaction prompts</h2><ul><li>When you're targeted, you're asked: <strong>React?</strong> Yes, No or (while reacting) Done.</li><li>The attack waits for your answer, up to a time limit your GM sets.</li></ul><h2>The Yes list</h2><ul><li>Answering Yes opens a list of every feature and jutsu you could react with, by section, then rank, then name.</li><li>Your reaction's status (free or used) is shown at the top.</li><li><strong>Single click</strong> shows the full text; <strong>double click</strong> uses it.</li><li>A jutsu opens its cast window; a feature posts its use, linked to the attack.</li><li>Using it marks its action (reaction, bonus action or action) as used.</li></ul><h2>Resolving</h2><ul><li>The attack is compared with your AC as it stands after your reaction.</li><li>Answering No, &quot;Nothing fits&quot; or Done opens your save if the attack forces one.</li><li>The attack's card records your answer, the reactions you used, then the result.</li></ul><h2>Automated reactions</h2><ul><li>Features like Deflection and Uncanny Dodge apply their reduction for you when the damage is applied.</li><li>Reactions that protect others work the same way.</li></ul>"
+      },
+      "sort": 600000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "06-reactions.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0006"
+    },
+    {
+      "_id": "n5eGuidePage0007",
+      "name": "Jutsu",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Learning jutsu</h2><ul><li>Learn from the <strong>Jutsu Browser</strong> (the Compendium Browser's Jutsu tab), by dropping a jutsu on your sheet, or in the level-up window.</li><li>Each jutsu fills a slot: <strong>Class Jutsu</strong> or <strong>Bonus Jutsu</strong>. It's stamped with the level and class you learned it at.</li><li>Breaking a learning rule (rank, ability requirement, no open slot) doesn't block you; you and the GM get an alert.</li><li>Some features grant jutsu at a level; they're added for you.</li><li><strong>Hijutsu</strong>: you only see your own clan's Hijutsu.</li></ul><h2>Casting</h2><ul><li>Using a jutsu opens its <strong>cast window</strong>: rank, chakra cost, Moldings, upcasting and options.</li><li>Chakra is spent for you; jutsu with upkeep charge it at the start of your turn.</li><li>Multi-discipline jutsu let you pick which discipline to cast with.</li><li><strong>Upcasting</strong> changes damage and effects by rank; an upcast that changes an Amp gives that rank's own Amp card.</li><li><strong>Moldings</strong> change the jutsu as you cast; a warning shows for more than one (if your GM keeps it on).</li><li>Keywords (such as Fire Release, Clash, Combo) show on every jutsu and drive features that care about them.</li></ul><h2>Genjutsu</h2><ul><li>Genjutsu use <strong>Stimuli</strong>; a creature that's <strong>Unaware</strong> of the Stimulus is affected differently.</li></ul><h2>Concentration</h2><ul><li>Concentration jutsu are listed on the Combat tab and the HUD.</li><li>Taking damage asks for a concentration check (if your GM keeps it on).</li></ul><h2>Scrolls and wands</h2><ul><li><strong>Jutsu scrolls</strong>: anyone holding one can cast its jutsu with a scroll check against its rank's DC.</li><li><strong>Wands</strong>: cast the held jutsu once a day with your own attack and DC and no chakra. A second use overcharges it (it may break). Rests recharge it.</li></ul>"
+      },
+      "sort": 700000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "07-jutsu.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0007"
+    },
+    {
+      "_id": "n5eGuidePage0008",
+      "name": "Amps, conditions and states",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Amps</h2><ul><li>Amps are buffs shown as <strong>Amp cards</strong> at the level you get them.</li><li>An Amp that grows in power has a separate card for each version.</li><li>Amps list their time left in rounds and what they change on hover.</li><li>Some cards have buttons or choices you can change while active (such as a stance pick).</li><li><strong>Amp limits</strong> (your GM's choice): Rule of 3's (3 active) or Singleton (1 per type). You're asked which to keep. Some Amps sit outside the limits.</li></ul><h2>Conditions</h2><ul><li>Conditions have <strong>ranks</strong>; each rank's effect is applied for you.</li><li>Turn-start damage, wearing off at turn end and the default 1-minute duration follow your world's rules.</li><li><strong>Try to end</strong> a condition with an Action check from the sheet.</li><li>Condition resistance and immunity are applied for you.</li><li>Class and clan conditions have their own condition cards.</li></ul><h2>States</h2><ul><li>States such as Prone or Hidden are applied from actions, jutsu and features.</li></ul><h2>The effects panel</h2><ul><li>A small window listing everything on a token: Amps (with the limit count), conditions with ranks, states, other effects and concentration.</li><li>Each row shows rounds left and where it came from; hover for its text.</li><li><strong>×</strong> removes it; <strong>−</strong> and <strong>+</strong> change a condition's ranks.</li><li>Open it from the wand button on Foundry's token HUD, the action HUD, or Shift+E. It follows the token you select.</li></ul>"
+      },
+      "sort": 800000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "08-amps-and-conditions.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0008"
+    },
+    {
+      "_id": "n5eGuidePage0009",
+      "name": "Weapons, items and ryo",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Weapons and armour</h2><ul><li>Weapons carry keywords (such as Blade, Finesse, Deadly) and a Bukijutsu weapon group; Bukijutsu features key off them.</li><li><strong>Ammunition die</strong>: d8 → d6 → d4 → 1 → 0. Rolled each use; a 1–2 steps it down. Left click steps down, right click up.</li><li>Equip and use items from the Inventory tab.</li></ul><h2>Ryo and trading</h2><ul><li><strong>Give</strong> items and ryo to another character; the GM's client finishes it if you don't own both.</li><li><strong>Loot piles</strong>: take items from a pile on the map.</li><li><strong>Merchants</strong>: buy and sell at the merchant's rates; ryo moves for you.</li><li><strong>Party stash</strong>: a shared store for the group.</li></ul><h2>Crafting</h2><ul><li>Pick an item from the Equipment compendium and a toolkit, then roll against the rank's DC.</li><li>Success pays the materials and finishes after the rank's days; a critical halves the days.</li></ul><h2>Encumbrance</h2><ul><li>Optional: Encumbered applies automatically when you carry too much.</li></ul>"
+      },
+      "sort": 900000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "09-gear-and-ryo.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0009"
+    },
+    {
+      "_id": "n5eGuidePage0010",
+      "name": "Summons and clones",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<ul><li>Summons, clones and companions from jutsu and class features are <strong>Allied NPCs</strong>.</li><li>You place them yourself (if your GM allows it) and own and control their tokens.</li><li>Summons use your attack and DC totals, linked to you as their summoner.</li><li>Class &amp; Clan Summons have their own compendium.</li></ul>"
+      },
+      "sort": 1000000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "10-summons.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0010"
+    },
+    {
+      "_id": "n5eGuidePage0011",
+      "name": "Rests and recovery",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<ul><li><strong>Short Rest</strong>: choose Hit Dice and Chakra Dice to spend; they're rolled together, plus Con per die.</li><li><strong>Long Rest</strong>: with or without food and drink. Removes 2 Exhaustion (if your GM keeps it on).</li><li><strong>Full Rest</strong>: a complete recovery.</li><li>Your GM may limit rests (Short Rests per Long, Long Rests per Full) and require 1 HP for Long and Full Rests.</li><li>Optional <strong>Ration Pool</strong>: rests spend rations.</li><li>Optional <strong>Stamina</strong> pool for limited-use feats.</li><li>Each rest posts a card with what it restored.</li></ul>"
+      },
+      "sort": 1100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "11-rests.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0011"
+    },
+    {
+      "_id": "n5eGuidePage0012",
+      "name": "The action HUD",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<ul><li>A HUD for your token with everything you can do in a fight, built from your Combat tab. NPC owners and the GM have it too.</li><li>Opens by itself on your token in combat (client setting), or from the hand button on Foundry's token HUD, or Shift+H.</li></ul><h2>Layouts (client setting)</h2><ul><li><strong>Hand-sign radial</strong> (default): around your token.</li><li><strong>Command bar</strong> (bottom), <strong>Side dock</strong> (right, by action cost), <strong>Smart hotbar</strong> (bottom, numbered slots), <strong>Scroll fan</strong> (bottom, cards) and <strong>Dossier strip</strong> (top).</li><li>It takes your sheet design's look.</li></ul><h2>What it shows</h2><ul><li>HP, chakra, AC, DR, speed, Will of Fire, class and clan resources, stance, conditions, concentration and Amps with rounds left.</li><li>This turn's action economy; click to mark used or free.</li><li>Tabs (All plus each group) and action types (action, bonus, reaction, other).</li><li>Click a pill to use it; hover for its text. Actions you can't use right now are faded and marked ⊘.</li></ul><h2>Smart hotbar</h2><ul><li>Ten numbered slots per page; keys <strong>1–0</strong> use them while the hotbar shows.</li><li>Pages when you have more than ten.</li></ul><h2>Buttons</h2><ul><li>End turn (on your turn), Quick Reference, effects panel, sheet, report a bug, close.</li></ul>"
+      },
+      "sort": 1200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "12-action-hud.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0012"
+    },
+    {
+      "_id": "n5eGuidePage0013",
+      "name": "Quick Reference and the Compendium Browser",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Quick Reference</h2><ul><li>A small window listing every feature, strike, jutsu and item with its name and one simple line: what it does, damage and conditions.</li><li>Tabs: All, Strikes, Class, Clan, Feats, Ninjutsu, Genjutsu, Taijutsu, Bukijutsu, Items.</li><li>Click a name to use it.</li><li>Each item can have its own <strong>Quick summary</strong> line (Description tab), replacing the automatic one.</li><li>Open it from <strong>Quick Ref</strong> on any sheet, the HUD's book button, or Shift+Q.</li></ul><h2>Compendium Browser</h2><ul><li>Tabs: Jutsu, Features &amp; Feats, Stances, Equipment, and Character (classes, clans, backgrounds).</li><li>Search and filter: rank, discipline, keywords, activation, chakra cost, concentration, area, source and more.</li><li><strong>Add</strong> puts the result on your character or the selected token.</li><li>Hijutsu show only for your own clan.</li></ul>"
+      },
+      "sort": 1300000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "13-quick-ref-and-browser.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0013"
+    },
+    {
+      "_id": "n5eGuidePage0014",
+      "name": "Keyboard and accessibility",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Keys</h2><p>Change or clear any of these in <strong>Configure Controls → N5e</strong>.</p><ul><li><strong>Shift+H</strong>: show or hide the action HUD.</li><li><strong>Shift+Q</strong>: Quick Reference.</li><li><strong>Shift+E</strong>: the effects panel.</li><li><strong>Shift+N</strong>: end your turn.</li><li><strong>]</strong> and <strong>[</strong>: next and previous HUD tab.</li><li><strong>1–0</strong>: use a hotbar slot while the HUD's Smart hotbar shows (otherwise Foundry's macro bar).</li></ul><h2>Keyboard use</h2><ul><li>Tab moves between HUD pills; Enter or Space uses one; Escape closes the HUD.</li><li>Focused controls show an outline.</li></ul><h2>Readability</h2><ul><li>Icon-only buttons have screen-reader labels.</li><li>Status isn't shown by colour alone: used actions are struck through, unavailable ones marked ⊘.</li><li><strong>Chat appearance</strong>: set your own chat font sizes and fonts (client setting).</li></ul>"
+      },
+      "sort": 1400000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "14-keyboard.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0014"
+    },
+    {
+      "_id": "n5eGuidePage0015",
+      "name": "Reporting bugs and requests",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<ul><li><strong>Report a bug or request</strong> is on the sheet header, the action HUD and the Game Settings sidebar.</li><li>Choose bug or request, how serious it is (minor, annoying or blocking), and describe it.</li><li>The report includes what you were looking at and any recent errors, so the developers can reproduce it.</li><li>It's sent to the developers' tracker; no account needed.</li><li>Up to 5 reports an hour from one connection.</li></ul>"
+      },
+      "sort": 1500000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "15-reporting.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0015"
+    },
+    {
+      "_id": "n5eGuidePage0016",
+      "name": "Coming from N5eB",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Your GM can import a world from the original N5e system (N5eB).</p><h2>What carries over</h2><ul><li>Your character's <strong>class, subclass and clan</strong> as their 4.0 versions, with every feature up to your level.</li><li><strong>HP and chakra</strong> recalculated by 4.0, at full.</li><li>Your <strong>ryo</strong>.</li><li>Ownership: each character goes back to its player.</li></ul><h2>What doesn't</h2><ul><li>Jutsu, feats, items, backgrounds, class mods and third-party content.</li><li>These are listed in the <strong>Conversion Notes</strong> journal: a page per player, &quot;What didn't translate&quot;, grouped by category.</li><li>Each category has a button that opens the 4.0 Compendium Browser so you can pick replacements.</li><li>Your original level-up picks are listed as readable text.</li><li>Level-up choices are left open: fill them in from <strong>Level History</strong>.</li></ul>"
+      },
+      "sort": 1600000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "n5e": {
+          "guideFile": "16-coming-from-n5eb.md"
+        }
+      },
+      "_key": "!journal.pages!n5eGuideWhatsInc.n5eGuidePage0016"
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {
+    "n5e": {
+      "guide": true
+    }
+  },
+  "_key": "!journal!n5eGuideWhatsInc"
+}

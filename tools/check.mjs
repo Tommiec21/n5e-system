@@ -53,6 +53,12 @@ for ( const dir of fs.existsSync(srcRoot) ? fs.readdirSync(srcRoot) : [] ) {
   const packType = packTypes[dir] ?? "Item";
   for ( const file of walk(path.join(srcRoot, dir)) ) {
     const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+    // WELCOME1: journal packs (the guide): an id, key, name and pages.
+    if ( packType === "JournalEntry" ) {
+      for ( const k of ["_id", "_key", "name"] ) if ( !doc[k] ) errors.push(`${path.relative(ROOT, file)}: no ${k}`);
+      for ( const page of doc.pages ?? [] ) if ( !page._id || !page._key ) errors.push(`${path.relative(ROOT, file)}: page ${page.name} has no _id or _key`);
+      continue;
+    }
     for ( const activity of doc.system?.activities ?? [] ) {
       if ( !Object.hasOwn(activityKinds, activity.type) ) errors.push(`${file}: unsupported activity type ${activity.type}`);
       for ( const field of unknownActivityFields(activity, activityFields()) ) errors.push(`${file}: undeclared field ${field}`);
