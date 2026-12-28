@@ -1,4 +1,4 @@
-# QRY1: Foundry v13 queries (spec, waiting for King)
+# QRY1: Foundry v13 queries (dropped)
 
 Plan line: "Reaction prompts and owner requests sent through Foundry v13's own query system."
 King 2026-12-28: "Begin work on the next Medium size Batch."
@@ -31,3 +31,4 @@ King 2026-12-28: "Begin work on the next Medium size Batch."
 
 ## Progress log
 - 2026-12-28 Claude: spec written; nothing built. Waiting for King's choice.
+- 2026-12-28 King: "Drop it, start ROLLINFO1". QRY1 is dropped; requests stay on the checked flag path.
