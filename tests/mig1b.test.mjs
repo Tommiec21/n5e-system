@@ -65,7 +65,7 @@ test("MIG1b: owners are matched by name; missing players listed (never a GM)", (
 });
 
 test("MIG1b: the preview lists counts, characters (class, clan, level, 4.0 version) and missing players", () => {
-  const ours = { classes: ["Ninjutsu Specialist"], subclasses: [], clans: ["Uzumaki"] };
+  const ours = { classes: [{ name: "Ninjutsu Specialist", uuid: "c" }], subclasses: [], clans: [{ name: "Uzumaki", uuid: "u" }] };
   const p = previewBundle(bundle(), { users: [{ _id: "newGM", name: "King", role: 4 }], existing: { journal: new Set([fixture.journal._id]) }, ours });
   assert.equal(p.world, "Konoha Nights");
   const j = p.collections.find(c => c.key === "journal");

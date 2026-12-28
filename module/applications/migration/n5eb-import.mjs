@@ -4,9 +4,13 @@
  * 2. Choose that file here: a preview lists what will be created, the characters with their class,
  *    subclass, clan and level (and whether each has a 4.0 version), and players missing from this world.
  * 3. Import: Foundry's own documents keep their ids; ids already here are skipped; missing players are
- *    created without passwords. Characters and NPCs arrive in MIG1c, the Conversion Notes in MIG1d.
+ *    created without passwords. Then characters convert to 4.0 and NPCs keep their numbers (MIG1c,
+ *    migration/n5eb/convert.mjs). The Conversion Notes come in MIG1d.
  */
 import { EXPORT_MACRO, validateBundle, previewBundle, importFoundryDocuments, FOUNDRY_COLLECTIONS } from "../../migration/n5eb/bundle.mjs";
+import { convertActors } from "../../migration/n5eb/convert.mjs";
+import { freshClassData, applyLevel } from "../../advancement/manager.mjs";
+import { stepsForLevel, subclassSteps } from "../../advancement/steps.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -39,23 +43,33 @@ export default class N5ebImport extends HandlebarsApplicationMixin(ApplicationV2
     this.createPlayers = true;
   }
 
-  /** N5e 4.0 class, subclass and clan names (for the preview's "4.0 version?" marks). */
+  /** N5e 4.0 classes, subclasses and clans ({name, uuid}) the conversion picks from. */
   async #ours() {
-    const names = async (pack, type) => {
+    if ( this._ours ) return this._ours;
+    const docs = async (pack, type) => {
       const p = game.packs.get(`n5e.${pack}`);
       if ( !p ) return [];
       const index = await p.getIndex({ fields: ["type"] });
-      return index.filter(e => e.type === type).map(e => e.name);
+      return index.filter(e => e.type === type).map(e => ({ name: e.name, uuid: e.uuid ?? `Compendium.n5e.${pack}.Item.${e._id}` }));
     };
-    return { classes: await names("classes", "class"), subclasses: await names("classes", "subclass"), clans: await names("clans", "clan") };
+    this._ours = { classes: await docs("classes", "class"), subclasses: await docs("classes", "subclass"), clans: await docs("clans", "clan") };
+    return this._ours;
+  }
+
+  /** The MIG1a match table (N5eB compendium uuid → N5e uuid). */
+  async #map() {
+    if ( this._map ) return this._map;
+    try { this._map = (await (await fetch("systems/n5e/module/migration/n5eb/map.json")).json()).entries ?? {}; }
+    catch { this._map = {}; }
+    return this._map;
   }
 
   /** @override */
   async _prepareContext() {
     const ctx = { macro: EXPORT_MACRO, fileName: this.fileName, errors: this.errors, busy: this.busy, result: null, preview: null, createPlayers: this.createPlayers };
     if ( this.bundle && !this.errors.length ) {
-      const existing = Object.fromEntries(FOUNDRY_COLLECTIONS.map(([key, cls]) => [key, new Set(game.collections.get(cls)?.keys() ?? [])]));
-      const p = previewBundle(this.bundle, { users: game.users.contents.map(u => ({ _id: u.id, name: u.name, role: u.role })), existing, ours: await this.#ours() });
+      const existing = Object.fromEntries([...FOUNDRY_COLLECTIONS, ["actors", "Actor"]].map(([key, cls]) => [key, new Set(game.collections.get(cls)?.keys() ?? [])]));
+      const p = previewBundle(this.bundle, { users: game.users.contents.map(u => ({ _id: u.id, name: u.name, role: u.role })), existing, ours: await this.#ours(), map: await this.#map() });
       ctx.preview = {
         ...p,
         collections: p.collections.map(c => ({ ...c, label: LABELS[c.key], skip: c.total - c.fresh })),
@@ -66,7 +80,8 @@ export default class N5ebImport extends HandlebarsApplicationMixin(ApplicationV2
     if ( this.result ) {
       ctx.result = {
         rows: FOUNDRY_COLLECTIONS.map(([key]) => ({ label: LABELS[key], created: this.result.created[key] ?? 0, skipped: this.result.skipped[key] ?? 0 })),
-        createdPlayers: this.result.createdPlayers.join(", "), failed: this.result.failed
+        createdPlayers: this.result.createdPlayers.join(", "), failed: this.result.failed,
+        characters: this.result.actors?.characters ?? [], npcs: this.result.actors?.npcs.length ?? 0, actorsSkipped: this.result.actors?.skipped ?? 0
       };
     }
     return ctx;
@@ -117,7 +132,18 @@ export default class N5ebImport extends HandlebarsApplicationMixin(ApplicationV2
     };
     try {
       this.result = await importFoundryDocuments(this.bundle, api, { createPlayers: this.createPlayers });
-      const made = Object.values(this.result.created).reduce((a, b) => a + b, 0);
+      // MIG1c: characters convert to 4.0; NPCs keep their numbers.
+      const actorApi = {
+        existing: () => new Set(game.actors.keys()),
+        createActor: async data => foundry.utils.getDocumentClass("Actor").create(data, { keepId: true, n5eImport: true }),
+        resolve: uuid => fromUuid(uuid),
+        level: { freshClassData, stepsForLevel, subclassSteps, applyLevel },
+        assignCharacter: (userId, actorId) => game.users.get(userId)?.update({ character: actorId }),
+        progress: (done, total) => foundry.applications.ui?.SceneNavigation?.displayProgressBar?.({ label: `Converting actors: ${done} of ${total}`, pct: total ? Math.round(100 * done / total) : 100 })
+      };
+      this.result.actors = await convertActors(this.bundle, actorApi, { ids: this.result.ids, ours: await this.#ours(), map: await this.#map() });
+      this.result.failed.push(...this.result.actors.failed);
+      const made = Object.values(this.result.created).reduce((a, b) => a + b, 0) + this.result.actors.characters.length + this.result.actors.npcs.length;
       ui.notifications.info(`Imported ${made} documents from ${this.bundle.world?.title ?? "the N5eB world"}.`);
     } catch (error) {
       console.error("n5e | N5eB import", error);

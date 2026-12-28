@@ -34,3 +34,6 @@ Notes). Batches: MIG1a match table · MIG1b export/import shell · MIG1c charact
 
 ## MIG1b: export macro and import window (0.119.0-alpha.1)
 See docs/migration/MIG1B_SPEC.md.
+
+## MIG1c: characters and NPCs (0.120.0-alpha.1)
+See docs/migration/MIG1C_SPEC.md. King 2026-12-28: the Conversion Notes also show each character's N5eB level-up picks as readable text ("Original picks"), recorded by MIG1c.

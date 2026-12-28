@@ -22,13 +22,14 @@
       <thead><tr><th>Brought over now</th><th>New</th><th>Already here</th></tr></thead>
       <tbody>{{#each preview.collections}}<tr><td>{{label}}</td><td>{{fresh}}</td><td>{{skip}}</td></tr>{{/each}}</tbody>
     </table>
-    <p class="mig-note">Coming in the next updates: {{#each preview.later}}{{total}} {{label}}{{#unless @last}}, {{/unless}}{{/each}} (characters and NPCs convert to 4.0; everything else is listed in Conversion Notes).</p>
+    <p class="mig-note">Actors: {{preview.actorsFresh}} to convert ({{preview.characters.length}} characters rebuilt in 4.0; {{preview.npcs}} NPCs and summons with their numbers, their attacks and features as text features). World items and everything that doesn't translate will be listed in Conversion Notes (next update).</p>
     {{#if preview.characters.length}}
     <table class="mig-table">
-      <thead><tr><th>Character</th><th>Player</th><th>Level</th><th>Class · Subclass · Clan</th><th>4.0</th></tr></thead>
+      <thead><tr><th>Character</th><th>Player</th><th>Level</th><th>N5eB</th><th>Becomes in 4.0</th><th></th></tr></thead>
       <tbody>{{#each preview.characters}}<tr>
         <td>{{name}}</td><td>{{#if owner}}{{owner}}{{else}}<em>none</em>{{/if}}</td><td>{{level}}</td>
         <td>{{class}}{{#if subclass}} · {{subclass}}{{/if}}{{#if clan}} · {{clan}}{{/if}}</td>
+        <td>{{#if to.class}}{{to.class}}{{else}}<em>no class</em>{{/if}}{{#if to.subclass}} · {{to.subclass}}{{/if}} · {{#if to.clan}}{{to.clan}}{{else}}<em>no clan</em>{{/if}}{{#if leftovers}}<br><small>{{leftovers}} things to replace</small>{{/if}}</td>
         <td>{{#if ok}}<i class="fa-solid fa-check" data-tooltip="Class, subclass and clan all have 4.0 versions"></i>{{else}}<i class="fa-solid fa-circle-exclamation" data-tooltip="{{#unless classOk}}No 4.0 class. {{/unless}}{{#unless subclassOk}}No 4.0 subclass. {{/unless}}{{#unless clanOk}}No 4.0 clan.{{/unless}} The player picks one in Conversion Notes."></i>{{/if}}</td>
       </tr>{{/each}}</tbody>
     </table>
@@ -46,6 +47,9 @@
     <h3><i class="fa-solid fa-circle-check"></i> Imported</h3>
     <table class="mig-table"><thead><tr><th></th><th>Created</th><th>Skipped (already here)</th></tr></thead>
       <tbody>{{#each result.rows}}<tr><td>{{label}}</td><td>{{created}}</td><td>{{skipped}}</td></tr>{{/each}}</tbody></table>
+    {{#if result.characters.length}}<table class="mig-table"><thead><tr><th>Converted character</th><th>Level</th><th>Still to do</th></tr></thead>
+      <tbody>{{#each result.characters}}<tr><td>{{name}}</td><td>{{level}}</td><td>{{#if missing.length}}No 4.0 {{#each missing}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}. {{/if}}{{pending.length}} choices to make</td></tr>{{/each}}</tbody></table>{{/if}}
+    <p>{{result.npcs}} NPCs and summons converted{{#if result.actorsSkipped}}; {{result.actorsSkipped}} actors already here{{/if}}.</p>
     {{#if result.createdPlayers}}<p>New players (set their passwords in User Management): {{result.createdPlayers}}</p>{{/if}}
     {{#each result.failed}}<p class="mig-error">{{key}}: {{name}} — {{error}}</p>{{/each}}
   </section>

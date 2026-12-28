@@ -6,9 +6,9 @@
  * then opens "Import an N5eB world" in a new N5e world. The import keeps every document's id, so links
  * between documents and scene tokens keep working, skips ids that already exist (re-import is safe),
  * maps owners to the new world's users by name and creates missing players without passwords.
- * MIG1b brings over Foundry's own documents; characters and NPCs come in MIG1c, the Conversion Notes in MIG1d.
+ * MIG1b brings over Foundry's own documents; MIG1c converts characters and NPCs (convert.mjs); the Conversion Notes come in MIG1d.
  */
-import { matchKeys } from "./names.mjs";
+import { characterPlan } from "./actors.mjs";
 
 export const BUNDLE_FORMAT = "n5eb-export";
 export const BUNDLE_VERSION = 1;
@@ -18,7 +18,7 @@ export const FOUNDRY_COLLECTIONS = Object.freeze([
   ["folders", "Folder"], ["journal", "JournalEntry"], ["scenes", "Scene"], ["tables", "RollTable"],
   ["playlists", "Playlist"], ["macros", "Macro"], ["cards", "Cards"]
 ]);
-/** Converted in later batches (listed in the preview, not created yet). */
+/** Converted to 4.0 (actors, MIG1c) or listed in the Conversion Notes (world items, MIG1d). */
 export const LATER_COLLECTIONS = Object.freeze([["actors", "Actor"], ["items", "Item"]]);
 
 /** Pasted into the N5eB world as a Script macro (shown in the Import window with a Copy button). */
@@ -91,24 +91,20 @@ export function ownerOf(actor, users) {
   return owner?.name ?? "";
 }
 
-/** A character's N5eB class, subclass, clan and level, and whether each has a 4.0 version. */
-export function characterSummary(actor, users, ours = {}) {
-  const items = list(actor.items);
-  const named = type => items.filter(i => i.type === type).map(i => i.name);
-  const has = (names, pool) => names.length > 0 && names.every(n => matchKeys(n).some(k => pool.has(k)));
-  const keys = names => new Set(list(names).flatMap(n => matchKeys(n)));
-  const classes = named("class"), subclasses = named("subclass"), clans = named("race");
-  const level = items.filter(i => i.type === "class").reduce((n, i) => n + (Number(i.system?.levels) || 0), 0);
+/** A character's N5eB class, subclass, clan and level, and the 4.0 build it converts to. */
+export function characterSummary(actor, users, ours = {}, map = {}) {
+  const plan = characterPlan(actor, { ours, map });
   return {
-    id: actor._id, name: actor.name, type: actor.type, owner: ownerOf(actor, users), level,
-    class: classes.join(", "), subclass: subclasses.join(", "), clan: clans.join(", "),
-    classOk: has(classes, keys(ours.classes)), subclassOk: !subclasses.length || has(subclasses, keys(ours.subclasses)),
-    clanOk: has(clans, keys(ours.clans))
+    id: actor._id, name: actor.name, type: actor.type, owner: ownerOf(actor, users), level: plan.level,
+    class: plan.n5eb.class, subclass: plan.n5eb.subclass, clan: plan.n5eb.clan,
+    to: { class: plan.to.class?.name ?? "", subclass: plan.to.subclass?.name ?? "", clan: plan.to.clan?.name ?? "" },
+    classOk: !plan.n5eb.class || !!plan.to.class, subclassOk: !plan.n5eb.subclass || !!plan.to.subclass, clanOk: !plan.n5eb.clan || !!plan.to.clan,
+    leftovers: Object.values(plan.leftovers).reduce((n, l) => n + l.length, 0)
   };
 }
 
 /** Everything the Import window shows before importing. */
-export function previewBundle(bundle, { users = [], existing = {}, ours = {} } = {}) {
+export function previewBundle(bundle, { users = [], existing = {}, ours = {}, map = {} } = {}) {
   const count = key => list(bundle[key]).length;
   const fresh = key => list(bundle[key]).filter(d => !existing[key]?.has(d._id)).length;
   const { missing } = mapUsers(bundle.users, users);
@@ -119,7 +115,8 @@ export function previewBundle(bundle, { users = [], existing = {}, ours = {} } =
     exported: String(bundle.exported ?? "").slice(0, 10),
     collections: FOUNDRY_COLLECTIONS.map(([key, cls]) => ({ key, cls, total: count(key), fresh: fresh(key) })),
     later: LATER_COLLECTIONS.map(([key, cls]) => ({ key, cls, total: count(key) })),
-    characters: actors.filter(a => a.type === "character").map(a => characterSummary(a, bundle.users, ours)),
+    characters: actors.filter(a => a.type === "character").map(a => characterSummary(a, bundle.users, ours, map)),
+    actorsFresh: actors.filter(a => !existing.actors?.has(a._id)).length,
     npcs: actors.filter(a => a.type !== "character").length,
     missingPlayers: missing.map(u => u.name)
   };
@@ -217,5 +214,6 @@ export async function importFoundryDocuments(bundle, api, { createPlayers = true
       api.progress?.(cls, done, todo.length);
     }
   }
+  result.ids = ids;
   return result;
 }

@@ -1,3 +1,12 @@
+## 0.120.0-alpha.1 — Import an N5eB world, part 2: characters and NPCs (MIG1c)
+
+- **Characters** now come over, rebuilt in 4.0: same name, art, biography, ability scores, Ryo and player. Their class, subclass and clan become the 4.0 versions, and the character is levelled from 1 to their N5eB level with the normal level-up steps, so they get the 4.0 features for their level. HP and chakra come from the new build and start full.
+- Level-up picks (options, feats, skills and other choices) are left open for the player to make from **Level History**. The clan's setup choices (skills, affinity, branch) are made by dropping the clan on the sheet again (leave "apply increases" unticked: the scores already include them).
+- A character whose class or clan has no 4.0 version keeps their scores and Ryo; the import result says what's missing.
+- **NPCs and summons** keep their numbers (level from CR, Rank, ability scores, saves, skills, HP, chakra, AC, speed); their attacks and features become text features with the original description and a line of their numbers.
+- The preview shows what each character becomes in 4.0 and how many things they'll need to replace. Everything that doesn't translate, and each character's original level-up picks, are recorded for the Conversion Notes (next update).
+- Players get their characters assigned back to them.
+
 ## 0.119.0-alpha.1 — Import an N5eB world, part 1 (MIG1b)
 
 - **Game Settings → Import an N5eB world** (GM only), for worlds built in the original N5eB system:
