@@ -10,8 +10,8 @@ Source system: N5eB 3.1.1 (system id `n5eb`, Benni; a dnd5e 5.x fork). Upload ke
    Notes journal everyone can see: a page per player, "Player 1 - What didn't translate", grouped by category;
    each category opens the 4.0 Compendium Browser on that category so the player picks replacements.
 3. HP and chakra are recalculated by 4.0. Characters keep their current money.
-4. NPCs and summons are brought over with their numbers. (Open: their attacks and features as text features,
-   listed on the GM page; asked 2026-12-28.)
+4. NPCs and summons are brought over with their numbers; their attacks and features come over as text features
+   (original description and numbers) and are listed on the GM page (King, 2026-12-28).
 
 ## Approach
 Export macro in the N5eB world → one bundle file → Import window in a new N5e world (preview, import, Conversion

@@ -34,3 +34,4 @@ Approved by King 2026-12-28 ("Build it"). Plan: docs/migration/MIG1_PLAN.md.
 
 ## Progress log
 - 2026-12-28 Claude: built MIG1b (0.119.0-alpha.1). In-game testing by King.
+- 2026-12-28 CI failed: the fixture sat in gitignored tests/fixtures/ (attempt 3 of 3). King approved a 4th attempt; fixture moved to tests/data/n5eb; CI passed; released 0.119.0-alpha.1.
