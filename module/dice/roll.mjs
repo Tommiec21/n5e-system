@@ -15,6 +15,7 @@ import { adjustmentsFor, applyAdjustments } from "../rules/adjust-modifier.mjs";
 import { dialogs, wantsDialog } from "./roll-dialog.mjs";
 import { esc, signed, breakdownTooltip } from "../view-models/common.mjs";
 import { degreeOfSuccess } from "../rules/degree.mjs";
+import { withRolledDice, decisiveParts, decisiveText } from "../rules/decisive.mjs";
 import { contextualSpec, contextualAdvantage, contextualRoll, gatherElements, initiativeChoices } from "../rules/elements.mjs";
 import { spentBy } from "../rules/action-effects.mjs";
 import { cardActionContext } from "../workflow/action-effects.mjs";
@@ -199,6 +200,10 @@ export async function rollWithSpec(actor, spec, { event, mode: forced, dc = null
   }
   const threshold = critThreshold(actor, spec.scope, spec.critBonus);
   const result = readD20(roll, threshold);
+  // ROLLINFO1: what each dice modifier rolled (Bless's 1d4), for the decisive mark and the inspector.
+  if ( spec.breakdown?.parts ) spec = { ...spec, breakdown: { ...spec.breakdown,
+    parts: withRolledDice(spec.breakdown.parts, (roll.dice ?? []).slice(1).map(d => d.total)) } };
+  let outcomeForced = false;
   const wof = (actor.system.willOfFire?.value ?? 0) > 0;
   let degree = null;
   if ( dc != null ) {
@@ -206,9 +211,11 @@ export async function rollWithSpec(actor, spec, { event, mode: forced, dc = null
     // Automatic failure (Petrified/Stunned Str and Dex, Unconscious all): a plain Failure.
     if ( sources.autoFail && spec.kind === "save" ) {
       if ( d.degree > 1 ) Object.assign(d, { degree: 1, key: "failure" });
+      outcomeForced = true;
       spec = { ...spec, note: [spec.note, `Automatic failure: ${sources.autoFail}`].filter(Boolean).join(" · ") };
     } else if ( extraFx.autoSucceed.length ) {
       if ( d.degree < 2 ) Object.assign(d, { degree: 2, key: "success" });
+      outcomeForced = true;
       spec = { ...spec, note: [spec.note, `Automatic success: ${extraFx.autoSucceed.join(", ")}`].filter(Boolean).join(" · ") };
     }
     degree = d.degree;
@@ -230,7 +237,7 @@ export async function rollWithSpec(actor, spec, { event, mode: forced, dc = null
       ? '<div class="n5e-attack-targets" data-n5e-attack-targets></div><button type="button" data-n5e-hit="1">Successful hit: reactions</button>' : ""),
     flags: { n5e: { roll: { type, key: key ?? "", mode, bonus: spec.bonus, extra, threshold,
       natural: result.natural, label: spec.label, kind: spec.kind, actorUuid: actor.uuid,
-      dc, degree, fourTier, tiers, degreeShift: spec.degreeShift, breakdown: spec.breakdown, targetUuid: target?.uuid ?? null,
+      dc, degree, fourTier, tiers, degreeShift: spec.degreeShift, breakdown: spec.breakdown, targetUuid: target?.uuid ?? null, forced: outcomeForced || undefined,
       total: roll.total, targets: spec.kind === "attack" ? attackTargetSnapshot() : undefined,
       source: source || undefined, consumed: usedOnCard.length ? spentBy(usedOnCard, actor.uuid) : undefined, onSuccess: onSuccess || undefined, effect: effect !== "" && effect != null ? String(effect) : undefined, name: actor.name }, ...(card ? { card } : {}) } }
   });
@@ -267,6 +274,13 @@ async function awardWillOfFire(actor, result) {
     content: `<div class="n5e-roll-card wof"><b>Will of Fire</b> from a natural ${result.natural} (${award.value} / 3).</div>` });
 }
 
+/** ROLLINFO1: a reroll's breakdown with its own dice modifier results. */
+function rerolledBreakdown(breakdown, diceTerms) {
+  if ( !breakdown?.parts ) return breakdown;
+  const parts = breakdown.parts.map(p => { const c = { ...p }; delete c.rolled; return c; });
+  return { ...breakdown, parts: withRolledDice(parts, diceTerms.map(d => d.total)) };
+}
+
 /**
  * Spend a Will of Fire on a posted d20: reroll it, or roll another d20 and keep the higher.
  * @param {ChatMessage} message
@@ -297,7 +311,8 @@ export async function spendWillOfFire(message, how) {
     return roll.toMessage({ speaker: ChatMessageCls.getSpeaker({ actor }),
       flavor: `<div class="n5e-roll-card ${result.crit ? "crit" : result.fumble ? "fumble" : ""}"><header><b>${esc(data.label)}</b>
         <span class="mode">Will of Fire reroll</span></header>${resolved.html}</div>`,
-      flags: { n5e: { roll: { ...data, natural: result.natural, degree: resolved.degree, total: roll.total, rerollOf: message.id, ...(message.flags?.n5e?.card ? { source: message.id } : {}) } } } });
+      flags: { n5e: { roll: { ...data, natural: result.natural, degree: resolved.degree, total: roll.total, rerollOf: message.id,
+        breakdown: rerolledBreakdown(data.breakdown, (roll.dice ?? []).slice(1)), ...(message.flags?.n5e?.card ? { source: message.id } : {}) } } } });
   }
   // Advantage after the fact: one more d20, keep the higher natural.
   const extraDie = await createN5eRoll("1d20").evaluate();
@@ -309,7 +324,8 @@ export async function spendWillOfFire(message, how) {
     flavor: `<div class="n5e-roll-card ${kept >= (data.threshold ?? 20) ? "crit" : ""}"><header><b>${esc(data.label)}</b>
       <span class="mode">Will of Fire advantage</span></header>
       <div class="note">First d20 ${data.natural}, second ${extraDie.total}: keeps ${kept}.</div>${resolved.html}</div>`,
-    flags: { n5e: { roll: { ...data, natural: kept, degree: resolved.degree, total: total.total, rerollOf: message.id, ...(message.flags?.n5e?.card ? { source: message.id } : {}) } } } });
+    flags: { n5e: { roll: { ...data, natural: kept, degree: resolved.degree, total: total.total, rerollOf: message.id,
+      breakdown: rerolledBreakdown(data.breakdown, total.dice ?? []), ...(message.flags?.n5e?.card ? { source: message.id } : {}) } } } });
 }
 
 /**
@@ -393,6 +409,11 @@ function attackTargetSnapshot() {
     .map(t => ({ uuid: t.actor.uuid, name: t.name ?? t.actor.name, ac: Number(t.actor.system?.ac?.value ?? t.actor.system?.attributes?.ac?.value) }));
 }
 
+/** ROLLINFO1 R2: the ⚑ "Decided by …" mark. */
+export function decisiveMarkHTML(labels) {
+  return labels.length ? `<div class="n5e-decisive" data-n5e-dc><span aria-hidden="true">⚑</span> ${esc(decisiveText(labels))}</div>` : "";
+}
+
 /** Does a non-GM user own this actor? (dnd5e "player" challenge visibility) */
 const hasPlayerOwner = actor => !!actor && (globalThis.game?.users ?? []).some(u => !u.isGM && actor.testUserPermission?.(u, "OWNER"));
 
@@ -407,12 +428,21 @@ export async function renderParityParts(message, html) {
   if ( box && roll?.targets?.length ) {
     const rows = attackTargetRows({ total: roll.total ?? message.rolls?.[0]?.total, natural: roll.natural, threshold: roll.threshold },
       roll.targets, { visibility: rule("attackRollVisibility"), isGM: user.isGM });
-    box.innerHTML = rows.map(r => `<div class="n5e-target-row ${r.result ?? ""}"><span>${esc(r.name)}</span>${r.ac != null ? `<span class="ac">AC ${r.ac}</span>` : ""}${r.result ? `<b>${esc(ATTACK_RESULT_LABELS[r.result])}</b>` : ""}</div>`).join("");
+    // ROLLINFO1 R2: a decisive modifier, where the viewer can see the AC.
+    const mark = r => (r.ac != null && rule("decisiveMark") ? decisiveMarkHTML(decisiveParts({ total: roll.total ?? message.rolls?.[0]?.total,
+      parts: roll.breakdown?.parts, kind: "attack", dc: r.ac, natural: roll.natural, threshold: roll.threshold })) : "");
+    box.innerHTML = rows.map(r => `<div class="n5e-target-row ${r.result ?? ""}"><span>${esc(r.name)}</span>${r.ac != null ? `<span class="ac">AC ${r.ac}</span>` : ""}${r.result ? `<b>${esc(ATTACK_RESULT_LABELS[r.result])}</b>` : ""}${mark(r)}</div>`).join("");
   }
   if ( roll?.dc != null && html.querySelector("[data-n5e-dc]") ) {
     const actor = roll.actorUuid ? await fromUuid(roll.actorUuid) : null;
     if ( !challengeVisible(rule("challengeVisibility"), user, hasPlayerOwner(actor)) ) {
       for ( const el of html.querySelectorAll("[data-n5e-dc], .n5e-save-outcome") ) el.remove();
+    } else if ( rule("decisiveMark") && roll.kind !== "attack" ) {
+      // ROLLINFO1 R2: "Decided by …" under the DC line.
+      const labels = decisiveParts({ total: roll.total ?? message.rolls?.[0]?.total, parts: roll.breakdown?.parts, kind: roll.kind === "save" ? "save" : "check",
+        dc: roll.dc, natural: roll.natural, fourTier: roll.fourTier, shift: roll.degreeShift ?? 0, forced: roll.forced });
+      const line = html.querySelector("[data-n5e-dc]");
+      if ( labels.length && line && !html.querySelector(".n5e-decisive") ) line.insertAdjacentHTML("afterend", decisiveMarkHTML(labels));
     }
   }
   const actor = message.speakerActor;

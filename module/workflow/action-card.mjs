@@ -279,7 +279,7 @@ export function renderActionCard(message, html) {
     const ac = Number(globalThis.fromUuidSync?.(t.uuid)?.system?.ac?.value);
     return Number.isFinite(ac) ? { ...t, ac } : t;
   }) } : card;
-  const rows = cardTargetRows(liveCard, results, { visibility: rule("attackRollVisibility"), isGM: game.user.isGM, canSeeSave, ...keys, immune });
+  const rows = cardTargetRows(liveCard, results, { visibility: rule("attackRollVisibility"), isGM: game.user.isGM, canSeeSave, ...keys, immune, decisive: !!rule("decisiveMark") });
   const pending = entries.some(e => !recordedIn(message, e.result.messageId) && e.result.messageId !== message.id);
   const casterOwner = !!globalThis.fromUuidSync?.(card.actorUuid)?.isOwner;
   // CARD1d: riders (feature fixtures) — the caster's bar, the event save, per-row controls.
@@ -310,7 +310,7 @@ export function renderActionCard(message, html) {
     // REACT1c: what it reacted with comes right after its answer.
     const usedNames = usedOf(card.react, r.uuid).map(u => u.name);
     const facts = [asked ? PROMPT_LABELS[asked] : "", usedNames.length ? `Used ${usedNames.join(", ")}` : "", r.ac != null ? `AC ${r.ac}` : "", r.attack ?? "", r.save ? `save ${r.save}` : "",
-      r.immune ? `Immune (${r.immune.join(", ")})` : "", ...r.effects].filter(Boolean);
+      r.immune ? `Immune (${r.immune.join(", ")})` : "", r.decisive ? `⚑ ${r.decisive}` : "", ...r.effects].filter(Boolean);
     // FIN3b: each effect's damage share ("Finisher: Half damage").
     if ( mine ) for ( const dm of r.damages ) if ( dm.share && !dm.applied && !r.immune ) facts.push(`${dm.label ? `${dm.label}: ` : ""}${SHARE_LABELS[dm.share]}`);
     if ( mine && !r.damages.length && r.share && !r.immune ) facts.push(SHARE_LABELS[r.share]);

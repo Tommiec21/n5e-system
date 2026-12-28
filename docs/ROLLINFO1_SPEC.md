@@ -1,4 +1,4 @@
-# ROLLINFO1: roll inspector and decisive modifiers (spec, waiting for King)
+# ROLLINFO1: roll inspector and decisive modifiers (approved)
 
 King 2026-12-28: QRY1 dropped, "start ROLLINFO1". From the PF2e parity review: "Roll inspector (every modifier,
 option and predicate behind a roll): breakdown on the card; no inspector."
@@ -31,5 +31,8 @@ These already exist and stay as they are:
 - They move together under a new **Roll information** group in N5e Rules.
 - New: **Decisive modifier mark** (on by default).
 
-## Open question
-- Q-RI1: should other players see the breakdown of a player's roll (today: yes, anyone who can see the roll)?
+## King's answers (2026-12-28)
+- Approved as written. Q-RI1: other players keep seeing player roll breakdowns, as today.
+
+## Progress log
+- 2026-12-28 Claude: ROLLINFO1a (R2 decisive mark, R3 Roll information group) built, 0.128.0-alpha.1. rollinfo1a tests passed on attempt 1. ROLLINFO1b (the inspector) next.

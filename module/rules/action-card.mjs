@@ -15,6 +15,7 @@
  *   Shares       Hit, miss and save tiers come from RES1 (rules/resolution.mjs).
  *   Visibility   AC and hit/miss for non-GM viewers follow attackRollVisibility (rules/parity.mjs).
  */
+import { contributions, decisiveParts, decisiveText } from "./decisive.mjs";
 import { targetOutcomes } from "./resolution.mjs";
 import { attackTargetRows, ATTACK_RESULT_LABELS } from "./parity.mjs";
 import { reactionPhase } from "./reactions.mjs";
@@ -142,10 +143,15 @@ export function resultsFromLinked(flags = {}, messageId = "") {
   const roll = flags.roll;
   if ( roll?.kind === "attack" ) {
     out.push({ section: "attack", result: { total: roll.total, natural: roll.natural, threshold: roll.threshold ?? 20,
-      targets: list(roll.targets), messageId, replaces: roll.rerollOf ?? null } });
+      targets: list(roll.targets), messageId, replaces: roll.rerollOf ?? null,
+      // ROLLINFO1 R2: what each modifier added, for the decisive mark.
+      parts: contributions(list(roll.breakdown?.parts)) } });
   } else if ( roll?.kind === "save" && roll.dc != null && roll.actorUuid ) {
     out.push({ section: "saves", targetUuid: roll.actorUuid, result: { degree: roll.degree, fourTier: !!roll.fourTier,
-      onSuccess: roll.onSuccess ?? "none", name: roll.name ?? "", effect: roll.effect ?? "0", messageId, replaces: roll.rerollOf ?? null } });
+      onSuccess: roll.onSuccess ?? "none", name: roll.name ?? "", effect: roll.effect ?? "0", messageId, replaces: roll.rerollOf ?? null,
+      // ROLLINFO1 R2: the save's math, for the decisive mark.
+      total: roll.total, dc: roll.dc, natural: roll.natural, shift: roll.degreeShift ?? 0, forced: !!roll.forced,
+      parts: contributions(list(roll.breakdown?.parts)) } });
   }
   const damage = flags.damage;
   if ( damage ) out.push({ section: "damage", result: { total: damage.total, crit: !!damage.crit, effect: damage.effect ?? null, messageId } });
@@ -267,7 +273,7 @@ export function mergedResults(card, linked = []) {
  * @param {{visibility?: string, isGM?: boolean, canSeeSave?: (uuid: string) => boolean}} [viewer]
  *   canSeeSave: challengeVisibility for that creature's save (default: visible)
  */
-export function cardTargetRows(card, results = card?.results ?? {}, { visibility = "none", isGM = false, canSeeSave = () => true, saveEffects = [], saveLabels = {}, damageLabels = {}, immune = new Map() } = {}) {
+export function cardTargetRows(card, results = card?.results ?? {}, { visibility = "none", isGM = false, canSeeSave = () => true, saveEffects = [], saveLabels = {}, damageLabels = {}, immune = new Map(), decisive = false } = {}) {
   results = normalizeResults(results);
   const attack = results.attack ?? null;
   const saves = allSaves(results);
@@ -305,7 +311,14 @@ export function cardTargetRows(card, results = card?.results ?? {}, { visibility
     const any = perSave.length > 0;
     const hidden = (attack && !attackVisible && !saveVisible) || (!attack && any && !saveVisible);
     const first = perSave[0] ?? null;
+    // ROLLINFO1 R2: the modifiers that decided the hit or miss (AC shown) and each visible save.
+    const asParts = ps => list(ps).map(p => ({ label: p.label, value: p.value }));
+    const decidedBy = !decisive ? [] : [
+      ...(view?.ac != null && attack ? decisiveParts({ total: attack.total, parts: asParts(attack.parts), kind: "attack", dc: view.ac, natural: attack.natural, threshold: attack.threshold }) : []),
+      ...(saveVisible ? Object.values(mine).flatMap(m => decisiveParts({ total: m.total, parts: asParts(m.parts), kind: "save", dc: m.dc, natural: m.natural,
+        fourTier: m.fourTier, shift: m.shift, forced: m.forced })) : [])];
     return {
+      decisive: decisiveText([...new Set(decidedBy)]),
       uuid: t.uuid, name: t.name ?? "", ac: view?.ac ?? null,
       attack: attackVisible ? ATTACK_RESULT_LABELS[view.result] : null,
       save: saveText,

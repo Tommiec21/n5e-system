@@ -1,3 +1,10 @@
+## 0.128.0-alpha.1 — Decided by: decisive modifiers (ROLLINFO1a)
+
+- **⚑ Decided by …**: when one modifier changed a roll's outcome, the card says so. That covers a hit turned into a miss (or the reverse), a pass into a fail, or a four-tier save's degree. It shows on check and save cards under the DC line, on attack cards beside each target's AC, and in each action card row. It's shown only to those who can see the DC or AC, and never on crits, natural 1s or automatic results.
+- Dice modifiers (Bless's 1d4, a -1d4 penalty) count what they actually rolled; Will of Fire rerolls use their own dice.
+- **N5e Rules → Roll information**: a new group holding the roll privacy settings (NPC roll breakdowns, hiding NPC damage, secret checks, attack results, DCs and pass/fail, roll edits) and the new **Decisive modifier mark** (on by default).
+- QRY1 is dropped: Foundry v13 queries don't say who sent them, so player requests stay on the checked path.
+
 ## 0.127.0-alpha.1 — What's included: the N5e 4.0 guide and splash screen (WELCOME1)
 
 - **Splash screen**: opens for each player on their first join after every update, with the guide beside it. It lists the guide's pages (click one to jump there), what's new since you last looked, and buttons to open the full guide or report a bug. "Don't show this again until the next update" starts ticked; untick it to see the splash every time you join.
