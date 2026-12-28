@@ -1,0 +1,36 @@
+# I18N1: interface text in the language file (spec, waiting for King)
+
+Plan line: "Interface text moved into `lang/en.json` so it can be translated." Size L (four or more releases).
+
+## Where things stand
+- `lang/en.json` holds 46 strings. No template uses Foundry's localize helper.
+- Hard-coded interface text, roughly: about 1,350 strings in 107 templates (sheets 670, windows 460, effect editor 110,
+  HUD 60, item sheets 45) and about 1,850 in 180 code files (chat cards, notifications, window titles, buttons),
+  plus about 500 labels in the config registries (rules and settings, conditions, skills, keywords, damage types,
+  equipment, jutsu).
+
+## What changes for players
+- Nothing in English: every screen reads the same. Text comes from `lang/en.json`, so a translator can add
+  `lang/<language>.json` and the system shows that language when Foundry is set to it.
+
+## Releases
+- **I18N1a, foundations:** key naming (`N5E.<Area>.<Name>`); one helper for code (`t("N5E.…", {data})`) and the
+  localize helper in templates; a check that fails when a changed template or code file adds new hard-coded text;
+  then the N5e Rules panel and settings (about 100 labels and hints), keybindings, the welcome splash, report form.
+- **I18N1b, sheets:** the six character sheet designs, the NPC sheet, item sheets, the effect editor.
+- **I18N1c, windows:** action HUD, Quick Reference, effects panel, Compendium Browser, level-up, clan setup, Level
+  History, roll dialog, roll inspector, rests, the other windows.
+- **I18N1d, chat and messages:** chat cards (rolls, action cards, damage, conditions, Amps), notifications, errors.
+- **I18N1e, registries:** display labels of conditions, states, skills, abilities, keywords, damage types, weapon
+  properties, equipment and jutsu categories. Internal keys stay the same, so content and automation don't change.
+- Each release: tests render each converted template and fail on a missing key; the guide is unchanged.
+
+## Not in I18N1
+- Compendium content (jutsu, features, items, their names and text): translating those is a separate job
+  (usually through the Babele module).
+- The player guide pages (`docs/guide`).
+- Codex's files (Journal Desk and GM workspace): Codex converts those.
+
+## Open questions
+- Q-I1: is a second language wanted now (a translator or language in mind), or English only with the system ready?
+- Q-I2: compendium content translation: leave it out as above?
