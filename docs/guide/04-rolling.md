@@ -12,6 +12,12 @@
 - **Decided by**: when one modifier changed the outcome (a hit to a miss, a pass to a fail, or a save's degree), the card marks it with ⚑ "Decided by …". You see it when you can see the DC or AC.
 - Your GM's roll privacy settings are together under **N5e Rules → Roll information**.
 
+## The roll inspector
+- The **magnifier** on every roll and damage card, and on each action card row, opens the roll inspector.
+- d20 rolls: each d20 (kept and dropped), the natural result, the crit range, every modifier with what it rolled and whether it was unticked, added or changed, the total, then the DC or each target's AC with the margin, four-tier thresholds and the deciding modifier, and anything added after the roll.
+- Damage: each part's formula, dice and type, critical dice, then what applying did to each creature step by step (resistance, DR, Bruised, reactions).
+- You see what your GM's roll information settings let you see.
+
 ## After the roll
 - **Bonus after the roll**: add a bonus to a roll already made (such as a reaction or feature that adds after you see the result). It posts a new roll linked to the first.
 - A natural 1 or 20 can award **Will of Fire** (if your GM turned it on).

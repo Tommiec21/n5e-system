@@ -1,3 +1,11 @@
+## 0.129.0-alpha.1 — Roll inspector (ROLLINFO1b)
+
+- **Roll inspector**: a magnifier on every N5e roll and damage card, and on each action card row, opens a window with everything behind the roll.
+  - **d20 rolls**: each d20 (dropped ones struck through) and why (advantage or disadvantage), the natural result, the crit range, extra dice, every modifier with what it rolled and whether it was unticked, added by the roller or changed by another effect, the total, then the DC or each target's AC with the margin, the four-tier thresholds for four-tier saves, the deciding modifier (⚑), and anything added after the roll (bonus after the roll, Will of Fire).
+  - **Damage**: each part's formula (and the normal formula on a crit), dice and type, the total, then what applying did to each creature step by step: resistance, DR, Bruised, reactions, HP and chakra taken.
+- It follows **N5e Rules → Roll information**: hidden NPC breakdowns, roll edits, DCs and attack results stay hidden from players who can't see them on the card. The GM sees everything.
+- ROLLINFO1 is complete.
+
 ## 0.128.0-alpha.1 — Decided by: decisive modifiers (ROLLINFO1a)
 
 - **⚑ Decided by …**: when one modifier changed a roll's outcome, the card says so. That covers a hit turned into a miss (or the reverse), a pass into a fail, or a four-tier save's degree. It shows on check and save cards under the DC line, on attack cards beside each target's AC, and in each action card row. It's shown only to those who can see the DC or AC, and never on crits, natural 1s or automatic results.

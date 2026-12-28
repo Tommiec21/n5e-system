@@ -1,4 +1,5 @@
 // The rules core adapter (SHARED1): rule provider and host hooks, before anything uses the core.
+import { registerRollInspector } from "./module/applications/roll-inspector.mjs";
 import { registerWelcome } from "./module/applications/welcome.mjs";
 import { registerKeybindings } from "./module/applications/keybindings.mjs";
 import "./module/adapters/system.mjs";
@@ -169,6 +170,8 @@ Hooks.once("init", () => {
   registerKeybindings();
   // WELCOME1: the What's included splash and the N5e Guide button.
   registerWelcome();
+  // ROLLINFO1: the roll inspector's magnifier buttons.
+  if ( globalThis.document?.addEventListener ) registerRollInspector();
   registerHelpers();
   // Shortcuts in text: [[/save]], [[/check]], [[/damage]], [[/heal]], @Condition[], @State[] (applications/enrichers.mjs).
   registerEnrichers();

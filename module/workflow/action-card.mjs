@@ -14,6 +14,7 @@
  *              and Undo are drawn per viewer (only creatures the viewer may change get buttons).
  *   Setting    rule("actionCard") off: nothing here runs and cards look as they did (Q-CD3).
  */
+import { inspectButton } from "../applications/roll-inspector.mjs";
 import { rule } from "../rules-settings.mjs";
 import { cardSections, resultsFromLinked, addCardResult, mergedResults, cardTargetRows, sectionStates, mergeTargets, savesOf, allSaves, cardReactionWindows, damagesOf, appliedOf, allApplied, normalizeResults, encodeResults } from "../rules/action-card.mjs";
 import { genjutsuImmunity, creatureFacts } from "../rules/stimuli.mjs";
@@ -350,6 +351,9 @@ export function renderActionCard(message, html) {
     for ( const dm of r.damages ) if ( mine && dm.applied?.concentration ) controls.push(`<button type="button" data-n5e-card-concheck="${esc(r.uuid)}" data-effect="${esc(dm.effect)}">Concentration check DC ${dm.applied.concentration.dc}</button>`);
     // Undo (Q-CD4): the damage and the conditions/effects applied to this creature from the card.
     if ( mine && (r.damages.some(dm => dm.applied) || r.effectMessages.length) ) controls.push(`<button type="button" data-n5e-card-undo="${esc(r.uuid)}">Undo</button>`);
+    // ROLLINFO1 R1: inspect this creature's attack and save rolls.
+    const inspectIds = [results.attack?.messageId, ...r.saves.map(s => s.messageId)].filter(Boolean).join(",");
+    if ( inspectIds ) controls.push(inspectButton(inspectIds, `Inspect ${r.name}'s rolls`));
     return `<div class="n5e-card-target"><span class="name">${esc(r.name)}</span><span class="sub">${esc(facts.join(" · "))}</span>${controls.join("")}</div>`;
   };
   const box = document.createElement("div");

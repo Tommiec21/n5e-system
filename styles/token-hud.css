@@ -304,3 +304,18 @@ a.n5e-browse-link:hover { border-color: var(--color-border-highlight, #ff6400); 
 .n5e-welcome .welcome-changes h4 { margin: 6px 0 2px; }
 .n5e-welcome .welcome-foot { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(0,0,0,.2); padding-top: 6px; }
 .n5e-welcome .welcome-buttons { display: flex; gap: 6px; }
+
+/* ROLLINFO1 roll inspector and decisive mark */
+.n5e-decisive { font-size: 11px; font-weight: 700; margin: 2px 0; }
+.n5e-target-row .n5e-decisive { display: inline; margin-left: 6px; }
+button.n5e-inspect { float: right; width: auto; min-width: 0; padding: 0 5px; line-height: 1.4; font-size: 11px; background: none; border: 0; cursor: pointer; }
+.n5e-card-target button.n5e-inspect { float: none; }
+.n5e-roll-inspector .ri-body { display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
+.n5e-roll-inspector h3 { margin: 0 0 4px; border-bottom: 1px solid rgba(0,0,0,.25); }
+.n5e-roll-inspector h4 { margin: 6px 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.n5e-roll-inspector .ri-list { list-style: none; margin: 0; padding: 0; }
+.n5e-roll-inspector .ri-list li { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; border-bottom: 1px dotted rgba(0,0,0,.15); }
+.n5e-roll-inspector .ri-status { display: block; font-size: 11px; opacity: .8; }
+.n5e-roll-inspector .ri-total { display: flex; justify-content: space-between; font-weight: 700; margin: 4px 0; }
+.n5e-roll-inspector .ri-against p { margin: 2px 0; }
+.n5e-roll-inspector .ri-tiers { margin: 0 0 4px; padding-left: 18px; }

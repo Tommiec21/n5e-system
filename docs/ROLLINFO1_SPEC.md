@@ -36,3 +36,4 @@ These already exist and stay as they are:
 
 ## Progress log
 - 2026-12-28 Claude: ROLLINFO1a (R2 decisive mark, R3 Roll information group) built, 0.128.0-alpha.1. rollinfo1a tests passed on attempt 1. ROLLINFO1b (the inspector) next.
+- 2026-12-28 Claude: ROLLINFO1b (R1 roll inspector) built, 0.129.0-alpha.1. rollinfo1b tests: attempt 1 failed (test numbers: a total of 18 vs DC 15 has no decisive 3-point modifier), attempt 2 passed. ROLLINFO1 complete.

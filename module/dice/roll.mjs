@@ -16,6 +16,7 @@ import { dialogs, wantsDialog } from "./roll-dialog.mjs";
 import { esc, signed, breakdownTooltip } from "../view-models/common.mjs";
 import { degreeOfSuccess } from "../rules/degree.mjs";
 import { withRolledDice, decisiveParts, decisiveText } from "../rules/decisive.mjs";
+import { addInspectButton } from "../applications/roll-inspector.mjs";
 import { contextualSpec, contextualAdvantage, contextualRoll, gatherElements, initiativeChoices } from "../rules/elements.mjs";
 import { spentBy } from "../rules/action-effects.mjs";
 import { cardActionContext } from "../workflow/action-effects.mjs";
@@ -456,6 +457,8 @@ export const ROLL_BUTTONS = '[data-n5e-act="attack"], [data-n5e-act="damage"], [
   + '[data-n5e-act="roll"], [data-n5e-act="check"], [data-n5e-act="strike"], [data-n5e-resave], [data-n5e-concheck], [data-n5e-request-roll]';
 
 export function onRenderChatMessage(message, html) {
+  // ROLLINFO1 R1: the roll inspector's magnifier on N5e roll and damage cards.
+  try { addInspectButton(message, html); } catch (error) { console.warn("n5e | roll inspector", error); }
   // Roll edits for the GM only (rule rollEditsVisibility): players see the total and the result.
   if ( !globalThis.game?.user?.isGM ) for ( const el of html.querySelectorAll("[data-n5e-gm-only]") ) el.remove();
   // PRESTD1 Part A: NPC roll breakdowns and names for players.
