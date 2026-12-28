@@ -4,7 +4,6 @@
  * to see what's in play; only the GM can save. Choices live in the world setting `limitRecovery`
  * (rules/recovery-overrides.mjs); sheets and Amp cards pick them up straight away.
  */
-import { t as tr } from "../../i18n.mjs";
 import { POOL_RECOVERY, AMP_RECOVERY, poolLimitKey, ampLimitKey, recoveryText, limitSections } from "../../rules/recovery-overrides.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -15,7 +14,7 @@ export default class LimitsConfig extends HandlebarsApplicationMixin(Application
     id: "n5e-limits-config",
     tag: "form",
     classes: ["n5e", "n5e-v2", "n5e-rules-config", "n5e-limits-config"],
-    window: { title: "N5E.Apps.LimitsConfig.N5eClassClanLimits", icon: "fa-solid fa-hourglass-half", resizable: true },
+    window: { title: "N5e Class & Clan Limits", icon: "fa-solid fa-hourglass-half", resizable: true },
     position: { width: 720, height: 760 },
     form: { handler: LimitsConfig.#onSubmit, closeOnSubmit: true },
     actions: { reset: LimitsConfig.#onReset }
@@ -31,7 +30,7 @@ export default class LimitsConfig extends HandlebarsApplicationMixin(Application
     for ( const r of rows ) {
       r.choice = overrides[r.key] ?? "";
       const choices = r.amp ? Object.entries(AMP_RECOVERY) : Object.entries(POOL_RECOVERY).map(([k, v]) => [k, v.label]);
-      r.options = [{ value: "", label: tr("N5E.Apps.LimitsConfig.AsWritten", { written: r.written }, "As written ({written})"), selected: !r.choice },
+      r.options = [{ value: "", label: `As written (${r.written})`, selected: !r.choice },
         ...choices.map(([value, label]) => ({ value, label, selected: value === r.choice }))];
       r.changed = !!r.choice;
     }
@@ -42,11 +41,11 @@ export default class LimitsConfig extends HandlebarsApplicationMixin(Application
 
   /** Save (GM only): only choices that differ from the text are stored. */
   static async #onSubmit(event, form, formData) {
-    if ( !game.user.isGM ) return ui.notifications.warn(tr("N5E.Apps.LimitsConfig.OnlyTheGMCanChange2", null, "Only the GM can change Class & Clan limits."));
+    if ( !game.user.isGM ) return ui.notifications.warn("Only the GM can change Class & Clan limits.");
     const out = {};
     for ( const [key, value] of Object.entries(formData.object) ) if ( value ) out[key] = String(value);
     await game.settings.set("n5e", "limitRecovery", out);
-    ui.notifications.info(tr("N5E.Apps.LimitsConfig.ClassClanLimitsSaved", null, "Class & Clan limits saved."));
+    ui.notifications.info("Class & Clan limits saved.");
   }
 
   /** "As written": every limit back to its text (GM only). */
@@ -104,7 +103,7 @@ export async function gatherLimits() {
     const owner = a.system.owner ?? {};
     let group;
     if ( owner.kind === "clan" ) group = { kind: "clan", name: clanName[owner.id] ?? "Other", sub: "" };
-    else if ( owner.kind === "feat" ) group = groupOf.get(owner.id) ?? { kind: "class", name: tr("N5E.Apps.LimitsConfig.Other", null, "Other"), sub: "" };
+    else if ( owner.kind === "feat" ) group = groupOf.get(owner.id) ?? { kind: "class", name: "Other", sub: "" };
     else continue;
     rows.push({ key: ampLimitKey(a.system.identifier), group, feature: a.name, limit: `Amp uses (${a.system.uses.max})`, written: AMP_WRITTEN[per] ?? per, amp: true });
   }

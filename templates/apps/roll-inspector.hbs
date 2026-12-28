@@ -1,41 +1,41 @@
 {{!-- ROLLINFO1 roll inspector (applications/roll-inspector.mjs). --}}
 <div class="ri-body">
-  {{#if empty}}<p class="muted">{{localize "N5E.Apps.RollInspector.NothingToInspectTheRoll"}}</p>{{/if}}
+  {{#if empty}}<p class="muted">Nothing to inspect: the roll's message isn't in the chat log.</p>{{/if}}
   {{#each sections}}
   <section class="ri-section">
     <h3>{{title}}{{#if name}} <span class="ri-who">({{name}})</span>{{/if}}</h3>
     {{#if isD20}}
-      <h4>{{localize "N5E.Apps.RollInspector.Dice"}}</h4>
+      <h4>Dice</h4>
       <ul class="ri-list">
-        <li><span>{{localize "N5E.Apps.RollInspector.Mode"}}</span><b>{{dice.mode}}</b></li>
+        <li><span>Mode</span><b>{{dice.mode}}</b></li>
         <li><span>d20</span><b>{{#each dice.faces}}<span class="ri-face {{#unless kept}}dropped{{/unless}}">{{#unless kept}}<s>{{value}}</s>{{else}}{{value}}{{/unless}}</span>{{#unless @last}}, {{/unless}}{{/each}}</b></li>
-        <li><span>{{localize "N5E.Apps.RollInspector.NaturalResult"}}</span><b>{{dice.natural}}</b></li>
-        <li><span>{{localize "N5E.Apps.RollInspector.CritRange"}}</span><b>{{dice.critRange}}</b></li>
-        {{#if dice.extra}}<li><span>{{localize "N5E.Apps.RollInspector.ExtraDice"}}</span><b>{{dice.extra}}</b></li>{{/if}}
+        <li><span>Natural result</span><b>{{dice.natural}}</b></li>
+        <li><span>Crit range</span><b>{{dice.critRange}}</b></li>
+        {{#if dice.extra}}<li><span>Extra dice</span><b>{{dice.extra}}</b></li>{{/if}}
       </ul>
       {{#if modifiers}}
-      <h4>{{localize "N5E.Apps.RollInspector.Modifiers" bonus=bonus}}</h4>
+      <h4>Modifiers ({{bonus}})</h4>
       <ul class="ri-list">{{#each modifiers}}<li class="{{#if removed}}removed{{/if}}"><span>{{#if removed}}<s>{{label}}</s>{{else}}{{label}}{{/if}}{{#if status}}<em class="ri-status">{{status}}</em>{{/if}}</span><b>{{value}}</b></li>{{/each}}</ul>
-      {{else}}<p class="muted">{{localize "N5E.Apps.RollInspector.ThePartsOfThisRoll"}}</p>{{/if}}
-      <p class="ri-total"><span>{{localize "N5E.Apps.RollInspector.Total"}}</span><b>{{total}}</b></p>
+      {{else}}<p class="muted">The parts of this roll are hidden.</p>{{/if}}
+      <p class="ri-total"><span>Total</span><b>{{total}}</b></p>
       {{#each against}}
       <div class="ri-against">
-        <p><b>{{label}}</b>: {{outcome}} ({{margin}}){{#if forced}} <em>{{localize "N5E.Apps.RollInspector.Automatic"}}</em>{{/if}}</p>
+        <p><b>{{label}}</b>: {{outcome}} ({{margin}}){{#if forced}} <em>automatic</em>{{/if}}</p>
         {{#if tiers.length}}<ul class="ri-tiers">{{#each tiers}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
-        {{#if decisive.length}}<p class="n5e-decisive"><span aria-hidden="true">⚑</span> {{localize "N5E.Apps.RollInspector.DecidedBy"}} {{#each decisive}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+        {{#if decisive.length}}<p class="n5e-decisive"><span aria-hidden="true">⚑</span> Decided by {{#each decisive}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
       </div>
       {{/each}}
-      {{#if after.length}}<h4>{{localize "N5E.Apps.RollInspector.AfterTheRoll"}}</h4><ul class="ri-list">{{#each after}}<li><span>{{label}}</span><b>{{localize "N5E.Apps.RollInspector.NewTotal" total=total}}</b></li>{{/each}}</ul>{{/if}}
+      {{#if after.length}}<h4>After the roll</h4><ul class="ri-list">{{#each after}}<li><span>{{label}}</span><b>new total {{total}}</b></li>{{/each}}</ul>{{/if}}
     {{/if}}
     {{#if isDamage}}
-      <h4>{{localize "N5E.Apps.RollInspector.Damage"}}{{#if crit}} {{localize "N5E.Apps.RollInspector.Critical"}}{{/if}}</h4>
-      <ul class="ri-list">{{#each parts}}<li><span>{{type}}{{#if formula}} <em class="ri-status">{{formula}}{{#if normalFormula}} {{localize "N5E.Apps.RollInspector.Normal" normalFormula=normalFormula}}{{/if}}</em>{{/if}}
+      <h4>Damage{{#if crit}} (critical){{/if}}</h4>
+      <ul class="ri-list">{{#each parts}}<li><span>{{type}}{{#if formula}} <em class="ri-status">{{formula}}{{#if normalFormula}} (normal {{normalFormula}}){{/if}}</em>{{/if}}
         {{#each dice}}<em class="ri-status">{{formula}}: {{#each results}}{{#unless kept}}<s>{{value}}</s>{{else}}{{value}}{{/unless}}{{#unless @last}}, {{/unless}}{{/each}}</em>{{/each}}</span><b>{{amount}}</b></li>{{/each}}</ul>
-      <p class="ri-total"><span>{{localize "N5E.Apps.RollInspector.Total"}}</span><b>{{total}}</b></p>
-      {{#if penalty}}<p class="muted">{{localize "N5E.Apps.RollInspector.TakenOffWhenApplied" penalty=penalty}}</p>{{/if}}
+      <p class="ri-total"><span>Total</span><b>{{total}}</b></p>
+      {{#if penalty}}<p class="muted">Taken off when applied: {{penalty}}</p>{{/if}}
       {{#each applied}}
       <div class="ri-against">
-        <p><b>{{name}}</b>{{localize "N5E.Apps.RollInspector.RolledTakenHP" rolled=rolled final=final hp=hp}}{{#if cp}}{{localize "N5E.Apps.RollInspector.CP" cp=cp}}{{/if}}){{#if reaction}} · {{reaction}}{{/if}}</p>
+        <p><b>{{name}}</b>: {{rolled}} rolled → {{final}} taken ({{hp}} HP{{#if cp}}, {{cp}} CP{{/if}}){{#if reaction}} · {{reaction}}{{/if}}</p>
         {{#if steps.length}}<ol class="ri-tiers">{{#each steps}}<li>{{this}}</li>{{/each}}</ol>{{/if}}
       </div>
       {{/each}}

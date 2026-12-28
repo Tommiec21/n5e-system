@@ -4,7 +4,6 @@
  * and, for the character's owner, "Change choices" (LevelUpDialog.openEdit; the GM is alerted).
  * Remove level stays on the sheet (most recent level only).
  */
-import { t as tr } from "../i18n.mjs";
 import LevelUpDialog from "./level-up.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -22,16 +21,16 @@ export function levelHistory(actor, cls) {
     for ( const i of stamped ) (groups[TYPE_LABEL[i.type] ?? "Other"] ??= []).push(i.name);
     for ( const [label, names] of Object.entries(groups) ) lines.push({ label, text: names.sort().join(", ") });
     const asi = cls.flags?.n5e?.asi?.[level];
-    if ( asi && (asi.ability || asi.mastery) ) lines.push({ label: tr("N5E.Apps.LevelHistory.AbilityScoreIncrease", null, "Ability Score Increase"),
+    if ( asi && (asi.ability || asi.mastery) ) lines.push({ label: "Ability Score Increase",
       text: [asi.ability && `+1 ${N.abilities?.[asi.ability]?.label ?? asi.ability.toUpperCase()}`, asi.mastery && `Mastery: ${asi.mastery}`].filter(Boolean).join(", ") });
     if ( level === 1 ) {
       const sk = [...(cls.system.skills?.chosen ?? [])].map(k => N.skills?.[k]?.label ?? k);
       const tl = [...(cls.system.tools?.chosen ?? [])].map(k => N.toolkits?.[k]?.label ?? k);
-      if ( sk.length ) lines.push({ label: tr("N5E.Apps.LevelHistory.SkillsChosen", null, "Skills chosen"), text: sk.join(", ") });
-      if ( tl.length ) lines.push({ label: tr("N5E.Apps.LevelHistory.ToolkitsChosen", null, "Toolkits chosen"), text: tl.join(", ") });
+      if ( sk.length ) lines.push({ label: "Skills chosen", text: sk.join(", ") });
+      if ( tl.length ) lines.push({ label: "Toolkits chosen", text: tl.join(", ") });
     }
     const swaps = cls.flags?.n5e?.levelSwaps?.[level]?.removed ?? [];
-    if ( swaps.length ) lines.push({ label: tr("N5E.Apps.LevelHistory.SwitchedOut", null, "Switched out"), text: swaps.map(d => d.name).join(", ") });
+    if ( swaps.length ) lines.push({ label: "Switched out", text: swaps.map(d => d.name).join(", ") });
     levels.push({ level, lines, current: level === cls.system.levels });
   }
   return levels.reverse();
@@ -48,7 +47,7 @@ export default class LevelHistory extends HandlebarsApplicationMixin(Application
     id: "n5e-level-history-{id}",
     classes: ["n5e", "n5e-v2", "n5e-level-history"],
     tag: "div",
-    window: { title: "N5E.Apps.LevelHistory.LevelHistory", icon: "fa-solid fa-clock-rotate-left", resizable: true },
+    window: { title: "Level History", icon: "fa-solid fa-clock-rotate-left", resizable: true },
     position: { width: 560, height: 640 },
     actions: { editLevel: LevelHistory.#onEditLevel }
   };

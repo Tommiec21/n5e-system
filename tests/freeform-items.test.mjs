@@ -1,5 +1,4 @@
 /** NPC3: Freeform Strikes and Freeform Jutsu built from choices, their windows, and the builder's step 7. */
-import { registerLocalize } from "./helpers/i18n.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -15,7 +14,6 @@ import { parseN5eChanges } from "../module/rules/change-keys.mjs";
 const root = path.join(import.meta.dirname, "..", "templates");
 const hbs = Handlebars.create();
 registerHelpers(hbs);
-registerLocalize(hbs); // I18N1: Foundry's localize helper
 const compile = f => hbs.compile(fs.readFileSync(path.join(root, f), "utf8"));
 hbs.registerPartial("systems/n5e/templates/actor/npc/stat-block.hbs", fs.readFileSync(path.join(root, "actor/npc/stat-block.hbs"), "utf8"));
 hbs.registerPartial("systems/n5e/templates/apps/adversary-builder-jutsu.hbs", fs.readFileSync(path.join(root, "apps/adversary-builder-jutsu.hbs"), "utf8"));

@@ -6,7 +6,6 @@
  * same summary card with Undo. Rows come from view-models/party.mjs (add a column there + in the
  * template templates/apps/party-overview.hbs).
  */
-import { t as tr } from "../../i18n.mjs";
 import { rule } from "../../rules-settings.mjs";
 import { partyRowVM } from "../../view-models/party.mjs";
 
@@ -16,7 +15,7 @@ export default class PartyOverview extends HandlebarsApplicationMixin(Applicatio
   static DEFAULT_OPTIONS = {
     id: "n5e-party-overview",
     classes: ["n5e", "n5e-v2", "n5e-party"],
-    window: { title: "N5E.Apps.PartyOverview.N5ePartyOverview", icon: "fa-solid fa-users", resizable: true },
+    window: { title: "N5e Party Overview", icon: "fa-solid fa-users", resizable: true },
     position: { width: 760, height: 560 },
     actions: { openSheet: PartyOverview.#onOpen, quick: PartyOverview.#onQuick, awardAll: PartyOverview.#onAwardAll }
   };
@@ -67,14 +66,14 @@ export default class PartyOverview extends HandlebarsApplicationMixin(Applicatio
   static async award(actors, amount) {
     const chars = actors.filter(a => a?.type === "character");
     for ( const a of chars ) await a.update({ "system.details.xp": Math.max(0, (a.system.details?.xp ?? 0) + amount) });
-    if ( chars.length ) ui.notifications.info(tr("N5E.Apps.PartyOverview.XP3", { value: amount >= 0 ? "Awarded" : "Removed", amount: Math.abs(amount), value2: chars.map(a => a.name).join(", ") }, "{value} {amount} XP: {value2}."));
+    if ( chars.length ) ui.notifications.info(`${amount >= 0 ? "Awarded" : "Removed"} ${Math.abs(amount)} XP: ${chars.map(a => a.name).join(", ")}.`);
   }
 
   /** LVL1 L6: Award XP to every character listed. */
   static async #onAwardAll(event, target) {
     if ( !game.user.isGM ) return;
     const amount = Number(this.element.querySelector("input[name=awardXp]")?.value) || 0;
-    if ( !amount ) return ui.notifications.info(tr("N5E.Apps.PartyOverview.EnterAnAmountFirst", null, "Enter an amount first."));
+    if ( !amount ) return ui.notifications.info("Enter an amount first.");
     return PartyOverview.award(this.actors(), amount);
   }
 
@@ -96,11 +95,11 @@ export default class PartyOverview extends HandlebarsApplicationMixin(Applicatio
     // LVL1 L6: Grant level (milestone) and Award XP for one character.
     if ( kind === "grant" ) {
       await actor.setFlag("n5e", "levelsGranted", (actor.flags?.n5e?.levelsGranted ?? 0) + 1);
-      return ui.notifications.info(tr("N5E.Apps.PartyOverview.CanLevelUpGrantedBy", { actorName: actor.name }, "{actorName} can level up (granted by the GM)."));
+      return ui.notifications.info(`${actor.name} can level up (granted by the GM).`);
     }
     if ( kind === "xp" ) {
       const xp = Number(row.querySelector("input[name=amount]")?.value) || 0;
-      if ( !xp ) return ui.notifications.info(tr("N5E.Apps.PartyOverview.EnterAnAmountFirst", null, "Enter an amount first."));
+      if ( !xp ) return ui.notifications.info("Enter an amount first.");
       return PartyOverview.award([actor], xp);
     }
     if ( kind === "condition" ) {
@@ -109,7 +108,7 @@ export default class PartyOverview extends HandlebarsApplicationMixin(Applicatio
       return;
     }
     const amount = Number(row.querySelector("input[name=amount]")?.value) || 0;
-    if ( !amount ) return ui.notifications.info(tr("N5E.Apps.PartyOverview.EnterAnAmountFirst", null, "Enter an amount first."));
+    if ( !amount ) return ui.notifications.info("Enter an amount first.");
     const type = row.querySelector("select[name=type]")?.value ?? "";
     const { applyToSelected } = await import("../../workflow/apply-damage.mjs");
     return applyToSelected({ instances: [{ amount, type }], total: amount, targetUuid: actor.uuid }, kind);
@@ -122,7 +121,7 @@ export function registerPartyOverview() {
     if ( !game.user.isGM && !rule("partyStatsVisible") ) return;
     const tokens = controls.tokens ?? controls.token;
     if ( !tokens?.tools ) return;
-    tokens.tools.n5eParty = { name: "n5eParty", title: tr("N5E.Apps.PartyOverview.N5ePartyOverview", null, "N5e Party Overview"), icon: "fa-solid fa-users", button: true,
+    tokens.tools.n5eParty = { name: "n5eParty", title: "N5e Party Overview", icon: "fa-solid fa-users", button: true,
       order: Object.keys(tokens.tools).length + 1, onChange: () => PartyOverview.open() };
   });
   for ( const hook of ["updateActor", "createActiveEffect", "updateActiveEffect", "deleteActiveEffect", "updateCombat", "createCombatant", "deleteCombatant"] ) {

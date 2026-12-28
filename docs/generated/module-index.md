@@ -43,21 +43,21 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `compendium-browser.mjs` | 354 | N5e Compendium Browser: every Item compendium (plus world items) in one filterable window, with a tab per kind of item. | `CompendiumBrowser`, `registerCompendiumBrowser` |
+| `compendium-browser.mjs` | 353 | N5e Compendium Browser: every Item compendium (plus world items) in one filterable window, with a tab per kind of item. | `CompendiumBrowser`, `registerCompendiumBrowser` |
 
 ## module/applications
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `clan-setup.mjs` | 176 | Clan setup window (King 2026-11-25): the same look as the level-up window. | `ClanSetupWindow` |
+| `clan-setup.mjs` | 175 | Clan setup window (King 2026-11-25): the same look as the level-up window. | `ClanSetupWindow` |
 | `effects-panel.mjs` | 121 | EFFP1 effects panel (COMBO1c). | `EffectsPanel`, `registerEffectsPanel` |
 | `enrichers.mjs` | 211 | Shortcuts in text (Foundry side): turns [[/save ...]], [[/check ...]], [[/damage ...]], [[/heal ...]], @Condition[...] and @State[...] into clickable links w... | `registerEnrichers`, `onLinkClick` |
 | `helpers.mjs` | 17 | Handlebars helpers used by N5e templates (registered by the system so templates don't depend on which helpers core happens to ship). | `HELPERS`, `registerHelpers` |
 | `keybindings.mjs` | 67 | A11Y1 keybindings (COMBO1d), registered at init. | `registerKeybindings`, `stepKey` |
-| `level-history.mjs` | 69 | LVL1 L5 (King 2026-11-24): Level History. | `levelHistory`, `LevelHistory` |
-| `level-up.mjs` | 656 | Level-up dialog: one page listing what the new level grants, with a card for every choice (dnd5e's advancement flow, flattened). | `LevelUpDialog` |
+| `level-history.mjs` | 68 | LVL1 L5 (King 2026-11-24): Level History. | `levelHistory`, `LevelHistory` |
+| `level-up.mjs` | 655 | Level-up dialog: one page listing what the new level grants, with a card for every choice (dnd5e's advancement flow, flattened). | `LevelUpDialog` |
 | `quick-ref.mjs` | 80 | QREF1 quick reference window (King 2026-12-24, docs/QREF1_SPEC.md). | `QuickReference` |
-| `reaction-list.mjs` | 112 | REACT1b Yes list (COMBO1a; docs/REACT1_SPEC.md R2, King Q-R2). | `ReactionList` |
+| `reaction-list.mjs` | 111 | REACT1b Yes list (COMBO1a; docs/REACT1_SPEC.md R2, King Q-R2). | `ReactionList` |
 | `report-form.mjs` | 142 | BUG1 Report window (King 2026-12-24, docs/BUG1_SPEC.md). | `ReportForm`, `registerReportButton` |
 | `roll-inspector-app.mjs` | 34 | ROLLINFO1 R1: the roll inspector window (loaded on first use; content from roll-inspector.mjs). | `RollInspector` |
 | `roll-inspector.mjs` | 70 | ROLLINFO1 R1 roll inspector (King 2026-12-28). | `viewFor`, `sectionFor`, `inspectButton`, `addInspectButton`, `registerRollInspector` |
@@ -76,14 +76,14 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `automation-audit.mjs` | 145 | GM Automation Audit (STD5; docs/STD_SPEC.md "Reviewable in game"). | `AutomationAudit`, `auditLabel` |
-| `automation-recovery.mjs` | 47 | GM-only receipt inspection and deliberate archive; never automatically repairs partial writes. | `AutomationRecovery` |
-| `item-integrity.mjs` | 80 | GM Item Integrity (FIN1): duplicates and missing items on every world actor and unlinked token, from rules/item-audit.mjs. | `auditedActors`, `ItemIntegrity`, `registerItemIntegrity` |
+| `automation-audit.mjs` | 144 | GM Automation Audit (STD5; docs/STD_SPEC.md "Reviewable in game"). | `AutomationAudit`, `auditLabel` |
+| `automation-recovery.mjs` | 46 | GM-only receipt inspection and deliberate archive; never automatically repairs partial writes. | `AutomationRecovery` |
+| `item-integrity.mjs` | 79 | GM Item Integrity (FIN1): duplicates and missing items on every world actor and unlinked token, from rules/item-audit.mjs. | `auditedActors`, `ItemIntegrity`, `registerItemIntegrity` |
 | `journal-desk-entry.mjs` | 14 | Add one GM-only shortcut to the native journal directory without replacing its controls. | `addJournalDeskButton` |
 | `journal-desk.mjs` | 333 | Journal Desk owns its window, not Foundry's journal sheets or navigation hooks. | `JournalDesk` |
-| `mission-planner.mjs` | 167 | Mission planner (PRESTD1 Part E, MISSION1; GM only). | `blankMission`, `MissionPlanner` |
-| `npc-reset.mjs` | 64 | "Reset NPCs" (NPC1c C2): a GM button on the Actors sidebar. | `npcsFor`, `resetNPCsDialog`, `resetNPC`, `addResetButton` |
-| `party-overview.mjs` | 132 | GM Party Overview: every player character (and, in a combat, every combatant) with HP, CP, conditions, concentration, Fury, open Gate and Amps; quick damage,... | `PartyOverview`, `registerPartyOverview` |
+| `mission-planner.mjs` | 166 | Mission planner (PRESTD1 Part E, MISSION1; GM only). | `blankMission`, `MissionPlanner` |
+| `npc-reset.mjs` | 63 | "Reset NPCs" (NPC1c C2): a GM button on the Actors sidebar. | `npcsFor`, `resetNPCsDialog`, `resetNPC`, `addResetButton` |
+| `party-overview.mjs` | 131 | GM Party Overview: every player character (and, in a combat, every combatant) with HP, CP, conditions, concentration, Fury, open Gate and Amps; quick damage,... | `PartyOverview`, `registerPartyOverview` |
 | `workspace-ideas.mjs` | 23 | Original adventure prompts, not canon events or automatically balanced encounters. | `MISSION_IDEAS`, `filterIdeas`, `ideaText` |
 | `workspace-library.mjs` | 13 | Group filtered references for display without changing records or campaign relationships. | `libraryGroups` |
 | `workspace-navigation.mjs` | 30 | Retain unique tab references; drafts are never saved in user preferences. | `cleanSession`, `visit`, `starterText`, `relationshipUpdate` |
@@ -101,7 +101,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `n5eb-import.mjs` | 207 | MIG1b "Import an N5eB world" window (docs/migration/MIG1B_SPEC.md). | `N5ebImport`, `writeConversionNotes`, `registerN5ebImport` |
+| `n5eb-import.mjs` | 206 | MIG1b "Import an N5eB world" window (docs/migration/MIG1B_SPEC.md). | `N5ebImport`, `writeConversionNotes`, `registerN5ebImport` |
 
 ## module/applications/npc
 
@@ -116,9 +116,9 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `ability-generation.mjs` | 80 | CREATE1 C1 (King 2026-11-25, Q-C1): the GM's Starting Ability Scores setup. | `AbilityGenerationConfig` |
-| `chat-appearance.mjs` | 109 | CHATUI1 (King 2026-11-16): the Chat Card Appearance window. | `ChatAppearanceConfig` |
-| `limits-config.mjs` | 113 | Class & Clan limits (King 2026-11-21): every class, subclass and clan feature limit that comes back on a rest (resource pools and Amp uses), with a choice of... | `LimitsConfig`, `gatherLimits` |
+| `ability-generation.mjs` | 79 | CREATE1 C1 (King 2026-11-25, Q-C1): the GM's Starting Ability Scores setup. | `AbilityGenerationConfig` |
+| `chat-appearance.mjs` | 108 | CHATUI1 (King 2026-11-16): the Chat Card Appearance window. | `ChatAppearanceConfig` |
+| `limits-config.mjs` | 112 | Class & Clan limits (King 2026-11-21): every class, subclass and clan feature limit that comes back on a rest (resource pools and Amp uses), with a choice of... | `LimitsConfig`, `gatherLimits` |
 | `rules-config.mjs` | 66 | N5e Rules panel: every optional rule grouped, as toggles, numbers and choices. | `RulesConfig` |
 
 ## module/automation
@@ -404,7 +404,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `npc.mjs` | 284 | NPC view models (NPC1b): the stat block in the Bingo Book's layout, and the Build tab. | `statBlockVM`, `npcHeaderVM`, `npcBuildVM`, `npcSimpleVM`, `npcDefensesVM`, `KNOWABLE_STATS`, `knowledgeEntryView`, `npcKnowledgeVM`, `learnedVM`, `attackLine` |
 | `party.mjs` | 37 | GM Party Overview rows (pure): HP, CP, conditions, concentration, Fury, open Gate, Amps. | `partyRowVM` |
 | `quick-ref.mjs` | 81 | QREF1 quick reference window (King 2026-12-24, docs/QREF1_SPEC.md): every feature, jutsu, strike and usable item the character has, each as its name and one ... | `QREF_TABS`, `effectLabel`, `itemRow`, `quickRefVM` |
-| `token-hud.mjs` | 190 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `HUD_LAYOUTS`, `ROUND_SECONDS`, `roundsLeft`, `ringPositions`, `fanSpread`, `COST_ROWS`, `designOf`, `themeClasses`, `featureTab`, `TAB_ORDER`, `hudGroups`, `hotbarPages`, `slotTag`, `hudVM` |
+| `token-hud.mjs` | 189 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `HUD_LAYOUTS`, `ROUND_SECONDS`, `roundsLeft`, `ringPositions`, `fanSpread`, `COST_ROWS`, `designOf`, `themeClasses`, `featureTab`, `TAB_ORDER`, `hudGroups`, `hotbarPages`, `slotTag`, `hudVM` |
 
 ## module/workflow
 

@@ -5,7 +5,6 @@
  * its cast window, a feature posts its use), the use is linked to the card and recorded on it, and its action
  * economy slot is marked used. Done returns to the attack or save; Nothing fits counts as No.
  */
-import { t as tr } from "../i18n.mjs";
 import { combatVM } from "../view-models/combat.mjs";
 import { hudGroups } from "../view-models/token-hud.mjs";
 import { reactionSections, economyToSpend, reactionStatus } from "../rules/reaction-list.mjs";
@@ -19,7 +18,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export default class ReactionList extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     classes: ["n5e", "n5e-reaction-list"],
-    window: { title: "N5E.Hud.Reaction", icon: "fa-solid fa-hand", resizable: true },
+    window: { title: "Reaction", icon: "fa-solid fa-hand", resizable: true },
     position: { width: 520, height: 600 },
     actions: { rlDone: ReactionList.#onDone, rlNone: ReactionList.#onNone, rlUse: ReactionList.#onUseSelected }
   };
@@ -31,7 +30,7 @@ export default class ReactionList extends HandlebarsApplicationMixin(Application
     const id = `n5e-react-${message.id}-${actor.id}`;
     const open = foundry.applications.instances.get(id);
     if ( open ) return open.render({ force: true });
-    return new ReactionList({ id, message, actor, window: { title: tr("N5E.Hud.React", { actorName: actor.name }, "{actorName}: react") } }).render({ force: true });
+    return new ReactionList({ id, message, actor, window: { title: `${actor.name}: react` } }).render({ force: true });
   }
 
   constructor(options = {}) {
@@ -79,7 +78,7 @@ export default class ReactionList extends HandlebarsApplicationMixin(Application
     const actor = this.actor;
     const id = pill.dataset.itemId;
     const item = id ? actor.items.get(id) : null;
-    if ( !message || !item ) return ui.notifications.info(tr("N5E.Hud.OnlyFeaturesAndJutsuCan", null, "Only features and jutsu can be used from this list."));
+    if ( !message || !item ) return ui.notifications.info("Only features and jutsu can be used from this list.");
     const main = pill.querySelector(".pill-main");
     if ( main ) main.dataset.action = "useItem";
     const economy = economyToSpend({ economy: [...pill.classList].find(c => ["action", "bonus", "reaction", "other"].includes(c)) });

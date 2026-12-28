@@ -7,7 +7,6 @@
  * each active player (King Q-P9: no XP logic of our own), every number editable, one Award button.
  * Rules: rules/missions.mjs; tables: config/missions.mjs.
  */
-import { t as tr } from "../../i18n.mjs";
 import { missionNumbers, encounterCost, spentOf, missionPayout } from "../../rules/missions.mjs";
 import { missionTiers, missionEncounters, missionRuleText, missionRewards } from "../../config/missions.mjs";
 import { esc } from "../../view-models/common.mjs";
@@ -24,7 +23,7 @@ export default class MissionPlanner extends HandlebarsApplicationMixin(Applicati
   static DEFAULT_OPTIONS = {
     classes: ["n5e", "n5e-v2", "n5e-mission"],
     tag: "form",
-    window: { resizable: true, title: "N5E.Apps.MissionPlanner.MissionPlanner" },
+    window: { resizable: true, title: "Mission planner" },
     position: { width: 640, height: "auto" },
     form: { handler: MissionPlanner.#onForm, submitOnChange: true, closeOnSubmit: false },
     actions: { addLine: MissionPlanner.#onAddLine, removeLine: MissionPlanner.#onRemoveLine, save: MissionPlanner.#onSave,
@@ -49,7 +48,7 @@ export default class MissionPlanner extends HandlebarsApplicationMixin(Applicati
     const spent = spentOf(p.lines, p.rank);
     const rewards = missionRewards[p.rank] ?? missionRewards.D;
     return { vm: { ...p, numbers, spent, left: numbers.budget - spent, over: spent > numbers.budget,
-      ranks: Object.keys(missionRewards).map(r => ({ value: r, label: tr("N5E.Apps.MissionPlanner.Rank2", { r }, "{r}-Rank"), selected: r === p.rank })),
+      ranks: Object.keys(missionRewards).map(r => ({ value: r, label: `${r}-Rank`, selected: r === p.rank })),
       tiers: Object.entries(missionTiers).map(([k, t]) => ({ value: k, label: t.label, selected: k === p.tier })),
       party: (this._party = partyCandidates().map(a => a.uuid)).map((uuid, index) => ({ index, name: fromUuidSync(uuid)?.name ?? uuid, checked: p.players.includes(uuid) })),
       kinds: Object.entries(missionEncounters).map(([k, e]) => ({ value: k, label: `${e.group}: ${e.label}` })),
@@ -105,7 +104,7 @@ export default class MissionPlanner extends HandlebarsApplicationMixin(Applicati
 
   static async #onSave() {
     await this.save();
-    ui.notifications.info(tr("N5E.Apps.MissionPlanner.SavedToTheJournal", { JOURNAL }, "Saved to the \"{JOURNAL}\" journal."));
+    ui.notifications.info(`Saved to the "${JOURNAL}" journal.`);
     return this.render();
   }
 
@@ -116,7 +115,7 @@ export default class MissionPlanner extends HandlebarsApplicationMixin(Applicati
   async award(success) {
     const p = this.plan;
     const actors = (await Promise.all(p.players.map(u => fromUuid(u)))).filter(Boolean);
-    if ( !actors.length ) return ui.notifications.warn(tr("N5E.Apps.MissionPlanner.TickTheActivePlayersFirst", null, "Tick the active players first."));
+    if ( !actors.length ) return ui.notifications.warn("Tick the active players first.");
     const spent = spentOf(p.lines, p.rank);
     const pay = missionPayout({ spent, players: actors.length, ryo: p.ryo, downtime: p.downtime, success, tier: p.tier });
     const rules = [missionRuleText.xp, ...(success ? [] : [missionRuleText.failure])];
@@ -129,7 +128,7 @@ export default class MissionPlanner extends HandlebarsApplicationMixin(Applicati
       position: { width: 560 },
       content: `${rules.map(r => `<blockquote>${esc(r)}</blockquote>`).join("")}<p>${esc(head)}</p>
         <table><tr><th>Player</th><th>XP</th><th>Ryo</th><th>Downtime</th></tr>${rows}</table><p class="hint">Change any number before you award.</p>`,
-      ok: { label: tr("N5E.Apps.MissionPlanner.Award", null, "Award"), callback: (event, button) => actors.map((a, i) => ({ actor: a,
+      ok: { label: "Award", callback: (event, button) => actors.map((a, i) => ({ actor: a,
         xp: Number(button.form.elements[`xp${i}`].value) || 0, ryo: Number(button.form.elements[`ryo${i}`].value) || 0, downtime: Number(button.form.elements[`dt${i}`].value) || 0 })) },
       rejectClose: false });
     if ( !picked ) return null;
@@ -148,18 +147,18 @@ export default class MissionPlanner extends HandlebarsApplicationMixin(Applicati
 
   /** Open a saved mission page, or a new plan. */
   static open(page = null) {
-    if ( !game.user.isGM ) return ui.notifications.warn(tr("N5E.Apps.MissionPlanner.OnlyTheGMPlansMissions", null, "Only the GM plans missions."));
+    if ( !game.user.isGM ) return ui.notifications.warn("Only the GM plans missions.");
     return new MissionPlanner({ page }).render({ force: true });
   }
 
   /** The GM button: pick a saved mission or start a new one. */
   static async choose() {
-    if ( !game.user.isGM ) return ui.notifications.warn(tr("N5E.Apps.MissionPlanner.OnlyTheGMPlansMissions", null, "Only the GM plans missions."));
+    if ( !game.user.isGM ) return ui.notifications.warn("Only the GM plans missions.");
     const pages = (game.journal.getName(JOURNAL)?.pages.contents ?? []).filter(pg => pg.flags?.n5e?.mission);
     if ( !pages.length ) return MissionPlanner.open();
-    const id = await foundry.applications.api.DialogV2.prompt({ window: { title: tr("N5E.Apps.MissionPlanner.MissionPlanner", null, "Mission planner") },
+    const id = await foundry.applications.api.DialogV2.prompt({ window: { title: "Mission planner" },
       content: `<label>Mission <select name="page"><option value="">New mission</option>${pages.map(pg => `<option value="${pg.id}">${esc(pg.name)} (${esc(pg.flags.n5e.mission.status)})</option>`).join("")}</select></label>`,
-      ok: { label: tr("N5E.Apps.MissionPlanner.Open", null, "Open"), callback: (event, button) => button.form.elements.page.value }, rejectClose: false });
+      ok: { label: "Open", callback: (event, button) => button.form.elements.page.value }, rejectClose: false });
     if ( id == null ) return null;
     return MissionPlanner.open(pages.find(pg => pg.id === id) ?? null);
   }

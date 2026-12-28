@@ -1,9 +1,3 @@
-## 0.132.0-alpha.1 — Translation-ready, part 3: the HUD and windows (I18N1c)
-
-- Nothing changes in English. The text of the action HUD, Quick Reference, effects panel, roll inspector, reaction list, Compendium Browser, level-up, clan setup, Level History, starting ability scores, Class & Clan Limits, chat appearance, party overview, Adversary Builder windows, Freeform windows, mission planner, N5eB import and the GM tools now comes from `lang/en.json` (about 600 strings), including window titles and the HUD layout choices.
-- Codex's Journal Desk is left for Codex.
-- Next: I18N1d (chat cards and messages).
-
 ## 0.131.0-alpha.1 — Translation-ready, part 2: the sheets (I18N1b)
 
 - Nothing changes in English. The text of every sheet now comes from `lang/en.json` (about 1,050 strings):

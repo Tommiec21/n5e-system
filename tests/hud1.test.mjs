@@ -1,5 +1,4 @@
 import { test } from "node:test";
-import { registerLocalize } from "./helpers/i18n.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -64,7 +63,6 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
   assert.equal(hudVM(actor, { layout: "nope" }).layout, "radial", "King 2026-12-24: radial is the default");
   const hbs = Handlebars.create();
   registerHelpers(hbs);
-  registerLocalize(hbs); // I18N1: Foundry's localize helper
   hbs.registerPartial("systems/n5e/templates/parts/action-pill.hbs", fs.readFileSync(path.join(ROOT, "templates/parts/action-pill.hbs"), "utf8"));
   const tpl = hbs.compile(fs.readFileSync(path.join(ROOT, "templates/hud/token-hud.hbs"), "utf8"));
   for ( const layout of Object.keys(HUD_LAYOUTS) ) {

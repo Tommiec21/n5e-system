@@ -4,7 +4,6 @@
  * whose text names mechanics nothing authored covers. The in-game counterpart of
  * docs/generated/std-audit.md. Click a row to open the item.
  */
-import { t as tr } from "../../i18n.mjs";
 import { automationOf, STATUS_LABELS } from "../../rules/automation-summary.mjs";
 import { ampAuditOf, ampAuditCounts, AMP_AUDIT_STATUSES, AMP_TYPE_CHOICES } from "../../rules/amp-audit.mjs";
 import { esc } from "../../view-models/common.mjs";
@@ -14,7 +13,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export default class AutomationAudit extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     classes: ["n5e", "n5e-v2", "n5e-audit"],
-    window: { resizable: true, title: "N5E.Apps.AutomationAudit.AutomationAudit" },
+    window: { resizable: true, title: "Automation Audit" },
     position: { width: 720, height: 640 },
     actions: { auditSource: AutomationAudit.#onSource, auditFilter: AutomationAudit.#onFilter, auditOpen: AutomationAudit.#onOpen,
       ampFilter: AutomationAudit.#onAmpFilter, ampDismiss: AutomationAudit.#onAmpDismiss }
@@ -76,12 +75,12 @@ export default class AutomationAudit extends HandlebarsApplicationMixin(Applicat
     const rows = this.#rows.filter(r => this.filter === "all" || (this.filter === "mentions" ? r.mentions : r.status === this.filter))
       .sort((a, b) => a.name.localeCompare(b.name)).slice(0, 500)
       .map(r => ({ ...r, statusLabel: STATUS_LABELS[r.status], channelCount: r.channels.length, noteCount: r.notes.length }));
-    const sources = [{ value: "world", label: tr("N5E.Apps.AutomationAudit.WorldItems", null, "World items"), selected: this.source === "world" },
+    const sources = [{ value: "world", label: "World items", selected: this.source === "world" },
       ...game.packs.filter(p => p.metadata.type === "Item" && p.metadata.packageName === "n5e")
         .map(p => ({ value: p.collection, label: p.metadata.label, selected: this.source === p.collection }))];
     const filters = ["all", "automated", "partial", "note", "none", "mentions"].map(k => ({ key: k, active: this.filter === k,
       label: `${k === "all" ? "All" : k === "mentions" ? "Text names mechanics" : STATUS_LABELS[k]} (${counts[k]})` }));
-    filters.push({ key: "amps", active: this.filter === "amps", label: tr("N5E.Apps.AutomationAudit.AmpsAllCompendiums", null, "Amps (all compendiums)") });
+    filters.push({ key: "amps", active: this.filter === "amps", label: "Amps (all compendiums)" });
     return { rows, sources, filters, truncated: rows.length >= 500, amps: this.filter === "amps", ...(this.filter === "amps" ? this.#ampContext() : {}) };
   }
 
@@ -115,7 +114,7 @@ export default class AutomationAudit extends HandlebarsApplicationMixin(Applicat
     const doc = await fromUuid(select.closest("[data-uuid]").dataset.uuid);
     if ( !doc ) return;
     if ( doc.pack && game.packs.get(doc.pack)?.locked ) {
-      ui.notifications.warn(tr("N5E.Apps.AutomationAudit.UnlockTheAmpsCompendiumRight", null, "Unlock the Amps compendium (right-click it, Toggle Edit Lock) to change a card's type."));
+      ui.notifications.warn("Unlock the Amps compendium (right-click it, Toggle Edit Lock) to change a card's type.");
       return this.render();
     }
     await doc.update({ "system.ampType": select.value });
@@ -136,7 +135,7 @@ export default class AutomationAudit extends HandlebarsApplicationMixin(Applicat
   }
 
   static open() {
-    if ( !game.user.isGM ) return ui.notifications.warn(tr("N5E.Apps.AutomationAudit.OnlyTheGMOpensThe", null, "Only the GM opens the Automation Audit."));
+    if ( !game.user.isGM ) return ui.notifications.warn("Only the GM opens the Automation Audit.");
     return new AutomationAudit().render({ force: true });
   }
 }

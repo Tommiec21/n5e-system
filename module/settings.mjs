@@ -80,7 +80,7 @@ export function registerSettings() {
   // HUD1 (King 2026-12-24): the token action HUD, each user's own choice.
   game.settings.register("n5e", "tokenHudLayout", { name: "N5E.Settings.tokenHudLayout.Name", scope: "client", config: true, type: String, default: "radial",
     hint: "N5E.Settings.tokenHudLayout.Hint",
-    choices: { bar: "N5E.Settings.tokenHudLayout.Choices.bar", radial: "N5E.Settings.tokenHudLayout.Choices.radial", dock: "N5E.Settings.tokenHudLayout.Choices.dock", hotbar: "N5E.Settings.tokenHudLayout.Choices.hotbar", fan: "N5E.Settings.tokenHudLayout.Choices.fan", strip: "N5E.Settings.tokenHudLayout.Choices.strip" },
+    choices: { bar: "Command bar (bottom)", radial: "Hand-sign radial (around the token)", dock: "Side dock (right, by action cost)", hotbar: "Smart hotbar (bottom, numbered slots)", fan: "Scroll fan (bottom, cards)", strip: "Dossier strip (top)" },
     onChange: () => Hooks.callAll("n5e.tokenHudSetting") });
   game.settings.register("n5e", "tokenHudInCombat", { name: "N5E.Settings.tokenHudInCombat.Name", scope: "client", config: true, type: Boolean, default: true,
     hint: "N5E.Settings.tokenHudInCombat.Hint",

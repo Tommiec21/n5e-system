@@ -3,13 +3,13 @@
       inText, sorts. Controls carry data-multi / data-range / data-max / data-bool = the filter field. --}}
 <div class="browser-side">
   {{!-- b-tabs / b-tab, not Foundry's tabs / tab: Foundry hides every inactive ".tab" in a window. --}}
-  <nav class="b-tabs" aria-label="{{localize "N5E.Apps.CompendiumBrowser.BrowserTabs"}}">
+  <nav class="b-tabs" aria-label="Browser tabs">
     {{#each tabs}}<a class="b-tab{{#if active}} active{{/if}}" data-action="tab" data-tab="{{key}}" aria-pressed="{{active}}">{{label}} <span class="count">{{count}}</span></a>{{/each}}
   </nav>
   <div class="filters">
-    <input type="search" name="search" value="{{search}}" placeholder="{{localize "N5E.Apps.CompendiumBrowser.SearchNames"}}" aria-label="{{localize "N5E.Apps.CompendiumBrowser.Search"}}" autocomplete="off">
-    <label class="row"><input type="checkbox" name="inText" {{#if inText}}checked{{/if}}> {{localize "N5E.Apps.CompendiumBrowser.SearchRulesTextToo"}}</label>
-    <label class="row">{{localize "N5E.Apps.CompendiumBrowser.Sort"}} <select name="sort">{{#each sorts}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+    <input type="search" name="search" value="{{search}}" placeholder="Search names…" aria-label="Search" autocomplete="off">
+    <label class="row"><input type="checkbox" name="inText" {{#if inText}}checked{{/if}}> Search rules text too</label>
+    <label class="row">Sort <select name="sort">{{#each sorts}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
     {{#each filters}}
       <fieldset class="filter">
         <legend>{{label}}</legend>
@@ -20,21 +20,21 @@
         {{/if}}
         {{#if isRange}}
           <div class="range">
-            <input type="number" data-range="{{field}}" data-end="min" value="{{min}}" placeholder="{{lo}}" aria-label="{{localize "N5E.Apps.CompendiumBrowser.Minimum"}}">
-            <span>{{localize "N5E.Apps.CompendiumBrowser.To"}}</span>
-            <input type="number" data-range="{{field}}" data-end="max" value="{{max}}" placeholder="{{hi}}" aria-label="{{localize "N5E.Apps.CompendiumBrowser.Maximum"}}">
+            <input type="number" data-range="{{field}}" data-end="min" value="{{min}}" placeholder="{{lo}}" aria-label="Minimum">
+            <span>to</span>
+            <input type="number" data-range="{{field}}" data-end="max" value="{{max}}" placeholder="{{hi}}" aria-label="Maximum">
           </div>
         {{/if}}
         {{#if isMax}}<input type="number" data-max="{{field}}" value="{{value}}" placeholder="{{hi}}" aria-label="{{label}}">{{/if}}
         {{#if isBool}}
           <select data-bool="{{field}}" aria-label="{{label}}">
-            <option value="" {{#unless value}}selected{{/unless}}>{{localize "N5E.Apps.CompendiumBrowser.Any"}}</option>
-            <option value="true" {{#if (eq value "true")}}selected{{/if}}>{{localize "N5E.Apps.CompendiumBrowser.Yes"}}</option>
-            <option value="false" {{#if (eq value "false")}}selected{{/if}}>{{localize "N5E.Apps.CompendiumBrowser.No"}}</option>
+            <option value="" {{#unless value}}selected{{/unless}}>Any</option>
+            <option value="true" {{#if (eq value "true")}}selected{{/if}}>Yes</option>
+            <option value="false" {{#if (eq value "false")}}selected{{/if}}>No</option>
           </select>
         {{/if}}
       </fieldset>
     {{/each}}
-    <button type="button" data-action="reset"><i class="fa-solid fa-rotate-left"></i> {{localize "N5E.Apps.CompendiumBrowser.ClearFilters"}}</button>
+    <button type="button" data-action="reset"><i class="fa-solid fa-rotate-left"></i> Clear filters</button>
   </div>
 </div>

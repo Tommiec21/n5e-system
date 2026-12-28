@@ -2,21 +2,21 @@
 {{#*inline "lujutsu"}}
   <div class="lu-jutsu-drop" data-jutsu-step="{{id}}">
     <p>{{from}}{{#if limits}} · <b>{{limits}}</b>{{/if}}.</p>
-    <p class="sub">{{localize "N5E.Apps.LevelUp.DragJutsuHereFromThe"}}</p>
+    <p class="sub">Drag jutsu here from the Jutsu Browser or a compendium (or onto the character sheet later). Open slots stay on the sheet if you Apply now.</p>
     {{#if picks.length}}<div class="lu-cards">{{#each picks}}
       <div class="lu-card on {{#if warn}}warn{{/if}}" data-tooltip-html="{{tip}}">
         <span class="rank">{{rank}}</span><span><b>{{name}}</b>{{#if warn}}<span class="sub warn"><i class="fa-solid fa-triangle-exclamation"></i> {{warn}}</span>{{/if}}</span>
-        <button type="button" class="lu-x" data-action="pick" data-step="{{../id}}" data-value="{{value}}" aria-label="{{localize "N5E.Apps.LevelUp.Remove" name=name}}"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="lu-x" data-action="pick" data-step="{{../id}}" data-value="{{value}}" aria-label="Remove {{name}}"><i class="fa-solid fa-xmark"></i></button>
       </div>
     {{/each}}</div>{{/if}}
-    <button type="button" data-action="openJutsuBrowser" data-step="{{id}}"><i class="fa-solid fa-book-open"></i> {{localize "N5E.Apps.LevelUp.OpenJutsuBrowser"}}{{#if open}} {{localize "N5E.Apps.LevelUp.Open" open=open}}{{/if}}</button>
+    <button type="button" data-action="openJutsuBrowser" data-step="{{id}}"><i class="fa-solid fa-book-open"></i> Open Jutsu Browser{{#if open}} ({{open}} open){{/if}}</button>
   </div>
 {{/inline}}
 <div class="lu-shell {{#if detail}}with-detail{{/if}}">
 <div class="lu">
   <header class="lu-head">
-    <h2>{{cls}} <span>{{localize "N5E.Apps.LevelUp.Level" level=level}}</span></h2>
-    <p class="sub">{{localize "N5E.Apps.LevelUp.MakeEachChoiceBelowThen"}}</p>
+    <h2>{{cls}} <span>Level {{level}}</span></h2>
+    <p class="sub">Make each choice below, then Apply. Click any card to read its full text.</p>
   </header>
   <div class="lu-steps">
     {{#each steps}}
@@ -28,7 +28,7 @@
         </div>
 
         {{#if (n5eEq type "pools")}}
-          <p>{{localize "N5E.Apps.LevelUp.HitPoints"}} <b>+{{hp}}</b> {{localize "N5E.Apps.LevelUp.ChakraPoints" hitDie=hitDie}} <b>+{{cp}}</b> {{localize "N5E.Apps.LevelUp.FixedByRuleNoRoll" chakraDie=chakraDie}}</p>
+          <p>Hit Points <b>+{{hp}}</b> ({{hitDie}}) · Chakra Points <b>+{{cp}}</b> ({{chakraDie}}). Fixed by rule: no roll.</p>
         {{/if}}
 
         {{#if (n5eEq type "grant")}}<p>{{text}}</p>{{/if}}
@@ -39,19 +39,19 @@
           {{/each}}</div>
         {{/if}}
 
-        {{#if fixed.length}}<p class="sub">{{localize "N5E.Apps.LevelUp.AlreadyGranted"}} {{#each fixed}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+        {{#if fixed.length}}<p class="sub">Already granted: {{#each fixed}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
 
         {{#if (n5eEq type "itemChoice")}}
           {{#if swapKnown.length}}
-            <p class="sub">{{localize "N5E.Apps.LevelUp.YouMaySwitchAnyYou"}}</p>
+            <p class="sub">You may switch any you already know: each one switched out gives one more pick.</p>
             <div class="lu-chips">{{#each swapKnown}}
-              <button type="button" class="chip {{#if replaced}}on{{/if}}" data-action="toggleReplace" data-step="{{../id}}" data-value="{{id}}">{{#if replaced}}<i class="fa-solid fa-right-left"></i> {{localize "N5E.Apps.LevelUp.SwitchOut" name=name}}{{else}}{{name}}{{/if}}</button>
+              <button type="button" class="chip {{#if replaced}}on{{/if}}" data-action="toggleReplace" data-step="{{../id}}" data-value="{{id}}">{{#if replaced}}<i class="fa-solid fa-right-left"></i> Switch out {{name}}{{else}}{{name}}{{/if}}</button>
             {{/each}}</div>
           {{/if}}
           <div class="lu-cards">{{#each options}}
             <button type="button" class="lu-card {{#if selected}}on{{/if}} {{#if unmet}}unmet{{/if}}" data-action="pick" data-step="{{../id}}" data-value="{{value}}"
               data-tooltip-html="{{tip}}" {{#if owned}}disabled{{/if}}>
-              <img src="{{img}}" alt="" width="32" height="32"><span><b>{{name}}</b>{{#if owned}}<span class="sub">{{localize "N5E.Apps.LevelUp.AlreadyKnown"}}</span>{{else if sub}}<span class="sub">{{sub}}</span>{{/if}}{{#if unmet}}<span class="sub warn"><i class="fa-solid fa-lock"></i> {{localize "N5E.Apps.LevelUp.Missing" unmet=unmet}}</span>{{/if}}</span>
+              <img src="{{img}}" alt="" width="32" height="32"><span><b>{{name}}</b>{{#if owned}}<span class="sub">Already known</span>{{else if sub}}<span class="sub">{{sub}}</span>{{/if}}{{#if unmet}}<span class="sub warn"><i class="fa-solid fa-lock"></i> Missing: {{unmet}}</span>{{/if}}</span>
             </button>
           {{/each}}</div>
         {{/if}}
@@ -72,7 +72,7 @@
         {{#if (n5eEq type "masteryChoice")}}
           <div class="lu-chips">{{#each options}}
             <button type="button" class="chip {{#if selected}}on{{/if}}" data-action="pick" data-step="{{../id}}" data-value="{{value}}">{{label}}</button>
-          {{else}}<p class="muted small">{{localize "N5E.Apps.LevelUp.NoProficientSkillsOrToolkits"}}</p>{{/each}}</div>
+          {{else}}<p class="muted small">No proficient skills or toolkits.</p>{{/each}}</div>
         {{/if}}
         {{#if (n5eEq type "trait")}}
           <div class="lu-chips">{{#each options}}
@@ -82,29 +82,29 @@
 
         {{#if (n5eEq type "asi")}}
           {{#if parts.ability}}
-          <h4>{{localize "N5E.Apps.LevelUp.1ToAnAbility"}}</h4>
+          <h4>+1 to an ability</h4>
           <div class="lu-chips">{{#each abilityOptions}}
             <button type="button" class="chip {{#if selected}}on{{/if}}" data-action="pick" data-step="{{../id}}" data-field="ability" data-value="{{value}}" {{#if capped}}disabled{{/if}}>{{label}} {{score}}</button>
           {{/each}}</div>
           {{/if}}
           {{#if parts.feat}}
-          <h4>{{localize "N5E.Apps.LevelUp.Feat"}}</h4>
+          <h4>Feat</h4>
           <div class="lu-cards">{{#each feats}}
             <button type="button" class="lu-card {{#if selected}}on{{/if}} {{#if unmet}}unmet{{/if}}" data-action="pick" data-step="{{../id}}" data-field="feat" data-value="{{value}}" data-tooltip-html="{{tip}}">
-              <img src="{{img}}" alt="" width="32" height="32"><span><b>{{name}}</b>{{#if sub}}<span class="sub">{{sub}}</span>{{/if}}{{#if unmet}}<span class="sub warn"><i class="fa-solid fa-lock"></i> {{localize "N5E.Apps.LevelUp.Missing" unmet=unmet}}</span>{{/if}}</span>
+              <img src="{{img}}" alt="" width="32" height="32"><span><b>{{name}}</b>{{#if sub}}<span class="sub">{{sub}}</span>{{/if}}{{#if unmet}}<span class="sub warn"><i class="fa-solid fa-lock"></i> Missing: {{unmet}}</span>{{/if}}</span>
             </button>
-          {{else}}<p class="muted small">{{localize "N5E.Apps.LevelUp.NoFeatsAvailableYet"}}</p>{{/each}}</div>
+          {{else}}<p class="muted small">No feats available yet.</p>{{/each}}</div>
           {{/if}}
           {{#if parts.mastery}}
-          <h4>{{localize "N5E.Apps.LevelUp.MasteryRankSkillOrToolkit"}}</h4>
+          <h4>Mastery rank (skill or toolkit)</h4>
           <div class="lu-chips">{{#each mastery}}
             <button type="button" class="chip {{#if selected}}on{{/if}}" data-action="pick" data-step="{{../id}}" data-field="mastery" data-value="{{value}}">{{label}}{{#if rank}} ◆{{rank}}{{/if}}</button>
-          {{else}}<p class="muted small">{{localize "N5E.Apps.LevelUp.NoProficientSkillsOrToolkits"}}</p>{{/each}}</div>
+          {{else}}<p class="muted small">No proficient skills or toolkits.</p>{{/each}}</div>
           {{/if}}
         {{/if}}
 
         {{#if (n5eEq type "swapPick")}}
-          <p class="sub">{{localize "N5E.Apps.LevelUp.OptionalPickKnownClassJutsu"}}</p>
+          <p class="sub">Optional: pick known class jutsu to forget; each gets a card below to learn a jutsu of the same discipline instead. Granted jutsu can't be swapped.</p>
           <div class="lu-chips">{{#each options}}
             <button type="button" class="chip {{#if selected}}on{{/if}}" data-action="pick" data-step="{{../id}}" data-value="{{id}}">{{#if selected}}<i class="fa-solid fa-right-left"></i> {{/if}}{{rank}} · {{name}} <span class="muted">{{disc}}</span></button>
           {{/each}}</div>
@@ -113,9 +113,9 @@
         {{#if (n5eEq type "swapJutsu")}}{{> lujutsu}}{{/if}}
         {{#if (n5eEq type "bonusJutsu")}}{{> lujutsu}}{{/if}}
         {{#if (n5eEq type "grantedJutsu")}}
-          <p class="sub">{{localize "N5E.Apps.LevelUp.GrantedAutomaticallyWhenYouApply"}}</p>
+          <p class="sub">Granted automatically when you Apply. Bonus Jutsu: they don't use your class's Jutsu Known.</p>
           <div class="lu-cards">{{#each granted}}
-            <div class="lu-card static" data-tooltip-html="{{tip}}">{{#if img}}<img src="{{img}}" alt="" width="32" height="32">{{/if}}<span><b>{{name}}</b><span class="sub">{{localize "N5E.Apps.LevelUp.From" from=from}}{{#if known}} {{localize "N5E.Apps.LevelUp.AlreadyKnownLearnAnotherInstead"}}{{/if}}</span></span></div>
+            <div class="lu-card static" data-tooltip-html="{{tip}}">{{#if img}}<img src="{{img}}" alt="" width="32" height="32">{{/if}}<span><b>{{name}}</b><span class="sub">from {{from}}{{#if known}} · already known: learn another instead (below){{/if}}</span></span></div>
           {{/each}}</div>
         {{/if}}
       </section>
@@ -123,22 +123,22 @@
   </div>
   {{#if review.length}}
   <section class="lu-review">
-    <h3><i class="fa-solid fa-list-check"></i> {{localize "N5E.Apps.LevelUp.Review"}}</h3>
+    <h3><i class="fa-solid fa-list-check"></i> Review</h3>
     <ul>{{#each review}}<li class="{{#if missing}}warn{{/if}}"><b>{{title}}:</b> {{text}}</li>{{/each}}</ul>
   </section>
   {{/if}}
   <footer class="lu-foot">
-    {{#if problems.length}}<span class="warn small">{{problems.[0]}}{{#if (n5eGt problems.length 1)}} {{localize "N5E.Apps.LevelUp.More" length=problems.length}}{{/if}}</span>{{else}}<span class="ok small">{{localize "N5E.Apps.LevelUp.Ready"}}</span>{{/if}}
-    <button type="button" data-action="cancel">{{localize "N5E.Apps.LevelUp.Cancel"}}</button>
-    <button type="button" class="primary" data-action="apply" {{#unless ready}}disabled{{/unless}}>{{#if edit}}{{localize "N5E.Apps.LevelUp.ApplyChangesToLevel" level=level}}{{else}}{{localize "N5E.Apps.LevelUp.ApplyLevel" level=level}}{{/if}}</button>
+    {{#if problems.length}}<span class="warn small">{{problems.[0]}}{{#if (n5eGt problems.length 1)}} (+{{problems.length}} more){{/if}}</span>{{else}}<span class="ok small">Ready.</span>{{/if}}
+    <button type="button" data-action="cancel">Cancel</button>
+    <button type="button" class="primary" data-action="apply" {{#unless ready}}disabled{{/unless}}>{{#if edit}}Apply changes to level {{level}}{{else}}Apply level {{level}}{{/if}}</button>
   </footer>
 </div>
 {{#if detail}}
   <aside class="lu-detail">
     <header class="lu-detail-head">
       {{#if detail.img}}<img src="{{detail.img}}" alt="" width="48" height="48">{{/if}}
-      <div><span class="type">{{detail.type}}{{#if detail.level}} {{localize "N5E.Apps.LevelUp.Level2" level=detail.level}}{{/if}}</span><h2>{{detail.name}}</h2>{{#if detail.extra}}<span class="sub">{{detail.extra}}</span>{{/if}}</div>
-      <button type="button" class="lu-detail-close" data-action="closeDetail" aria-label="{{localize "N5E.Apps.LevelUp.CloseTheDetails"}}" data-tooltip="{{localize "N5E.Apps.LevelUp.Close"}}"><i class="fa-solid fa-xmark"></i></button>
+      <div><span class="type">{{detail.type}}{{#if detail.level}} · Level {{detail.level}}{{/if}}</span><h2>{{detail.name}}</h2>{{#if detail.extra}}<span class="sub">{{detail.extra}}</span>{{/if}}</div>
+      <button type="button" class="lu-detail-close" data-action="closeDetail" aria-label="Close the details" data-tooltip="Close"><i class="fa-solid fa-xmark"></i></button>
     </header>
     <div class="lu-detail-body">
       {{#if detail.keywords.length}}<div class="lu-detail-keys">{{#each detail.keywords}}<span class="chip">{{this}}</span>{{/each}}</div>{{/if}}

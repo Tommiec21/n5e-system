@@ -8,7 +8,6 @@
  *    migration/n5eb/convert.mjs). Finally the Conversion Notes journal (MIG1d, migration/n5eb/notes.mjs) is
  *    written or rewritten from every converted actor in the world.
  */
-import { t as tr } from "../../i18n.mjs";
 import { EXPORT_MACRO, validateBundle, previewBundle, importFoundryDocuments, FOUNDRY_COLLECTIONS } from "../../migration/n5eb/bundle.mjs";
 import { convertActors } from "../../migration/n5eb/convert.mjs";
 import { freshClassData, applyLevel } from "../../advancement/manager.mjs";
@@ -24,7 +23,7 @@ export default class N5ebImport extends HandlebarsApplicationMixin(ApplicationV2
   static DEFAULT_OPTIONS = {
     id: "n5e-n5eb-import",
     classes: ["n5e", "n5e-n5eb-import"],
-    window: { title: "N5E.Apps.N5ebImport.ImportAnN5eBWorld", icon: "fa-solid fa-file-import", resizable: true },
+    window: { title: "Import an N5eB world", icon: "fa-solid fa-file-import", resizable: true },
     position: { width: 640, height: "auto" },
     actions: { migCopyMacro: N5ebImport.#onCopyMacro, migImport: N5ebImport.#onImport, migClear: N5ebImport.#onClear }
   };
@@ -32,7 +31,7 @@ export default class N5ebImport extends HandlebarsApplicationMixin(ApplicationV2
   static PARTS = { body: { template: "systems/n5e/templates/apps/n5eb-import.hbs", scrollable: [".mig-body"] } };
 
   static open() {
-    if ( !game.user.isGM ) return ui.notifications.warn(tr("N5E.Apps.N5ebImport.OnlyTheGMCanImport", null, "Only the GM can import a world."));
+    if ( !game.user.isGM ) return ui.notifications.warn("Only the GM can import a world.");
     return (foundry.applications.instances.get("n5e-n5eb-import") ?? new N5ebImport()).render({ force: true });
   }
 
@@ -115,7 +114,7 @@ export default class N5ebImport extends HandlebarsApplicationMixin(ApplicationV2
 
   static async #onCopyMacro() {
     await game.clipboard.copyPlainText(EXPORT_MACRO);
-    ui.notifications.info(tr("N5E.Apps.N5ebImport.ExportMacroCopiedInThe", null, "Export macro copied. In the N5eB world, create a Script macro, paste it in and run it."));
+    ui.notifications.info("Export macro copied. In the N5eB world, create a Script macro, paste it in and run it.");
   }
 
   static #onClear() {
@@ -132,7 +131,7 @@ export default class N5ebImport extends HandlebarsApplicationMixin(ApplicationV2
       createUsers: async data => (await foundry.utils.getDocumentClass("User").createDocuments(data)).map(u => ({ _id: u.id, name: u.name })),
       existing: cls => new Set(game.collections.get(cls)?.keys() ?? []),
       create: async (cls, docs) => (await foundry.utils.getDocumentClass(cls).createDocuments(docs, { keepId: true })).length,
-      progress: (cls, done, total) => foundry.applications.ui?.SceneNavigation?.displayProgressBar?.({ label: tr("N5E.Apps.N5ebImport.ImportingOf", { cls, done, total }, "Importing {cls}: {done} of {total}"), pct: total ? Math.round(100 * done / total) : 100 })
+      progress: (cls, done, total) => foundry.applications.ui?.SceneNavigation?.displayProgressBar?.({ label: `Importing ${cls}: ${done} of ${total}`, pct: total ? Math.round(100 * done / total) : 100 })
     };
     try {
       this.result = await importFoundryDocuments(this.bundle, api, { createPlayers: this.createPlayers });
@@ -143,17 +142,17 @@ export default class N5ebImport extends HandlebarsApplicationMixin(ApplicationV2
         resolve: uuid => fromUuid(uuid),
         level: { freshClassData, stepsForLevel, subclassSteps, applyLevel },
         assignCharacter: (userId, actorId) => game.users.get(userId)?.update({ character: actorId }),
-        progress: (done, total) => foundry.applications.ui?.SceneNavigation?.displayProgressBar?.({ label: tr("N5E.Apps.N5ebImport.ConvertingActorsOf", { done, total }, "Converting actors: {done} of {total}"), pct: total ? Math.round(100 * done / total) : 100 })
+        progress: (done, total) => foundry.applications.ui?.SceneNavigation?.displayProgressBar?.({ label: `Converting actors: ${done} of ${total}`, pct: total ? Math.round(100 * done / total) : 100 })
       };
       this.result.actors = await convertActors(this.bundle, actorApi, { ids: this.result.ids, ours: await this.#ours(), map: await this.#map() });
       this.result.failed.push(...this.result.actors.failed);
       // MIG1d: the Conversion Notes journal.
       this.result.notes = await writeConversionNotes(this.bundle);
       const made = Object.values(this.result.created).reduce((a, b) => a + b, 0) + this.result.actors.characters.length + this.result.actors.npcs.length;
-      ui.notifications.info(tr("N5E.Apps.N5ebImport.ImportedDocumentsFrom", { made, title: this.bundle.world?.title ?? "the N5eB world" }, "Imported {made} documents from {title}."));
+      ui.notifications.info(`Imported ${made} documents from ${this.bundle.world?.title ?? "the N5eB world"}.`);
     } catch (error) {
       console.error("n5e | N5eB import", error);
-      ui.notifications.error(tr("N5E.Apps.N5ebImport.TheImportStopped", { message: error.message }, "The import stopped: {message}"));
+      ui.notifications.error(`The import stopped: ${error.message}`);
     } finally {
       this.busy = false;
       await this.render();

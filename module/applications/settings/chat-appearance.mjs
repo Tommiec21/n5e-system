@@ -4,7 +4,6 @@
  *   GM          edits the world default (everyone's), or their own copy.
  *   Players     edit their own copy, used only when "Use my own settings" is on.
  */
-import { t as tr } from "../../i18n.mjs";
 import { CHAT_FIELDS, SCALE, defaultAppearance, cleanAppearance, cssVariables } from "../../rules/chat-appearance.mjs";
 import { availableFonts, applyChatAppearance } from "../../workflow/chat-appearance.mjs";
 
@@ -15,7 +14,7 @@ export default class ChatAppearanceConfig extends HandlebarsApplicationMixin(App
     id: "n5e-chat-appearance",
     tag: "form",
     classes: ["n5e", "n5e-v2", "n5e-chat-appearance"],
-    window: { title: "N5E.Apps.ChatAppearance.N5eChatCardAppearance", icon: "fa-solid fa-font", resizable: true },
+    window: { title: "N5e Chat Card Appearance", icon: "fa-solid fa-font", resizable: true },
     position: { width: 720, height: 760 },
     form: { handler: ChatAppearanceConfig.#onSubmit, closeOnSubmit: false },
     actions: { reset: ChatAppearanceConfig.#onReset }
@@ -44,7 +43,7 @@ export default class ChatAppearanceConfig extends HandlebarsApplicationMixin(App
       fonts: a.fonts, fontList: availableFonts(),
       fields: CHAT_FIELDS.map(f => ({ ...f, value: a.sizes[f.key] })),
       vars,
-      targets: [{ value: "world", label: tr("N5E.Apps.ChatAppearance.WorldDefaultEveryone", null, "World default (everyone)"), selected: !mine }, { value: "mine", label: tr("N5E.Apps.ChatAppearance.JustMe", null, "Just me"), selected: mine }]
+      targets: [{ value: "world", label: "World default (everyone)", selected: !mine }, { value: "mine", label: "Just me", selected: mine }]
     };
   }
 
@@ -82,11 +81,11 @@ export default class ChatAppearanceConfig extends HandlebarsApplicationMixin(App
   static async #onSubmit() {
     const a = this.#read();
     if ( this.target === "world" ) {
-      if ( !game.user.isGM ) return ui.notifications.warn(tr("N5E.Apps.ChatAppearance.OnlyTheGMCanChange", null, "Only the GM can change the world's chat appearance."));
+      if ( !game.user.isGM ) return ui.notifications.warn("Only the GM can change the world's chat appearance.");
       const rest = { ...a };
       delete rest.use;
       await game.settings.set("n5e", "chatAppearance", rest);
-      ui.notifications.info(tr("N5E.Apps.ChatAppearance.ChatAppearanceSavedForEveryone", null, "Chat appearance saved for everyone."));
+      ui.notifications.info("Chat appearance saved for everyone.");
     } else {
       await game.settings.set("n5e", "chatAppearanceMine", a);
       ui.notifications.info(a.use ? "Your chat appearance is saved and on." : "Saved. Turn on \"Use my own settings\" to use it.");

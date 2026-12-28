@@ -1,23 +1,23 @@
 {{!-- EFFP1 effects panel (applications/effects-panel.mjs). --}}
 <div class="eff-body">
-  {{#if noActor}}<p class="muted">{{localize "N5E.Apps.EffectsPanel.SelectATokenYouControl"}}</p>{{else}}
-  {{#if concentrating.length}}<p class="eff-conc"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> {{localize "N5E.Apps.EffectsPanel.Concentrating"}} {{#each concentrating}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+  {{#if noActor}}<p class="muted">Select a token you control.</p>{{else}}
+  {{#if concentrating.length}}<p class="eff-conc"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Concentrating: {{#each concentrating}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
   {{#each sections}}
     <section class="eff-section {{key}}">
-      <h4>{{label}}{{#if note}} <span class="eff-note {{#if over}}over{{/if}}">{{note}}{{#if over}} <i class="fa-solid fa-triangle-exclamation" aria-label="{{localize "N5E.Apps.EffectsPanel.OverTheLimit"}}"></i>{{/if}}</span>{{/if}}</h4>
+      <h4>{{label}}{{#if note}} <span class="eff-note {{#if over}}over{{/if}}">{{note}}{{#if over}} <i class="fa-solid fa-triangle-exclamation" aria-label="Over the limit"></i>{{/if}}</span>{{/if}}</h4>
       <ul>{{#each rows}}
-        <li class="eff-row {{kind}}" data-effect-id="{{id}}" tabindex="0" {{#if tip}}data-tooltip-html="{{tip}}"{{/if}} aria-label="{{name}}{{#if ranks}} {{ranks}}{{/if}}{{#if rounds}}, {{rounds}} {{localize "N5E.Apps.EffectsPanel.Left"}}{{/if}}">
+        <li class="eff-row {{kind}}" data-effect-id="{{id}}" tabindex="0" {{#if tip}}data-tooltip-html="{{tip}}"{{/if}} aria-label="{{name}}{{#if ranks}} {{ranks}}{{/if}}{{#if rounds}}, {{rounds}} left{{/if}}">
           {{#if img}}<img src="{{img}}" alt="" width="20" height="20">{{/if}}
-          <span class="eff-name">{{name}}{{#if ranked}} <b class="eff-ranks">{{ranks}}{{#if max}}/{{max}}{{/if}}</b>{{else}}{{#if ranks}} <b class="eff-ranks">{{ranks}}</b>{{/if}}{{/if}}{{#if outside}} <em>{{localize "N5E.Apps.EffectsPanel.OutsideTheLimit"}}</em>{{/if}}</span>
+          <span class="eff-name">{{name}}{{#if ranked}} <b class="eff-ranks">{{ranks}}{{#if max}}/{{max}}{{/if}}</b>{{else}}{{#if ranks}} <b class="eff-ranks">{{ranks}}</b>{{/if}}{{/if}}{{#if outside}} <em>(outside the limit)</em>{{/if}}</span>
           {{#if rounds}}<span class="eff-rounds" aria-hidden="true"><i class="fa-regular fa-hourglass-half"></i> {{rounds}}</span>{{/if}}
           {{#if source}}<span class="eff-source">{{source}}</span>{{/if}}
           {{#if @root.editable}}<span class="eff-controls">
-            {{#if ranked}}<button type="button" data-action="effMinus" aria-label="{{localize "N5E.Apps.EffectsPanel.OneRankLessOf" name=name}}" data-tooltip="{{localize "N5E.Apps.EffectsPanel.OneRankLess"}}">−</button>
-            {{#if canAdd}}<button type="button" data-action="effPlus" aria-label="{{localize "N5E.Apps.EffectsPanel.OneRankMoreOf" name=name}}" data-tooltip="{{localize "N5E.Apps.EffectsPanel.OneRankMore"}}">+</button>{{/if}}{{/if}}
-            <button type="button" data-action="effRemove" aria-label="{{localize "N5E.Apps.EffectsPanel.Remove" name=name}}" data-tooltip="{{localize "N5E.Apps.EffectsPanel.Remove2"}}">×</button></span>{{/if}}
+            {{#if ranked}}<button type="button" data-action="effMinus" aria-label="One rank less of {{name}}" data-tooltip="One rank less">−</button>
+            {{#if canAdd}}<button type="button" data-action="effPlus" aria-label="One rank more of {{name}}" data-tooltip="One rank more">+</button>{{/if}}{{/if}}
+            <button type="button" data-action="effRemove" aria-label="Remove {{name}}" data-tooltip="Remove">×</button></span>{{/if}}
         </li>{{/each}}</ul>
     </section>
   {{/each}}
-  {{#if empty}}<p class="muted">{{localize "N5E.Apps.EffectsPanel.HasNoEffects" name=name}}</p>{{/if}}
+  {{#if empty}}<p class="muted">{{name}} has no effects.</p>{{/if}}
   {{/if}}
 </div>

@@ -3,60 +3,60 @@
   boxes, bordered meters, brush section heads. The root carries the character's sheet-design classes, so
   that design's colours and fonts apply. Pills use parts/action-pill.hbs, the Combat tab's own pills. --}}
 {{#*inline "band"}}
-<div class="hud-band"><img src="systems/n5e/assets/journal/leaf.svg" alt=""><b>{{name}}</b><span>{{localize "N5E.Hud.Level" level=level}}</span>
+<div class="hud-band"><img src="systems/n5e/assets/journal/leaf.svg" alt=""><b>{{name}}</b><span>Level {{level}}</span>
   <span class="hud-band-buttons">
-    <button type="button" class="hud-icon" data-action="hudQuickRef" aria-label="{{localize "N5E.Hud.OpenTheQuickReference"}}" data-tooltip="{{localize "N5E.Hud.QuickReferenceEveryFeatureAnd"}}"><i class="fa-solid fa-book-open"></i></button>
-    <button type="button" class="hud-icon" data-action="hudEffects" aria-label="{{localize "N5E.Hud.OpenTheEffectsPanel"}}" data-tooltip="{{localize "N5E.Hud.EffectsPanel"}}"><i class="fa-solid fa-wand-sparkles"></i></button>
-    <button type="button" class="hud-icon" data-action="hudReport" aria-label="{{localize "N5E.Hud.ReportABugOrRequest"}}" data-tooltip="{{localize "N5E.Hud.ReportAnN5eBugOr"}}"><i class="fa-solid fa-bug"></i></button>
-    <button type="button" class="hud-icon" data-action="hudSheet" aria-label="{{localize "N5E.Hud.OpenTheCharacterSheet"}}" data-tooltip="{{localize "N5E.Hud.OpenSheet"}}"><i class="fa-solid fa-id-card"></i></button>
-    <button type="button" class="hud-icon" data-action="hudClose" aria-label="{{localize "N5E.Hud.CloseTheHUD"}}" data-tooltip="{{localize "N5E.Hud.Close"}}"><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" class="hud-icon" data-action="hudQuickRef" aria-label="Open the Quick Reference" data-tooltip="Quick Reference: every feature and jutsu in one plain line"><i class="fa-solid fa-book-open"></i></button>
+    <button type="button" class="hud-icon" data-action="hudEffects" aria-label="Open the effects panel" data-tooltip="Effects panel"><i class="fa-solid fa-wand-sparkles"></i></button>
+    <button type="button" class="hud-icon" data-action="hudReport" aria-label="Report a bug or request" data-tooltip="Report an N5e bug or request"><i class="fa-solid fa-bug"></i></button>
+    <button type="button" class="hud-icon" data-action="hudSheet" aria-label="Open the character sheet" data-tooltip="Open sheet"><i class="fa-solid fa-id-card"></i></button>
+    <button type="button" class="hud-icon" data-action="hudClose" aria-label="Close the HUD" data-tooltip="Close"><i class="fa-solid fa-xmark"></i></button>
   </span>
 </div>
 {{/inline}}
 {{#*inline "meters"}}
 <div class="hud-meters">
-  <div class="hud-meter hp" data-tooltip-html="{{hp.tip}}"><span class="lbl">{{localize "N5E.Hud.HP"}}</span><span class="val">{{hp.value}} / {{hp.max}}{{#if hp.temp}} (+{{hp.temp}}){{/if}}</span><span class="track"><i style="width: {{hp.pct}}%"></i></span></div>
-  <div class="hud-meter cp" data-tooltip-html="{{cp.tip}}"><span class="lbl">{{localize "N5E.Hud.Chakra"}}</span><span class="val">{{cp.value}} / {{cp.max}}{{#if cp.temp}} (+{{cp.temp}}){{/if}}</span><span class="track"><i style="width: {{cp.pct}}%"></i></span></div>
+  <div class="hud-meter hp" data-tooltip-html="{{hp.tip}}"><span class="lbl">HP</span><span class="val">{{hp.value}} / {{hp.max}}{{#if hp.temp}} (+{{hp.temp}}){{/if}}</span><span class="track"><i style="width: {{hp.pct}}%"></i></span></div>
+  <div class="hud-meter cp" data-tooltip-html="{{cp.tip}}"><span class="lbl">Chakra</span><span class="val">{{cp.value}} / {{cp.max}}{{#if cp.temp}} (+{{cp.temp}}){{/if}}</span><span class="track"><i style="width: {{cp.pct}}%"></i></span></div>
 </div>
 {{/inline}}
 {{#*inline "stats"}}
 <div class="hud-stats">
-  <div class="hud-stat"><b>{{ac}}</b><span class="lbl">{{localize "N5E.Hud.AC"}}</span></div>
-  <div class="hud-stat"><b>{{dr}}</b><span class="lbl">{{localize "N5E.Hud.DR"}}</span></div>
-  <div class="hud-stat"><b>{{speed}}</b><span class="lbl">{{localize "N5E.Hud.Speed"}}</span></div>
-  <div class="hud-stat" aria-label="{{localize "N5E.Hud.WillOfFireOf3" value=willOfFire.value}}"><b>{{#each willOfFire.pips}}<i class="pip {{#if on}}on{{/if}}" aria-hidden="true"></i>{{/each}}</b><span class="lbl">{{localize "N5E.Hud.WillOfFire"}}</span></div>
+  <div class="hud-stat"><b>{{ac}}</b><span class="lbl">AC</span></div>
+  <div class="hud-stat"><b>{{dr}}</b><span class="lbl">DR</span></div>
+  <div class="hud-stat"><b>{{speed}}</b><span class="lbl">Speed</span></div>
+  <div class="hud-stat" aria-label="Will of Fire {{willOfFire.value}} of 3"><b>{{#each willOfFire.pips}}<i class="pip {{#if on}}on{{/if}}" aria-hidden="true"></i>{{/each}}</b><span class="lbl">Will of Fire</span></div>
 </div>
 {{/inline}}
 {{#*inline "pools"}}
-{{#if pools.length}}<div class="hud-pools">{{#each pools}}<div class="hud-meter pool" data-tooltip="{{label}}{{#if note}} {{localize "N5E.Hud.RecoversOn"}} {{note}}{{/if}}"><span class="lbl">{{label}}</span><span class="val">{{value}} / {{max}}</span><span class="track"><i style="width: {{pct}}%"></i></span></div>{{/each}}</div>{{/if}}
+{{#if pools.length}}<div class="hud-pools">{{#each pools}}<div class="hud-meter pool" data-tooltip="{{label}}{{#if note}} · recovers on {{note}}{{/if}}"><span class="lbl">{{label}}</span><span class="val">{{value}} / {{max}}</span><span class="track"><i style="width: {{pct}}%"></i></span></div>{{/each}}</div>{{/if}}
 {{/inline}}
 {{#*inline "vitals"}}{{> band}}<div class="hud-body">{{> meters}}{{> stats}}{{> pools}}</div>{{/inline}}
 {{#*inline "status"}}
 <div class="hud-status">
-  {{#if stance}}<span class="chip">{{localize "N5E.Hud.Stance" stance=stance}}</span>{{/if}}
-  {{#each concentration}}<span class="chip conc">{{localize "N5E.Hud.Concentrating" value=this}}</span>{{/each}}
+  {{#if stance}}<span class="chip">Stance: {{stance}}</span>{{/if}}
+  {{#each concentration}}<span class="chip conc">Concentrating: {{this}}</span>{{/each}}
   {{#each conditions}}<span class="chip cond" data-tooltip="{{summary}}">{{label}}{{#if ranks}} {{ranks}}{{/if}}</span>{{/each}}
   {{#each amps.rows}}<span class="chip amp" data-tooltip-html="{{tip}}">{{name}}{{#if rounds}} · {{rounds}}{{/if}}</span>{{/each}}
 </div>
 {{/inline}}
 {{#*inline "economy"}}
-<div class="hud-economy" role="group" aria-label="{{localize "N5E.Hud.ThisTurn"}}">
+<div class="hud-economy" role="group" aria-label="This turn">
   {{#each economy}}<button type="button" class="eco {{#if used}}used{{/if}}" data-action="toggleEconomy" data-key="{{key}}" aria-pressed="{{used}}"
-    data-tooltip="{{#if used}}{{localize "N5E.Hud.UsedClickToMarkIt"}}{{else}}{{localize "N5E.Hud.AvailableClickToMarkIt"}}{{/if}}">{{label}}</button>{{/each}}
-  <button type="button" class="hud-end" data-action="hudEndTurn" {{#unless canEndTurn}}disabled{{/unless}} data-tooltip="{{endTurnTip}}">{{localize "N5E.Hud.EndTurn"}}</button>
+    data-tooltip="{{#if used}}Used: click to mark it available{{else}}Available: click to mark it used{{/if}}">{{label}}</button>{{/each}}
+  <button type="button" class="hud-end" data-action="hudEndTurn" {{#unless canEndTurn}}disabled{{/unless}} data-tooltip="{{endTurnTip}}">End turn</button>
 </div>
 {{/inline}}
 {{#*inline "filters"}}
-<div class="hud-tabs" role="tablist" aria-label="{{localize "N5E.Hud.Groups"}}">{{#each tabs}}<button type="button" role="tab" class="tab {{key}} {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="hudTab" data-tab="{{key}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
-<div class="hud-costs" role="group" aria-label="{{localize "N5E.Hud.ActionTypes"}}">{{#each costs}}<button type="button" class="type-btn {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
+<div class="hud-tabs" role="tablist" aria-label="Groups">{{#each tabs}}<button type="button" role="tab" class="tab {{key}} {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="hudTab" data-tab="{{key}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
+<div class="hud-costs" role="group" aria-label="Action types">{{#each costs}}<button type="button" class="type-btn {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
 {{/inline}}
 {{#*inline "pillList"}}
 {{#if pills.length}}<div class="hud-pills pills">{{#each pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div>
-{{else}}<p class="muted hud-none">{{localize "N5E.Hud.NothingOfThisKindTo"}}</p>{{/if}}
+{{else}}<p class="muted hud-none">Nothing of this kind to use.</p>{{/if}}
 {{/inline}}
 {{#*inline "card"}}
 <div class="hud-card {{economy}} {{#if dim}}dim{{/if}}" {{#if id}}data-item-id="{{id}}"{{/if}} data-tooltip-html="{{tip}}" data-tooltip-direction="UP" style="--rot: {{rot}}deg; --drop: {{drop}}px;{{#if gradient}} --card-bg: {{gradient}};{{/if}}">
-  <a class="pill-main" role="button" tabindex="0" aria-label="{{name}}{{#if dim}} {{localize "N5E.Hud.NotAvailableNow"}}{{/if}}" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}}>
+  <a class="pill-main" role="button" tabindex="0" aria-label="{{name}}{{#if dim}} (not available now){{/if}}" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}}>
     <span class="hud-card-top">{{{glyph}}}{{#if rank}}<span class="rank">{{rank}}</span>{{/if}}</span>
     <span class="nm">{{name}}</span>
     {{#if cost}}<span class="cost">{{cost}}</span>{{/if}}{{#if sub}}<span class="sub">{{sub}}</span>{{/if}}
@@ -65,49 +65,49 @@
 </div>
 {{/inline}}
 
-<section class="n5e-token-hud {{theme}} layout-{{layout}}" aria-label="{{localize "N5E.Hud.ActionHUD" name=name}}">
+<section class="n5e-token-hud {{theme}} layout-{{layout}}" aria-label="{{name}} action HUD">
 {{#if is.bar}}
   <div class="hud-panel hud-left">{{> vitals}}</div>
   <div class="hud-panel hud-mid">{{> filters}}{{> pillList}}{{> status}}</div>
-  <div class="hud-panel hud-right"><h3 class="hud-brush">{{localize "N5E.Hud.ThisTurn"}}</h3>{{> economy}}</div>
+  <div class="hud-panel hud-right"><h3 class="hud-brush">This turn</h3>{{> economy}}</div>
 {{else if is.radial}}
   <div class="hud-ring" aria-hidden="true"></div>
   {{#each radial}}<button type="button" class="hud-seg {{key}} {{#if active}}active{{/if}}" style="left: {{x}}px; top: {{y}}px" data-action="hudTab" data-tab="{{#if active}}all{{else}}{{key}}{{/if}}" aria-pressed="{{active}}">
     <b>{{label}}</b><span>{{count}}</span></button>{{/each}}
   <div class="hud-panel hud-radial-vitals">{{> vitals}}{{> economy}}{{> status}}</div>
   <div class="hud-panel hud-radial-list"><h3 class="hud-brush">{{activeTab.label}}</h3>
-    <div class="hud-costs" role="group" aria-label="{{localize "N5E.Hud.ActionTypes"}}">{{#each costs}}<button type="button" class="type-btn {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
+    <div class="hud-costs" role="group" aria-label="Action types">{{#each costs}}<button type="button" class="type-btn {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
     {{> pillList}}</div>
 {{else if is.dock}}
   <div class="hud-panel">
     {{> vitals}}
     {{> status}}
     {{> economy}}
-    <div class="hud-tabs" role="tablist" aria-label="{{localize "N5E.Hud.Groups"}}">{{#each tabs}}<button type="button" role="tab" class="tab {{key}} {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="hudTab" data-tab="{{key}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
+    <div class="hud-tabs" role="tablist" aria-label="Groups">{{#each tabs}}<button type="button" role="tab" class="tab {{key}} {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="hudTab" data-tab="{{key}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
     <div class="hud-scroll">
       {{#each byCost}}<div class="hud-cost {{key}}"><h3 class="hud-brush">{{label}}</h3><div class="pills">{{#each pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div></div>
-      {{else}}<p class="muted hud-none">{{localize "N5E.Hud.NothingOfThisKindTo"}}</p>{{/each}}
+      {{else}}<p class="muted hud-none">Nothing of this kind to use.</p>{{/each}}
     </div>
   </div>
 {{else if is.hotbar}}
   <div class="hud-hb-top">
-    <div class="hud-hb-meter hp" data-tooltip-html="{{hp.tip}}"><span class="track"><i style="width: {{hp.pct}}%"></i></span><span class="val">{{localize "N5E.Hud.HP2" value=hp.value max=hp.max}}{{#if hp.temp}} (+{{hp.temp}}){{/if}}</span></div>
+    <div class="hud-hb-meter hp" data-tooltip-html="{{hp.tip}}"><span class="track"><i style="width: {{hp.pct}}%"></i></span><span class="val">HP {{hp.value}} / {{hp.max}}{{#if hp.temp}} (+{{hp.temp}}){{/if}}</span></div>
     {{> economy}}
-    <div class="hud-hb-meter cp" data-tooltip-html="{{cp.tip}}"><span class="track"><i style="width: {{cp.pct}}%"></i></span><span class="val">{{localize "N5E.Hud.Chakra2" value=cp.value max=cp.max}}</span></div>
+    <div class="hud-hb-meter cp" data-tooltip-html="{{cp.tip}}"><span class="track"><i style="width: {{cp.pct}}%"></i></span><span class="val">Chakra {{cp.value}} / {{cp.max}}</span></div>
     <div class="hud-hb-buttons">
-      <button type="button" class="hud-icon" data-action="hudQuickRef" aria-label="{{localize "N5E.Hud.OpenTheQuickReference"}}" data-tooltip="{{localize "N5E.Hud.QuickReference"}}"><i class="fa-solid fa-book-open"></i></button>
-      <button type="button" class="hud-icon" data-action="hudSheet" aria-label="{{localize "N5E.Hud.OpenTheCharacterSheet"}}" data-tooltip="{{localize "N5E.Hud.OpenSheet"}}"><i class="fa-solid fa-id-card"></i></button>
-      <button type="button" class="hud-icon" data-action="hudClose" aria-label="{{localize "N5E.Hud.CloseTheHUD"}}" data-tooltip="{{localize "N5E.Hud.Close"}}"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" class="hud-icon" data-action="hudQuickRef" aria-label="Open the Quick Reference" data-tooltip="Quick Reference"><i class="fa-solid fa-book-open"></i></button>
+      <button type="button" class="hud-icon" data-action="hudSheet" aria-label="Open the character sheet" data-tooltip="Open sheet"><i class="fa-solid fa-id-card"></i></button>
+      <button type="button" class="hud-icon" data-action="hudClose" aria-label="Close the HUD" data-tooltip="Close"><i class="fa-solid fa-xmark"></i></button>
     </div>
   </div>
-  <div class="hud-panel hud-hb-slots" role="list" aria-label="{{localize "N5E.Hud.Slots1To0" name=name}}">
+  <div class="hud-panel hud-hb-slots" role="list" aria-label="{{name}}: slots 1 to 0">
     {{#each slots}}<div class="hud-tile {{economy}} {{#if dim}}dim{{/if}}" role="listitem" {{#if id}}data-item-id="{{id}}"{{/if}} data-tooltip-html="{{tip}}" data-tooltip-direction="UP" {{#if gradient}}style="--tile-bg: {{gradient}}"{{/if}}>
-      <a class="pill-main" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}} role="button" tabindex="0" aria-label="{{localize "N5E.Hud.Slot"}} {{slotKey}}: {{name}}{{#if dim}} {{localize "N5E.Hud.NotAvailableNow"}}{{/if}}">
+      <a class="pill-main" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}} role="button" tabindex="0" aria-label="Slot {{slotKey}}: {{name}}{{#if dim}} (not available now){{/if}}">
         <span class="key">{{slotKey}}</span><span class="nm">{{name}}</span><span class="tag">{{tag}}</span></a></div>
-    {{else}}<p class="muted hud-none">{{localize "N5E.Hud.NothingOfThisKindTo"}}</p>{{/each}}
+    {{else}}<p class="muted hud-none">Nothing of this kind to use.</p>{{/each}}
   </div>
   <div class="hud-hb-bottom">
-    {{#if multiPage}}{{#each pages}}<button type="button" class="hb-chip {{#if active}}active{{/if}}" data-action="hudPage" data-page="{{index}}" aria-pressed="{{active}}">{{localize "N5E.Hud.Page" label=label}}</button>{{/each}}<span class="hb-sep" aria-hidden="true"></span>{{/if}}
+    {{#if multiPage}}{{#each pages}}<button type="button" class="hb-chip {{#if active}}active{{/if}}" data-action="hudPage" data-page="{{index}}" aria-pressed="{{active}}">Page {{label}}</button>{{/each}}<span class="hb-sep" aria-hidden="true"></span>{{/if}}
     {{#each tabs}}<button type="button" class="hb-chip {{#if active}}active{{/if}}" data-action="hudTab" data-tab="{{key}}" aria-pressed="{{active}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}
     <span class="hb-sep" aria-hidden="true"></span>
     {{#each costs}}<button type="button" class="hb-chip {{#if active}}active{{/if}}" data-action="hudCost" data-cost="{{key}}" aria-pressed="{{active}}" {{#unless count}}disabled{{/unless}}>{{label}}</button>{{/each}}
@@ -117,32 +117,32 @@
   <div class="hud-panel hud-fan-vitals">{{> vitals}}{{> status}}</div>
   <div class="hud-fan-area">
     <div class="hud-panel hud-fan-filters">{{> filters}}</div>
-    <div class="hud-fan">{{#each fan.cards}}{{> card}}{{else}}<p class="muted hud-none">{{localize "N5E.Hud.NothingOfThisKindTo"}}</p>{{/each}}</div>
+    <div class="hud-fan">{{#each fan.cards}}{{> card}}{{else}}<p class="muted hud-none">Nothing of this kind to use.</p>{{/each}}</div>
   </div>
-  <div class="hud-panel hud-fan-turn"><h3 class="hud-brush">{{localize "N5E.Hud.ThisTurn"}}</h3>{{> economy}}</div>
+  <div class="hud-panel hud-fan-turn"><h3 class="hud-brush">This turn</h3>{{> economy}}</div>
 {{else}}
   <div class="hud-panel hud-strip">
     <div class="hud-strip-top">
-      <div class="hud-strip-id"><img src="systems/n5e/assets/journal/leaf.svg" alt=""><div><b>{{name}}</b><span>{{localize "N5E.Hud.Level" level=level}}</span></div>
+      <div class="hud-strip-id"><img src="systems/n5e/assets/journal/leaf.svg" alt=""><div><b>{{name}}</b><span>Level {{level}}</span></div>
         <span class="hud-band-buttons">
-          <button type="button" class="hud-icon" data-action="hudQuickRef" aria-label="{{localize "N5E.Hud.OpenTheQuickReference"}}" data-tooltip="{{localize "N5E.Hud.QuickReferenceEveryFeatureAnd"}}"><i class="fa-solid fa-book-open"></i></button>
-    <button type="button" class="hud-icon" data-action="hudSheet" aria-label="{{localize "N5E.Hud.OpenTheCharacterSheet"}}" data-tooltip="{{localize "N5E.Hud.OpenSheet"}}"><i class="fa-solid fa-id-card"></i></button>
-          <button type="button" class="hud-icon" data-action="hudClose" aria-label="{{localize "N5E.Hud.CloseTheHUD"}}" data-tooltip="{{localize "N5E.Hud.Close"}}"><i class="fa-solid fa-xmark"></i></button>
+          <button type="button" class="hud-icon" data-action="hudQuickRef" aria-label="Open the Quick Reference" data-tooltip="Quick Reference: every feature and jutsu in one plain line"><i class="fa-solid fa-book-open"></i></button>
+    <button type="button" class="hud-icon" data-action="hudSheet" aria-label="Open the character sheet" data-tooltip="Open sheet"><i class="fa-solid fa-id-card"></i></button>
+          <button type="button" class="hud-icon" data-action="hudClose" aria-label="Close the HUD" data-tooltip="Close"><i class="fa-solid fa-xmark"></i></button>
         </span></div>
-      <div class="hud-cell hp" data-tooltip-html="{{hp.tip}}"><span class="lbl">{{localize "N5E.Hud.HP"}}</span><b>{{hp.value}} / {{hp.max}}</b><span class="track"><i style="width: {{hp.pct}}%"></i></span></div>
-      <div class="hud-cell cp" data-tooltip-html="{{cp.tip}}"><span class="lbl">{{localize "N5E.Hud.Chakra"}}</span><b>{{cp.value}} / {{cp.max}}</b><span class="track"><i style="width: {{cp.pct}}%"></i></span></div>
-      <div class="hud-cell"><span class="lbl">{{localize "N5E.Hud.ACDR"}}</span><b>{{ac}} · {{dr}}</b></div>
-      <div class="hud-cell"><span class="lbl">{{localize "N5E.Hud.Speed"}}</span><b>{{localize "N5E.Hud.Ft" speed=speed}}</b></div>
-      <div class="hud-cell" aria-label="{{localize "N5E.Hud.WillOfFireOf3" value=willOfFire.value}}"><span class="lbl">{{localize "N5E.Hud.WillOfFire"}}</span><b>{{#each willOfFire.pips}}<i class="pip {{#if on}}on{{/if}}" aria-hidden="true"></i>{{/each}}</b></div>
-      {{#each pools}}<div class="hud-cell pool" data-tooltip="{{label}}{{#if note}} {{localize "N5E.Hud.RecoversOn"}} {{note}}{{/if}}"><span class="lbl">{{label}}</span><b>{{value}} / {{max}}</b><span class="track"><i style="width: {{pct}}%"></i></span></div>{{/each}}
-      <div class="hud-cell wide"><span class="lbl">{{localize "N5E.Hud.AmpsStatus"}}</span><div class="hud-status">
-        {{#if stance}}<span class="chip">{{localize "N5E.Hud.Stance" stance=stance}}</span>{{/if}}
-        {{#each concentration}}<span class="chip conc">{{localize "N5E.Hud.Conc" value=this}}</span>{{/each}}
+      <div class="hud-cell hp" data-tooltip-html="{{hp.tip}}"><span class="lbl">HP</span><b>{{hp.value}} / {{hp.max}}</b><span class="track"><i style="width: {{hp.pct}}%"></i></span></div>
+      <div class="hud-cell cp" data-tooltip-html="{{cp.tip}}"><span class="lbl">Chakra</span><b>{{cp.value}} / {{cp.max}}</b><span class="track"><i style="width: {{cp.pct}}%"></i></span></div>
+      <div class="hud-cell"><span class="lbl">AC · DR</span><b>{{ac}} · {{dr}}</b></div>
+      <div class="hud-cell"><span class="lbl">Speed</span><b>{{speed}} ft</b></div>
+      <div class="hud-cell" aria-label="Will of Fire {{willOfFire.value}} of 3"><span class="lbl">Will of Fire</span><b>{{#each willOfFire.pips}}<i class="pip {{#if on}}on{{/if}}" aria-hidden="true"></i>{{/each}}</b></div>
+      {{#each pools}}<div class="hud-cell pool" data-tooltip="{{label}}{{#if note}} · recovers on {{note}}{{/if}}"><span class="lbl">{{label}}</span><b>{{value}} / {{max}}</b><span class="track"><i style="width: {{pct}}%"></i></span></div>{{/each}}
+      <div class="hud-cell wide"><span class="lbl">Amps · Status</span><div class="hud-status">
+        {{#if stance}}<span class="chip">Stance: {{stance}}</span>{{/if}}
+        {{#each concentration}}<span class="chip conc">Conc.: {{this}}</span>{{/each}}
         {{#each conditions}}<span class="chip cond" data-tooltip="{{summary}}">{{label}}{{#if ranks}} {{ranks}}{{/if}}</span>{{/each}}
         {{#each amps.rows}}<span class="chip amp" data-tooltip-html="{{tip}}">{{name}}{{#if rounds}} · {{rounds}}{{/if}}</span>{{/each}}
         </div></div>
     </div>
-    <div class="hud-strip-row"><span class="hud-strip-label">{{localize "N5E.Hud.Turn"}}</span>{{> economy}}</div>
+    <div class="hud-strip-row"><span class="hud-strip-label">Turn</span>{{> economy}}</div>
     <div class="hud-strip-row">{{> filters}}</div>
     {{> pillList}}
   </div>

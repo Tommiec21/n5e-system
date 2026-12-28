@@ -5,7 +5,6 @@
  *   Restore            adds the missing Unarmed Strike.
  * Template: templates/apps/item-integrity.hbs.
  */
-import { t as tr } from "../../i18n.mjs";
 import { itemAudit } from "../../rules/item-audit.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -21,7 +20,7 @@ export default class ItemIntegrity extends HandlebarsApplicationMixin(Applicatio
   static DEFAULT_OPTIONS = {
     id: "n5e-item-integrity",
     classes: ["n5e", "n5e-v2", "n5e-item-integrity"],
-    window: { title: "N5E.Apps.ItemIntegrity.N5eItemIntegrity", icon: "fa-solid fa-list-check", resizable: true },
+    window: { title: "N5e Item Integrity", icon: "fa-solid fa-list-check", resizable: true },
     position: { width: 640, height: 520 },
     actions: { removeDuplicate: ItemIntegrity.#onRemove, restoreUnarmed: ItemIntegrity.#onRestore, openSheet: ItemIntegrity.#onOpen, rescan: ItemIntegrity.#onRescan }
   };
@@ -73,7 +72,7 @@ export function registerItemIntegrity() {
     if ( !game.user.isGM ) return;
     const tokens = controls.tokens ?? controls.token;
     if ( !tokens?.tools ) return;
-    tokens.tools.n5eItemIntegrity = { name: "n5eItemIntegrity", title: tr("N5E.Apps.ItemIntegrity.N5eItemIntegrity", null, "N5e Item Integrity"), icon: "fa-solid fa-list-check", button: true,
+    tokens.tools.n5eItemIntegrity = { name: "n5eItemIntegrity", title: "N5e Item Integrity", icon: "fa-solid fa-list-check", button: true,
       order: Object.keys(tokens.tools).length + 1, onChange: () => ItemIntegrity.open() };
   });
 }

@@ -10,7 +10,6 @@
  * The layouts (HUD_LAYOUTS) differ only in placement; the theme comes from the character's sheet
  * design (designOf), so a Glass sheet gets a Glass HUD.
  */
-import { t as tr } from "../i18n.mjs";
 import { combatVM } from "./combat.mjs";
 import { railVM } from "./character.mjs";
 
@@ -170,9 +169,9 @@ export function hudVM(actor, { layout = "radial", tab = "all", cost = "all", pag
     amps: { rows: amps, limit: c.amps?.limit ?? "" },
     economy: c.economy ?? [],
     // Every layout: the same tabs (All plus each non-empty group) and the four action types.
-    tabs: [{ key: "all", label: tr("N5E.Hud.All", null, "All"), count: slots.length, active: tabKey === "all" },
+    tabs: [{ key: "all", label: "All", count: slots.length, active: tabKey === "all" },
       ...groups.map(g => ({ key: g.key, label: g.label, count: g.pills.length, active: g.key === tabKey }))],
-    costs: [{ key: "all", label: tr("N5E.Hud.AllTypes", null, "All types"), active: costKey === "all", count: inTab.length },
+    costs: [{ key: "all", label: "All types", active: costKey === "all", count: inTab.length },
       ...COST_ROWS.map(([key, label]) => ({ key, label, count: inTab.filter(p => costOf(p) === key).length, active: key === costKey }))],
     activeTab: { key: tabKey, label: activeGroup?.label ?? "All", sub: activeGroup?.sub ?? "", pills: shown },
     pills: shown,
