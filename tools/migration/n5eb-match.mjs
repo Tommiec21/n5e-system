@@ -1,7 +1,7 @@
 /**
  * MIG1a: build the N5eB → N5e 4.0 match table (docs/migration/MIG1_PLAN.md).
  *
- *   node tools/migration/n5eb-match.mjs <n5eb-index.json> [--out data/migration/n5eb-map.json] [--report docs/migration/N5EB_MATCH_REPORT.md]
+ *   node tools/migration/n5eb-match.mjs <n5eb-index.json> [--out module/migration/n5eb/map.json] [--report docs/migration/N5EB_MATCH_REPORT.md]
  *
  * The index is extracted from an N5eB 3.1.x system's compendiums (one row per document: pack, id, uuid,
  * name, type, folder path, rank, discipline). It is N5eB's content and is not committed; only the map
@@ -186,7 +186,7 @@ if ( process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.
   const opt = k => { const i = rest.indexOf(k); return i >= 0 ? rest[i + 1] : null; };
   const rows = JSON.parse(fs.readFileSync(indexPath, "utf8"));
   const result = buildMap(rows, loadOurs());
-  const out = opt("--out") ?? path.join(ROOT, "data/migration/n5eb-map.json");
+  const out = opt("--out") ?? path.join(ROOT, "module/migration/n5eb/map.json");
   const report = opt("--report") ?? path.join(ROOT, "docs/migration/N5EB_MATCH_REPORT.md");
   const sorted = Object.fromEntries(Object.entries(result.map).sort(([a], [b]) => a.localeCompare(b)));
   fs.writeFileSync(out, `${JSON.stringify({ source: "N5eB 3.1.1", generated: new Date().toISOString().slice(0, 10), entries: sorted }, null, 1)}\n`);

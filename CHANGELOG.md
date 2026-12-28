@@ -1,3 +1,12 @@
+## 0.119.0-alpha.1 — Import an N5eB world, part 1 (MIG1b)
+
+- **Game Settings → Import an N5eB world** (GM only), for worlds built in the original N5eB system:
+  1. **Copy export macro** and run it as a Script macro in the N5eB world. It saves one file and changes nothing there.
+  2. Choose the file. A preview shows what will be brought over, each character with their player, level, class, subclass and clan (and whether each has a 4.0 version), and players missing from this world.
+  3. **Import** brings over folders, journals, scenes, roll tables, playlists, macros and card stacks, keeping their ids so links and scene tokens keep working. Missing players can be created without passwords. Importing again skips anything already here.
+- N5eB's special journal pages become text pages; macros written for dnd5e or Midi-QOL get a note at the top; roll-table results that pointed at N5eB compendium entries become text results.
+- Characters and NPCs (converted to 4.0) and the Conversion Notes come in the next updates.
+
 ## 0.118.0-alpha.1 — N5eB conversion: match table (MIG1a)
 
 - First step towards converting worlds built in **N5eB** (the original N5e system) to N5e 4.0. No change in play.

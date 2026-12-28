@@ -231,3 +231,16 @@
 .n5e-report .report-buttons { display: flex; gap: 6px; }
 .n5e-report .report-buttons button { flex: 1; }
 .n5e-report-open { margin-top: 4px; width: 100%; }
+
+/* MIG1b Import an N5eB world */
+.n5e-n5eb-import .mig-body { display: flex; flex-direction: column; gap: 12px; padding: 4px 2px; }
+.n5e-n5eb-import .mig-step { border: 1px solid var(--color-border-light-tertiary, #999); border-radius: 6px; padding: 8px 10px; }
+.n5e-n5eb-import .mig-step h3 { margin: 0 0 6px; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.n5e-n5eb-import .mig-step h3 .n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--color-border-highlight, #ff6400); color: #fff; font-size: 12px; }
+.n5e-n5eb-import .mig-macro { max-height: 180px; overflow: auto; font-size: 11px; white-space: pre-wrap; }
+.n5e-n5eb-import .mig-table { width: 100%; font-size: 12px; margin: 4px 0; }
+.n5e-n5eb-import .mig-error { color: var(--color-level-error, #c00); margin: 4px 0; }
+.n5e-n5eb-import .mig-note, .n5e-n5eb-import .mig-meta { font-size: 12px; margin: 4px 0; }
+.n5e-n5eb-import .mig-check { display: flex; gap: 6px; align-items: center; font-size: 12px; margin: 6px 0; }
+.n5e-n5eb-import .mig-go { width: 100%; margin-top: 6px; }
+.n5e-n5eb-open, .n5e-n5eb-import-open { margin-top: 4px; width: 100%; }

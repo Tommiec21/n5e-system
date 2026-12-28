@@ -193,6 +193,8 @@ registerItemIntegrity();
 void dice.registerResolution().catch(error => console.error("n5e | resolution", error));
 // Opportunity Attack reminders (POS1).
 void import("./module/workflow/positioning.mjs").then(m => m.registerPositioningHooks());
+// MIG1b: Import an N5eB world (Game Settings, GM only).
+void import("./module/applications/migration/n5eb-import.mjs").then(m => m.registerN5ebImport());
 // BUG1: in-game bug and request reports (King 2026-12-24): recent-error log + Game Settings button.
 void import("./module/workflow/error-log.mjs").then(m => m.installErrorLog());
 void import("./module/applications/report-form.mjs").then(m => m.registerReportButton());

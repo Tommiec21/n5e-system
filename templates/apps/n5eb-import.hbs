@@ -1,0 +1,53 @@
+{{!-- MIG1b "Import an N5eB world" (applications/migration/n5eb-import.mjs). --}}
+<div class="mig-body">
+  <section class="mig-step">
+    <h3><span class="n">1</span> Export the N5eB world</h3>
+    <p>Open the old world in N5eB, create a <strong>Script</strong> macro, paste this in and run it. It saves one file and changes nothing in that world.</p>
+    <details><summary>Show the macro</summary><pre class="mig-macro">{{macro}}</pre></details>
+    <button type="button" data-action="migCopyMacro"><i class="fa-solid fa-copy"></i> Copy export macro</button>
+  </section>
+
+  <section class="mig-step">
+    <h3><span class="n">2</span> Choose the export file</h3>
+    <input type="file" name="migFile" accept=".json,application/json">
+    {{#if fileName}}<p class="mig-file"><i class="fa-solid fa-file"></i> {{fileName}} <a data-action="migClear">Clear</a></p>{{/if}}
+    {{#each errors}}<p class="mig-error"><i class="fa-solid fa-triangle-exclamation"></i> {{this}}</p>{{/each}}
+  </section>
+
+  {{#if preview}}
+  <section class="mig-step">
+    <h3><span class="n">3</span> Check and import</h3>
+    <p class="mig-meta"><strong>{{preview.world}}</strong> · {{preview.from}}{{#if preview.exported}} · exported {{preview.exported}}{{/if}}</p>
+    <table class="mig-table">
+      <thead><tr><th>Brought over now</th><th>New</th><th>Already here</th></tr></thead>
+      <tbody>{{#each preview.collections}}<tr><td>{{label}}</td><td>{{fresh}}</td><td>{{skip}}</td></tr>{{/each}}</tbody>
+    </table>
+    <p class="mig-note">Coming in the next updates: {{#each preview.later}}{{total}} {{label}}{{#unless @last}}, {{/unless}}{{/each}} (characters and NPCs convert to 4.0; everything else is listed in Conversion Notes).</p>
+    {{#if preview.characters.length}}
+    <table class="mig-table">
+      <thead><tr><th>Character</th><th>Player</th><th>Level</th><th>Class · Subclass · Clan</th><th>4.0</th></tr></thead>
+      <tbody>{{#each preview.characters}}<tr>
+        <td>{{name}}</td><td>{{#if owner}}{{owner}}{{else}}<em>none</em>{{/if}}</td><td>{{level}}</td>
+        <td>{{class}}{{#if subclass}} · {{subclass}}{{/if}}{{#if clan}} · {{clan}}{{/if}}</td>
+        <td>{{#if ok}}<i class="fa-solid fa-check" data-tooltip="Class, subclass and clan all have 4.0 versions"></i>{{else}}<i class="fa-solid fa-circle-exclamation" data-tooltip="{{#unless classOk}}No 4.0 class. {{/unless}}{{#unless subclassOk}}No 4.0 subclass. {{/unless}}{{#unless clanOk}}No 4.0 clan.{{/unless}} The player picks one in Conversion Notes."></i>{{/if}}</td>
+      </tr>{{/each}}</tbody>
+    </table>
+    {{/if}}
+    {{#if preview.missingPlayers.length}}
+      <label class="mig-check"><input type="checkbox" name="createPlayers" {{#if createPlayers}}checked{{/if}}>
+        Create the missing players ({{#each preview.missingPlayers}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}) without passwords</label>
+    {{/if}}
+    <button type="button" class="mig-go" data-action="migImport" {{#if busy}}disabled{{/if}}><i class="fa-solid {{#if busy}}fa-spinner fa-spin{{else}}fa-file-import{{/if}}"></i> {{#if busy}}Importing…{{else}}Import{{/if}}</button>
+  </section>
+  {{/if}}
+
+  {{#if result}}
+  <section class="mig-step mig-done">
+    <h3><i class="fa-solid fa-circle-check"></i> Imported</h3>
+    <table class="mig-table"><thead><tr><th></th><th>Created</th><th>Skipped (already here)</th></tr></thead>
+      <tbody>{{#each result.rows}}<tr><td>{{label}}</td><td>{{created}}</td><td>{{skipped}}</td></tr>{{/each}}</tbody></table>
+    {{#if result.createdPlayers}}<p>New players (set their passwords in User Management): {{result.createdPlayers}}</p>{{/if}}
+    {{#each result.failed}}<p class="mig-error">{{key}}: {{name}} — {{error}}</p>{{/each}}
+  </section>
+  {{/if}}
+</div>

@@ -89,6 +89,12 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `item-sheet.mjs` | 270 | N5e item sheet (all 13 item types). | `ITEM_TEMPLATE_PATHS`, `ItemSheet` |
 | `reaction-editor.mjs` | 36 |  | `editReaction` |
 
+## module/applications/migration
+
+| File | Lines | Purpose | Exports |
+| --- | ---: | --- | --- |
+| `n5eb-import.mjs` | 146 | MIG1b "Import an N5eB world" window (docs/migration/MIG1B_SPEC.md). | `N5ebImport`, `registerN5ebImport` |
+
 ## module/applications/npc
 
 | File | Lines | Purpose | Exports |
@@ -233,6 +239,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
+| `bundle.mjs` | 222 | MIG1b (docs/migration/MIG1B_SPEC.md): the N5eB export bundle. | `BUNDLE_FORMAT`, `BUNDLE_VERSION`, `FOUNDRY_COLLECTIONS`, `LATER_COLLECTIONS`, `EXPORT_MACRO`, `validateBundle`, `mapUsers`, `remapOwnership`, `ownerOf`, `characterSummary`, `previewBundle`, `folderLevels`, `prepareDocument`, `importFoundryDocuments` |
 | `names.mjs` | 104 | MIG1 (N5eB → N5e 4.0 conversion, docs/migration/MIG1_PLAN.md): name rules shared by the offline match tool (tools/migration/n5eb-match.mjs) and the in-Foundr... | `normName`, `NAME_ALIASES`, `nameVariants`, `matchKeys`, `compactKey`, `editDistance`, `coreKey`, `TYPE_TARGETS`, `targetTypes`, `similarity`, `pathWords` |
 
 ## module/rules

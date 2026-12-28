@@ -16,7 +16,7 @@ export function normName(name) {
 
 const RELEASES = "(?:water|fire|earth|wind|lightning|medical|yin|yang|yin yang|ice|wood|lava|boil|storm|scorch|dust|swift|magnet|explosion|crystal|steel|dark|light|sand|blaze|shadow|paper)";
 const PREFIX = new RegExp(`^${RELEASES} release `);
-const TRAILING = / (?:jutsu|technique|no jutsu)$/;
+const TRAILING = / (?:jutsu|technique|no jutsu|clan)$/;
 
 /** Name aliases N5eB uses for content N5e 4.0 renamed (normalized → normalized). */
 export const NAME_ALIASES = Object.freeze({

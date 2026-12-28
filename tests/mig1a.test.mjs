@@ -54,7 +54,7 @@ test("MIG1a: the map approves only exact and alias matches; the report numbers w
 });
 
 test("MIG1a: every committed match points at a document that exists in N5e's packs", () => {
-  const map = JSON.parse(fs.readFileSync(new URL("../data/migration/n5eb-map.json", import.meta.url), "utf8"));
+  const map = JSON.parse(fs.readFileSync(new URL("../module/migration/n5eb/map.json", import.meta.url), "utf8"));
   const ours = new Set(loadOurs().map(o => o.uuid));
   const entries = Object.entries(map.entries);
   assert.ok(entries.length > 1500);
