@@ -85,6 +85,14 @@ export function registerSettings() {
   game.settings.register("n5e", "tokenHudInCombat", { name: "Open the action HUD in combat", scope: "client", config: true, type: Boolean, default: true,
     hint: "In a started combat, the HUD opens for the token you control. Outside combat, open it from the N5e button on the token's right-click menu.",
     onChange: () => Hooks.callAll("n5e.tokenHudSetting") });
+  // SMALL1 AURA2 and FX1: client display options.
+  game.settings.register("n5e", "showAuraRings", { name: "Show aura rings", scope: "client", config: true, type: Boolean, default: true,
+    hint: "Draw a ring around a token for each active aura or zone (green affects allies, red enemies, blue everyone).",
+    onChange: () => Hooks.callAll("n5e.auraRingsSetting") });
+  game.settings.register("n5e", "diceSoNiceDisciplines", { name: "Discipline dice colours (Dice So Nice)", scope: "client", config: true, type: Boolean, default: true,
+    hint: "With Dice So Nice: Ninjutsu dice are blue, Genjutsu purple, Taijutsu red and Bukijutsu gold." });
+  game.settings.register("n5e", "sequencerJutsu", { name: "Jutsu animations (Sequencer)", scope: "client", config: true, type: Boolean, default: true,
+    hint: "With Sequencer: play the animation a jutsu names (item sheet, Description tab) when it is cast." });
   // REACT1: the pre-REACT1 "Reaction decision windows" switch, kept hidden so worlds that had it on
   // move to Reaction mode "hit and damage windows" (workflow/reaction-prompts.mjs, on ready).
   game.settings.register("n5e", "reactionWindows", { scope: "world", config: false, type: Boolean, default: false });

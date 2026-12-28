@@ -108,6 +108,10 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       // QREF1: the automatic Quick Reference line, shown in grey under an empty Quick summary.
       context.quickSummaryAuto = quickSummary({ system: { description: this.document.system.description, quickSummary: "" } },
         effectiveActivities(this.document), effectLabel).text;
+      // FX1: the Sequencer animation modes.
+      const { FX_MODES } = await import("../../integrations/fx-rules.mjs");
+      const mode = this.document.flags?.n5e?.fx?.mode ?? "projectile";
+      context.fxModeOptions = Object.entries(FX_MODES).map(([value, label]) => ({ value, label, selected: value === mode }));
       const TextEditor = foundry.applications.ux.TextEditor.implementation;
       context.blocks = await Promise.all(context.vm.htmlFields.map(async f => ({
         ...f,

@@ -1,4 +1,5 @@
 import { untargetable } from "../rules/positioning.mjs";
+import { callHook } from "../hooks.mjs";
 import { createN5eRoll } from "./n5e-roll.mjs";
 /**
  * Rolling d20s from the sheet and posting them to chat (Foundry side). The rules live in dice/d20.mjs.
@@ -47,6 +48,7 @@ function cardHTML(spec, { mode, result, bonusText, wof, edited = false }) {
     ${wof ? `<div class="wof-buttons">
       <button type="button" data-n5e-wof="reroll">Will of Fire: reroll</button>
       <button type="button" data-n5e-wof="advantage">Will of Fire: advantage</button></div>` : ""}
+    <div class="n5e-post-bonus-row"><button type="button" data-n5e-bonus data-tooltip="Add a forgotten modifier (POST1)">+ Bonus after the roll</button></div>
   </div>`;
 }
 
@@ -215,6 +217,8 @@ export async function rollWithSpec(actor, spec, { event, mode: forced, dc = null
       footer: `${spec.footer ?? ""}${tiers?.[outcomeKey] ? `<div class="n5e-save-outcome"><b>Result</b>: ${esc(tiers[outcomeKey])}</div>` : ""}${degree < 2 && onFail && !Object.values(tiers ?? {}).some(Boolean) ? onFail : ""}` };
   }
   const ChatMessageCls = CONFIG.ChatMessage.documentClass;
+  // HOOK1 / FX1: listeners may set the dice's look (Dice So Nice) before the roll posts.
+  callHook("n5e.preRollMessage", roll, spec, actor);
   const message = await roll.toMessage({
     speaker: ChatMessageCls.getSpeaker({ actor }),
     ...(secret ? { whisper: (globalThis.game?.users ?? []).filter(u => u.isGM).map(u => u.id), blind: true } : {}),
@@ -226,6 +230,7 @@ export async function rollWithSpec(actor, spec, { event, mode: forced, dc = null
       total: roll.total, targets: spec.kind === "attack" ? attackTargetSnapshot() : undefined,
       source: source || undefined, consumed: usedOnCard.length ? spentBy(usedOnCard, actor.uuid) : undefined, onSuccess: onSuccess || undefined, effect: effect !== "" && effect != null ? String(effect) : undefined, name: actor.name }, ...(card ? { card } : {}) } }
   });
+  callHook("n5e.rolled", message, message?.flags?.n5e?.roll ?? null, actor);
   // Conditions and states that end on use (STD3: endsOnUse on the entry; Help) end with this roll.
   for ( const status of sources.consume ?? [] ) {
     if ( actor.isOwner && actor.statuses?.has(status) ) await actor.toggleStatusEffect?.(status, { active: false });
@@ -429,7 +434,7 @@ export function onRenderChatMessage(message, html) {
   if ( message.flags?.n5e?.clash ) clashModule?.renderClash(message, html);
   // Single action card (CARD1): sections and per-target rows, or the one-line view of a linked roll.
   actionCardModule?.renderActionCard(message, html);
-  for ( const btn of html.querySelectorAll("[data-n5e-card-apply], [data-n5e-card-undo], [data-n5e-card-save], [data-n5e-card-inflict], [data-n5e-card-effect], [data-n5e-card-wof], [data-n5e-card-hit], [data-n5e-card-concheck], [data-n5e-card-saveall], [data-n5e-card-defense], [data-n5e-card-counter], [data-n5e-rider-use], [data-n5e-rider-cancel], [data-n5e-rider-eventsave], [data-n5e-rider-save], [data-n5e-rider-apply]") ) btn.addEventListener("click", ev => {
+  for ( const btn of html.querySelectorAll("[data-n5e-card-apply], [data-n5e-card-undo], [data-n5e-card-save], [data-n5e-card-inflict], [data-n5e-card-effect], [data-n5e-card-wof], [data-n5e-card-bonus], [data-n5e-card-hit], [data-n5e-card-concheck], [data-n5e-card-saveall], [data-n5e-card-defense], [data-n5e-card-counter], [data-n5e-rider-use], [data-n5e-rider-cancel], [data-n5e-rider-eventsave], [data-n5e-rider-save], [data-n5e-rider-apply]") ) btn.addEventListener("click", ev => {
     ev.preventDefault();
     actionCardModule?.onActionCardClick(message, btn, ev).catch(error => ui.notifications.warn(error.message));
   });
@@ -535,6 +540,13 @@ export function onRenderChatMessage(message, html) {
     btn.addEventListener("click", ev => {
       ev.preventDefault();
       import("../workflow/areas.mjs").then(m => m.onAreaClick(message, btn));
+    });
+  }
+  // POST1: a bonus after the roll (a new message that replaces this one on its card).
+  for ( const btn of html.querySelectorAll("[data-n5e-bonus]") ) {
+    btn.addEventListener("click", ev => {
+      ev.preventDefault();
+      import("../workflow/post-bonus.mjs").then(m => m.promptBonus(message)).catch(error => ui.notifications.warn(error.message));
     });
   }
   for ( const btn of html.querySelectorAll("[data-n5e-wof]") ) {

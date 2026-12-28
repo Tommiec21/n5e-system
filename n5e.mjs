@@ -193,6 +193,10 @@ registerItemIntegrity();
 void dice.registerResolution().catch(error => console.error("n5e | resolution", error));
 // Opportunity Attack reminders (POS1).
 void import("./module/workflow/positioning.mjs").then(m => m.registerPositioningHooks());
+// SMALL1: aura rings on the map (AURA2), Dice So Nice / Sequencer support (FX1), the Quench test batch (TEST2).
+void import("./module/canvas/aura-rings.mjs").then(m => m.registerAuraRings());
+void import("./module/integrations/fx.mjs").then(m => m.registerFx());
+void import("./module/testing/quench.mjs").then(m => m.registerQuenchBatch());
 // MIG1b: Import an N5eB world (Game Settings, GM only).
 void import("./module/applications/migration/n5eb-import.mjs").then(m => m.registerN5ebImport());
 // BUG1: in-game bug and request reports (King 2026-12-24): recent-error log + Game Settings button.

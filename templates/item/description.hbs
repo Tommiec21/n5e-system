@@ -10,6 +10,13 @@
     {{/if}}
     <p class="hint">One plain line for the Quick Reference window. Leave it empty to use the automatic line shown in grey.</p>
   </div>
+  {{!-- FX1: an animation played when this is cast or used (needs the Sequencer module). --}}
+  {{#if @root.editable}}<div class="qr-edit fx-edit">
+    <label for="{{@root.item.id}}-fx-file">Animation</label>
+    <input type="text" id="{{@root.item.id}}-fx-file" name="flags.n5e.fx.file" value="{{@root.item.flags.n5e.fx.file}}" placeholder="modules/jb2a_patreon/... .webm">
+    <select name="flags.n5e.fx.mode">{{#each @root.fxModeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    <p class="hint">Played with the Sequencer module when the jutsu is cast. Leave empty for none.</p>
+  </div>{{/if}}
   {{#each blocks}}
     <div class="desc-block {{#if main}}main{{/if}}">
       {{#unless main}}<h3>{{label}}</h3>{{/unless}}

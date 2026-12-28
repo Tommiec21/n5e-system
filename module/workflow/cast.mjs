@@ -8,6 +8,7 @@
  *
  * Folder conventions (pure rules vs Foundry side, who runs what, ownership): workflow/turn.mjs header.
  */
+import { callHook } from "../hooks.mjs";
 import { actionEffectsOf, describeElement } from "../rules/action-effects.mjs";
 import { trackerButtons } from "./trackers.mjs";
 import { castPlan } from "./cast-plan.mjs";
@@ -268,9 +269,12 @@ export async function postCastCard(actor, item, plan) {
     card.sections = withRiderSections(card.sections, card.riders, activities.filter(a => a.type === "save").length);
   }
   const ChatMessageCls = CONFIG.ChatMessage.documentClass;
-  return ChatMessageCls.create({ speaker: ChatMessageCls.getSpeaker({ actor }), content,
+  const message = await ChatMessageCls.create({ speaker: ChatMessageCls.getSpeaker({ actor }), content,
     flags: { n5e: { cast: { itemUuid: item.uuid, actorUuid: actor.uuid, rank: plan.rank, cost: plan.cost, discipline: castAs },
       ...(actionEffects.length ? { actionEffects } : {}), ...(card ? { card } : {}) } } });
+  // HOOK1 / FX1: the jutsu's cast card is posted (Sequencer animations listen here).
+  callHook("n5e.jutsuCast", actor, item, message);
+  return message;
 }
 
 export { RANKS };

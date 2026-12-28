@@ -1,4 +1,5 @@
 import { castDisciplineOf } from "../rules/cast-discipline.mjs";
+import { callHook, callPreHook } from "../hooks.mjs";
 import { damageFromMessage, damageApplicationTrace } from "../rules/damage-trace.mjs";
 import { emitEffectEvent } from "../automation/effect-services.mjs";
 import { chooseReaction } from "./reaction-adapters.mjs";
@@ -100,6 +101,7 @@ export async function applyToSelected(data, mode, { coordinated = false, beforeP
         return;
       }
       undo.push(before);
+      callHook("n5e.damageApplied", actor, { total: plan.gained, mode, data, dropsToZero: false });
       rows.push(`<div><b>${esc(actor.name)}</b> regains ${plan.gained} HP${plan.revived ? " and is no longer Dying" : ""}.</div>`);
       return;
     }
@@ -117,6 +119,11 @@ export async function applyToSelected(data, mode, { coordinated = false, beforeP
       if ( !drOrder ) return null;
       if ( actor._stats?.modifiedTime !== revision ) throw new Error("Actor changed while choosing DR allocation. Recalculate before applying damage.");
       plan = damagePlan(actor, data.instances, { ...damageOptions, drOrder });
+    }
+    // HOOK1: a listener can skip this creature.
+    if ( !callPreHook("n5e.preApplyDamage", actor, { plan, data, mode }) ) {
+      rows.push(`<div><b>${esc(actor.name)}</b>: skipped by a module or macro.</div>`);
+      return;
     }
     const update = { ...plan.update, ...reaction.update };
     if ( reaction.validate ) await reaction.validate();
@@ -137,6 +144,7 @@ export async function applyToSelected(data, mode, { coordinated = false, beforeP
       await actor.toggleStatusEffect(rule("deathSaves") && !isNPC ? "dying" : "unconscious", { active: true });
       notes.push(rule("deathSaves") && !isNPC ? "falls to 0 HP: Dying" : "falls to 0 HP: Unconscious");
     } else if ( plan.deathFailures ) notes.push(`${plan.deathFailures} death save failure${plan.deathFailures > 1 ? "s" : ""}`);
+    callHook("n5e.damageApplied", actor, { total: plan.total, mode, data, dropsToZero: !!plan.dropsToZero });
     if ( plan.total > 0 ) void emitEffectEvent(actor, "damageTaken", { id: crypto.randomUUID(), damage: plan.total }).catch(error => ui.notifications.warn(error.message));
     // STD4 trigger elements: damage taken, dropping to 0 HP.
     if ( plan.total > 0 ) void import("./triggers.mjs").then(m => m.fireTriggers(actor, "damageTaken", { spec: { kind: "damage", type: "damage" } })).catch(error => ui.notifications.warn(error.message));

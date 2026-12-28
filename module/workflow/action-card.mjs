@@ -25,6 +25,7 @@ import { headerHTML, tagsHTML, tilesHTML, applyPanelHTML, bindLayout, applyAll, 
 import { esc } from "../view-models/common.mjs";
 import { reactionPromptsOn, reactFlag, sinceFor, promptState, promptResolved, PROMPT_LABELS } from "../rules/reaction-prompts.mjs";
 import { answersFor, answererName, bindPromptButtons } from "./reaction-prompts.mjs";
+import { callHook } from "../hooks.mjs";
 
 export const actionCardOn = () => !!rule("actionCard");
 
@@ -104,7 +105,9 @@ async function writeResults(card, entries) {
   for ( const b of ["saves", "applied", "effects"] ) for ( const k of Object.keys(stored[b] ?? {}) ) {
     if ( !(k in (encoded[b] ?? {})) ) update[`flags.n5e.card.results.${b}.-=${k}`] = null;
   }
-  return card.update(update);
+  const out = await card.update(update);
+  callHook("n5e.actionCardResult", card, entries);
+  return out;
 }
 
 /** The actor this user owns that a linked message is about (the intent travels on it). */
@@ -451,6 +454,7 @@ async function inflict(actor, x, save) {
     await actor.toggleStatusEffect(x.key, { active: true });
     effect = actor.effects.find(e => e.statuses?.has(x.key));
   } else effect = await actor.addCondition(x.key, Number(x.ranks) || 1);
+  callHook("n5e.conditionInflicted", actor, effect ?? null, { key: x.key, ranks: Number(x.ranks) || 1, kind: x.kind ?? "condition", save });
   if ( save.resave && effect?.setFlag ) {
     const game = globalThis.game;
     const now = game.combat?.started ? { round: game.combat.round, turn: game.combat.turn } : null;
@@ -529,6 +533,13 @@ export async function onActionCardClick(message, btn, event) {
   if ( d.n5eCardUndo ) {
     btn.disabled = true;
     return undoTarget(message, results, d.n5eCardUndo, event);
+  }
+  if ( d.n5eCardBonus !== undefined ) {
+    // POST1: a bonus after the roll on the recorded attack or save.
+    const roll = messages()?.get(btn.dataset.messageId);
+    if ( !roll ) return ui.notifications.info("Nothing to add a bonus to.");
+    const { promptBonus } = await import("./post-bonus.mjs");
+    return promptBonus(roll);
   }
   if ( d.n5eCardWof ) {
     // C2: spend Will of Fire on the recorded roll; the reroll replaces it on the card.
@@ -617,6 +628,8 @@ export async function registerActionCardHooks() {
   await (await import("./reaction-prompts.mjs")).registerReactionPromptHooks();
   Hooks.on("createChatMessage", (message, options, userId) => {
     if ( !actionCardOn() ) return;
+    // HOOK1: a new action card (called on the posting user's client).
+    if ( message.flags?.n5e?.card && userId === globalThis.game.user.id ) callHook("n5e.actionCardCreated", message, message.flags.n5e.card);
     // FIN2b: a Counter Tag note re-draws the card it absorbed.
     const absorbed = messages()?.get(message.flags?.n5e?.counterTag?.cardId);
     if ( absorbed ) ui.chat?.updateMessage?.(absorbed);

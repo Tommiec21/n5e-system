@@ -49,8 +49,10 @@ const diceHTML = roll => {
   const lines = diceSummary(roll);
   return lines.length ? `<div class="n5e-c2-dice" hidden>${lines.map(l => `<div>${esc(l.formula)}: ${esc(l.results.join(", "))}</div>`).join("")}</div>` : "";
 };
-const tile = ({ head, formula = "", total, mark = "", cls = "", sub = "", roll = null }) => `<div class="n5e-c2-tile ${cls}">
-  <div class="h">${esc(head)}</div>${formula ? `<div class="f">${esc(formula)}</div>` : ""}
+// POST1: a small "+" adds a bonus after the roll (the roll's own message; its owner or a GM).
+const bonusButton = id => (id ? `<button type="button" class="n5e-c2-bonus" data-n5e-card-bonus data-message-id="${esc(id)}" aria-label="Add a bonus after the roll" data-tooltip="Add a bonus after the roll">+</button>` : "");
+const tile = ({ head, formula = "", total, mark = "", cls = "", sub = "", roll = null, bonusId = "" }) => `<div class="n5e-c2-tile ${cls}">
+  <div class="h">${esc(head)}${bonusButton(bonusId)}</div>${formula ? `<div class="f">${esc(formula)}</div>` : ""}
   <div class="t"><span class="mark">${mark}</span><span class="n">${esc(total)}</span>${sub ? `<span class="s">${esc(sub)}</span>` : ""}
   ${roll && diceSummary(roll).length ? '<button type="button" class="n5e-c2-more" aria-label="Show the dice">›</button>' : ""}</div>${roll ? diceHTML(roll) : ""}</div>`;
 
@@ -67,7 +69,8 @@ export function tilesHTML(results, rows, { canSeeSave = () => true, isGM = false
     const one = rows.length === 1 ? rows[0] : null;
     const hit = one?.attack ? (/miss/i.test(one.attack) ? "miss" : "hit") : "";
     out.push(tile({ head: "Attack", formula: visible ? msg?.rolls?.[0]?.formula ?? "" : "", total: visible ? results.attack.total : "?",
-      mark: hit === "hit" ? "✓" : hit === "miss" ? "✗" : "", cls: `attack ${hit}`, sub: one?.attack && hit ? "" : "", roll: visible ? msg?.rolls?.[0] : null }));
+      mark: hit === "hit" ? "✓" : hit === "miss" ? "✗" : "", cls: `attack ${hit}`, sub: one?.attack && hit ? "" : "", roll: visible ? msg?.rolls?.[0] : null,
+      bonusId: msg && (msg.isAuthor || isGM) ? msg.id : "" }));
   }
   for ( const [key, d] of Object.entries(damagesOf(results)) ) {
     const msg = messages()?.get(d.messageId);
@@ -84,13 +87,14 @@ export function tilesHTML(results, rows, { canSeeSave = () => true, isGM = false
       const msg = messages()?.get(s.messageId);
       const visible = isGM || canSeeSave(r.uuid);
       const t = saveTile({ name: r.name, label: s.label, total: msg?.rolls?.[0]?.total ?? null, degree: s.failed ? 0 : 2, visible });
+      t.bonusId = visible && msg && (msg.isAuthor || isGM) ? msg.id : "";
       if ( !bySave.has(s.label) ) bySave.set(s.label, []);
       bySave.get(s.label).push(t);
     }
   }
   for ( const [label, list] of bySave ) for ( const part of chunk(list, 3) ) out.push(`<div class="n5e-c2-tile saves">
     <div class="h">${esc(label ? `${label} Save` : "Save")}</div>
-    ${part.map(t => `<div class="f srow ${t.outcome}" data-tooltip="${esc(t.name)}"><span class="nm">${esc(t.name)}</span><span class="mark">${t.mark}</span><b>${esc(t.total)}</b></div>`).join("")}</div>`);
+    ${part.map(t => `<div class="f srow ${t.outcome}" data-tooltip="${esc(t.name)}"><span class="nm">${esc(t.name)}</span><span class="mark">${t.mark}</span><b>${esc(t.total)}</b>${bonusButton(t.bonusId)}</div>`).join("")}</div>`);
   return out.length ? `<div class="n5e-c2-tiles">${out.join("")}</div>` : "";
 }
 

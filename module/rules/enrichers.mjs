@@ -13,6 +13,10 @@
  *   @Condition[bleed 2]              ... with 2 ranks
  *   @State[prone]                    a State link
  *
+ *   @Check[prc dc=12]  @Save[dex dc=15]  @Damage[2d6 fire]  @Heal[2d8 + 3]   LINK1 (SMALL1): the same links
+ *                    written the way @Condition is (same arguments as the [[/…]] forms above)
+ *   @N5eBrowse[jutsu]{Jutsu}   opens the Compendium Browser on a tab (MIG1d Conversion Notes)
+ *
  * Any of them can end with {Custom label}: [[/save dex dc=15]]{Dodge the falling rocks}.
  * Which numbers they use: a "dc=nin" save reads the source actor (the item's owner, or the actor the
  * text belongs to). Saves and checks roll for the clicking user's selected tokens (else their
@@ -23,6 +27,14 @@
  */
 
 const lower = s => String(s ?? "").trim().toLowerCase();
+
+/** LINK1: @Check[...] / @Save[...] / @Damage[...] / @Heal[...] with an optional {label}. */
+export const AT_ROLL_PATTERN = /@(Check|Save|Damage|Heal)\[([^\]]+)\](?:\{([^}]+)\})?/g;
+/** "@Save[dex dc=15]" → ["save", "dex dc=15", label] (null when it isn't one). */
+export function atRollParts(text) {
+  const m = new RegExp(AT_ROLL_PATTERN.source).exec(String(text ?? ""));
+  return m ? [m[1].toLowerCase(), m[2].trim(), m[3] ?? null] : null;
+}
 
 /** Look up a key in a registry by key, label or abbreviation (case-insensitive). */
 function findKey(registry, word) {

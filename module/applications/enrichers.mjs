@@ -14,7 +14,7 @@
  * The source actor (for dc=nin and @-references) is the owner of the item the text belongs to, or the
  * actor itself; with neither, the user's selected token or assigned character.
  */
-import { parseRollLink, parseConditionLink } from "../rules/enrichers.mjs";
+import { parseRollLink, parseConditionLink, AT_ROLL_PATTERN } from "../rules/enrichers.mjs";
 import { esc } from "../view-models/common.mjs";
 
 const ICONS = { save: "fa-shield-halved", check: "fa-dice-d20", damage: "fa-burst", heal: "fa-heart", condition: "fa-bolt", state: "fa-flag" };
@@ -75,6 +75,17 @@ export function registerEnrichers() {
       enricher: async (match, options) => {
         const source = sourceOf(options?.relativeTo);
         const spec = parseRollLink(match[1], match[2], context(source));
+        if ( !spec ) return null;
+        return linkElement(spec, match[3], source);
+      }
+    },
+    {
+      // LINK1 (SMALL1): @Check[prc dc=12], @Save[dex dc=15], @Damage[2d6 fire], @Heal[2d8]: the [[/…]] links' twins.
+      id: "n5eAtRoll",
+      pattern: new RegExp(AT_ROLL_PATTERN.source, "g"),
+      enricher: async (match, options) => {
+        const source = sourceOf(options?.relativeTo);
+        const spec = parseRollLink(match[1].toLowerCase(), match[2], context(source));
         if ( !spec ) return null;
         return linkElement(spec, match[3], source);
       }
