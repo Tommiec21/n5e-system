@@ -1,7 +1,7 @@
-## 0.124.0-alpha.1 — More triggers and rule elements (COMBO1b: TRIG2, RULE2)
+## 0.125.0-alpha.1 — Effects panel and NPC action HUD (COMBO1c: EFFP1)
 
-- **New trigger events** for rule elements (`on:`), also in the effect editor's "When" list: before you roll a d20 (`beforeRoll`), before you take damage (`beforeDamageTaken`), when you gain or lose a condition or state (`conditionApplied`, `conditionEnded`; limit it to one with `onCondition: "bruised"`), when an effect starts or ends on you, Amps included (`effectCreated`, `effectEnded`), at the end of each round (`roundEnd`) and when combat ends (`combatEnd`), for every combatant. They use the existing outcomes: resource, note, inflict, damage, heal, resave.
-- **adjustModifier**: changes another source's modifier on matching rolls: `{key: "adjustModifier", selector: "save", source: "Weakened", mode: "suppress"}`. Modes: add, upgrade (at least), downgrade (at most), override, suppress. The roll breakdown shows the old value struck through and what changed it.
-- **itemAlteration**: changes other items while its source is active: `{key: "itemAlteration", keyword: "fireRelease", property: "cost", mode: "add", value: -2}`. Pick items by `itemType`, `keyword` or `itemName`; change `cost`, `range`, `areaSize`, `damageDice` (add 1 turns 2d6 into 3d6), `uses` or `activation` (override, such as "bonus"). Nothing is written to the items.
-- The two new elements are written in the effect editor's Advanced (JSON) rule row.
+- **Effects panel**: a small window listing everything on a token, in four groups: Amps (with the Amp limit and how many count, flagged when over Rule of 3's), Conditions (ranks shown, with − and + buttons), States, and Other effects. Concentration is listed on top. Each row shows time left in rounds and its source; hover shows the text; × removes it.
+- Open it from the **wand button** on Foundry's token HUD or on the N5e action HUD's band. It follows the token you select, and remembers where you dragged it.
+- Players see and change their own tokens; the GM sees any token.
+- **NPC action HUD**: the N5e action HUD now works for NPCs, for the GM or the NPC's owner, including opening by itself in combat.
 

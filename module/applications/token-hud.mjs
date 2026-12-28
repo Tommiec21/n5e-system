@@ -27,7 +27,8 @@ const setting = (key, fallback) => { try { return G().settings.get("n5e", key); 
 /** Can this user's HUD show this token? Characters they own. */
 export function hudEligible(token) {
   const actor = token?.actor;
-  return !!actor && actor.type === "character" && actor.isOwner;
+  // COMBO1c (King 2026-12-28): NPCs too, for the GM or the NPC's owner.
+  return !!actor && ["character", "npc"].includes(actor.type) && actor.isOwner;
 }
 
 /** Should the HUD open by itself for this token? (in a started combat, as a combatant) */
@@ -158,6 +159,7 @@ class TokenActionHud {
         case "hudPage": this.ui.page = Number(target.dataset.page) || 0; return this.render();
         case "hudSheet": return actor.sheet.render(true);
         case "hudQuickRef": return (await import("./quick-ref.mjs")).default.open(actor);
+        case "hudEffects": return (await import("./effects-panel.mjs")).default.toggle(actor);
         case "hudReport": return (await import("./report-form.mjs")).default.open(`Token HUD: ${actor.name} (${actor.uuid})`);
         case "hudClose": return this.hide();
         case "hudEndTurn": return target.disabled ? undefined : await G().combat?.nextTurn();
@@ -195,6 +197,27 @@ function addTokenHudButton(app, html) {
   col.append(button);
 }
 
+/** COMBO1c EFFP1: an effects-panel button on Foundry's token HUD (left column). */
+function addEffectsPanelButton(app, html) {
+  const token = app.object;
+  if ( !token?.actor?.isOwner ) return;
+  const root = html instanceof HTMLElement ? html : html?.[0];
+  const col = root?.querySelector(".col.left");
+  if ( !col || col.querySelector(".n5e-effects-toggle") ) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "control-icon n5e-effects-toggle";
+  button.dataset.tooltip = "N5e effects panel";
+  button.setAttribute("aria-label", "Open the N5e effects panel");
+  button.innerHTML = '<i class="fa-solid fa-wand-sparkles"></i>';
+  button.addEventListener("click", ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    void import("./effects-panel.mjs").then(m => m.default.toggle(token.actor));
+  });
+  col.append(button);
+}
+
 /** Show, hide or re-draw after a change. */
 function sync() {
   const hud = tokenActionHud;
@@ -211,6 +234,7 @@ function sync() {
 
 export function registerTokenHud() {
   Hooks.on("renderTokenHUD", addTokenHudButton);
+  Hooks.on("renderTokenHUD", addEffectsPanelButton);
   Hooks.on("controlToken", () => sync());
   for ( const hook of ["combatStart", "updateCombat", "deleteCombat", "createCombatant", "deleteCombatant"] ) Hooks.on(hook, () => sync());
   Hooks.on("canvasReady", () => { tokenActionHud.hide(); sync(); });

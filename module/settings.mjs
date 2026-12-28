@@ -85,6 +85,8 @@ export function registerSettings() {
   game.settings.register("n5e", "tokenHudInCombat", { name: "Open the action HUD in combat", scope: "client", config: true, type: Boolean, default: true,
     hint: "In a started combat, the HUD opens for the token you control. Outside combat, open it from the N5e button on the token's right-click menu.",
     onChange: () => Hooks.callAll("n5e.tokenHudSetting") });
+  // COMBO1c EFFP1: where the effects panel was left.
+  game.settings.register("n5e", "effectsPanelPosition", { scope: "client", config: false, type: Object, default: {} });
   // SMALL1 AURA2 and FX1: client display options.
   game.settings.register("n5e", "showAuraRings", { name: "Show aura rings", scope: "client", config: true, type: Boolean, default: true,
     hint: "Draw a ring around a token for each active aura or zone (green affects allies, red enemies, blue everyone).",

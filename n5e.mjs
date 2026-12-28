@@ -193,6 +193,8 @@ registerItemIntegrity();
 void dice.registerResolution().catch(error => console.error("n5e | resolution", error));
 // Opportunity Attack reminders (POS1).
 void import("./module/workflow/positioning.mjs").then(m => m.registerPositioningHooks());
+// COMBO1c EFFP1: the effects panel follows the controlled token.
+void import("./module/applications/effects-panel.mjs").then(m => m.registerEffectsPanel());
 // COMBO1b TRIG2: condition, effect, round-end and combat-end trigger events.
 void import("./module/workflow/trig2.mjs").then(m => m.registerTrig2());
 // SMALL1: aura rings on the map (AURA2), Dice So Nice / Sequencer support (FX1), the Quench test batch (TEST2).
