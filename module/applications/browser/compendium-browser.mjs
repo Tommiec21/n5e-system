@@ -9,6 +9,7 @@
  * templates/apps/compendium-browser.hbs in two parts (filters, results) so typing in the search box
  * only redraws the results.
  */
+import { t as tr } from "../../i18n.mjs";
 import { TABS, INDEX_FIELDS, entryFrom, facetOptions, filterEntries, sortEntries, hijutsuVisible } from "../../rules/browser.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -19,7 +20,7 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
   static DEFAULT_OPTIONS = {
     id: "n5e-compendium-browser",
     classes: ["n5e", "n5e-v2", "n5e-browser"],
-    window: { title: "N5e Compendium Browser", icon: "fa-solid fa-book-open", resizable: true },
+    window: { title: "N5E.Apps.CompendiumBrowser.N5eCompendiumBrowser", icon: "fa-solid fa-book-open", resizable: true },
     position: { width: 900, height: 680 },
     actions: {
       tab: CompendiumBrowser.#onTab, open: CompendiumBrowser.#onOpen, add: CompendiumBrowser.#onAdd, select: CompendiumBrowser.#onSelect,
@@ -93,7 +94,7 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
   static pick({ type, actor = null } = {}) {
     return new Promise(resolve => {
       const label = game.i18n.localize(CONFIG.Item.typeLabels?.[type] ?? "") || type;
-      const win = new CompendiumBrowser({ id: `n5e-compendium-pick-${type}`, window: { title: `Choose a ${label}${actor ? ` for ${actor.name}` : ""}` } });
+      const win = new CompendiumBrowser({ id: `n5e-compendium-pick-${type}`, window: { title: tr("N5E.Apps.CompendiumBrowser.ChooseA", { label, value: actor ? ` for ${actor.name}` : "" }, "Choose a {label}{value}") } });
       win.picking = { type, label, actor, resolve };
       win.state.tab = "character";
       win.state.sort = "name";
@@ -288,20 +289,20 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
 
   static async #onAdd(event, target) {
     const actor = this.addTarget();
-    if ( !actor ) return ui.notifications.info("Select a token you own, or set your character, to add items.");
+    if ( !actor ) return ui.notifications.info(tr("N5E.Apps.CompendiumBrowser.SelectATokenYouOwn", null, "Select a token you own, or set your character, to add items."));
     const doc = await fromUuid(target.closest("[data-uuid]").dataset.uuid);
     if ( !doc ) return;
     // FIN1: features, feats, jutsu and stances an actor already has aren't added twice.
     const { existingCopy } = await import("../../rules/item-audit.mjs");
-    if ( existingCopy([...actor.items], doc) ) return ui.notifications.warn(`${actor.name} already has ${doc.name}.`);
+    if ( existingCopy([...actor.items], doc) ) return ui.notifications.warn(tr("N5E.Apps.CompendiumBrowser.AlreadyHas", { actorName: actor.name, docName: doc.name }, "{actorName} already has {docName}."));
     // NT1: a jutsu added to a character takes a slot and alerts what it breaks.
     if ( doc.type === "jutsu" && actor.type === "character" ) {
       const { learnJutsu } = await import("../../workflow/learn-jutsu.mjs");
       await learnJutsu(actor, doc);
-      return ui.notifications.info(`${actor.name} learned ${doc.name}.`);
+      return ui.notifications.info(tr("N5E.Apps.CompendiumBrowser.Learned", { actorName: actor.name, docName: doc.name }, "{actorName} learned {docName}."));
     }
     await actor.createEmbeddedDocuments("Item", [doc.toObject()]);
-    ui.notifications.info(`Added ${doc.name} to ${actor.name}.`);
+    ui.notifications.info(tr("N5E.Apps.CompendiumBrowser.AddedTo", { docName: doc.name, actorName: actor.name }, "Added {docName} to {actorName}."));
   }
 
   static #onMore() {

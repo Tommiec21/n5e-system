@@ -5,6 +5,7 @@
  * affinity, branch, starting option cards, feature picks. Resolves the selection workflow/clan.mjs
  * addClan plans and applies ({mode, applyASI, abilities, choices}), or null when cancelled.
  */
+import { t as tr } from "../i18n.mjs";
 import { abilities } from "../config/core.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -16,7 +17,7 @@ export default class ClanSetupWindow extends HandlebarsApplicationMixin(Applicat
     id: "n5e-clan-setup-{id}",
     classes: ["n5e", "n5e-v2", "n5e-level-up", "n5e-clan-setup"],
     tag: "div",
-    window: { title: "Clan setup", icon: "fa-solid fa-users", resizable: true },
+    window: { title: "N5E.Apps.ClanSetup.ClanSetup", icon: "fa-solid fa-users", resizable: true },
     position: { width: 760, height: 820 },
     actions: {
       apply: ClanSetupWindow.#onApply, cancel: ClanSetupWindow.#onCancel, pick: ClanSetupWindow.#onPick,
@@ -29,7 +30,7 @@ export default class ClanSetupWindow extends HandlebarsApplicationMixin(Applicat
   /** Open the window and wait for Apply (the selection) or Cancel/close (null). */
   static wait(o) {
     return new Promise(resolve => {
-      const win = new ClanSetupWindow({ window: { title: `${o.actor.name}: ${o.clan.name} clan setup` } });
+      const win = new ClanSetupWindow({ window: { title: tr("N5E.Apps.ClanSetup.ClanSetup2", { actorName: o.actor.name, clanName: o.clan.name }, "{actorName}: {clanName} clan setup") } });
       win.o = o;
       win.resolve = resolve;
       win.render({ force: true });

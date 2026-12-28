@@ -18,7 +18,7 @@ export default class EffectsPanel extends HandlebarsApplicationMixin(Application
   static DEFAULT_OPTIONS = {
     id: "n5e-effects-panel",
     classes: ["n5e", "n5e-effects-panel"],
-    window: { title: "Effects", icon: "fa-solid fa-wand-sparkles", resizable: true },
+    window: { title: "N5E.Hud.Effects", icon: "fa-solid fa-wand-sparkles", resizable: true },
     position: { width: 300, height: "auto", top: 80, left: 110 },
     actions: { effRemove: EffectsPanel.#onRemove, effPlus: EffectsPanel.#onPlus, effMinus: EffectsPanel.#onMinus }
   };

@@ -1,4 +1,5 @@
 import test from "node:test";
+import { registerLocalize } from "./helpers/i18n.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -49,6 +50,7 @@ test("REACT1b: uses are recorded only while reacting; Nothing fits counts as No;
 test("REACT1b: the Yes list window shows the prompt, the reaction status, the pills and Done / Nothing fits", () => {
   const hbs = Handlebars.create();
   registerHelpers(hbs);
+  registerLocalize(hbs); // I18N1: Foundry's localize helper
   hbs.registerPartial("systems/n5e/templates/parts/action-pill.hbs", fs.readFileSync(path.join(ROOT, "templates/parts/action-pill.hbs"), "utf8"));
   const html = hbs.compile(fs.readFileSync(path.join(ROOT, "templates/apps/reaction-list.hbs"), "utf8"))({
     name: "Nagi", prompt: ["Blood Dragon is attacking you with Bite."], status: "Reaction available", reactionUsed: false,

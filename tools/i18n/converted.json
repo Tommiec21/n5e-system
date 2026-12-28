@@ -64,10 +64,33 @@
     "templates/actor/npc/statblock.hbs",
     "templates/actor/placeholder.hbs",
     "templates/actor/vehicle/vehicle.hbs",
+    "templates/apps/ability-generation.hbs",
+    "templates/apps/adversary-builder-jutsu.hbs",
+    "templates/apps/adversary-builder.hbs",
+    "templates/apps/automation-audit.hbs",
+    "templates/apps/automation-recovery.hbs",
+    "templates/apps/chat-appearance.hbs",
+    "templates/apps/clan-setup.hbs",
+    "templates/apps/compendium-browser-results.hbs",
+    "templates/apps/compendium-browser.hbs",
+    "templates/apps/effects-panel.hbs",
+    "templates/apps/freeform-jutsu.hbs",
+    "templates/apps/freeform-strike.hbs",
+    "templates/apps/item-integrity.hbs",
+    "templates/apps/level-history.hbs",
+    "templates/apps/level-up.hbs",
+    "templates/apps/limits-config.hbs",
+    "templates/apps/mission-planner.hbs",
+    "templates/apps/n5eb-import.hbs",
+    "templates/apps/party-overview.hbs",
+    "templates/apps/reaction-list.hbs",
     "templates/apps/report-form.hbs",
+    "templates/apps/roll-inspector.hbs",
     "templates/apps/rules-config.hbs",
     "templates/apps/welcome.hbs",
     "templates/effect/changes.hbs",
+    "templates/hud/quick-ref.hbs",
+    "templates/hud/token-hud.hbs",
     "templates/item/advancement.hbs",
     "templates/item/automation.hbs",
     "templates/item/description.hbs",
@@ -143,6 +166,54 @@
     },
     {
       "file": "module/applications/effect/effect-config.mjs"
+    },
+    {
+      "file": "module/applications/browser/compendium-browser.mjs"
+    },
+    {
+      "file": "module/applications/clan-setup.mjs"
+    },
+    {
+      "file": "module/applications/gm/automation-audit.mjs"
+    },
+    {
+      "file": "module/applications/gm/automation-recovery.mjs"
+    },
+    {
+      "file": "module/applications/gm/item-integrity.mjs"
+    },
+    {
+      "file": "module/applications/gm/mission-planner.mjs"
+    },
+    {
+      "file": "module/applications/gm/npc-reset.mjs"
+    },
+    {
+      "file": "module/applications/gm/party-overview.mjs"
+    },
+    {
+      "file": "module/applications/level-history.mjs"
+    },
+    {
+      "file": "module/applications/level-up.mjs"
+    },
+    {
+      "file": "module/applications/migration/n5eb-import.mjs"
+    },
+    {
+      "file": "module/applications/reaction-list.mjs"
+    },
+    {
+      "file": "module/applications/settings/ability-generation.mjs"
+    },
+    {
+      "file": "module/applications/settings/chat-appearance.mjs"
+    },
+    {
+      "file": "module/applications/settings/limits-config.mjs"
+    },
+    {
+      "file": "module/view-models/token-hud.mjs"
     }
   ]
 }

@@ -1,15 +1,15 @@
 <section>
-  <p>Request epoch {{epoch}}. Review interrupted requests against the actor and chat history before starting a replacement action. A timeout does not prove that nothing happened.</p>
-  <p>Recovery never automatically reverses damage or resource spending. Reconcile partial results first, then export and archive reviewed history.</p>
-  <button type="button" data-action="refresh">Refresh</button>
-  <button type="button" data-action="archive" {{#unless allowed}}disabled{{/unless}}>I reconciled this history — export and archive</button>
+  <p>{{localize "N5E.Apps.AutomationRecovery.RequestEpochReviewInterruptedRequests" epoch=epoch}}</p>
+  <p>{{localize "N5E.Apps.AutomationRecovery.RecoveryNeverAutomaticallyReversesDamage"}}</p>
+  <button type="button" data-action="refresh">{{localize "N5E.Apps.AutomationRecovery.Refresh"}}</button>
+  <button type="button" data-action="archive" {{#unless allowed}}disabled{{/unless}}>{{localize "N5E.Apps.AutomationRecovery.IReconciledThisHistoryExport"}}</button>
   <table>
-    <thead><tr><th>Request</th><th>Type</th><th>Status</th><th>Inspect</th></tr></thead>
+    <thead><tr><th>{{localize "N5E.Apps.AutomationRecovery.Request"}}</th><th>{{localize "N5E.Apps.AutomationRecovery.Type"}}</th><th>{{localize "N5E.Apps.AutomationRecovery.Status"}}</th><th>{{localize "N5E.Apps.AutomationRecovery.Inspect"}}</th></tr></thead>
     <tbody>{{#each entries}}
-      <tr><td>{{id}}</td><td>{{type}}</td><td>{{state}}{{#if unfinished}} — needs review{{/if}}</td>
-        <td>{{#if actorUuid}}<button type="button" data-action="inspect" data-uuid="{{actorUuid}}">Actor</button>{{/if}}
-          {{#if resumable}}<button type="button" data-action="resume" data-id="{{id}}" {{#unless @root.allowed}}disabled{{/unless}}>Resume review</button>{{/if}}
-          {{#if sourceUuid}}<span title="{{sourceUuid}}">Source: {{sourceUuid}}</span>{{/if}}</td></tr>
-    {{else}}<tr><td colspan="4">No request receipts in this epoch.</td></tr>{{/each}}</tbody>
+      <tr><td>{{id}}</td><td>{{type}}</td><td>{{state}}{{#if unfinished}} {{localize "N5E.Apps.AutomationRecovery.NeedsReview"}}{{/if}}</td>
+        <td>{{#if actorUuid}}<button type="button" data-action="inspect" data-uuid="{{actorUuid}}">{{localize "N5E.Apps.AutomationRecovery.Actor"}}</button>{{/if}}
+          {{#if resumable}}<button type="button" data-action="resume" data-id="{{id}}" {{#unless @root.allowed}}disabled{{/unless}}>{{localize "N5E.Apps.AutomationRecovery.ResumeReview"}}</button>{{/if}}
+          {{#if sourceUuid}}<span title="{{sourceUuid}}">{{localize "N5E.Apps.AutomationRecovery.Source" sourceUuid=sourceUuid}}</span>{{/if}}</td></tr>
+    {{else}}<tr><td colspan="4">{{localize "N5E.Apps.AutomationRecovery.NoRequestReceiptsInThis"}}</td></tr>{{/each}}</tbody>
   </table>
 </section>

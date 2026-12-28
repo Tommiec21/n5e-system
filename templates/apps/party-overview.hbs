@@ -1,8 +1,8 @@
 {{!-- GM Party Overview (applications/gm/party-overview.mjs). Rows: view-models/party.mjs partyRowVM. --}}
 <div class="party">
   {{#if isGM}}<div class="award">
-    <input type="number" name="awardXp" placeholder="XP" aria-label="XP to award">
-    <button type="button" data-action="awardAll" data-tooltip="Add this XP to every character listed (negative takes it away)"><i class="fa-solid fa-star"></i> Award XP to all</button>
+    <input type="number" name="awardXp" placeholder="{{localize "N5E.Apps.PartyOverview.XP"}}" aria-label="{{localize "N5E.Apps.PartyOverview.XPToAward"}}">
+    <button type="button" data-action="awardAll" data-tooltip="{{localize "N5E.Apps.PartyOverview.AddThisXPToEvery"}}"><i class="fa-solid fa-star"></i> {{localize "N5E.Apps.PartyOverview.AwardXPToAll"}}</button>
   </div>{{/if}}
   <div class="rows">
     {{#each rows}}
@@ -11,32 +11,32 @@
         <div class="who">
           <a class="nm" data-action="openSheet">{{name}}</a>
           <div class="bars">
-            <span class="bar hp" data-tooltip="HP"><span style="width: {{hp.pct}}%"></span><b>{{hp.value}}/{{hp.max}}{{#if hp.temp}} +{{hp.temp}}{{/if}}</b></span>
-            <span class="bar cp" data-tooltip="CP"><span style="width: {{cp.pct}}%"></span><b>{{cp.value}}/{{cp.max}}{{#if cp.temp}} +{{cp.temp}}{{/if}}</b></span>
+            <span class="bar hp" data-tooltip="{{localize "N5E.Apps.PartyOverview.HP"}}"><span style="width: {{hp.pct}}%"></span><b>{{hp.value}}/{{hp.max}}{{#if hp.temp}} +{{hp.temp}}{{/if}}</b></span>
+            <span class="bar cp" data-tooltip="{{localize "N5E.Apps.PartyOverview.CP"}}"><span style="width: {{cp.pct}}%"></span><b>{{cp.value}}/{{cp.max}}{{#if cp.temp}} +{{cp.temp}}{{/if}}</b></span>
           </div>
           <div class="tags">
             {{#each conditions}}<span class="tag cond">{{this}}</span>{{/each}}
             {{#each states}}<span class="tag state">{{this}}</span>{{/each}}
-            {{#each concentration}}<span class="tag conc" data-tooltip="Concentrating">◯ {{this}}</span>{{/each}}
+            {{#each concentration}}<span class="tag conc" data-tooltip="{{localize "N5E.Apps.PartyOverview.Concentrating"}}">◯ {{this}}</span>{{/each}}
             {{#each badges}}<span class="tag badge">{{this}}</span>{{/each}}
-            {{#if xp}}<span class="tag xp {{#if xp.ready}}ready{{/if}}" data-tooltip="XP toward the next level{{#if xp.granted}}; levels granted by the GM{{/if}}">XP {{xp.value}}{{#if xp.next}} / {{xp.next}}{{/if}}{{#if xp.granted}} · +{{xp.granted}} level{{/if}}{{#if xp.ready}} · ready{{/if}}</span>{{/if}}
+            {{#if xp}}<span class="tag xp {{#if xp.ready}}ready{{/if}}" data-tooltip="{{localize "N5E.Apps.PartyOverview.XPTowardTheNextLevel"}}{{#if xp.granted}}{{localize "N5E.Apps.PartyOverview.LevelsGrantedByTheGM"}}{{/if}}">{{localize "N5E.Apps.PartyOverview.XP2" value=xp.value}}{{#if xp.next}} / {{xp.next}}{{/if}}{{#if xp.granted}} {{localize "N5E.Apps.PartyOverview.Level" granted=xp.granted}}{{/if}}{{#if xp.ready}} {{localize "N5E.Apps.PartyOverview.Ready"}}{{/if}}</span>{{/if}}
           </div>
         </div>
         {{#if ../isGM}}<div class="quick">
-          <input type="number" name="amount" min="0" placeholder="0" aria-label="Amount">
-          <select name="type" aria-label="Damage type"><option value="">Untyped</option>
+          <input type="number" name="amount" min="0" placeholder="0" aria-label="{{localize "N5E.Apps.PartyOverview.Amount"}}">
+          <select name="type" aria-label="{{localize "N5E.Apps.PartyOverview.DamageType"}}"><option value="">{{localize "N5E.Apps.PartyOverview.Untyped"}}</option>
             {{#each @root.damageTypes}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
-          <button type="button" data-action="quick" data-kind="full">Damage</button>
-          <button type="button" data-action="quick" data-kind="heal">Heal</button>
-          <select name="condition" aria-label="Condition"><option value="">Condition…</option>
+          <button type="button" data-action="quick" data-kind="full">{{localize "N5E.Apps.PartyOverview.Damage"}}</button>
+          <button type="button" data-action="quick" data-kind="heal">{{localize "N5E.Apps.PartyOverview.Heal"}}</button>
+          <select name="condition" aria-label="{{localize "N5E.Apps.PartyOverview.Condition"}}"><option value="">{{localize "N5E.Apps.PartyOverview.Condition2"}}</option>
             {{#each @root.conditions}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
-          <button type="button" data-action="quick" data-kind="condition">Add</button>
-          {{#if isCharacter}}<button type="button" data-action="quick" data-kind="xp" data-tooltip="Add the amount as XP">XP</button>
-          <button type="button" data-action="quick" data-kind="grant" data-tooltip="Grant a level (milestone): this character can level up once">Grant level</button>{{/if}}
+          <button type="button" data-action="quick" data-kind="condition">{{localize "N5E.Apps.PartyOverview.Add"}}</button>
+          {{#if isCharacter}}<button type="button" data-action="quick" data-kind="xp" data-tooltip="{{localize "N5E.Apps.PartyOverview.AddTheAmountAsXP"}}">{{localize "N5E.Apps.PartyOverview.XP"}}</button>
+          <button type="button" data-action="quick" data-kind="grant" data-tooltip="{{localize "N5E.Apps.PartyOverview.GrantALevelMilestoneThis"}}">{{localize "N5E.Apps.PartyOverview.GrantLevel"}}</button>{{/if}}
         </div>{{/if}}
       </div>
     {{else}}
-      <p class="muted">No player characters{{#unless inCombat}} and no combat{{/unless}}.</p>
+      <p class="muted">{{localize "N5E.Apps.PartyOverview.NoPlayerCharacters"}}{{#unless inCombat}} {{localize "N5E.Apps.PartyOverview.AndNoCombat"}}{{/unless}}.</p>
     {{/each}}
   </div>
 </div>

@@ -58,7 +58,7 @@ test("COMBO1d A11Y1: HUD pills are focusable, and unavailable ones are marked wi
   for ( const p of pills ) {
     assert.match(p, /tabindex="0"/);
     assert.match(p, /role="button"/);
-    assert.match(p, /not available now/);
+    assert.match(p, /N5E\.Hud\.NotAvailableNow/); // I18N1: "(not available now)" in lang/en.json
   }
   assert.match(read("styles/token-hud.css"), /\.dim \.nm::after/);
   assert.match(read("module/applications/token-hud.mjs"), /ev\.key === "Escape"/);

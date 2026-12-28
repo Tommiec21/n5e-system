@@ -15,7 +15,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export default class QuickReference extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     classes: ["n5e", "n5e-quick-ref-window"],
-    window: { title: "Quick Reference", icon: "fa-solid fa-book-open", resizable: true },
+    window: { title: "N5E.Hud.QuickReference", icon: "fa-solid fa-book-open", resizable: true },
     position: { width: 440, height: 620 },
     actions: { qrTab: QuickReference.#onTab, qrOpen: QuickReference.#onOpenItem, useItem: QuickReference.#onUse, useAction: QuickReference.#onUse }
   };

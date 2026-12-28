@@ -7,7 +7,7 @@ const G = () => globalThis.game;
 export default class RollInspector extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     classes: ["n5e", "n5e-roll-inspector"],
-    window: { title: "Roll inspector", icon: "fa-solid fa-magnifying-glass", resizable: true },
+    window: { title: "N5E.Hud.RollInspector", icon: "fa-solid fa-magnifying-glass", resizable: true },
     position: { width: 420, height: "auto" }
   };
 

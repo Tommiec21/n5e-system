@@ -3,6 +3,7 @@
  * (with its points), the Standard Array (the GM can add arrays; one is on at a time) and Roll.
  * Saved in the world setting abilityGenerationConfig (rules/ability-generation.mjs cleanConfig).
  */
+import { t as tr } from "../../i18n.mjs";
 import { cleanConfig, addArray, parseArray } from "../../rules/ability-generation.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -12,7 +13,7 @@ export default class AbilityGenerationConfig extends HandlebarsApplicationMixin(
     id: "n5e-ability-generation",
     tag: "form",
     classes: ["n5e", "n5e-v2", "n5e-abgen-config"],
-    window: { title: "N5e Starting Ability Scores", icon: "fa-solid fa-dice-d20", resizable: true },
+    window: { title: "N5E.Apps.AbilityGeneration.N5eStartingAbilityScores", icon: "fa-solid fa-dice-d20", resizable: true },
     position: { width: 520, height: "auto" },
     form: { handler: AbilityGenerationConfig.#onSubmit, closeOnSubmit: true },
     actions: { addArray: AbilityGenerationConfig.#onAdd, deleteArray: AbilityGenerationConfig.#onDelete }
@@ -55,7 +56,7 @@ export default class AbilityGenerationConfig extends HandlebarsApplicationMixin(
 
   static #onAdd() {
     const { draft, newArray } = this.#read();
-    if ( !parseArray(newArray) ) return ui.notifications.warn("A Standard Array is six scores from 3 to 20, such as 17, 16, 14, 13, 12, 10.");
+    if ( !parseArray(newArray) ) return ui.notifications.warn(tr("N5E.Apps.AbilityGeneration.AStandardArrayIsSix", null, "A Standard Array is six scores from 3 to 20, such as 17, 16, 14, 13, 12, 10."));
     this.#draft = addArray(draft, newArray);
     return this.render();
   }
@@ -72,7 +73,7 @@ export default class AbilityGenerationConfig extends HandlebarsApplicationMixin(
     const { draft, newArray } = this.#read();
     const next = parseArray(newArray) ? addArray(draft, newArray) : draft;
     await game.settings.set("n5e", "abilityGenerationConfig", next);
-    ui.notifications.info("Starting ability scores saved.");
+    ui.notifications.info(tr("N5E.Apps.AbilityGeneration.StartingAbilityScoresSaved", null, "Starting ability scores saved."));
   }
 }
 

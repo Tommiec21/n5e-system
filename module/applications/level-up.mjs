@@ -11,6 +11,7 @@
  * A new kind of choice: add a step type in steps.mjs (and its validation), a card for it in
  * templates/apps/level-up.hbs (classes are prefixed "lu-"), and its application in manager.mjs.
  */
+import { t as tr } from "../i18n.mjs";
 import {
   stepsForLevel, subclassSteps, eligibleFeats, masteryTargets, validate, featureChoiceSteps, masteryLabel
 } from "../advancement/steps.mjs";
@@ -52,7 +53,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
     id: "n5e-level-up-{id}",
     classes: ["n5e", "n5e-v2", "n5e-level-up"],
     tag: "div",
-    window: { title: "Level Up", icon: "fa-solid fa-arrow-up", resizable: true },
+    window: { title: "N5E.Apps.LevelUp.LevelUp", icon: "fa-solid fa-arrow-up", resizable: true },
     position: { width: 760, height: 820 },
     actions: {
       apply: LevelUpDialog.#onApply,
@@ -96,7 +97,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
   static async openEdit(actor, cls, level) {
     const subclass = actor.items.find(i => i.type === "subclass" && i.system.classIdentifier === cls.system.identifier);
     const steps = LevelUpDialog.editSteps(stepsForLevel({ actor, cls, subclass, level }));
-    if ( !steps.length ) { ui.notifications.info(`Level ${level} has no choices to change.`); return false; }
+    if ( !steps.length ) { ui.notifications.info(tr("N5E.Apps.LevelUp.LevelHasNoChoicesTo", { level }, "Level {level} has no choices to change.")); return false; }
     const app = new LevelUpDialog(actor, cls, level, { edit: true, sel: levelSelections(actor, cls, level, steps) });
     await app.render(true);
     return app.done;
@@ -177,7 +178,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
       const met = conditionHolds(this.actor, b.condition);
       const levelMax = this.cls.system.maxRank?.[this.level - 1] || "";
       const n = bonusCount(b, this.level, newProf);
-      if ( n > 0 && met ) steps.push({ id: `bonus:${uuid}`, type: "bonusJutsu", title: `Bonus jutsu: ${doc.name}`, count: n,
+      if ( n > 0 && met ) steps.push({ id: `bonus:${uuid}`, type: "bonusJutsu", title: tr("N5E.Apps.LevelUp.BonusJutsu", { docName: doc.name }, "Bonus jutsu: {docName}"), count: n,
         sourceUuid: uuid, sourceName: doc.name, maxRank: b.maxRank || levelMax, condition: b.condition ?? "",
         filter: { maxRank: b.maxRank ?? "", discipline: b.discipline ?? "", section: b.section ?? "", keyword: b.keyword ?? "",
           minRank: b.minRank ?? "", nature: !!b.nature, uuids: [...(b.uuids ?? [])],
@@ -190,7 +191,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
         granted.push({ jutsu: j, from: doc.name, known: !!known });
         if ( known ) {
           const r = replacementFor(jd);
-          steps.push({ id: `bonus:${uuid}#${j}`, type: "bonusJutsu", title: `Bonus jutsu: ${doc.name} (instead of ${jd.name})`, count: 1,
+          steps.push({ id: `bonus:${uuid}#${j}`, type: "bonusJutsu", title: tr("N5E.Apps.LevelUp.BonusJutsuInsteadOf", { docName: doc.name, jdName: jd.name }, "Bonus jutsu: {docName} (instead of {jdName})"), count: 1,
             sourceUuid: `${uuid}#${j}`, sourceName: doc.name, maxRank: r.maxRank,
             filter: { maxRank: r.maxRank, discipline: r.discipline, section: r.section, keyword: "" } });
         }
@@ -221,10 +222,10 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
     for ( const src of jutsuSlots(probe).bonus.sources ) {
       const item = this.actor.items.get(src.id);
       if ( !item || src.open <= 0 || gainedSet.has(src.uuid) || steps.some(x => x.sourceUuid === src.uuid) ) continue;
-      steps.push({ id: `bonus:${src.uuid}`, type: "bonusJutsu", title: `Bonus jutsu: ${src.name}`, count: src.open, sourceUuid: src.uuid, sourceName: src.name,
+      steps.push({ id: `bonus:${src.uuid}`, type: "bonusJutsu", title: tr("N5E.Apps.LevelUp.BonusJutsu2", { srcName: src.name }, "Bonus jutsu: {srcName}"), count: src.open, sourceUuid: src.uuid, sourceName: src.name,
         maxRank: src.filter.maxRank || this.cls.system.maxRank?.[this.level - 1] || "", filter: src.filter });
     }
-    if ( granted.length ) steps.push({ id: "granted:jutsu", type: "grantedJutsu", title: "Jutsu granted", granted });
+    if ( granted.length ) steps.push({ id: "granted:jutsu", type: "grantedJutsu", title: tr("N5E.Apps.LevelUp.JutsuGranted", null, "Jutsu granted"), granted });
 
     // LVL1 L2: option swaps. A choice marked swap (Malleable Mirages) lists the earlier picks with the same
     // key; each one switched out adds a pick.
@@ -246,13 +247,13 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
       const known = this.actor.items.filter(i => i.type === "jutsu" && learnedMode(i) === "class" && !grantedBy(this.actor, i))
         .sort((a, b) => RANK_ORDER.indexOf(a.system.rank) - RANK_ORDER.indexOf(b.system.rank) || a.name.localeCompare(b.name));
       if ( known.length ) {
-        steps.push({ id: "class:swap", type: "swapPick", title: "Swap jutsu", count: known.length,
+        steps.push({ id: "class:swap", type: "swapPick", title: tr("N5E.Apps.LevelUp.SwapJutsu", null, "Swap jutsu"), count: known.length,
           known: known.map(i => ({ id: i.id, name: i.name, rank: i.system.rank, disc: N.disciplines[jutsuDiscipline(i)]?.label ?? "" })) });
         for ( const id of this.#sel["class:swap"] ?? [] ) {
           const j = this.actor.items.get(id);
           if ( !j ) continue;
           const disc = jutsuDiscipline(j);
-          steps.push({ id: `swap:${id}`, type: "swapJutsu", title: `Swap: replace ${j.name}`, count: 1, forget: id, forgetName: j.name,
+          steps.push({ id: `swap:${id}`, type: "swapJutsu", title: tr("N5E.Apps.LevelUp.SwapReplace", { jName: j.name }, "Swap: replace {jName}"), count: 1, forget: id, forgetName: j.name,
             maxRank: jst.maxRank ?? "", filter: { maxRank: jst.maxRank ?? "", discipline: disc, section: "", keyword: "" }, discLabel: N.disciplines[disc]?.label ?? disc });
         }
       }
@@ -278,7 +279,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
     const doc = data?.uuid ? await fromUuid(data.uuid) : null;
     if ( doc?.type !== "jutsu" ) return;
     const known = this.actor.items.some(i => i.type === "jutsu" && (i.system.identifier || i.name) === (doc.system.identifier || doc.name));
-    if ( known ) return ui.notifications.warn(`${this.actor.name} already knows ${doc.name}.`);
+    if ( known ) return ui.notifications.warn(tr("N5E.Apps.LevelUp.AlreadyKnows", { actorName: this.actor.name, docName: doc.name }, "{actorName} already knows {docName}."));
     // LVL1 L1 (King): below the ability requirement it can't be learned (this level's ASI counts).
     const block = learnBlock(this.#probe(), doc);
     if ( block ) return ui.notifications.error(block);
@@ -292,7 +293,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
       ?? slotSteps.find(s => s.type === "swapJutsu" && room(s) && matchesFilter(doc, s.filter))
       ?? slotSteps.find(s => room(s))
       ?? slotSteps.find(s => s.type === "jutsu") ?? slotSteps[0];
-    if ( !st ) return ui.notifications.info("No jutsu slots at this level: drop it on the character sheet instead.");
+    if ( !st ) return ui.notifications.info(tr("N5E.Apps.LevelUp.NoJutsuSlotsAtThis", null, "No jutsu slots at this level: drop it on the character sheet instead."));
     this.#sel[st.id] = [...(this.#sel[st.id] ?? []), doc.uuid];
     this.#docs.set(doc.uuid, doc);
     this.render();
@@ -561,7 +562,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
       if ( cur.has(value) ) cur.delete(value);
       else if ( (st.count ?? 1) === 1 ) { cur.clear(); cur.add(value); }
       else if ( cur.size < st.count ) cur.add(value);
-      else return ui.notifications.info(`${st.title}: you can choose ${st.count}. Unpick one first.`);
+      else return ui.notifications.info(tr("N5E.Apps.LevelUp.YouCanChooseUnpickOne", { title: st.title, count: st.count }, "{title}: you can choose {count}. Unpick one first."));
       this.#sel[step] = [...cur];
       // Changing the subclass drops choices made for the previous one.
       if ( st.type === "subclass" ) for ( const k of Object.keys(this.#sel) ) if ( k.startsWith("subclass:") ) delete this.#sel[k];
@@ -635,7 +636,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
     if ( Object.keys(cost).length ) await this.actor.update(cost);
     const spent = levelSpent(state, before);
     if ( spent ) await this.actor.items.get(this.cls.id)?.setFlag("n5e", `levelSpent.${this.level}`, spent);
-    ui.notifications.info(`${this.actor.name} is now a level ${this.level} ${this.cls.name}.`);
+    ui.notifications.info(tr("N5E.Apps.LevelUp.IsNowALevel", { actorName: this.actor.name, level: this.level, clsName: this.cls.name }, "{actorName} is now a level {level} {clsName}."));
     this.#resolve(true);
     this.#resolve = null;
     return this.close();

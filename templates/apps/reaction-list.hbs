@@ -3,17 +3,17 @@
   <header class="rl-head">
     {{#each prompt}}<p>{{this}}</p>{{/each}}
     <p class="rl-status {{#if reactionUsed}}used{{/if}}"><i class="fa-solid {{#if reactionUsed}}fa-circle-xmark{{else}}fa-circle-check{{/if}}" aria-hidden="true"></i> {{status}}</p>
-    <p class="hint">Click a feature or jutsu to read it; double-click (or Enter) to use it.</p>
+    <p class="hint">{{localize "N5E.Apps.ReactionList.ClickAFeatureOrJutsu"}}</p>
   </header>
   <div class="rl-sections">
     {{#each sections}}<section class="rl-section"><h4>{{label}}</h4><div class="rl-pills">{{#each pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div></section>{{/each}}
-    {{#if empty}}<p class="muted">{{name}} has no features or jutsu to react with.</p>{{/if}}
+    {{#if empty}}<p class="muted">{{localize "N5E.Apps.ReactionList.HasNoFeaturesOrJutsu" name=name}}</p>{{/if}}
   </div>
   {{#if pick}}<div class="rl-detail"><h4>{{pick.name}}</h4><div class="rl-text">{{{pick.tip}}}</div>
-    <button type="button" data-action="rlUse"><i class="fa-solid fa-bolt"></i> Use {{pick.name}}</button></div>{{/if}}
-  {{#if used.length}}<p class="rl-used"><strong>Used:</strong> {{#each used}}{{name}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+    <button type="button" data-action="rlUse"><i class="fa-solid fa-bolt"></i> {{localize "N5E.Apps.ReactionList.Use" name=pick.name}}</button></div>{{/if}}
+  {{#if used.length}}<p class="rl-used"><strong>{{localize "N5E.Apps.ReactionList.Used"}}</strong> {{#each used}}{{name}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
   <footer class="rl-buttons">
-    <button type="button" data-action="rlNone"><i class="fa-solid fa-xmark"></i> Nothing fits</button>
-    <button type="button" data-action="rlDone"><i class="fa-solid fa-check"></i> Done</button>
+    <button type="button" data-action="rlNone"><i class="fa-solid fa-xmark"></i> {{localize "N5E.Apps.ReactionList.NothingFits"}}</button>
+    <button type="button" data-action="rlDone"><i class="fa-solid fa-check"></i> {{localize "N5E.Apps.ReactionList.Done"}}</button>
   </footer>
 </div>

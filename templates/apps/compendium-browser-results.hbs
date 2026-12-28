@@ -1,20 +1,20 @@
 {{!-- N5e Compendium Browser, results (applications/browser/compendium-browser.mjs).
       Context: rows [{uuid, name, img, detail}], total, more, canAdd, learning {name, open, text} (NT1). Rows are draggable onto sheets. --}}
 <div class="browser-main">
-  {{#if picking}}<div class="learning-banner"><i class="fa-solid fa-hand-pointer"></i> <b>Choose a {{picking.label}}{{#if picking.actor}} for {{picking.actor}}{{/if}}:</b> press Select on a row.</div>{{/if}}
-  {{#if learning}}<div class="learning-banner" data-tooltip="Drag a jutsu onto {{learning.name}}'s sheet or level-up window, or press +"><i class="fa-solid fa-graduation-cap"></i> <b>Learning for {{learning.name}}:</b> {{learning.open}} open · {{learning.text}}</div>{{/if}}
-  <div class="summary">{{total}} found{{#if more}} · showing the first {{rows.length}}{{/if}} · drag a row onto a sheet{{#if hijutsuNote}} · <span class="hijutsu-note"><i class="fa-solid fa-lock"></i> {{hijutsuNote}}</span>{{/if}}</div>
+  {{#if picking}}<div class="learning-banner"><i class="fa-solid fa-hand-pointer"></i> <b>{{localize "N5E.Apps.CompendiumBrowserResults.ChooseA" label=picking.label}}{{#if picking.actor}} {{localize "N5E.Apps.CompendiumBrowserResults.For" actor=picking.actor}}{{/if}}:</b> {{localize "N5E.Apps.CompendiumBrowserResults.PressSelectOnARow"}}</div>{{/if}}
+  {{#if learning}}<div class="learning-banner" data-tooltip="{{localize "N5E.Apps.CompendiumBrowserResults.DragAJutsuOntoS" name=learning.name}}"><i class="fa-solid fa-graduation-cap"></i> <b>{{localize "N5E.Apps.CompendiumBrowserResults.LearningFor" name=learning.name}}</b> {{localize "N5E.Apps.CompendiumBrowserResults.Open" open=learning.open text=learning.text}}</div>{{/if}}
+  <div class="summary">{{localize "N5E.Apps.CompendiumBrowserResults.Found" total=total}}{{#if more}} {{localize "N5E.Apps.CompendiumBrowserResults.ShowingTheFirst" length=rows.length}}{{/if}} {{localize "N5E.Apps.CompendiumBrowserResults.DragARowOntoA"}}{{#if hijutsuNote}} · <span class="hijutsu-note"><i class="fa-solid fa-lock"></i> {{hijutsuNote}}</span>{{/if}}</div>
   <ol class="results">
     {{#each rows}}
       <li class="b-row" data-uuid="{{uuid}}" draggable="true">
         <img src="{{img}}" alt="" width="32" height="32">
         <div class="b-name"><a data-action="open">{{name}}</a><span class="sub">{{detail}}</span></div>
-        {{#if @root.picking}}<button type="button" class="b-select" data-action="select" data-tooltip="Choose {{name}}"><i class="fa-solid fa-check"></i> Select</button>
-        {{else if @root.canAdd}}<button type="button" data-action="add" data-tooltip="Add to your character / selected token" aria-label="Add to your character / selected token"><i class="fa-solid fa-plus"></i></button>{{/if}}
+        {{#if @root.picking}}<button type="button" class="b-select" data-action="select" data-tooltip="{{localize "N5E.Apps.CompendiumBrowserResults.Choose" name=name}}"><i class="fa-solid fa-check"></i> {{localize "N5E.Apps.CompendiumBrowserResults.Select"}}</button>
+        {{else if @root.canAdd}}<button type="button" data-action="add" data-tooltip="{{localize "N5E.Apps.CompendiumBrowserResults.AddToYourCharacterSelected"}}" aria-label="{{localize "N5E.Apps.CompendiumBrowserResults.AddToYourCharacterSelected"}}"><i class="fa-solid fa-plus"></i></button>{{/if}}
       </li>
     {{else}}
-      <li class="empty">Nothing matches.</li>
+      <li class="empty">{{localize "N5E.Apps.CompendiumBrowserResults.NothingMatches"}}</li>
     {{/each}}
   </ol>
-  {{#if more}}<button type="button" data-action="more">Show more</button>{{/if}}
+  {{#if more}}<button type="button" data-action="more">{{localize "N5E.Apps.CompendiumBrowserResults.ShowMore"}}</button>{{/if}}
 </div>

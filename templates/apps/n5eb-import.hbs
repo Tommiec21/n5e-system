@@ -1,57 +1,57 @@
 {{!-- MIG1b "Import an N5eB world" (applications/migration/n5eb-import.mjs). --}}
 <div class="mig-body">
   <section class="mig-step">
-    <h3><span class="n">1</span> Export the N5eB world</h3>
-    <p>Open the old world in N5eB, create a <strong>Script</strong> macro, paste this in and run it. It saves one file and changes nothing in that world.</p>
-    <details><summary>Show the macro</summary><pre class="mig-macro">{{macro}}</pre></details>
-    <button type="button" data-action="migCopyMacro"><i class="fa-solid fa-copy"></i> Copy export macro</button>
+    <h3><span class="n">1</span> {{localize "N5E.Apps.N5ebImport.ExportTheN5eBWorld"}}</h3>
+    <p>{{localize "N5E.Apps.N5ebImport.OpenTheOldWorldIn"}} <strong>{{localize "N5E.Apps.N5ebImport.Script"}}</strong> {{localize "N5E.Apps.N5ebImport.MacroPasteThisInAnd"}}</p>
+    <details><summary>{{localize "N5E.Apps.N5ebImport.ShowTheMacro"}}</summary><pre class="mig-macro">{{macro}}</pre></details>
+    <button type="button" data-action="migCopyMacro"><i class="fa-solid fa-copy"></i> {{localize "N5E.Apps.N5ebImport.CopyExportMacro"}}</button>
   </section>
 
   <section class="mig-step">
-    <h3><span class="n">2</span> Choose the export file</h3>
+    <h3><span class="n">2</span> {{localize "N5E.Apps.N5ebImport.ChooseTheExportFile"}}</h3>
     <input type="file" name="migFile" accept=".json,application/json">
-    {{#if fileName}}<p class="mig-file"><i class="fa-solid fa-file"></i> {{fileName}} <a data-action="migClear">Clear</a></p>{{/if}}
+    {{#if fileName}}<p class="mig-file"><i class="fa-solid fa-file"></i> {{fileName}} <a data-action="migClear">{{localize "N5E.Apps.N5ebImport.Clear"}}</a></p>{{/if}}
     {{#each errors}}<p class="mig-error"><i class="fa-solid fa-triangle-exclamation"></i> {{this}}</p>{{/each}}
   </section>
 
   {{#if preview}}
   <section class="mig-step">
-    <h3><span class="n">3</span> Check and import</h3>
-    <p class="mig-meta"><strong>{{preview.world}}</strong> · {{preview.from}}{{#if preview.exported}} · exported {{preview.exported}}{{/if}}</p>
+    <h3><span class="n">3</span> {{localize "N5E.Apps.N5ebImport.CheckAndImport"}}</h3>
+    <p class="mig-meta"><strong>{{preview.world}}</strong> · {{preview.from}}{{#if preview.exported}} {{localize "N5E.Apps.N5ebImport.Exported" exported=preview.exported}}{{/if}}</p>
     <table class="mig-table">
-      <thead><tr><th>Brought over now</th><th>New</th><th>Already here</th></tr></thead>
+      <thead><tr><th>{{localize "N5E.Apps.N5ebImport.BroughtOverNow"}}</th><th>{{localize "N5E.Apps.N5ebImport.New"}}</th><th>{{localize "N5E.Apps.N5ebImport.AlreadyHere"}}</th></tr></thead>
       <tbody>{{#each preview.collections}}<tr><td>{{label}}</td><td>{{fresh}}</td><td>{{skip}}</td></tr>{{/each}}</tbody>
     </table>
-    <p class="mig-note">Actors: {{preview.actorsFresh}} to convert ({{preview.characters.length}} characters rebuilt in 4.0; {{preview.npcs}} NPCs and summons with their numbers, their attacks and features as text features). World items and everything that doesn't translate are listed in the <strong>Conversion Notes</strong> journal: a page per player, and a GM page.</p>
+    <p class="mig-note">{{localize "N5E.Apps.N5ebImport.ActorsToConvertCharactersRebuilt" actorsFresh=preview.actorsFresh length=preview.characters.length npcs=preview.npcs}} <strong>{{localize "N5E.Apps.N5ebImport.ConversionNotes"}}</strong> {{localize "N5E.Apps.N5ebImport.JournalAPagePerPlayer"}}</p>
     {{#if preview.characters.length}}
     <table class="mig-table">
-      <thead><tr><th>Character</th><th>Player</th><th>Level</th><th>N5eB</th><th>Becomes in 4.0</th><th></th></tr></thead>
+      <thead><tr><th>{{localize "N5E.Apps.N5ebImport.Character"}}</th><th>{{localize "N5E.Apps.N5ebImport.Player"}}</th><th>{{localize "N5E.Apps.N5ebImport.Level"}}</th><th>{{localize "N5E.Apps.N5ebImport.N5eB"}}</th><th>{{localize "N5E.Apps.N5ebImport.BecomesIn40"}}</th><th></th></tr></thead>
       <tbody>{{#each preview.characters}}<tr>
-        <td>{{name}}</td><td>{{#if owner}}{{owner}}{{else}}<em>none</em>{{/if}}</td><td>{{level}}</td>
+        <td>{{name}}</td><td>{{#if owner}}{{owner}}{{else}}<em>{{localize "N5E.Apps.N5ebImport.None"}}</em>{{/if}}</td><td>{{level}}</td>
         <td>{{class}}{{#if subclass}} · {{subclass}}{{/if}}{{#if clan}} · {{clan}}{{/if}}</td>
-        <td>{{#if to.class}}{{to.class}}{{else}}<em>no class</em>{{/if}}{{#if to.subclass}} · {{to.subclass}}{{/if}} · {{#if to.clan}}{{to.clan}}{{else}}<em>no clan</em>{{/if}}{{#if leftovers}}<br><small>{{leftovers}} things to replace</small>{{/if}}</td>
-        <td>{{#if ok}}<i class="fa-solid fa-check" data-tooltip="Class, subclass and clan all have 4.0 versions"></i>{{else}}<i class="fa-solid fa-circle-exclamation" data-tooltip="{{#unless classOk}}No 4.0 class. {{/unless}}{{#unless subclassOk}}No 4.0 subclass. {{/unless}}{{#unless clanOk}}No 4.0 clan.{{/unless}} The player picks one in Conversion Notes."></i>{{/if}}</td>
+        <td>{{#if to.class}}{{to.class}}{{else}}<em>{{localize "N5E.Apps.N5ebImport.NoClass"}}</em>{{/if}}{{#if to.subclass}} · {{to.subclass}}{{/if}} · {{#if to.clan}}{{to.clan}}{{else}}<em>{{localize "N5E.Apps.N5ebImport.NoClan"}}</em>{{/if}}{{#if leftovers}}<br><small>{{localize "N5E.Apps.N5ebImport.ThingsToReplace" leftovers=leftovers}}</small>{{/if}}</td>
+        <td>{{#if ok}}<i class="fa-solid fa-check" data-tooltip="{{localize "N5E.Apps.N5ebImport.ClassSubclassAndClanAll"}}"></i>{{else}}<i class="fa-solid fa-circle-exclamation" data-tooltip="{{#unless classOk}}{{localize "N5E.Apps.N5ebImport.No40Class"}} {{/unless}}{{#unless subclassOk}}{{localize "N5E.Apps.N5ebImport.No40Subclass"}} {{/unless}}{{#unless clanOk}}{{localize "N5E.Apps.N5ebImport.No40Clan"}}{{/unless}} {{localize "N5E.Apps.N5ebImport.ThePlayerPicksOneIn"}}"></i>{{/if}}</td>
       </tr>{{/each}}</tbody>
     </table>
     {{/if}}
     {{#if preview.missingPlayers.length}}
       <label class="mig-check"><input type="checkbox" name="createPlayers" {{#if createPlayers}}checked{{/if}}>
-        Create the missing players ({{#each preview.missingPlayers}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}) without passwords</label>
+        {{localize "N5E.Apps.N5ebImport.CreateTheMissingPlayers"}}{{#each preview.missingPlayers}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{localize "N5E.Apps.N5ebImport.WithoutPasswords"}}</label>
     {{/if}}
-    <button type="button" class="mig-go" data-action="migImport" {{#if busy}}disabled{{/if}}><i class="fa-solid {{#if busy}}fa-spinner fa-spin{{else}}fa-file-import{{/if}}"></i> {{#if busy}}Importing…{{else}}Import{{/if}}</button>
+    <button type="button" class="mig-go" data-action="migImport" {{#if busy}}disabled{{/if}}><i class="fa-solid {{#if busy}}fa-spinner fa-spin{{else}}fa-file-import{{/if}}"></i> {{#if busy}}{{localize "N5E.Apps.N5ebImport.Importing"}}{{else}}{{localize "N5E.Apps.N5ebImport.Import"}}{{/if}}</button>
   </section>
   {{/if}}
 
   {{#if result}}
   <section class="mig-step mig-done">
-    <h3><i class="fa-solid fa-circle-check"></i> Imported</h3>
-    <table class="mig-table"><thead><tr><th></th><th>Created</th><th>Skipped (already here)</th></tr></thead>
+    <h3><i class="fa-solid fa-circle-check"></i> {{localize "N5E.Apps.N5ebImport.Imported"}}</h3>
+    <table class="mig-table"><thead><tr><th></th><th>{{localize "N5E.Apps.N5ebImport.Created"}}</th><th>{{localize "N5E.Apps.N5ebImport.SkippedAlreadyHere"}}</th></tr></thead>
       <tbody>{{#each result.rows}}<tr><td>{{label}}</td><td>{{created}}</td><td>{{skipped}}</td></tr>{{/each}}</tbody></table>
-    {{#if result.characters.length}}<table class="mig-table"><thead><tr><th>Converted character</th><th>Level</th><th>Still to do</th></tr></thead>
-      <tbody>{{#each result.characters}}<tr><td>{{name}}</td><td>{{level}}</td><td>{{#if missing.length}}No 4.0 {{#each missing}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}. {{/if}}{{pending.length}} choices to make</td></tr>{{/each}}</tbody></table>{{/if}}
-    {{#if result.notes}}<p><i class="fa-solid fa-book"></i> <strong>{{result.notes.name}}</strong> written: {{result.notes.pages}} pages (a page per player, and a GM page). Open it from the Journal sidebar.</p>{{/if}}
-    <p>{{result.npcs}} NPCs and summons converted{{#if result.actorsSkipped}}; {{result.actorsSkipped}} actors already here{{/if}}.</p>
-    {{#if result.createdPlayers}}<p>New players (set their passwords in User Management): {{result.createdPlayers}}</p>{{/if}}
+    {{#if result.characters.length}}<table class="mig-table"><thead><tr><th>{{localize "N5E.Apps.N5ebImport.ConvertedCharacter"}}</th><th>{{localize "N5E.Apps.N5ebImport.Level"}}</th><th>{{localize "N5E.Apps.N5ebImport.StillToDo"}}</th></tr></thead>
+      <tbody>{{#each result.characters}}<tr><td>{{name}}</td><td>{{level}}</td><td>{{#if missing.length}}{{localize "N5E.Apps.N5ebImport.No40"}} {{#each missing}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}. {{/if}}{{localize "N5E.Apps.N5ebImport.ChoicesToMake" length=pending.length}}</td></tr>{{/each}}</tbody></table>{{/if}}
+    {{#if result.notes}}<p><i class="fa-solid fa-book"></i> <strong>{{result.notes.name}}</strong> {{localize "N5E.Apps.N5ebImport.WrittenPagesAPagePer" pages=result.notes.pages}}</p>{{/if}}
+    <p>{{localize "N5E.Apps.N5ebImport.NPCsAndSummonsConverted" npcs=result.npcs}}{{#if result.actorsSkipped}}{{localize "N5E.Apps.N5ebImport.ActorsAlreadyHere" actorsSkipped=result.actorsSkipped}}{{/if}}.</p>
+    {{#if result.createdPlayers}}<p>{{localize "N5E.Apps.N5ebImport.NewPlayersSetTheirPasswords" createdPlayers=result.createdPlayers}}</p>{{/if}}
     {{#each result.failed}}<p class="mig-error">{{key}}: {{name}} — {{error}}</p>{{/each}}
   </section>
   {{/if}}
