@@ -29,7 +29,7 @@ Approved by King 2026-12-28 ("Build it"). Plan: docs/migration/MIG1_PLAN.md.
 
 ## Tests
 - tests/mig1b.test.mjs: the macro run in a VM against a fake N5eB world; validation; user mapping and ownership;
-  preview from the real N5eB Naruto Uzumaki character and a rules journal (tests/fixtures/n5eb, text stripped);
+  preview from the real N5eB Naruto Uzumaki character and a rules journal (tests/data/n5eb, text stripped);
   document preparation; folder order, id keeping, skipping, player creation, failure isolation, re-import.
 
 ## Progress log

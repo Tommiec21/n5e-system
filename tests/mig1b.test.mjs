@@ -6,7 +6,7 @@ import { EXPORT_MACRO, BUNDLE_FORMAT, validateBundle, mapUsers, remapOwnership, 
   folderLevels, prepareDocument, importFoundryDocuments, FOUNDRY_COLLECTIONS } from "../module/migration/n5eb/bundle.mjs";
 
 // Real N5eB data (descriptions stripped): the premade Naruto Uzumaki character and one rules journal.
-const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/n5eb/naruto-and-rules.json", import.meta.url), "utf8"));
+const fixture = JSON.parse(fs.readFileSync(new URL("./data/n5eb/naruto-and-rules.json", import.meta.url), "utf8"));
 
 function bundle() {
   const naruto = { ...structuredClone(fixture.actor), ownership: { default: 0, oldPlayer: 3, oldGM: 3 } };
