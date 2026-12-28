@@ -58,3 +58,4 @@ effectCreated, effectEnded, roundEnd, combatEnd (every combatant). Existing outc
   has no `key: "itemAlteration"` (test data). Waiting for King's direction. Branch wip/combo1b.
 - 2026-12-28 King approved a third attempt. Test data fixed (the element's key); other tests run locally; CI is attempt 3. Released as 0.124.0-alpha.1 if it passes. Note: adjustModifier and itemAlteration are written in the effect editor's Advanced (JSON) row, not the point-and-click builder.
 - 2026-12-28 COMBO1c built: effects panel (rules/effects-panel.mjs, applications/effects-panel.mjs) and NPC HUD (hudEligible). combo1c tests passed on attempt 1.
+- 2026-12-28 COMBO1d (A11Y1) built: rules/a11y.mjs, applications/keybindings.mjs, HUD keyboard use, 13 labels. combo1d tests passed on attempt 1. COMBO1 complete.

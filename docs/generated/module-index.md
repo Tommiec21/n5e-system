@@ -52,6 +52,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `effects-panel.mjs` | 121 | EFFP1 effects panel (COMBO1c). | `EffectsPanel`, `registerEffectsPanel` |
 | `enrichers.mjs` | 211 | Shortcuts in text (Foundry side): turns [[/save ...]], [[/check ...]], [[/damage ...]], [[/heal ...]], @Condition[...] and @State[...] into clickable links w... | `registerEnrichers`, `onLinkClick` |
 | `helpers.mjs` | 17 | Handlebars helpers used by N5e templates (registered by the system so templates don't depend on which helpers core happens to ship). | `HELPERS`, `registerHelpers` |
+| `keybindings.mjs` | 66 | A11Y1 keybindings (COMBO1d), registered at init. | `registerKeybindings`, `stepKey` |
 | `level-history.mjs` | 68 | LVL1 L5 (King 2026-11-24): Level History. | `levelHistory`, `LevelHistory` |
 | `level-up.mjs` | 655 | Level-up dialog: one page listing what the new level grants, with a card for every choice (dnd5e's advancement flow, flattened). | `LevelUpDialog` |
 | `quick-ref.mjs` | 80 | QREF1 quick reference window (King 2026-12-24, docs/QREF1_SPEC.md). | `QuickReference` |
@@ -59,7 +60,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `report-form.mjs` | 140 | BUG1 Report window (King 2026-12-24, docs/BUG1_SPEC.md). | `ReportForm`, `registerReportButton` |
 | `schema-form.mjs` | 76 | Builds simple form rows from a data model schema, so the Phase 1 placeholder sheets show and edit every stored field without hand-written templates. | `buildRows`, `collapseDuplicates`, `coerceListInputs` |
 | `sheets.mjs` | 207 | Phase 1 placeholder sheets (ApplicationV2). | `TEMPLATE_PATHS`, `N5eActorSheet`, `N5eItemSheet` |
-| `token-hud.mjs` | 254 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `hudEligible`, `autoShows`, `runPill`, `tokenActionHud`, `registerTokenHud` |
+| `token-hud.mjs` | 273 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `hudEligible`, `autoShows`, `runPill`, `tokenActionHud`, `registerTokenHud` |
 
 ## module/applications/effect
 
@@ -260,6 +261,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
+| `a11y.mjs` | 36 | A11Y1 (COMBO1d): keyboard rules, pure. | `KEYBINDINGS`, `SLOT_KEYS`, `slotIndex`, `stepKey`, `activates` |
 | `ability-generation.mjs` | 133 | Starting ability scores (King 2026-11-25; KB 01). | `ABILITY_KEYS`, `BOOK_ARRAY`, `DEFAULT_CONFIG`, `parseArray`, `cleanConfig`, `addArray`, `toggleArray`, `methodsFrom`, `pointBuyCost`, `scoreProblems`, `newAbilityValues`, `recordedIncreases`, `clanIncreasePreview` |
 | `ac.mjs` | 105 | Armor Class (KB 01, 08, 12). | `AC_FORMULAS`, `computeAC`, `overlayAC` |
 | `action-card.mjs` | 394 | Single action card (pure; CARD1, King 2026-11-14). | `CARD_KINDS`, `SECTION_ORDER`, `normalizeResults`, `encodeResults`, `savesOf`, `damagesOf`, `appliedOf`, `allApplied`, `allSaves`, `savesForDamage`, `cardSections`, `resultsFromLinked`, `mergeTargets`, `addCardResult`, `mergedResults`, `cardTargetRows`, `cardReactionWindows`, `sectionStates` |
@@ -302,7 +304,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `degree.mjs` | 31 | Degree of success: one resolver for Genjutsu four-tier saves and toolkit "beat by 5" tables. | `DEGREE`, `DEGREE_KEYS`, `degreeOfSuccess` |
 | `effect-authoring.mjs` | 238 | Effect authoring contracts. | `effectFieldCatalog`, `validateEffectChanges`, `validateConditionalRules`, `editorFlags`, `EFFECT_PRESETS`, `effectPreview`, `portableEffect`, `importEffect` |
 | `effect-services.mjs` | 55 | AMP1d fix: "lvl(3:1,11:2)" in an effect change is the value for the actor's level. | `EFFECT_EVENTS`, `effectFormulaData`, `resolveLevelTables`, `resolveEffectFormula`, `validateServiceConfig`, `expirationStep` |
-| `effects-panel.mjs` | 54 | EFFP1 (COMBO1c): the effects panel for a token. | `rowKind`, `effectsPanelVM` |
+| `effects-panel.mjs` | 64 | EFFP1 (COMBO1c): the effects panel for a token. | `rowKind`, `effectsPanelVM` |
 | `elements.mjs` | 420 | Contextual rule elements. | `ELEMENT_KEYS`, `ELEMENT_DIRECTIONS`, `ELEMENT_SCOPES`, `ELEMENT_TARGETS`, `ELEMENT_EVENTS`, `actsFromActor`, `levelValue`, `castShaping`, `elementValue`, `selectorNames`, `gatherElements`, `contextualRoll`, `maximizeAfterBonus`, `mergeHandling`, `attackElements`, `initiativeChoices`, `costReductionAllowed`, `shapeDice`, `rollOptions`, `testPredicate`, `ruleSources`, `ruleToggles`, `contextualModifiers`, `rollBonusApplies`, `contextualAdvantage`, `keptIndex`, `contextualSpec` |
 | `enrichers.mjs` | 167 | Shortcuts in text (pure parsing). | `AT_ROLL_PATTERN`, `atRollParts`, `splitArgs`, `parseInflicts`, `parseRollLink`, `parseConditionLink` |
 | `environment.mjs` | 94 | Environment (pure; ENV1, KB 06). | `terrainExposure`, `worstExposure`, `indirectExposure`, `mayBeImmune`, `breathSeconds`, `breathState`, `outOfBreathStatus`, `breathTurns`, `suffocationStep`, `fallDamage` |

@@ -9,8 +9,8 @@
     {{/each}}
     <button type="button" class="filter" data-action="openBrowser" data-browser-tab="jutsu" data-tooltip="Open the Compendium Browser"><i class="fa-solid fa-book-open"></i> Browse</button>
     <span class="view-toggle" role="group" aria-label="Jutsu view">
-      <button type="button" class="filter {{#unless vm.pills}}on{{/unless}}" data-action="jutsuView" data-view="rows" data-tooltip="Rows: every detail on one line" aria-pressed="{{#if vm.pills}}false{{else}}true{{/if}}"><i class="fa-solid fa-list"></i></button>
-      <button type="button" class="filter {{#if vm.pills}}on{{/if}}" data-action="jutsuView" data-view="pills" data-tooltip="Pills: name and cost; hover for details" aria-pressed="{{#if vm.pills}}true{{else}}false{{/if}}"><i class="fa-solid fa-grip"></i></button>
+      <button type="button" class="filter {{#unless vm.pills}}on{{/unless}}" data-action="jutsuView" data-view="rows" data-tooltip="Rows: every detail on one line" aria-pressed="{{#if vm.pills}}false{{else}}true{{/if}}" aria-label="Rows: every detail on one line"><i class="fa-solid fa-list"></i></button>
+      <button type="button" class="filter {{#if vm.pills}}on{{/if}}" data-action="jutsuView" data-view="pills" data-tooltip="Pills: name and cost; hover for details" aria-pressed="{{#if vm.pills}}true{{else}}false{{/if}}" aria-label="Pills: name and cost; hover for details"><i class="fa-solid fa-grip"></i></button>
     </span>
   </div>
   <div class="strip">

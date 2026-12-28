@@ -56,7 +56,7 @@
 {{/inline}}
 {{#*inline "card"}}
 <div class="hud-card {{economy}} {{#if dim}}dim{{/if}}" {{#if id}}data-item-id="{{id}}"{{/if}} data-tooltip-html="{{tip}}" data-tooltip-direction="UP" style="--rot: {{rot}}deg; --drop: {{drop}}px;{{#if gradient}} --card-bg: {{gradient}};{{/if}}">
-  <a class="pill-main" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}}>
+  <a class="pill-main" role="button" tabindex="0" aria-label="{{name}}{{#if dim}} (not available now){{/if}}" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}}>
     <span class="hud-card-top">{{{glyph}}}{{#if rank}}<span class="rank">{{rank}}</span>{{/if}}</span>
     <span class="nm">{{name}}</span>
     {{#if cost}}<span class="cost">{{cost}}</span>{{/if}}{{#if sub}}<span class="sub">{{sub}}</span>{{/if}}
@@ -102,7 +102,7 @@
   </div>
   <div class="hud-panel hud-hb-slots" role="list" aria-label="{{name}}: slots 1 to 0">
     {{#each slots}}<div class="hud-tile {{economy}} {{#if dim}}dim{{/if}}" role="listitem" {{#if id}}data-item-id="{{id}}"{{/if}} data-tooltip-html="{{tip}}" data-tooltip-direction="UP" {{#if gradient}}style="--tile-bg: {{gradient}}"{{/if}}>
-      <a class="pill-main" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}} aria-label="Slot {{slotKey}}: {{name}}">
+      <a class="pill-main" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}} role="button" tabindex="0" aria-label="Slot {{slotKey}}: {{name}}{{#if dim}} (not available now){{/if}}">
         <span class="key">{{slotKey}}</span><span class="nm">{{name}}</span><span class="tag">{{tag}}</span></a></div>
     {{else}}<p class="muted hud-none">Nothing of this kind to use.</p>{{/each}}
   </div>

@@ -25,8 +25,8 @@
           <span class="sub">{{source}}</span>
           {{#if @root.editable}}
             <span class="row-controls always">
-              <a class="ctl" data-action="toggleEffect" data-tooltip="{{#if disabled}}Enable{{else}}Disable{{/if}}"><i class="fa-solid {{#if disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
-              <a class="ctl danger" data-action="deleteEffect" data-tooltip="Delete"><i class="fa-solid fa-trash"></i></a>
+              <a class="ctl" data-action="toggleEffect" data-tooltip="{{#if disabled}}Enable{{else}}Disable{{/if}}" aria-label="{{#if disabled}}Enable{{else}}Disable{{/if}}"><i class="fa-solid {{#if disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
+              <a class="ctl danger" data-action="deleteEffect" data-tooltip="Delete" aria-label="Delete"><i class="fa-solid fa-trash"></i></a>
             </span>
           {{/if}}
         </div>

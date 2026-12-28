@@ -12,6 +12,7 @@
  *   Layout          Each user's own (client setting "tokenHudLayout"): bar, radial (on the token), dock,
  *                   hotbar, fan, strip. Every layout uses the Shinobi Dossier sheet's formatting.
  */
+import { stepKey, activates } from "../rules/a11y.mjs";
 import { hudVM } from "../view-models/token-hud.mjs";
 import { castJutsu } from "../workflow/cast.mjs";
 import { attackWithWeapon, unjamWeapon } from "../workflow/attack.mjs";
@@ -89,6 +90,18 @@ class TokenActionHud {
     return this.show(token, { pinned: true });
   }
 
+  /** A11Y1: move to the next (1) or previous (-1) tab. */
+  stepTab(dir = 1) {
+    if ( !this.element ) return;
+    const keys = [...this.element.querySelectorAll('[data-action="hudTab"]')].map(b => b.dataset.tab);
+    const unique = [...new Set(keys)];
+    const next = stepKey(unique, this.ui.tab, dir);
+    if ( next == null ) return;
+    this.ui.tab = next;
+    this.ui.page = 0;
+    return this.render();
+  }
+
   /** Re-draw soon (many updates arrive together). */
   refresh() {
     clearTimeout(this.#timer);
@@ -110,6 +123,12 @@ class TokenActionHud {
       this.element = document.createElement("div");
       this.element.id = "n5e-token-hud";
       this.element.addEventListener("click", ev => this.#onClick(ev));
+      // A11Y1: Enter / Space use a focused pill; Escape closes the HUD.
+      this.element.addEventListener("keydown", ev => {
+        if ( ev.key === "Escape" ) { ev.stopPropagation(); return this.hide(); }
+        const pill = ev.target.closest?.(".pill-main");
+        if ( pill && activates(ev) ) { ev.preventDefault(); pill.click(); }
+      });
       document.body.append(this.element);
     }
     this.element.innerHTML = html;

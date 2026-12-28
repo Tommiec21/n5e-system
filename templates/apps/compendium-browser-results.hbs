@@ -10,7 +10,7 @@
         <img src="{{img}}" alt="" width="32" height="32">
         <div class="b-name"><a data-action="open">{{name}}</a><span class="sub">{{detail}}</span></div>
         {{#if @root.picking}}<button type="button" class="b-select" data-action="select" data-tooltip="Choose {{name}}"><i class="fa-solid fa-check"></i> Select</button>
-        {{else if @root.canAdd}}<button type="button" data-action="add" data-tooltip="Add to your character / selected token"><i class="fa-solid fa-plus"></i></button>{{/if}}
+        {{else if @root.canAdd}}<button type="button" data-action="add" data-tooltip="Add to your character / selected token" aria-label="Add to your character / selected token"><i class="fa-solid fa-plus"></i></button>{{/if}}
       </li>
     {{else}}
       <li class="empty">Nothing matches.</li>

@@ -9,8 +9,8 @@
       <a class="name" data-action="editEffect">{{name}}</a>
       <span class="sub">{{changes}} change{{#unless (n5eEq changes 1)}}s{{/unless}}{{#if transfer}} · applies to the owner{{/if}}</span>
       {{#if @root.editable}}
-        <a class="ctl" data-action="toggleEffect" data-tooltip="{{#if disabled}}Enable{{else}}Disable{{/if}}"><i class="fa-solid fa-power-off"></i></a>
-        <a class="ctl" data-action="deleteEffect" data-tooltip="Delete"><i class="fa-solid fa-trash"></i></a>
+        <a class="ctl" data-action="toggleEffect" data-tooltip="{{#if disabled}}Enable{{else}}Disable{{/if}}" aria-label="{{#if disabled}}Enable{{else}}Disable{{/if}}"><i class="fa-solid fa-power-off"></i></a>
+        <a class="ctl" data-action="deleteEffect" data-tooltip="Delete" aria-label="Delete"><i class="fa-solid fa-trash"></i></a>
       {{/if}}
     </div>
   {{else}}
