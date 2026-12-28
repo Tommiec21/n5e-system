@@ -27,7 +27,7 @@ import { coordinateDamage } from "./coordinated-damage.mjs";
 import { immuneTargets } from "./action-card.mjs";
 import { gmWhisper } from "./npc-privacy.mjs";
 import { canModify, ownedRecipients, skippedNotice } from "../automation/authority.mjs";
-import { reactionWindowsOn } from "../rules/reaction-prompts.mjs";
+import { reactionWindowsOn, reactionPromptsOn } from "../rules/reaction-prompts.mjs";
 
 const ChatMessage = () => CONFIG.ChatMessage.documentClass;
 
@@ -293,6 +293,12 @@ export async function onApplyClick(message, btn, event) {
         return results;
       } catch (error) { ui.notifications.warn(error.message); return null; }
     }
+    // REACT1b: in prompt mode an automated reaction used from the Yes list (Deflection, Uncanny Dodge) applies here.
+    if ( reactionPromptsOn() && d.n5eApply !== "heal" ) {
+      const { cardOfLinked } = await import("./action-card.mjs");
+      const card = cardOfLinked(message);
+      if ( card?.flags?.n5e?.card?.react ) return applyToSelected(data, d.n5eApply, { beforePlan: actor => promptReactionPlan(card.flags.n5e.card, actor) });
+    }
     return applyToSelected(data, d.n5eApply);
   }
   if ( d.n5eUndo ) {
@@ -330,6 +336,31 @@ export async function onApplyClick(message, btn, event) {
     return effect;
   }
   return null;
+}
+
+/**
+ * REACT1b: the damage change from automated reactions a creature used from its Yes list on this card
+ * (items with an enabled flags.n5e.reaction recipe). The reaction was spent when it was used; its cost pool
+ * and reduction roll are paid here, once per application.
+ */
+export async function promptReactionPlan(card, actor) {
+  const { usedOf } = await import("../rules/reaction-prompts.mjs");
+  const { validateReactionRecipe } = await import("../rules/authored-reactions.mjs");
+  const out = { flatReduction: 0, multiplier: 1, update: {}, label: "" };
+  for ( const use of usedOf(card.react, actor.uuid).filter(u => u.auto) ) {
+    const item = actor.items.get(use.itemId);
+    if ( !item?.flags?.n5e?.reaction?.enabled ) continue;
+    const terms = validateReactionRecipe(item.flags.n5e.reaction);
+    if ( terms.ally ) continue;
+    let roll = null;
+    if ( terms.reduction ) roll = (await (await import("../dice/advantaged.mjs")).rollFormula(actor, terms.reduction, { title: `${actor.name}: ${item.name}`, kind: "dice", type: "dice", cancellable: false })).roll;
+    if ( roll && Number.isFinite(roll.total) && roll.total > 0 ) out.flatReduction += roll.total;
+    if ( Number.isFinite(terms.multiplier) ) out.multiplier *= terms.multiplier;
+    if ( terms.cost && terms.pool ) out.update[`system.resources.${terms.pool}.value`] = Math.max(0, (actor.system.resources?.[terms.pool]?.value ?? 0) - terms.cost);
+    out.label = [out.label, item.name].filter(Boolean).join(", ");
+    out.roll = roll ?? out.roll;
+  }
+  return out;
 }
 
 /** Damage-roll timing only; nested reaction work is deferred by the user. */

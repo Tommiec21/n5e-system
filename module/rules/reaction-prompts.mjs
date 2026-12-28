@@ -7,6 +7,7 @@
  *                  "off"     — no reaction windows.
  *   Card flag      flags.n5e.card.react = { version, seconds, since: {uuid~: ms}, answers: {uuid~: {answer, userId, at}} }
  *                  (uuid keys stored with "~" for ".", as the card's results).
+ *                  REACT1b: used: {uuid~: [{itemId, name, auto, at}]} — what the target used from its Yes list.
  *   States         waiting → yes ("reacting") → done; waiting → no; waiting past the timeout → "timeout",
  *                  which counts as No (Q: the existing reaction timeout).
  */
@@ -75,7 +76,8 @@ export const PROMPT_LABELS = Object.freeze({ waiting: "Waiting for a reaction an
 export function answerEntry(react, uuid, answer, { userId = null, now = Date.now() } = {}) {
   const state = promptState(react, uuid, now);
   if ( state == null ) throw new Error("This creature isn't asked on this card.");
-  const allowed = state === "waiting" ? ["yes", "no"] : state === "reacting" ? ["done"] : [];
+  // REACT1b: from the Yes list, Done, or "Nothing fits" (counts as No).
+  const allowed = state === "waiting" ? ["yes", "no"] : state === "reacting" ? ["done", "no"] : [];
   if ( !allowed.includes(answer) ) throw new Error(state === "timeout" ? "The time to answer has passed." : "This creature has already answered.");
   return { answer, userId, at: now };
 }
@@ -114,4 +116,17 @@ export function promptText({ actorName = "", itemName = "", kind = "feature", ra
   lines.push(count > 1 ? "Do any of them have something to react with, or that triggers with no reaction?"
     : "Do you have something to react with, or that triggers with no reaction?");
   return lines;
+}
+
+/** REACT1b: what a target used from its Yes list on this card: [{itemId, name, auto, at}]. */
+export function usedOf(react, uuid) {
+  const list = react?.used?.[promptKey(uuid)];
+  return Array.isArray(list) ? list : [];
+}
+
+/** REACT1b: the stored list after recording one use (only while the target is reacting). */
+export function addUse(react, uuid, { itemId, name, auto = false }, now = Date.now()) {
+  if ( promptState(react, uuid, now) !== "reacting" ) throw new Error("This creature isn't reacting on this card.");
+  if ( !itemId ) throw new Error("Nothing to record.");
+  return [...usedOf(react, uuid), { itemId, name: String(name ?? ""), auto: !!auto, at: now }];
 }

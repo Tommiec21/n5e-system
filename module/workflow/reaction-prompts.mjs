@@ -12,7 +12,7 @@
  *                 target resolves as soon as it answers (King Q-R3), in the same card.
  */
 import { rule } from "../rules-settings.mjs";
-import { reactionPromptsOn, promptState, answerEntry, promptKey, promptText, nextTimeout } from "../rules/reaction-prompts.mjs";
+import { reactionPromptsOn, promptState, answerEntry, promptKey, promptText, nextTimeout, addUse } from "../rules/reaction-prompts.mjs";
 import { canModify } from "../automation/authority.mjs";
 import { esc } from "../view-models/common.mjs";
 
@@ -81,6 +81,50 @@ export async function receivePromptAnswer(actor, { cardMessageId, targetUuid, an
   return true;
 }
 
+/**
+ * REACT1b: record a feature or jutsu a target used from its Yes list (the card's author or a GM writes it;
+ * anyone else asks the active GM, checked against the card).
+ */
+export async function recordReactionUse(message, uuid, use) {
+  const card = message?.flags?.n5e?.card;
+  if ( !card?.react ) throw new Error("This card has no reaction prompt.");
+  const list = addUse(card.react, uuid, use);
+  if ( message.isAuthor || G().user.isGM ) return message.update({ [`flags.n5e.card.react.used.${promptKey(uuid)}`]: list });
+  const actor = actorOf(uuid);
+  if ( !actor || !canModify(G().user, actor) ) throw new Error("You can't react for that creature.");
+  const { submitIntent } = await import("../automation/owner-intents.mjs");
+  return submitIntent(actor, "reactUse", { cardMessageId: message.id, targetUuid: uuid, itemId: use.itemId, name: use.name, auto: !!use.auto });
+}
+
+/** Active GM: a player's Yes-list use, checked against the card. */
+export async function receiveReactionUse(actor, { cardMessageId, targetUuid, itemId, name, auto }, user) {
+  const message = G().messages.get(cardMessageId);
+  const card = message?.flags?.n5e?.card;
+  if ( !card?.react ) throw new Error("That card no longer asks for reactions.");
+  if ( actor.uuid !== targetUuid || !canModify(user, actor) || !actor.items?.get(itemId) ) throw new Error("You can't react for that creature.");
+  await message.update({ [`flags.n5e.card.react.used.${promptKey(targetUuid)}`]: addUse(card.react, targetUuid, { itemId, name, auto }) });
+  return true;
+}
+
+/**
+ * REACT1b: the next chat message from this creature (its reaction's own card) is stamped
+ * flags.n5e.reactionFor = {cardId, targetUuid}, so the action card can link it. Two minutes at most.
+ */
+let pendingSource = null;
+export function setReactionSource(cardId, targetUuid, actorId) {
+  pendingSource = { cardId, targetUuid, actorId, at: Date.now() };
+}
+
+/** REACT1c: after answering, the target's save opens for the user who answered (when it hasn't saved). */
+async function openPendingSave(message, uuid) {
+  const card = G().messages.get(message.id)?.flags?.n5e?.card ?? message.flags?.n5e?.card;
+  if ( !card?.sections?.includes("saves") ) return;
+  const { savesOf } = await import("../rules/action-card.mjs");
+  if ( Object.keys(savesOf(card.results ?? {}, uuid)).length ) return;
+  const { onActionCardClick } = await import("./action-card.mjs");
+  await onActionCardClick(G().messages.get(message.id) ?? message, { dataset: { n5eCardSave: "0", target: uuid }, disabled: false }, null);
+}
+
 /** The card's targets this user answers for that are still waiting. */
 function myWaiting(message) {
   const card = message?.flags?.n5e?.card;
@@ -96,8 +140,21 @@ function closeDialog(id) {
   if ( open ) Promise.resolve(open.dialog.close()).catch(() => null);
 }
 
-async function send(message, uuid, answer) {
-  try { await answerPrompt(message, uuid, answer); } catch (error) { globalThis.ui?.notifications?.warn(error.message); }
+export async function send(message, uuid, answer) {
+  try { await answerPrompt(message, uuid, answer); } catch (error) { globalThis.ui?.notifications?.warn(error.message); return; }
+  // REACT1b: Yes opens the list of the creature's features and jutsu; REACT1c: No or Done opens its save.
+  try {
+    if ( answer === "yes" ) await openReactionList(message, uuid);
+    else await openPendingSave(message, uuid);
+  } catch (error) { console.warn("n5e | reaction prompt", error); }
+}
+
+/** REACT1b: the Yes list for one target (applications/reaction-list.mjs). */
+export async function openReactionList(message, uuid) {
+  const actor = actorOf(uuid);
+  if ( !actor ) return null;
+  const { default: ReactionList } = await import("../applications/reaction-list.mjs");
+  return ReactionList.open(message, actor);
 }
 
 /** Open (or keep) this user's prompt for a card; close it when nothing is left to answer. */
@@ -149,6 +206,7 @@ function scheduleTimeout(message) {
 /** Card row buttons: "Answer" (re-open the prompt) and "Done reacting". */
 export function bindPromptButtons(box, message) {
   for ( const b of box.querySelectorAll("[data-n5e-react-ask]") ) b.addEventListener("click", ev => { ev.preventDefault(); syncPrompt(message, { force: true }); });
+  for ( const b of box.querySelectorAll("[data-n5e-react-list]") ) b.addEventListener("click", ev => { ev.preventDefault(); void openReactionList(message, b.dataset.n5eReactList); });
   for ( const b of box.querySelectorAll("[data-n5e-react-done]") ) b.addEventListener("click", ev => {
     ev.preventDefault();
     void send(message, b.dataset.n5eReactDone, "done");
@@ -168,6 +226,15 @@ async function migrateMode() {
 export async function registerReactionPromptHooks() {
   const { registerIntentHandler } = await import("../automation/owner-intents.mjs");
   registerIntentHandler("reactPrompt", receivePromptAnswer);
+  registerIntentHandler("reactUse", receiveReactionUse);
+  // REACT1b: stamp the reaction's own card so the action card links it.
+  Hooks.on("preCreateChatMessage", (doc, data, options, userId) => {
+    if ( !pendingSource || userId !== G().user.id ) return;
+    if ( Date.now() - pendingSource.at > 120000 ) { pendingSource = null; return; }
+    if ( (data.speaker?.actor ?? doc.speaker?.actor) !== pendingSource.actorId ) return;
+    doc.updateSource({ "flags.n5e.reactionFor": { cardId: pendingSource.cardId, targetUuid: pendingSource.targetUuid } });
+    pendingSource = null;
+  });
   Hooks.on("createChatMessage", message => syncPrompt(message));
   Hooks.on("updateChatMessage", message => syncPrompt(message));
   Hooks.on("deleteChatMessage", message => { closeDialog(message.id); clearTimeout(timers.get(message.id)); });

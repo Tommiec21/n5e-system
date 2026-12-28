@@ -84,3 +84,4 @@ Status: **approved (2026-12-22); building.**
 - 2026-12-22 King: Q-R3 resolve each target as it answers, all in the same card. Plan approved; AGENTS.md reaction-scope line updated.
 - 2026-12-22 King: both reaction plans (AGENTS hit/damage windows and REACT1 prompts) are GM-selectable modes.
 - 2026-12-22 Claude: REACT1a built (0.113.0-alpha.1): Reaction mode setting (windows / prompts / off, legacy switch migrated), Yes/No prompts per user (GM batch), card waits per target, Done reacting, reactPrompt intent. Next: REACT1b Yes list (R2).
+- 2026-12-28 Claude: REACT1b and REACT1c built as COMBO1a (0.123.0-alpha.1): Yes list window (applications/reaction-list.mjs), uses recorded on the card (react.used, reactUse intent), reaction cards stamped flags.n5e.reactionFor, Nothing fits = No, automated recipes applied on damage in prompt mode, live AC, save opens after No/Done.

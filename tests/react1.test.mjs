@@ -34,7 +34,9 @@ test("REACT1: states, answers and the timeout (counts as No)", () => {
   assert.equal(nextTimeout(react, 1), 10000);
   react.answers[promptKey("Actor.a")] = answerEntry(react, "Actor.a", "yes", { userId: "u", now: 2 });
   assert.equal(promptState(react, "Actor.a", 3), "reacting");
-  assert.throws(() => answerEntry(react, "Actor.a", "no", { now: 3 }), /already answered/);
+  assert.throws(() => answerEntry(react, "Actor.a", "yes", { now: 3 }), /already answered/);
+  // REACT1b: "Nothing fits" from the Yes list counts as No.
+  assert.equal(answerEntry(react, "Actor.a", "no", { now: 3 }).answer, "no");
   react.answers[promptKey("Actor.a")] = answerEntry(react, "Actor.a", "done", { now: 4 });
   assert.equal(promptState(react, "Actor.a", 5), "done");
   assert.equal(promptState(react, "Actor.b", 10000), "timeout");

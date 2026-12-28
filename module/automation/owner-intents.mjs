@@ -9,7 +9,7 @@
  */
 import { canModify } from "./authority.mjs";
 
-export const INTENT_TYPES = Object.freeze(["summonAllied", "dismissAllied", "spendRations", "reactionDecision", "transferItem", "cardResult", "learnEntry", "dispelJutsu", "transferRyo", "lootTake", "lootBuy", "lootSell", "socialResult", "applyCondition", "applyAmp", "inflictConditions", "reactPrompt"]);
+export const INTENT_TYPES = Object.freeze(["summonAllied", "dismissAllied", "spendRations", "reactionDecision", "transferItem", "cardResult", "learnEntry", "dispelJutsu", "transferRyo", "lootTake", "lootBuy", "lootSell", "socialResult", "applyCondition", "applyAmp", "inflictConditions", "reactPrompt", "reactUse"]);
 
 const handlers = new Map();
 const processed = new Set();
@@ -53,6 +53,10 @@ export function validateIntent(type, data = {}) {
     case "reactPrompt":
       if ( !isId(data.cardMessageId) || !isUuid(data.targetUuid) || !["yes", "no", "done"].includes(data.answer) ) throw new Error("Invalid reaction answer.");
       return { cardMessageId: data.cardMessageId, targetUuid: data.targetUuid, answer: data.answer };
+    case "reactUse":
+      // REACT1b: a feature or jutsu used from the Yes list, recorded on the card.
+      if ( !isId(data.cardMessageId) || !isUuid(data.targetUuid) || !isId(data.itemId) || typeof data.name !== "string" || data.name.length > 200 ) throw new Error("Invalid reaction use.");
+      return { cardMessageId: data.cardMessageId, targetUuid: data.targetUuid, itemId: data.itemId, name: data.name, auto: !!data.auto };
     case "dispelJutsu":
       if ( !isId(data.itemId) || !isId(data.messageId) || !["a", "b"].includes(data.side) ) throw new Error("Invalid dispel.");
       return { itemId: data.itemId, messageId: data.messageId, side: data.side };

@@ -256,3 +256,18 @@ a.n5e-browse-link:hover { border-color: var(--color-border-highlight, #ff6400); 
 .n5e-post-bonus { display: flex; flex-direction: column; gap: 6px; }
 .n5e-post-bonus label { display: flex; flex-direction: column; gap: 2px; font-weight: 700; }
 .fx-edit select { margin-top: 4px; }
+
+/* COMBO1a REACT1b Yes list */
+.n5e-reaction-list .rl-body { display: flex; flex-direction: column; gap: 8px; height: 100%; }
+.n5e-reaction-list .rl-head p { margin: 0 0 4px; }
+.n5e-reaction-list .rl-status.used { color: var(--color-level-error, #b33); }
+.n5e-reaction-list .rl-sections { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.n5e-reaction-list .rl-section h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.n5e-reaction-list .rl-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.n5e-reaction-list .act-pill { cursor: pointer; }
+.n5e-reaction-list .act-pill:focus-visible { outline: 2px solid var(--color-border-highlight, #ff6400); }
+.n5e-reaction-list .rl-detail { border-top: 1px solid var(--color-border-light-tertiary, #999); padding-top: 6px; max-height: 40%; overflow: auto; }
+.n5e-reaction-list .rl-detail h4 { margin: 0 0 4px; }
+.n5e-reaction-list .rl-buttons { display: flex; gap: 6px; }
+.n5e-reaction-list .rl-buttons button { flex: 1; }
+.n5e-reaction-list .act-pill.selected { outline: 2px solid var(--color-border-highlight, #ff6400); outline-offset: 1px; }

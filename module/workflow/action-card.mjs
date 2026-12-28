@@ -23,7 +23,7 @@ import { castFacts, counteredOn, counterTagFor, onDefenseClick, onCounterTagClic
 import { canModify } from "../automation/authority.mjs";
 import { headerHTML, tagsHTML, tilesHTML, applyPanelHTML, bindLayout, applyAll, compactActions } from "./card-layout.mjs";
 import { esc } from "../view-models/common.mjs";
-import { reactionPromptsOn, reactFlag, sinceFor, promptState, promptResolved, PROMPT_LABELS } from "../rules/reaction-prompts.mjs";
+import { reactionPromptsOn, reactFlag, sinceFor, promptState, promptResolved, PROMPT_LABELS, usedOf } from "../rules/reaction-prompts.mjs";
 import { answersFor, answererName, bindPromptButtons } from "./reaction-prompts.mjs";
 import { callHook } from "../hooks.mjs";
 
@@ -274,7 +274,12 @@ export function renderActionCard(message, html) {
   const setting = rule("challengeVisibility");
   const canSeeSave = uuid => challengeVisible(setting, game.user, hasPlayerOwner(globalThis.fromUuidSync?.(uuid)));
   const immune = immuneTargets(message, (card.targets ?? []).map(t => t.uuid));
-  const rows = cardTargetRows(card, results, { visibility: rule("attackRollVisibility"), isGM: game.user.isGM, canSeeSave, ...keys, immune });
+  // REACT1c: in prompt mode the attack is read against each target's AC as it stands after its reactions.
+  const liveCard = card.react ? { ...card, targets: (card.targets ?? []).map(t => {
+    const ac = Number(globalThis.fromUuidSync?.(t.uuid)?.system?.ac?.value);
+    return Number.isFinite(ac) ? { ...t, ac } : t;
+  }) } : card;
+  const rows = cardTargetRows(liveCard, results, { visibility: rule("attackRollVisibility"), isGM: game.user.isGM, canSeeSave, ...keys, immune });
   const pending = entries.some(e => !recordedIn(message, e.result.messageId) && e.result.messageId !== message.id);
   const casterOwner = !!globalThis.fromUuidSync?.(card.actorUuid)?.isOwner;
   // CARD1d: riders (feature fixtures) — the caster's bar, the event save, per-row controls.
@@ -298,10 +303,13 @@ export function renderActionCard(message, html) {
       const answers = answersFor(actor);
       const sub = asked === "waiting" ? `${PROMPT_LABELS.waiting} from ${answererName(actor)}` : PROMPT_LABELS[asked];
       const button = !answers ? "" : asked === "waiting" ? `<button type="button" data-n5e-react-ask="${esc(r.uuid)}">Answer</button>`
-        : `<button type="button" data-n5e-react-done="${esc(r.uuid)}">Done reacting</button>`;
-      return `<div class="n5e-card-target n5e-react-waiting"><span class="name">${esc(r.name)}</span><span class="sub">${esc(sub)}</span>${button}</div>`;
+        : `<button type="button" data-n5e-react-list="${esc(r.uuid)}">Reactions</button><button type="button" data-n5e-react-done="${esc(r.uuid)}">Done reacting</button>`;
+      const usedNow = usedOf(card.react, r.uuid).map(u => u.name);
+      return `<div class="n5e-card-target n5e-react-waiting"><span class="name">${esc(r.name)}</span><span class="sub">${esc([sub, usedNow.length ? `used ${usedNow.join(", ")}` : ""].filter(Boolean).join(" · "))}</span>${button}</div>`;
     }
-    const facts = [asked ? PROMPT_LABELS[asked] : "", r.ac != null ? `AC ${r.ac}` : "", r.attack ?? "", r.save ? `save ${r.save}` : "",
+    // REACT1c: what it reacted with comes right after its answer.
+    const usedNames = usedOf(card.react, r.uuid).map(u => u.name);
+    const facts = [asked ? PROMPT_LABELS[asked] : "", usedNames.length ? `Used ${usedNames.join(", ")}` : "", r.ac != null ? `AC ${r.ac}` : "", r.attack ?? "", r.save ? `save ${r.save}` : "",
       r.immune ? `Immune (${r.immune.join(", ")})` : "", ...r.effects].filter(Boolean);
     // FIN3b: each effect's damage share ("Finisher: Half damage").
     if ( mine ) for ( const dm of r.damages ) if ( dm.share && !dm.applied && !r.immune ) facts.push(`${dm.label ? `${dm.label}: ` : ""}${SHARE_LABELS[dm.share]}`);
