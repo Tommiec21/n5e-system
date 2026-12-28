@@ -4,6 +4,7 @@
  * cards. Vehicles: hardness, piloting, collision, crew and passengers (drop an actor on the sheet).
  * Rules: rules/hazards.mjs.
  */
+import { t } from "../../i18n.mjs";
 import NPCSheet from "./npc-sheet.mjs";
 import { HAZARD_KINDS, checkChoices, hazardLines, vehicleLines, board, leave } from "../../rules/hazards.mjs";
 import { abilities } from "../../config/core.mjs";
@@ -24,7 +25,7 @@ export class HazardSheet extends NPCSheet {
 
   static PARTS = { ...NPCSheet.PARTS, hazard: { template: "systems/n5e/templates/actor/hazard/hazard.hbs", scrollable: [""] } };
 
-  static TABS = { primary: { ...NPCSheet.TABS.primary, tabs: [NPCSheet.TABS.primary.tabs[0], { id: "hazard", label: "Hazard" }, ...NPCSheet.TABS.primary.tabs.slice(1)] } };
+  static TABS = { primary: { ...NPCSheet.TABS.primary, tabs: [NPCSheet.TABS.primary.tabs[0], { id: "hazard", label: "N5E.NpcSheet.Tabs.hazard" }, ...NPCSheet.TABS.primary.tabs.slice(1)] } };
 
   async _preparePartContext(partId, context, opts) {
     context = await super._preparePartContext(partId, context, opts);
@@ -59,7 +60,7 @@ export class VehicleSheet extends NPCSheet {
 
   static PARTS = { ...NPCSheet.PARTS, vehicle: { template: "systems/n5e/templates/actor/vehicle/vehicle.hbs", scrollable: [""] } };
 
-  static TABS = { primary: { ...NPCSheet.TABS.primary, tabs: [NPCSheet.TABS.primary.tabs[0], { id: "vehicle", label: "Vehicle" }, ...NPCSheet.TABS.primary.tabs.slice(1)] } };
+  static TABS = { primary: { ...NPCSheet.TABS.primary, tabs: [NPCSheet.TABS.primary.tabs[0], { id: "vehicle", label: "N5E.NpcSheet.Tabs.vehicle" }, ...NPCSheet.TABS.primary.tabs.slice(1)] } };
 
   async _preparePartContext(partId, context, opts) {
     context = await super._preparePartContext(partId, context, opts);
@@ -78,8 +79,8 @@ export class VehicleSheet extends NPCSheet {
   /** Drop an actor on the sheet: crew or passenger. */
   async _onDropActor(event, actor) {
     if ( !this.isEditable || !actor || actor === this.actor ) return null;
-    const as = await foundry.applications.api.DialogV2.wait({ window: { title: `${actor.name} boards ${this.actor.name}` },
-      content: "<p>Crew or passenger?</p>", buttons: [{ action: "crew", label: "Crew" }, { action: "passengers", label: "Passenger" }], rejectClose: false });
+    const as = await foundry.applications.api.DialogV2.wait({ window: { title: t("N5E.NpcSheet.Boards", { actorName: actor.name, actorName2: this.actor.name }, "{actorName} boards {actorName2}") },
+      content: "<p>Crew or passenger?</p>", buttons: [{ action: "crew", label: t("N5E.NpcSheet.Crew", null, "Crew") }, { action: "passengers", label: t("N5E.NpcSheet.Passenger", null, "Passenger") }], rejectClose: false });
     if ( !as ) return null;
     try {
       const next = board(this.actor.system.vehicle, actor.uuid, as);

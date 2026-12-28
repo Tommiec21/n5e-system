@@ -1,4 +1,5 @@
 /** Expanded authoring on Foundry's supported effect sheet. All editing is draft-only until Save. */
+import { t } from "../../i18n.mjs";
 import { effectFieldCatalog, validateEffectChanges, editorFlags, EFFECT_PRESETS, effectPreview, portableEffect, importEffect } from "../../rules/effect-authoring.mjs";
 import { pickerGroups, changeCards, ruleRows, normalizeModes } from "../../view-models/effect-editor.mjs";
 import { rowToRule, NEW_RULE } from "../../rules/plain-language.mjs";
@@ -29,7 +30,7 @@ export default class EffectConfig extends Base {
     const context = await super._prepareContext(options);
     if ( !this.#draft ) { this.#draft = this.document.toObject(); this.#revision = this.document._stats?.modifiedTime; }
     context.source = structuredClone(this.#draft);
-    context.buttons = [{ type: "submit", icon: "fa-solid fa-floppy-disk", label: "Save effect" }];
+    context.buttons = [{ type: "submit", icon: "fa-solid fa-floppy-disk", label: t("N5E.Effect.SaveEffect", null, "Save effect") }];
     return context;
   }
   async _preparePartContext(partId, context) {
@@ -134,9 +135,9 @@ export default class EffectConfig extends Base {
   async importDraft() {
     try {
       if ( !this.isEditable ) return;
-      const text = await foundry.applications.api.DialogV2.prompt({ window: { title: "Import N5e effect draft" },
+      const text = await foundry.applications.api.DialogV2.prompt({ window: { title: t("N5E.Effect.ImportN5eEffectDraft", null, "Import N5e effect draft") },
         content: '<p>Paste an N5e effect export. Imported fields remain a disabled draft until Save. Foreign script flags and IDs are excluded.</p><textarea name="json" rows="12" aria-label="N5e effect JSON"></textarea>',
-        ok: { label: "Load draft", callback: (event, button) => button.form.elements.json.value }, rejectClose: false });
+        ok: { label: t("N5E.Effect.LoadDraft", null, "Load draft"), callback: (event, button) => button.form.elements.json.value }, rejectClose: false });
       if ( text == null ) return;
       this.capture();
       const imported = importEffect(text, this.catalog);
@@ -150,7 +151,7 @@ export default class EffectConfig extends Base {
       this.capture(); this.check(this.#draft);
       const data = importEffect(JSON.stringify(portableEffect(this.#draft)), this.catalog);
       data.name += " (copy)";
-      if ( !await foundry.applications.api.DialogV2.confirm({ window: { title: "Create disabled copy" }, content: "<p>Create this effect as a disabled copy on the same parent? The original is unchanged.</p>", rejectClose: false }) ) return;
+      if ( !await foundry.applications.api.DialogV2.confirm({ window: { title: t("N5E.Effect.CreateDisabledCopy", null, "Create disabled copy") }, content: "<p>Create this effect as a disabled copy on the same parent? The original is unchanged.</p>", rejectClose: false }) ) return;
       await this.document.parent.createEmbeddedDocuments("ActiveEffect", [data]);
       this.notice("Created a disabled copy. The original draft has not been saved.");
     } catch (error) { this.notice(error.message); }

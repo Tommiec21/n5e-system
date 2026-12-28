@@ -1,51 +1,51 @@
 {{!-- Left rail, shown on every tab. Data: vm = railVM(actor); conditionChoices for the Add list. Conditions show ranks, −/+ and the "Try to end" hand (data-action="tryEndCondition"). --}}
 <aside class="n5e-rail">
   <div class="portrait-wrap">
-    <img class="portrait" src="{{vm.img}}" alt="{{vm.name}}" {{#if editable}}data-action="editImage" data-tooltip="Change portrait"{{/if}}>
-    <span class="level-badge" data-tooltip="Level">{{vm.level}}</span>
+    <img class="portrait" src="{{vm.img}}" alt="{{vm.name}}" {{#if editable}}data-action="editImage" data-tooltip="{{localize "N5E.Sheet.ChangePortrait"}}"{{/if}}>
+    <span class="level-badge" data-tooltip="{{localize "N5E.Sheet.Level2"}}">{{vm.level}}</span>
   </div>
 
   <div class="stat-strip">
-    <div class="st" data-tooltip-html="{{vm.ac.tip}}" data-tooltip-direction="RIGHT"><span class="lbl">AC</span><b>{{vm.ac.value}}</b></div>
-    <div class="st" data-tooltip-html="{{vm.speed.tip}}" data-tooltip-direction="RIGHT"><span class="lbl">SPD</span><b class="{{#if vm.speed.halved}}warn{{/if}}">{{vm.speed.value}}</b></div>
-    <div class="st rollable" data-action="rollInit" data-tooltip-html="{{vm.initiative.tip}}" data-tooltip-direction="RIGHT"><span class="lbl">Init</span><b>{{vm.initiative.value}}</b></div>
-    <div class="st" data-tooltip-html="{{vm.profTip}}" data-tooltip-direction="RIGHT"><span class="lbl">Prof</span><b>{{vm.prof}}</b></div>
-    <div class="st" data-tooltip-html="{{vm.dr.tip}}" data-tooltip-direction="RIGHT"><span class="lbl">DR</span><b>{{vm.dr.value}}</b></div>
+    <div class="st" data-tooltip-html="{{vm.ac.tip}}" data-tooltip-direction="RIGHT"><span class="lbl">{{localize "N5E.Sheet.AC"}}</span><b>{{vm.ac.value}}</b></div>
+    <div class="st" data-tooltip-html="{{vm.speed.tip}}" data-tooltip-direction="RIGHT"><span class="lbl">{{localize "N5E.Sheet.SPD"}}</span><b class="{{#if vm.speed.halved}}warn{{/if}}">{{vm.speed.value}}</b></div>
+    <div class="st rollable" data-action="rollInit" data-tooltip-html="{{vm.initiative.tip}}" data-tooltip-direction="RIGHT"><span class="lbl">{{localize "N5E.Sheet.Init"}}</span><b>{{vm.initiative.value}}</b></div>
+    <div class="st" data-tooltip-html="{{vm.profTip}}" data-tooltip-direction="RIGHT"><span class="lbl">{{localize "N5E.Sheet.Prof"}}</span><b>{{vm.prof}}</b></div>
+    <div class="st" data-tooltip-html="{{vm.dr.tip}}" data-tooltip-direction="RIGHT"><span class="lbl">{{localize "N5E.Sheet.DR"}}</span><b>{{vm.dr.value}}</b></div>
   </div>
 
   <div class="meter hp" data-tooltip-html="{{vm.hp.tip}}" data-tooltip-direction="RIGHT">
-    <div class="meter-head"><span>Hit Points</span>
-      <span><input type="number" name="system.hp.value" value="{{vm.hp.value}}" aria-label="Current HP" {{#unless editable}}disabled{{/unless}}> / {{vm.hp.max}}</span></div>
+    <div class="meter-head"><span>{{localize "N5E.Sheet.HitPoints"}}</span>
+      <span><input type="number" name="system.hp.value" value="{{vm.hp.value}}" aria-label="{{localize "N5E.Sheet.CurrentHP"}}" {{#unless editable}}disabled{{/unless}}> / {{vm.hp.max}}</span></div>
     <div class="track"><div class="fill" style="width: {{vm.hp.pct}}%"></div></div>
-    <div class="meter-foot"><label>Temp <input type="number" name="system.hp.temp" value="{{vm.hp.temp}}" {{#unless editable}}disabled{{/unless}}></label>
-      <span class="{{#if vm.hp.bloodied}}warn{{/if}}">{{#if vm.hp.bloodied}}Bloodied{{else}}Bloodied at {{vm.hp.bloodiedAt}}{{/if}}</span></div>
+    <div class="meter-foot"><label>{{localize "N5E.Sheet.Temp"}} <input type="number" name="system.hp.temp" value="{{vm.hp.temp}}" {{#unless editable}}disabled{{/unless}}></label>
+      <span class="{{#if vm.hp.bloodied}}warn{{/if}}">{{#if vm.hp.bloodied}}{{localize "N5E.Sheet.Bloodied"}}{{else}}{{localize "N5E.Sheet.BloodiedAt" bloodiedAt=vm.hp.bloodiedAt}}{{/if}}</span></div>
   </div>
   <div class="meter cp" data-tooltip-html="{{vm.cp.tip}}" data-tooltip-direction="RIGHT">
-    <div class="meter-head"><span>Chakra Points</span>
-      <span><input type="number" name="system.cp.value" value="{{vm.cp.value}}" aria-label="Current CP" {{#unless editable}}disabled{{/unless}}> / {{vm.cp.max}}</span></div>
+    <div class="meter-head"><span>{{localize "N5E.Sheet.ChakraPoints"}}</span>
+      <span><input type="number" name="system.cp.value" value="{{vm.cp.value}}" aria-label="{{localize "N5E.Sheet.CurrentCP"}}" {{#unless editable}}disabled{{/unless}}> / {{vm.cp.max}}</span></div>
     <div class="track"><div class="fill" style="width: {{vm.cp.pct}}%"></div></div>
-    <div class="meter-foot"><label>Temp <input type="number" name="system.cp.temp" value="{{vm.cp.temp}}" {{#unless editable}}disabled{{/unless}}></label>
-      <span class="{{#if vm.cp.drained}}warn{{/if}}">{{#if vm.cp.drained}}Drained{{else}}Drained at {{vm.cp.drainedAt}}{{/if}}</span></div>
+    <div class="meter-foot"><label>{{localize "N5E.Sheet.Temp"}} <input type="number" name="system.cp.temp" value="{{vm.cp.temp}}" {{#unless editable}}disabled{{/unless}}></label>
+      <span class="{{#if vm.cp.drained}}warn{{/if}}">{{#if vm.cp.drained}}{{localize "N5E.Sheet.Drained"}}{{else}}{{localize "N5E.Sheet.DrainedAt" drainedAt=vm.cp.drainedAt}}{{/if}}</span></div>
   </div>
   {{#if vm.deathSaves}}
     <div class="death-saves {{#if vm.deathSaves.dead}}dead{{/if}}">
-      <span class="lbl">{{#if vm.deathSaves.dead}}Dead{{else if vm.deathSaves.stable}}Stable{{else}}Death saves{{/if}}</span>
-      <span class="ok" data-tooltip="Successes">{{#each vm.deathSaves.success}}<span class="pip {{#if filled}}on{{/if}}"></span>{{/each}}</span>
-      <span class="bad" data-tooltip="Failures (persist until a short rest)">{{#each vm.deathSaves.failure}}<span class="pip {{#if filled}}on{{/if}}"></span>{{/each}}</span>
-      {{#unless vm.deathSaves.dead}}{{#unless vm.deathSaves.stable}}{{#if editable}}<button type="button" data-action="deathSave">Roll</button>{{/if}}{{/unless}}{{/unless}}
+      <span class="lbl">{{#if vm.deathSaves.dead}}{{localize "N5E.Sheet.Dead"}}{{else if vm.deathSaves.stable}}{{localize "N5E.Sheet.Stable"}}{{else}}{{localize "N5E.Sheet.DeathSaves"}}{{/if}}</span>
+      <span class="ok" data-tooltip="{{localize "N5E.Sheet.Successes"}}">{{#each vm.deathSaves.success}}<span class="pip {{#if filled}}on{{/if}}"></span>{{/each}}</span>
+      <span class="bad" data-tooltip="{{localize "N5E.Sheet.FailuresPersistUntilAShort"}}">{{#each vm.deathSaves.failure}}<span class="pip {{#if filled}}on{{/if}}"></span>{{/each}}</span>
+      {{#unless vm.deathSaves.dead}}{{#unless vm.deathSaves.stable}}{{#if editable}}<button type="button" data-action="deathSave">{{localize "N5E.Sheet.Roll"}}</button>{{/if}}{{/unless}}{{/unless}}
     </div>
   {{/if}}
   <div class="dice-row">
-    <span class="die hd" data-tooltip="Hit Dice: {{vm.hitDice.value}} of {{vm.hitDice.max}} {{vm.hitDice.die}} left (spend on a short rest)" data-tooltip-direction="RIGHT">
-      <span class="lbl">HD</span> <b>{{vm.hitDice.value}}/{{vm.hitDice.max}}</b> <span class="sub">{{vm.hitDice.die}}</span></span>
-    <span class="die cd" data-tooltip="Chakra Dice: {{vm.chakraDice.value}} of {{vm.chakraDice.max}} {{vm.chakraDice.die}} left (spend on a short rest)" data-tooltip-direction="RIGHT">
-      <span class="lbl">CD</span> <b>{{vm.chakraDice.value}}/{{vm.chakraDice.max}}</b> <span class="sub">{{vm.chakraDice.die}}</span></span>
+    <span class="die hd" data-tooltip="{{localize "N5E.Sheet.HitDiceOfLeftSpend" value=vm.hitDice.value max=vm.hitDice.max die=vm.hitDice.die}}" data-tooltip-direction="RIGHT">
+      <span class="lbl">{{localize "N5E.Sheet.HD"}}</span> <b>{{vm.hitDice.value}}/{{vm.hitDice.max}}</b> <span class="sub">{{vm.hitDice.die}}</span></span>
+    <span class="die cd" data-tooltip="{{localize "N5E.Sheet.ChakraDiceOfLeftSpend" value=vm.chakraDice.value max=vm.chakraDice.max die=vm.chakraDice.die}}" data-tooltip-direction="RIGHT">
+      <span class="lbl">{{localize "N5E.Sheet.CD"}}</span> <b>{{vm.chakraDice.value}}/{{vm.chakraDice.max}}</b> <span class="sub">{{vm.chakraDice.die}}</span></span>
   </div>
 
   {{> "systems/n5e/templates/actor/designs/shared/defenses.hbs" r=vm}}
 
   <div class="block resources">
-    <h3>Resources</h3>
+    <h3>{{localize "N5E.Sheet.Resources"}}</h3>
     {{#each vm.resources}}
       <div class="resource {{kind}}" data-pool="{{id}}" {{#if itemId}}data-item-id="{{itemId}}"{{/if}}>
         <div class="meter-head"><b>{{label}}</b><span>{{value}} / {{max}}</span></div>
@@ -62,10 +62,10 @@
   </div>
 
   <div class="block conditions">
-    <div class="line"><h3>Conditions</h3>
+    <div class="line"><h3>{{localize "N5E.Sheet.Conditions"}}</h3>
       {{#if editable}}
-        <select data-add-condition aria-label="Add a condition">
-          <option value="">+ Add</option>
+        <select data-add-condition aria-label="{{localize "N5E.Sheet.AddACondition"}}">
+          <option value="">{{localize "N5E.Sheet.Add2"}}</option>
           {{#each conditionChoices}}<option value="{{key}}">{{label}}</option>{{/each}}
         </select>
       {{/if}}
@@ -73,20 +73,20 @@
     {{#each vm.conditions}}
       <div class="condition {{#if disabled}}off{{/if}}" data-effect-id="{{id}}" data-tooltip-text="{{summary}}" data-tooltip-direction="RIGHT">
         <span class="name">{{label}}</span>
-        {{#if removable}}{{#if @root.editable}}<a class="ctl try" data-action="tryEndCondition" data-tooltip="Try to end (Action check)" aria-label="Try to end (Action check)"><i class="fa-solid fa-hand-sparkles"></i></a>{{/if}}{{/if}}
+        {{#if removable}}{{#if @root.editable}}<a class="ctl try" data-action="tryEndCondition" data-tooltip="{{localize "N5E.Sheet.TryToEndActionCheck"}}" aria-label="{{localize "N5E.Sheet.TryToEndActionCheck"}}"><i class="fa-solid fa-hand-sparkles"></i></a>{{/if}}{{/if}}
         {{#if ranked}}
           <span class="ranks">
-            {{#if @root.editable}}<a class="ctl" data-action="changeRanks" data-delta="-1" aria-label="Lower rank">−</a>{{/if}}
+            {{#if @root.editable}}<a class="ctl" data-action="changeRanks" data-delta="-1" aria-label="{{localize "N5E.Sheet.LowerRank"}}">−</a>{{/if}}
             {{#each pips}}<span class="pip {{#if filled}}on{{/if}}"></span>{{/each}}
             <span class="num">{{ranks}}/{{max}}</span>
-            {{#if @root.editable}}<a class="ctl" data-action="changeRanks" data-delta="1" aria-label="Raise rank">+</a>{{/if}}
+            {{#if @root.editable}}<a class="ctl" data-action="changeRanks" data-delta="1" aria-label="{{localize "N5E.Sheet.RaiseRank"}}">+</a>{{/if}}
           </span>
         {{else if @root.editable}}
-          <a class="ctl" data-action="deleteEffect" aria-label="Remove {{label}}"><i class="fa-solid fa-xmark"></i></a>
+          <a class="ctl" data-action="deleteEffect" aria-label="{{localize "N5E.Sheet.Remove" label=label}}"><i class="fa-solid fa-xmark"></i></a>
         {{/if}}
       </div>
     {{else}}
-      <p class="muted small">No conditions.</p>
+      <p class="muted small">{{localize "N5E.Sheet.NoConditions"}}</p>
     {{/each}}
   </div>
 </aside>

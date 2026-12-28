@@ -1,16 +1,148 @@
 {
   "_comment": "I18N1: files whose interface text lives in lang/en.json. tests/i18n1a.test.mjs fails when one of them gets new hard-coded text. ignore: strings another owner converts (Codex's Journal Desk).",
   "templates": [
+    "templates/actor/character/biography.hbs",
+    "templates/actor/character/combat.hbs",
+    "templates/actor/character/effects.hbs",
+    "templates/actor/character/features.hbs",
+    "templates/actor/character/header.hbs",
+    "templates/actor/character/inventory.hbs",
+    "templates/actor/character/jutsu.hbs",
+    "templates/actor/character/main.hbs",
+    "templates/actor/character/rail.hbs",
+    "templates/actor/character/tabs.hbs",
+    "templates/actor/designs/classic/header.hbs",
+    "templates/actor/designs/classic/main.hbs",
+    "templates/actor/designs/classic/rail.hbs",
+    "templates/actor/designs/classic/tabs.hbs",
+    "templates/actor/designs/dossier/header.hbs",
+    "templates/actor/designs/dossier/main.hbs",
+    "templates/actor/designs/dossier/rail.hbs",
+    "templates/actor/designs/dossier/tabs.hbs",
+    "templates/actor/designs/glass/header.hbs",
+    "templates/actor/designs/glass/main.hbs",
+    "templates/actor/designs/glass/rail.hbs",
+    "templates/actor/designs/glass/tabs.hbs",
+    "templates/actor/designs/ink/header.hbs",
+    "templates/actor/designs/ink/main.hbs",
+    "templates/actor/designs/ink/rail.hbs",
+    "templates/actor/designs/ink/tabs.hbs",
+    "templates/actor/designs/oneui/header.hbs",
+    "templates/actor/designs/oneui/main.hbs",
+    "templates/actor/designs/oneui/rail.hbs",
+    "templates/actor/designs/oneui/tabs.hbs",
+    "templates/actor/designs/scroll/header.hbs",
+    "templates/actor/designs/scroll/main.hbs",
+    "templates/actor/designs/scroll/rail.hbs",
+    "templates/actor/designs/scroll/tabs.hbs",
+    "templates/actor/designs/shared/abilities.hbs",
+    "templates/actor/designs/shared/conditions.hbs",
+    "templates/actor/designs/shared/death-saves.hbs",
+    "templates/actor/designs/shared/defenses.hbs",
+    "templates/actor/designs/shared/dice.hbs",
+    "templates/actor/designs/shared/disciplines.hbs",
+    "templates/actor/designs/shared/extras.hbs",
+    "templates/actor/designs/shared/header-buttons.hbs",
+    "templates/actor/designs/shared/identity.hbs",
+    "templates/actor/designs/shared/meters.hbs",
+    "templates/actor/designs/shared/pins.hbs",
+    "templates/actor/designs/shared/resources.hbs",
+    "templates/actor/designs/shared/saves.hbs",
+    "templates/actor/designs/shared/skills.hbs",
+    "templates/actor/designs/shared/stats.hbs",
+    "templates/actor/designs/shared/tabs.hbs",
+    "templates/actor/designs/shared/xp.hbs",
+    "templates/actor/hazard/hazard.hbs",
+    "templates/actor/loot/sheet.hbs",
+    "templates/actor/npc/build.hbs",
+    "templates/actor/npc/casting-lines.hbs",
+    "templates/actor/npc/embed.hbs",
+    "templates/actor/npc/header.hbs",
+    "templates/actor/npc/limited.hbs",
+    "templates/actor/npc/notes.hbs",
+    "templates/actor/npc/stat-block.hbs",
+    "templates/actor/npc/statblock.hbs",
+    "templates/actor/placeholder.hbs",
+    "templates/actor/vehicle/vehicle.hbs",
+    "templates/apps/report-form.hbs",
     "templates/apps/rules-config.hbs",
     "templates/apps/welcome.hbs",
-    "templates/apps/report-form.hbs"
+    "templates/effect/changes.hbs",
+    "templates/item/advancement.hbs",
+    "templates/item/automation.hbs",
+    "templates/item/description.hbs",
+    "templates/item/details.hbs",
+    "templates/item/effects.hbs",
+    "templates/item/header.hbs",
+    "templates/item/notes.hbs",
+    "templates/item/placeholder.hbs",
+    "templates/item/sidebar.hbs",
+    "templates/item/tabs.hbs",
+    "templates/parts/action-pill.hbs",
+    "templates/parts/chips.hbs",
+    "templates/parts/field-rows.hbs",
+    "templates/parts/item-controls.hbs",
+    "templates/parts/mastery-boxes.hbs"
   ],
   "code": [
-    { "file": "module/settings.mjs", "ignore": ["N5e Journal Desk", "Open Journal Desk", "Write and organize campaigns, missions, characters and ideas."] },
-    { "file": "module/applications/keybindings.mjs" },
-    { "file": "module/rules/a11y.mjs" },
-    { "file": "module/applications/welcome.mjs" },
-    { "file": "module/applications/report-form.mjs" },
-    { "file": "module/applications/settings/rules-config.mjs" }
+    {
+      "file": "module/settings.mjs",
+      "ignore": [
+        "N5e Journal Desk",
+        "Open Journal Desk",
+        "Write and organize campaigns, missions, characters and ideas."
+      ]
+    },
+    {
+      "file": "module/applications/keybindings.mjs"
+    },
+    {
+      "file": "module/rules/a11y.mjs"
+    },
+    {
+      "file": "module/applications/welcome.mjs"
+    },
+    {
+      "file": "module/applications/report-form.mjs"
+    },
+    {
+      "file": "module/applications/settings/rules-config.mjs"
+    },
+    {
+      "file": "module/applications/actor/character-sheet.mjs"
+    },
+    {
+      "file": "module/view-models/character.mjs"
+    },
+    {
+      "file": "module/view-models/combat.mjs"
+    },
+    {
+      "file": "module/applications/actor/npc-sheet.mjs"
+    },
+    {
+      "file": "module/applications/actor/hazard-sheet.mjs"
+    },
+    {
+      "file": "module/view-models/npc.mjs"
+    },
+    {
+      "file": "module/applications/npc/adversary-builder.mjs"
+    },
+    {
+      "file": "module/applications/npc/freeform-window.mjs"
+    },
+    {
+      "file": "module/applications/item/item-sheet.mjs"
+    },
+    {
+      "file": "module/view-models/item.mjs"
+    },
+    {
+      "file": "module/applications/item/reaction-editor.mjs"
+    },
+    {
+      "file": "module/applications/effect/effect-config.mjs"
+    }
   ]
 }

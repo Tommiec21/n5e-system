@@ -1,62 +1,62 @@
 {{!-- Combat tab. Data: vm = combatVM(actor) (view-models/combat.mjs). Trackers each hide behind {{#if vm.<tracker>.show}}; add new trackers in the .trackers block. Pills use parts/action-pill.hbs. --}}
 <section class="tab n5e-tab combat {{tab.cssClass}}" data-tab="combat" data-group="primary">
   {{#if npcLines.freeform}}{{> "systems/n5e/templates/actor/npc/casting-lines.hbs" block=npcLines which="attacks"}}{{/if}}
-  <div class="economy" aria-label="Action economy this turn">
+  <div class="economy" aria-label="{{localize "N5E.Sheet.ActionEconomyThisTurn"}}">
     {{#each vm.economy}}
       <button type="button" class="eco {{key}} {{#if used}}used{{/if}}" data-action="toggleEconomy" data-key="{{key}}" aria-pressed="{{used}}"
-        data-tooltip="{{#if used}}{{label}} used this turn (click to restore){{else}}{{label}} available (click to mark used){{/if}}" {{#unless @root.editable}}disabled{{/unless}}>
+        data-tooltip="{{#if used}}{{label}} {{localize "N5E.Sheet.UsedThisTurnClickTo"}}{{else}}{{label}} {{localize "N5E.Sheet.AvailableClickToMarkUsed"}}{{/if}}" {{#unless @root.editable}}disabled{{/unless}}>
         {{{glyph}}} {{label}}</button>
     {{/each}}
-    <span class="sub">Resets at the start of your turn</span>
+    <span class="sub">{{localize "N5E.Sheet.ResetsAtTheStartOf"}}</span>
   </div>
   <div class="trackers">
     {{#if vm.chain.show}}
     <div class="tracker chain">
-      <div class="t-head"><h3>Chain</h3>
-        <span class="boxes">{{#each vm.chain.boxes}}<button type="button" class="box {{#if filled}}on{{/if}}" data-action="setChain" data-value="{{n}}" aria-label="Chain {{n}}" {{#unless @root.editable}}disabled{{/unless}}></button>{{/each}}</span>
+      <div class="t-head"><h3>{{localize "N5E.Sheet.Chain"}}</h3>
+        <span class="boxes">{{#each vm.chain.boxes}}<button type="button" class="box {{#if filled}}on{{/if}}" data-action="setChain" data-value="{{n}}" aria-label="{{localize "N5E.Sheet.Chain2" n=n}}" {{#unless @root.editable}}disabled{{/unless}}></button>{{/each}}</span>
         <b class="big">{{vm.chain.value}}</b>
-        {{#if editable}}<a class="ctl" data-action="resetChain" data-tooltip="Reset Chain" aria-label="Reset Chain"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}</div>
+        {{#if editable}}<a class="ctl" data-action="resetChain" data-tooltip="{{localize "N5E.Sheet.ResetChain"}}" aria-label="{{localize "N5E.Sheet.ResetChain"}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}</div>
       {{#if vm.chain.atRank.length}}
-        <p class="small">Chain {{vm.chain.value}} effects:
+        <p class="small">{{localize "N5E.Sheet.ChainEffects" value=vm.chain.value}}
           {{#each vm.chain.atRank}}<a class="link n5e-row" data-item-id="{{id}}" data-action="useItem">{{name}}</a>{{#unless @last}}, {{/unless}}{{/each}}</p>
-      {{else if vm.chain.value}}<p class="small muted">No known jutsu has a Chain {{vm.chain.value}} effect.</p>{{/if}}
+      {{else if vm.chain.value}}<p class="small muted">{{localize "N5E.Sheet.NoKnownJutsuHasA" value=vm.chain.value}}</p>{{/if}}
     </div>
     {{/if}}
 
     {{#if vm.concentration.show}}
     <div class="tracker conc {{#if vm.concentration.short}}short{{/if}}">
-      <div class="t-head"><h3>Concentration</h3>
+      <div class="t-head"><h3>{{localize "N5E.Sheet.Concentration"}}</h3>
         <span class="slots">{{#each vm.concentration.slots}}<span class="pip {{#if filled}}on{{/if}}"></span>{{/each}}</span>
         <b class="big">{{vm.concentration.used}} / {{vm.concentration.max}}</b></div>
       {{#each vm.concentration.rows}}
         <div class="conc-row" data-item-id="{{id}}">
           <span class="rank">{{rank}}</span><a class="nm" data-action="editItem">{{name}}</a>
-          {{#if efficient}}<span class="kw">Efficient</span>{{/if}}{{#if stable}}<span class="kw">Stable</span>{{/if}}
-          <span class="upkeep" data-tooltip="Half of the {{paid}} CP paid when cast">{{upkeep}} CP</span>
-          {{#if @root.editable}}<a class="ctl" data-action="toggleConcentration" aria-label="End concentration on {{name}}" data-tooltip="End (free)"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+          {{#if efficient}}<span class="kw">{{localize "N5E.Sheet.Efficient"}}</span>{{/if}}{{#if stable}}<span class="kw">{{localize "N5E.Sheet.Stable"}}</span>{{/if}}
+          <span class="upkeep" data-tooltip="{{localize "N5E.Sheet.HalfOfTheCPPaid" paid=paid}}">{{localize "N5E.Sheet.CP" upkeep=upkeep}}</span>
+          {{#if @root.editable}}<a class="ctl" data-action="toggleConcentration" aria-label="{{localize "N5E.Sheet.EndConcentrationOn" name=name}}" data-tooltip="{{localize "N5E.Sheet.EndFree"}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
         </div>
       {{else}}
-        <p class="small muted">Not concentrating. Mark a concentration jutsu with its ◯ to track it.</p>
+        <p class="small muted">{{localize "N5E.Sheet.NotConcentratingMarkAConcentration"}}</p>
       {{/each}}
       <div class="t-foot">
-        <span>Upkeep at turn start <b class="{{#if vm.concentration.short}}warn{{/if}}">{{vm.concentration.upkeep}} CP</b>
-          {{#if vm.concentration.short}}<span class="warn">· not enough chakra</span>{{else}}{{#if vm.concentration.upkeep}}<span class="muted">· {{vm.concentration.cpAfter}} CP left</span>{{/if}}{{/if}}</span>
-        <span class="rollable" data-action="roll" data-roll="skill" data-key="cha" data-tooltip="Click to roll Chakra Control. Con (Chakra Control) when you take damage: DC {{vm.concentration.dcBase}} + ranks of all concentrated jutsu, or half the damage if higher">Damage check <b>DC {{vm.concentration.dc}}</b></span>
+        <span>{{localize "N5E.Sheet.UpkeepAtTurnStart"}} <b class="{{#if vm.concentration.short}}warn{{/if}}">{{localize "N5E.Sheet.CP" upkeep=vm.concentration.upkeep}}</b>
+          {{#if vm.concentration.short}}<span class="warn">{{localize "N5E.Sheet.NotEnoughChakra"}}</span>{{else}}{{#if vm.concentration.upkeep}}<span class="muted">{{localize "N5E.Sheet.CPLeft" cpAfter=vm.concentration.cpAfter}}</span>{{/if}}{{/if}}</span>
+        <span class="rollable" data-action="roll" data-roll="skill" data-key="cha" data-tooltip="{{localize "N5E.Sheet.ClickToRollChakraControl" dcBase=vm.concentration.dcBase}}">{{localize "N5E.Sheet.DamageCheck"}} <b>{{localize "N5E.Sheet.DC" dc=vm.concentration.dc}}</b></span>
       </div>
     </div>
     {{/if}}
 
     {{#if vm.stance.any}}
     <div class="tracker stance">
-      <div class="t-head"><h3>Stance</h3><span class="sub">Switch: Bonus Action</span></div>
+      <div class="t-head"><h3>{{localize "N5E.Sheet.Stance"}}</h3><span class="sub">{{localize "N5E.Sheet.SwitchBonusAction"}}</span></div>
       {{#if vm.stance.active}}
         <div class="stance-active n5e-row" data-item-id="{{vm.stance.active.id}}" data-tooltip-html="{{vm.stance.active.tip}}">
           <b>{{vm.stance.active.name}}</b><span class="sub">{{vm.stance.active.categories}}</span>
-          <button type="button" data-action="enterStance" {{#unless editable}}disabled{{/unless}}>Leave</button>
+          <button type="button" data-action="enterStance" {{#unless editable}}disabled{{/unless}}>{{localize "N5E.Sheet.Leave"}}</button>
         </div>
         {{#if vm.stance.active.strikes}}<div class="pill-row n5e-row" data-item-id="{{vm.stance.active.id}}">
-          <span class="act-pill action"><a class="pill-main" data-action="useItem" data-tooltip="Post the stance card with its strikes and abilities"><span class="nm">{{vm.stance.active.strikes}}</span></a></span></div>{{/if}}
-      {{else}}<p class="small muted">{{#if vm.stance.any}}No stance active.{{else}}No stances known.{{/if}}</p>{{/if}}
+          <span class="act-pill action"><a class="pill-main" data-action="useItem" data-tooltip="{{localize "N5E.Sheet.PostTheStanceCardWith"}}"><span class="nm">{{vm.stance.active.strikes}}</span></a></span></div>{{/if}}
+      {{else}}<p class="small muted">{{#if vm.stance.any}}{{localize "N5E.Sheet.NoStanceActive"}}{{else}}{{localize "N5E.Sheet.NoStancesKnown"}}{{/if}}</p>{{/if}}
       {{#if vm.stance.others.length}}
         <div class="pill-row">{{#each vm.stance.others}}
           <span class="act-pill bonus n5e-row" data-item-id="{{id}}" data-tooltip-html="{{tip}}"><a class="pill-main" data-action="enterStance"><span class="nm">{{name}}</span></a></span>
@@ -67,34 +67,34 @@
 
     {{#if vm.fury.show}}
     <div class="tracker fury {{#if vm.fury.value}}on{{/if}}">
-      <div class="t-head"><h3>Fury</h3>
+      <div class="t-head"><h3>{{localize "N5E.Sheet.Fury"}}</h3>
         <span class="boxes">{{#each vm.fury.boxes}}<span class="box {{#if filled}}on{{/if}}"></span>{{/each}}</span>
         <b class="big">{{vm.fury.value}}{{#if (n5eGt vm.fury.max 1)}} / {{vm.fury.max}}{{/if}}</b>
-        {{#if editable}}<a class="ctl" data-action="changeFury" data-delta="1" data-tooltip="Gain Fury" aria-label="Gain Fury"><i class="fa-solid fa-plus"></i></a>
-          <a class="ctl" data-action="changeFury" data-delta="-1" data-tooltip="Spend Fury" aria-label="Spend Fury"><i class="fa-solid fa-minus"></i></a>{{/if}}</div>
-      <p class="small muted">Lasts until the end of the turn after gaining it.{{#if vm.fury.binding}} Binding Fury Stance: gained the first time each turn you roll weapon damage.{{/if}}</p>
+        {{#if editable}}<a class="ctl" data-action="changeFury" data-delta="1" data-tooltip="{{localize "N5E.Sheet.GainFury"}}" aria-label="{{localize "N5E.Sheet.GainFury"}}"><i class="fa-solid fa-plus"></i></a>
+          <a class="ctl" data-action="changeFury" data-delta="-1" data-tooltip="{{localize "N5E.Sheet.SpendFury"}}" aria-label="{{localize "N5E.Sheet.SpendFury"}}"><i class="fa-solid fa-minus"></i></a>{{/if}}</div>
+      <p class="small muted">{{localize "N5E.Sheet.LastsUntilTheEndOf"}}{{#if vm.fury.binding}} {{localize "N5E.Sheet.BindingFuryStanceGainedThe"}}{{/if}}</p>
     </div>
     {{/if}}
 
     {{#if vm.gates.show}}
     <div class="tracker gates {{#if vm.gates.open}}on{{/if}}">
-      <div class="t-head"><h3>8-Inner Gates</h3>
+      <div class="t-head"><h3>{{localize "N5E.Sheet.8InnerGates"}}</h3>
         <span class="boxes">{{#each vm.gates.gates}}<span class="box {{#if on}}on{{/if}}" data-tooltip-html="{{tip}}">{{n}}</span>{{/each}}</span>
-        <b class="big">{{#if vm.gates.open}}Gate {{vm.gates.open}}{{else}}Closed{{/if}}</b></div>
+        <b class="big">{{#if vm.gates.open}}{{localize "N5E.Sheet.Gate" open=vm.gates.open}}{{else}}{{localize "N5E.Sheet.Closed"}}{{/if}}</b></div>
       {{#if editable}}<div class="t-foot">
-        {{#if vm.gates.next}}<button type="button" data-action="openGate">Open Gate {{vm.gates.next.n}}: {{vm.gates.next.label}}</button>{{/if}}
-        {{#if vm.gates.open}}<button type="button" data-action="closeGates">Close the gates</button>{{/if}}
+        {{#if vm.gates.next}}<button type="button" data-action="openGate">{{localize "N5E.Sheet.OpenGate" n=vm.gates.next.n label=vm.gates.next.label}}</button>{{/if}}
+        {{#if vm.gates.open}}<button type="button" data-action="closeGates">{{localize "N5E.Sheet.CloseTheGates"}}</button>{{/if}}
       </div>{{/if}}
     </div>
     {{/if}}
 
     {{#if vm.marks.show}}
     <div class="tracker marks">
-      <div class="t-head"><h3>Marks</h3><span class="sub">Target, then Mark (steps the ammo die down 1)</span></div>
+      <div class="t-head"><h3>{{localize "N5E.Sheet.Marks"}}</h3><span class="sub">{{localize "N5E.Sheet.TargetThenMarkStepsThe"}}</span></div>
       {{#each vm.marks.rows}}
         <div class="conc-row" data-item-id="{{id}}" data-tooltip-text="{{text}}">
           <span class="rank mark-{{color}}">●</span><span class="nm">{{label}} ({{name}})</span>
-          {{#if @root.editable}}<button type="button" data-action="placeMark">Mark targets</button>{{/if}}
+          {{#if @root.editable}}<button type="button" data-action="placeMark">{{localize "N5E.Sheet.MarkTargets"}}</button>{{/if}}
         </div>
       {{/each}}
     </div>
@@ -102,27 +102,27 @@
 
     {{#if vm.amps.show}}
     <div class="tracker amps">
-      <div class="t-head"><h3>Amps</h3>{{#if vm.amps.limit}}<span class="sub">{{vm.amps.limit}}</span>{{/if}}</div>
+      <div class="t-head"><h3>{{localize "N5E.Sheet.Amps"}}</h3>{{#if vm.amps.limit}}<span class="sub">{{vm.amps.limit}}</span>{{/if}}</div>
       {{#each vm.amps.rows}}
         <div class="amp-row amp-{{typeKey}} {{#if disabled}}off{{/if}}" data-effect-id="{{id}}" data-tooltip-html="{{tip}}" data-tooltip-direction="LEFT">
           <span class="amp-badge">{{type}}</span><span class="nm">{{name}}</span><span class="amp-time">{{remaining}}</span>
-          {{#if @root.editable}}<a class="ctl" data-action="toggleEffect" data-tooltip="{{#if disabled}}Make this the one that applies{{else}}Switch off{{/if}}" aria-label="{{#if disabled}}Make this the one that applies{{else}}Switch off{{/if}}"><i class="fa-solid {{#if disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
+          {{#if @root.editable}}<a class="ctl" data-action="toggleEffect" data-tooltip="{{#if disabled}}{{localize "N5E.Sheet.MakeThisTheOneThat"}}{{else}}{{localize "N5E.Sheet.SwitchOff"}}{{/if}}" aria-label="{{#if disabled}}{{localize "N5E.Sheet.MakeThisTheOneThat"}}{{else}}{{localize "N5E.Sheet.SwitchOff"}}{{/if}}"><i class="fa-solid {{#if disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
           {{#each buttons}}<button type="button" class="amp-btn" data-action="ampButton" data-index="{{index}}" data-tooltip="{{tip}}">{{label}}</button>{{/each}}
-          {{#if canChange}}<a class="ctl" data-action="changeAmpChoice" data-tooltip="Change the pick" aria-label="Change {{name}}"><i class="fa-solid fa-arrows-rotate"></i></a>{{/if}}
-          <a class="ctl" data-action="endAmp" data-tooltip="End this Amp" aria-label="End {{name}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+          {{#if canChange}}<a class="ctl" data-action="changeAmpChoice" data-tooltip="{{localize "N5E.Sheet.ChangeThePick"}}" aria-label="{{localize "N5E.Sheet.Change" name=name}}"><i class="fa-solid fa-arrows-rotate"></i></a>{{/if}}
+          <a class="ctl" data-action="endAmp" data-tooltip="{{localize "N5E.Sheet.EndThisAmp"}}" aria-label="{{localize "N5E.Sheet.End" name=name}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
         </div>
       {{/each}}
       {{#if vm.amps.available.length}}
-      <div class="amp-cards" aria-label="Amps you can start">
+      <div class="amp-cards" aria-label="{{localize "N5E.Sheet.AmpsYouCanStart"}}">
         {{#each vm.amps.available}}
           <div class="amp-card amp-{{#if type}}{{type}}{{else}}none{{/if}} {{#if active}}on{{/if}}" draggable="true" data-amp-card="{{card}}" data-amp-key="{{key}}" {{#if summary}}data-tooltip-text="{{summary}}"{{/if}}>
             <img src="{{icon}}" alt="" width="28" height="28">
-            <div class="amp-text"><b>{{label}}</b><span class="sub">{{typeLabel}}{{#if namedType}} (box: {{namedType}}){{/if}}{{#if outsideLimits}} · Doesn't count toward Rule of 3's{{/if}}{{#if cooling}} · cooling {{cooling}}{{/if}}</span>
+            <div class="amp-text"><b>{{label}}</b><span class="sub">{{typeLabel}}{{#if namedType}} {{localize "N5E.Sheet.Box" namedType=namedType}}{{/if}}{{#if outsideLimits}} {{localize "N5E.Sheet.DoesnTCountTowardRule"}}{{/if}}{{#if cooling}} {{localize "N5E.Sheet.Cooling" cooling=cooling}}{{/if}}</span>
               {{#if pips.length}}<span class="amp-pips">{{#each pips}}<i class="pip {{#if this}}full{{/if}}"></i>{{/each}}</span>{{/if}}</div>
-            <button type="button" data-action="activateAmp" {{#unless @root.editable}}disabled{{/unless}} {{#if active}}aria-pressed="true"{{/if}}>{{#if active}}On{{else}}Activate{{/if}}</button>
+            <button type="button" data-action="activateAmp" {{#unless @root.editable}}disabled{{/unless}} {{#if active}}aria-pressed="true"{{/if}}>{{#if active}}{{localize "N5E.Sheet.On"}}{{else}}{{localize "N5E.Sheet.Activate"}}{{/if}}</button>
           </div>
         {{/each}}
-        <p class="small sub">Activate starts it on you; target creatures first to give it to them, or drag a card onto a token.</p>
+        <p class="small sub">{{localize "N5E.Sheet.ActivateStartsItOnYou"}}</p>
       </div>
       {{/if}}
     </div>
@@ -130,9 +130,9 @@
 
     {{#if vm.combo.show}}
     <div class="tracker combo ready">
-      <div class="t-head"><h3>Finisher armed</h3>
-        {{#if editable}}<a class="ctl" data-action="toggleCombo" data-tooltip="Clear" aria-label="Clear the armed Combo"><i class="fa-solid fa-xmark"></i></a>{{/if}}</div>
-      <p class="small">Combo: <b>{{vm.combo.name}}</b>{{#if vm.combo.finishers.length}} → {{#each vm.combo.finishers}}<a class="link n5e-row" data-item-id="{{id}}" data-action="useItem">{{name}}</a>{{#unless @last}}, {{/unless}}{{/each}}{{/if}}</p>
+      <div class="t-head"><h3>{{localize "N5E.Sheet.FinisherArmed"}}</h3>
+        {{#if editable}}<a class="ctl" data-action="toggleCombo" data-tooltip="{{localize "N5E.Sheet.Clear"}}" aria-label="{{localize "N5E.Sheet.ClearTheArmedCombo"}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}</div>
+      <p class="small">{{localize "N5E.Sheet.Combo"}} <b>{{vm.combo.name}}</b>{{#if vm.combo.finishers.length}} → {{#each vm.combo.finishers}}<a class="link n5e-row" data-item-id="{{id}}" data-action="useItem">{{name}}</a>{{#unless @last}}, {{/unless}}{{/each}}{{/if}}</p>
     </div>
     {{/if}}
   </div>
@@ -147,7 +147,7 @@
 
   {{#if vm.jutsu.length}}
     <div class="jutsu-key-bar">
-      <button type="button" class="link muted" data-action="toggleColorKey" aria-pressed="{{colorKeyOn}}">{{#if colorKeyOn}}Hide color key{{else}}Show color key{{/if}}</button>
+      <button type="button" class="link muted" data-action="toggleColorKey" aria-pressed="{{colorKeyOn}}">{{#if colorKeyOn}}{{localize "N5E.Sheet.HideColorKey"}}{{else}}{{localize "N5E.Sheet.ShowColorKey"}}{{/if}}</button>
     </div>
     {{#if colorKeyOn}}
       <div class="jutsu-key">
@@ -163,7 +163,7 @@
         <div class="act-row"><span class="row-lbl">{{label}}</span>
           <div class="pills">{{#each pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div></div>
       {{else}}
-        <p class="small muted">No {{label}} known.</p>
+        <p class="small muted">{{localize "N5E.Sheet.NoKnown" label=label}}</p>
       {{/each}}
     </div>
   {{/each}}

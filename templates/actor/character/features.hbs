@@ -3,29 +3,29 @@
   {{#unless isNPC}}
   <div class="origins compact">
     {{#with vm.classCard}}
-      <div class="origin cls n5e-row" data-item-id="{{id}}" data-tooltip="{{hitDie}} HP · {{chakraDie}} CP · {{tier}} jutsu tier">
-        <span class="lbl">Class</span><a class="title" data-action="editItem">{{name}} {{levels}}</a>
+      <div class="origin cls n5e-row" data-item-id="{{id}}" data-tooltip="{{localize "N5E.Sheet.HPCPJutsuTier" hitDie=hitDie chakraDie=chakraDie tier=tier}}">
+        <span class="lbl">{{localize "N5E.Sheet.Class"}}</span><a class="title" data-action="editItem">{{name}} {{levels}}</a>
         {{#if subclass}}<span class="sub">{{subclass}}</span>{{/if}}
-        {{#if @root.editMode}}<input type="number" min="1" max="20" value="{{levels}}" data-item-field="system.levels" aria-label="Class level">{{/if}}
+        {{#if @root.editMode}}<input type="number" min="1" max="20" value="{{levels}}" data-item-field="system.levels" aria-label="{{localize "N5E.Sheet.ClassLevel"}}">{{/if}}
       </div>
     {{else}}
-      {{#if @root.editable}}<button type="button" class="origin empty pick" data-action="pickOrigin" data-kind="class" data-tooltip="Choose a class from the compendium (or drop one on the sheet)"><i class="fa-solid fa-plus"></i> Add Class</button>
-      {{else}}<div class="origin empty">No class</div>{{/if}}
+      {{#if @root.editable}}<button type="button" class="origin empty pick" data-action="pickOrigin" data-kind="class" data-tooltip="{{localize "N5E.Sheet.ChooseAClassFromThe"}}"><i class="fa-solid fa-plus"></i> {{localize "N5E.Sheet.AddClass"}}</button>
+      {{else}}<div class="origin empty">{{localize "N5E.Sheet.NoClass"}}</div>{{/if}}
     {{/with}}
     {{#with vm.clanCard}}
       <div class="origin n5e-row" data-item-id="{{id}}">
-        <span class="lbl">Clan</span><a class="title" data-action="editItem">{{name}}</a>
+        <span class="lbl">{{localize "N5E.Sheet.Clan"}}</span><a class="title" data-action="editItem">{{name}}</a>
         {{#if affinities}}<span class="sub">{{affinities}}</span>{{/if}}
       </div>
     {{else}}
-      {{#if @root.editable}}<button type="button" class="origin empty pick" data-action="pickOrigin" data-kind="clan" data-tooltip="Choose a clan from the compendium (or drop one on the sheet)"><i class="fa-solid fa-plus"></i> Add Clan</button>
-      {{else}}<div class="origin empty">No clan</div>{{/if}}
+      {{#if @root.editable}}<button type="button" class="origin empty pick" data-action="pickOrigin" data-kind="clan" data-tooltip="{{localize "N5E.Sheet.ChooseAClanFromThe"}}"><i class="fa-solid fa-plus"></i> {{localize "N5E.Sheet.AddClan"}}</button>
+      {{else}}<div class="origin empty">{{localize "N5E.Sheet.NoClan"}}</div>{{/if}}
     {{/with}}
     {{#with vm.backgroundCard}}
-      <div class="origin n5e-row" data-item-id="{{id}}"><span class="lbl">Background</span><a class="title" data-action="editItem">{{name}}</a></div>
+      <div class="origin n5e-row" data-item-id="{{id}}"><span class="lbl">{{localize "N5E.Sheet.Background"}}</span><a class="title" data-action="editItem">{{name}}</a></div>
     {{else}}
-      {{#if @root.editable}}<button type="button" class="origin empty pick" data-action="pickOrigin" data-kind="background" data-tooltip="Choose a background from the compendium (or drop one on the sheet)"><i class="fa-solid fa-plus"></i> Add Background</button>
-      {{else}}<div class="origin empty">No background</div>{{/if}}
+      {{#if @root.editable}}<button type="button" class="origin empty pick" data-action="pickOrigin" data-kind="background" data-tooltip="{{localize "N5E.Sheet.ChooseABackgroundFromThe"}}"><i class="fa-solid fa-plus"></i> {{localize "N5E.Sheet.AddBackground"}}</button>
+      {{else}}<div class="origin empty">{{localize "N5E.Sheet.NoBackground"}}</div>{{/if}}
     {{/with}}
   </div>
   {{/unless}}
@@ -34,17 +34,17 @@
     <div class="feature-group {{key}}">
       <div class="section-head"><h2>{{label}}</h2>
         {{#each abilityChoices}}
-          <label class="hijutsu" data-item-id="{{itemId}}" data-tooltip="Which ability these jutsu use: Auto takes the higher">{{label}}
+          <label class="hijutsu" data-item-id="{{itemId}}" data-tooltip="{{localize "N5E.Sheet.WhichAbilityTheseJutsuUse"}}">{{label}}
             <select data-item-field="{{field}}" {{#unless @root.editable}}disabled{{/unless}}>
-              <option value="" {{#unless picked}}selected{{/unless}}>Auto (higher)</option>
+              <option value="" {{#unless picked}}selected{{/unless}}>{{localize "N5E.Sheet.AutoHigher"}}</option>
               {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
             </select>
           </label>
         {{/each}}
         {{#if clan}}{{#with @root.vm.clanCard}}{{#if hijutsu.length}}
-          <label class="hijutsu" data-item-id="{{id}}" data-tooltip="Hijutsu Flexibility: which ability your Hijutsu use">Hijutsu ability
+          <label class="hijutsu" data-item-id="{{id}}" data-tooltip="{{localize "N5E.Sheet.HijutsuFlexibilityWhichAbilityYour"}}">{{localize "N5E.Sheet.HijutsuAbility"}}
             <select data-item-field="system.hijutsuChoice" {{#unless @root.editable}}disabled{{/unless}}>
-              <option value="" {{#unless hijutsuChoice}}selected{{/unless}}>Auto (higher)</option>
+              <option value="" {{#unless hijutsuChoice}}selected{{/unless}}>{{localize "N5E.Sheet.AutoHigher"}}</option>
               {{#each hijutsu}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
             </select>
           </label>
@@ -54,51 +54,51 @@
         {{#if label}}<h3 class="sub-head">{{label}}</h3>{{/if}}
         {{#each rows}}
           <div class="n5e-row feature-row draggable" data-item-id="{{id}}" draggable="true">
-            <span class="lvl">{{#if level}}Lv {{level}}{{/if}}</span>
+            <span class="lvl">{{#if level}}{{localize "N5E.Sheet.Lv" level=level}}{{/if}}</span>
             <span class="glyph">{{{glyph}}}</span>
             <a class="name" data-action="editItem">{{name}}</a>
             {{#if uses}}<span class="sub">{{uses}}</span>{{/if}}
             {{#if choice}}<select class="choice" data-item-field="flags.n5e.choice.value" aria-label="{{choice.label}}" data-tooltip="{{choice.label}}" {{#unless @root.editable}}disabled{{/unless}}>
               <option value="" {{#if choice.none}}selected{{/if}}>{{choice.label}}…</option>
               {{#each choice.options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}
-            <span class="use">{{#unless passive}}<button type="button" data-action="useItem">Use</button>{{/unless}}{{> "systems/n5e/templates/parts/item-controls.hbs"}}</span>
+            <span class="use">{{#unless passive}}<button type="button" data-action="useItem">{{localize "N5E.Sheet.Use"}}</button>{{/unless}}{{> "systems/n5e/templates/parts/item-controls.hbs"}}</span>
           </div>
         {{else}}
-          <p class="muted small">None yet.</p>
+          <p class="muted small">{{localize "N5E.Sheet.NoneYet"}}</p>
         {{/each}}
       {{/each}}
     </div>
   {{/each}}
 
   {{#if ruleToggles.length}}
-  <div class="section-head"><h2>Situational rules</h2></div>
+  <div class="section-head"><h2>{{localize "N5E.Sheet.SituationalRules"}}</h2></div>
   {{#each ruleToggles}}
-    <button type="button" data-action="toggleRule" data-rule-uuid="{{uuid}}" aria-pressed="{{enabled}}" {{#unless @root.editable}}disabled{{/unless}}>{{label}}: {{#if enabled}}On{{else}}Off{{/if}}</button>
+    <button type="button" data-action="toggleRule" data-rule-uuid="{{uuid}}" aria-pressed="{{enabled}}" {{#unless @root.editable}}disabled{{/unless}}>{{label}}: {{#if enabled}}{{localize "N5E.Sheet.On"}}{{else}}{{localize "N5E.Sheet.Off"}}{{/if}}</button>
   {{/each}}
   {{/if}}
   {{#if vm.conditionCards.length}}
   <div class="condition-cards">
-    <div class="section-head"><h2>Conditions</h2><span class="sub">Drag a card onto a creature, or target creatures and press Apply</span></div>
+    <div class="section-head"><h2>{{localize "N5E.Sheet.Conditions"}}</h2><span class="sub">{{localize "N5E.Sheet.DragACardOntoA"}}</span></div>
     <div class="cc-grid">
       {{#each vm.conditionCards}}
         <div class="cc-card" draggable="true" data-condition-card="{{card}}" data-condition-key="{{key}}" {{#if summary}}data-tooltip-text="{{summary}}"{{/if}}>
           <img src="{{icon}}" alt="" width="36" height="36">
           <div class="cc-text"><b>{{label}}</b><span class="sub">{{#each tags}}{{this}} {{/each}}{{ranks}}</span>{{#if summary}}<span class="cc-summary">{{summary}}</span>{{/if}}</div>
-          <button type="button" data-action="applyConditionCard" {{#unless @root.editable}}disabled{{/unless}}>Apply</button>
+          <button type="button" data-action="applyConditionCard" {{#unless @root.editable}}disabled{{/unless}}>{{localize "N5E.Sheet.Apply"}}</button>
         </div>
       {{/each}}
     </div>
   </div>
   {{/if}}
   <div class="stances">
-    <div class="section-head"><h2>Stances</h2><span class="sub">One at a time · switching costs a Bonus Action</span></div>
+    <div class="section-head"><h2>{{localize "N5E.Sheet.Stances"}}</h2><span class="sub">{{localize "N5E.Sheet.OneAtATimeSwitching"}}</span></div>
     {{#each vm.stances}}
       <div class="n5e-row stance-row {{#if active}}active{{/if}}" data-item-id="{{id}}">
         <a class="name" data-action="editItem">{{name}}</a><span class="sub">{{categories}}</span>
-        <button type="button" data-action="enterStance" {{#unless @root.editable}}disabled{{/unless}}>{{#if active}}Leave{{else}}Enter{{/if}}</button>
+        <button type="button" data-action="enterStance" {{#unless @root.editable}}disabled{{/unless}}>{{#if active}}{{localize "N5E.Sheet.Leave"}}{{else}}{{localize "N5E.Sheet.Enter"}}{{/if}}</button>
       </div>
     {{else}}
-      <p class="muted small">No stances.</p>
+      <p class="muted small">{{localize "N5E.Sheet.NoStances"}}</p>
     {{/each}}
   </div>
 </section>

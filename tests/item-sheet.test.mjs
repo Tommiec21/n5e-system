@@ -1,6 +1,7 @@
 /**
  * Item sheet: the view model for all 13 item types and every template part.
  */
+import { registerLocalize } from "./helpers/i18n.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -74,6 +75,7 @@ test("item VM: weapon properties and class progression", () => {
 test("item sheet templates render for every type", () => {
   const hbs = Handlebars.create();
   registerHelpers(hbs);
+  registerLocalize(hbs); // I18N1: Foundry's localize helper
   const part = n => hbs.compile(fs.readFileSync(path.join(ROOT, "templates/item", `${n}.hbs`), "utf8"));
   const parts = Object.fromEntries(["header", "tabs", "sidebar", "description", "details", "advancement", "effects"].map(n => [n, part(n)]));
   for ( const src of items ) {

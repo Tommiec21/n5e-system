@@ -10,6 +10,7 @@
  * A new tracker: write a xxxVM(actor) function next to the others, add it to combatVM's return,
  * and add its block to the trackers section of combat.hbs, shown with {{#if vm.xxx.show}}.
  */
+import { t } from "../i18n.mjs";
 import { triggersFor } from "../rules/triggers.mjs";
 import { abilities, skills, toolkits, disciplines, ranks as rankDefs, dcTables } from "../config/core.mjs";
 import { coreActions, activationTypes } from "../config/combat.mjs";
@@ -48,10 +49,10 @@ const flag = (doc, key) => (typeof doc.getFlag === "function" ? doc.getFlag("n5e
 
 /** Economy rows, in turn order. */
 const ECONOMY = [
-  { key: "action", label: "Actions", types: ["action", "fullTurn"] },
-  { key: "bonus", label: "Bonus Actions", types: ["bonus"] },
-  { key: "reaction", label: "Reactions", types: ["reaction"] },
-  { key: "other", label: "Free & Special", types: ["free", "special", "move", "none"] }
+  { key: "action", label: t("N5E.Sheet.Actions", null, "Actions"), types: ["action", "fullTurn"] },
+  { key: "bonus", label: t("N5E.Sheet.BonusActions", null, "Bonus Actions"), types: ["bonus"] },
+  { key: "reaction", label: t("N5E.Sheet.Reactions", null, "Reactions"), types: ["reaction"] },
+  { key: "other", label: t("N5E.Sheet.FreeSpecial", null, "Free & Special"), types: ["free", "special", "move", "none"] }
 ];
 // Activation types that belong on the Combat tab (long activations like "minute" and "hour" don't).
 const COMBAT_ACTIVATIONS = new Set(["action", "fullTurn", "bonus", "reaction", "free", "special", "move"]);
@@ -109,9 +110,9 @@ function basicCombat(actor) {
   const attacks = attacksPerAction(actor);
   const strMod = u.mod; // Str, or Dex when Taijutsu use Dex (ATK1)
   // A summon fights with its stat block's strikes, not an Unarmed Strike (King 2026-11-25).
-  const strikes = actor.flags?.n5e?.fromSummoner ? [] : [pill({ kind: "core", key: "unarmed", name: "Unarmed Strike", activation: "action",
+  const strikes = actor.flags?.n5e?.fromSummoner ? [] : [pill({ kind: "core", key: "unarmed", name: t("N5E.Sheet.UnarmedStrike", null, "Unarmed Strike"), activation: "action",
     sub: `${u.die}${u.extra.map(d => `+${d}`).join("")} ${signed(strMod)}${attacks.base > 1 ? ` · ×${attacks.base}` : ""}`,
-    tip: tipHTML({ title: "Unarmed Strike", meta: ["Attack", "Always proficient"],
+    tip: tipHTML({ title: t("N5E.Sheet.UnarmedStrike", null, "Unarmed Strike"), meta: ["Attack", "Always proficient"],
       body: esc(`${u.formula} ${u.type}${u.source ? ` (${u.source})` : ""}. Counts as finesse for features; may use Dex if you can cast all Taijutsu with Dex.${attacks.text ? ` ${attacks.text}` : ""}`) }) })];
   // Each equipped weapon, plus its other ways to attack (ATK1): thrown, two hands (Versatile),
   // bonus action (Multiattack). A jammed Volatile weapon shows only Unjam.
@@ -125,15 +126,15 @@ function basicCombat(actor) {
     const thrownRange = s.range?.normal ? `${s.range.normal}${s.range.long ? `/${s.range.long}` : ""} ft` : "";
     const tip = (meta, extra = "") => tipHTML({ title: w.name, meta: ["Attack", ...meta], body: `${extra}${s.description ?? ""}` });
     if ( w.flags?.n5e?.jammed ) {
-      strikes.push(pill({ kind: "item", id: w.id, mode: "unjam", name: `Unjam ${w.name}`, activation: "action", sub: "jammed", warn: "warn",
+      strikes.push(pill({ kind: "item", id: w.id, mode: "unjam", name: t("N5E.Sheet.Unjam", { wName: w.name }, "Unjam {wName}"), activation: "action", sub: "jammed", warn: "warn",
         tip: tip(["Volatile"], "<p>Backfired: spend an Action to unjam it before attacking again.</p>") }));
       continue;
     }
     strikes.push(pill({ kind: "item", id: w.id, name: w.name, activation: "action", sub: s.damage?.die ?? "",
       tip: tip([ranged ? thrownRange : `Reach ${reach} ft`, `${s.damage?.die ?? ""} ${types}`.trim()]) }));
-    if ( !ranged && "thrown" in props ) strikes.push(pill({ kind: "item", id: w.id, mode: "thrown", name: `${w.name} (thrown)`,
+    if ( !ranged && "thrown" in props ) strikes.push(pill({ kind: "item", id: w.id, mode: "thrown", name: t("N5E.Sheet.Thrown", { wName: w.name }, "{wName} (thrown)"),
       activation: "action", sub: thrownRange, tip: tip(["Thrown", thrownRange, `${s.damage?.die ?? ""} ${types}`.trim()]) }));
-    if ( s.damage?.versatile ) strikes.push(pill({ kind: "item", id: w.id, mode: "twoHanded", name: `${w.name} (two hands)`,
+    if ( s.damage?.versatile ) strikes.push(pill({ kind: "item", id: w.id, mode: "twoHanded", name: t("N5E.Sheet.TwoHands", { wName: w.name }, "{wName} (two hands)"),
       activation: "action", sub: s.damage.versatile, tip: tip(["Versatile", `${s.damage.versatile} ${types}`.trim()]) }));
     // FIN2a: Disarm and Trip properties replace one attack with a skill action.
     for ( const [prop, keys] of Object.entries(WEAPON_SKILL_ACTIONS) ) {
@@ -142,10 +143,10 @@ function basicCombat(actor) {
         activation: "action", sub: s.damage?.die ?? "", tip: tip([weaponPropLabel(prop), "In place of one attack"],
           `<p>Replace one attack with ${esc(skillActions[k]?.label ?? k)}. On a success, also deal the weapon's damage die.</p>`) }));
     }
-    if ( lightPair && "light" in props ) strikes.push(pill({ kind: "item", id: w.id, mode: "light", name: `${w.name} (Light extra attack)`,
+    if ( lightPair && "light" in props ) strikes.push(pill({ kind: "item", id: w.id, mode: "light", name: t("N5E.Sheet.LightExtraAttack", { wName: w.name }, "{wName} (Light extra attack)"),
       activation: "free", sub: s.damage?.die ?? "", tip: tip(["Light", "Once per turn, with the Attack action"],
         "<p>While dual-wielding Light weapons, make one extra attack with your off-hand weapon once per turn when you take the Attack action.</p>") }));
-    if ( "multiattack" in props ) strikes.push(pill({ kind: "item", id: w.id, mode: "bonus", name: `${w.name} (bonus action)`,
+    if ( "multiattack" in props ) strikes.push(pill({ kind: "item", id: w.id, mode: "bonus", name: t("N5E.Sheet.BonusAction", { wName: w.name }, "{wName} (bonus action)"),
       activation: "bonus", sub: s.damage?.die ?? "", tip: tip(["Multiattack", "No ability modifier on damage"]) }));
   }
 
@@ -178,13 +179,13 @@ function basicCombat(actor) {
     .map(i => itemPill(i, { sub: `×${i.system.quantity ?? 1}` }));
 
   return {
-    key: "basic", label: "Basic Combat",
+    key: "basic", label: t("N5E.Sheet.BasicCombat", null, "Basic Combat"),
     sections: [
-      { key: "core", label: "Actions", pills: core },
-      { key: "strikes", label: "Strikes", pills: strikes },
-      { key: "features", label: "Features", pills: featurePills },
-      { key: "items", label: "Items", pills: itemPills },
-      ...byEconomy(skillPills).map(r => ({ key: `skills-${r.key}`, label: `Skill ${r.label}`, pills: r.pills, skill: true }))
+      { key: "core", label: t("N5E.Sheet.Actions", null, "Actions"), pills: core },
+      { key: "strikes", label: t("N5E.Sheet.Strikes", null, "Strikes"), pills: strikes },
+      { key: "features", label: t("N5E.Sheet.Tabs.features", null, "Features"), pills: featurePills },
+      { key: "items", label: t("N5E.Sheet.Items", null, "Items"), pills: itemPills },
+      ...byEconomy(skillPills).map(r => ({ key: `skills-${r.key}`, label: t("N5E.Sheet.Skill", { rLabel: r.label }, "Skill {rLabel}"), pills: r.pills, skill: true }))
     ].filter(s => s.pills.length)
   };
 }
@@ -226,12 +227,12 @@ export function jutsuPill(actor, i, { comboReady } = {}) {
   const kw = s.keywords instanceof Set ? s.keywords : new Set(s.keywords ?? []);
   const cost = live.cost ?? s.cost?.value ?? 0;
   const badges = [];
-  if ( kw.has("combo") ) badges.push({ key: "combo", label: "Combo" });
+  if ( kw.has("combo") ) badges.push({ key: "combo", label: t("N5E.Sheet.Combo2", null, "Combo") });
   const isFinisher = kw.has("finisher") || !!s.finisher?.text;
-  if ( isFinisher ) badges.push({ key: "finisher", label: "Finisher", on: comboReady });
-  if ( kw.has("chain") ) badges.push({ key: "chain", label: "Chain" });
-  if ( kw.has("clash") ) badges.push({ key: "clash", label: "Clash" });
-  if ( s.duration?.concentration ) badges.push({ key: "conc", label: "Conc." });
+  if ( isFinisher ) badges.push({ key: "finisher", label: t("N5E.Sheet.Finisher", null, "Finisher"), on: comboReady });
+  if ( kw.has("chain") ) badges.push({ key: "chain", label: t("N5E.Sheet.Chain", null, "Chain") });
+  if ( kw.has("clash") ) badges.push({ key: "clash", label: t("N5E.Sheet.Clash", null, "Clash") });
+  if ( s.duration?.concentration ) badges.push({ key: "conc", label: t("N5E.Sheet.Conc", null, "Conc.") });
   const cp = actor.system.cp?.value ?? 0;
   const affordable = s.cost?.mode !== "chakra" || cost <= cp;
   // LEFT1 P1 (King Q-L1): the NPC sheet's keyword gradient on every jutsu pill.
@@ -302,7 +303,7 @@ function concentrationVM(actor) {
   const ids = list(sys.combat?.concentrating);
   const rows = ids.map(id => {
     const i = list(actor.items).find(x => x.id === id);
-    if ( !i ) return { id, name: "Missing jutsu", rank: "", upkeep: 0, missing: true };
+    if ( !i ) return { id, name: t("N5E.Sheet.MissingJutsu", null, "Missing jutsu"), rank: "", upkeep: 0, missing: true };
     const kw = i.system.keywords instanceof Set ? i.system.keywords : new Set(i.system.keywords ?? []);
     const paid = paidMap[id] ?? i.system.live?.cost ?? i.system.cost?.value ?? 0;
     const efficient = kw.has("efficient");
@@ -397,7 +398,7 @@ function gatesVM(actor) {
   const top = Math.max(limit, open);
   if ( !top ) return { show: false };
   const gates = innerGates.filter(g => g.n <= Math.max(top, limit === 7 ? 8 : top))
-    .map(g => ({ n: g.n, label: g.label, on: g.n <= open, tip: tipHTML({ title: `Gate ${g.n}, ${g.label}`, meta: [g.requires], body: esc(g.text) }) }));
+    .map(g => ({ n: g.n, label: g.label, on: g.n <= open, tip: tipHTML({ title: t("N5E.Sheet.Gate2", { gN: g.n, gLabel: g.label }, "Gate {gN}, {gLabel}"), meta: [g.requires], body: esc(g.text) }) }));
   const next = innerGates.find(g => g.n === open + 1);
   return { show: true, open, limit, gates, next: next && gates.some(g => g.n === next.n) ? { n: next.n, label: next.label } : null };
 }
@@ -458,7 +459,7 @@ export function combatVM(actor) {
     // Only disciplines the character has jutsu in.
     jutsu: jutsuGroups(actor, { comboReady }).filter(g => !g.empty),
     legend: jutsuLegend(),
-    skills: { key: "skills", label: "Skill Actions", rows: skillRows },
+    skills: { key: "skills", label: t("N5E.Sheet.SkillActions", null, "Skill Actions"), rows: skillRows },
     abilities: Object.keys(abilities)
   };
 }

@@ -7,14 +7,14 @@
       </label>
     {{/each}}
   </div>
-  <div class="section-head"><h2>Biography</h2></div>
+  <div class="section-head"><h2>{{localize "N5E.Sheet.Biography"}}</h2></div>
   {{#if editMode}}
-    <textarea name="system.details.biography" rows="10" aria-label="Biography">{{vm.biography}}</textarea>
+    <textarea name="system.details.biography" rows="10" aria-label="{{localize "N5E.Sheet.Biography"}}">{{vm.biography}}</textarea>
   {{else}}
     <div class="bio-text">{{{vm.biographyHTML}}}</div>
   {{/if}}
   {{#if editMode}}
-    <details class="all-fields"><summary>All stored fields (advanced)</summary>
+    <details class="all-fields"><summary>{{localize "N5E.Sheet.AllStoredFieldsAdvanced"}}</summary>
       {{> "systems/n5e/templates/parts/field-rows.hbs" rows=rows editable=editable}}
     </details>
   {{/if}}

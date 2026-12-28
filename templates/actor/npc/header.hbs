@@ -1,54 +1,54 @@
 {{!-- NPC header (NPCUI1): identity and live trackers only; no number the Stat Block repeats. Data: head = npcSheetHeaderVM(actor), conditionChoices. --}}
 <header class="n5e-head npc-head2">
   <div class="npc-id">
-    <img class="npc-token" src="{{head.img}}" alt="" width="56" height="56" {{#if editable}}data-action="editImage" data-tooltip="Change portrait"{{/if}}>
+    <img class="npc-token" src="{{head.img}}" alt="" width="56" height="56" {{#if editable}}data-action="editImage" data-tooltip="{{localize "N5E.NpcSheet.ChangePortrait"}}"{{/if}}>
     <div class="npc-names">
       <div class="npc-title"><h1 class="name">{{head.name}}</h1><span class="npc-summary">{{head.summary}}</span></div>
       {{#if head.blurb}}<div class="npc-blurb">{{head.blurb}}</div>{{/if}}
       {{#if head.summon}}
         <div class="npc-summoner" data-summoner-drop>
           {{#if head.summon.uuid}}
-            <i class="fa-solid fa-link"></i> Summoned by {{#if head.summon.missing}}<span class="warn">a creature that can't be found</span>{{else}}<a data-action="npcOpenSummoner">{{head.summon.name}}</a>{{/if}}{{#if head.summon.rank}} ({{head.summon.rank}}-Rank){{/if}}{{#if head.summon.linked}}<span class="sub"> · takes its {{head.summon.linked}}</span>{{/if}}
-            {{#if editable}}<a class="ctl" data-action="npcLinkSummoner" data-tooltip="Change the summoner" aria-label="Change the summoner"><i class="fa-solid fa-pen"></i></a><a class="ctl" data-action="npcUnlinkSummoner" data-tooltip="Unlink" aria-label="Unlink"><i class="fa-solid fa-link-slash"></i></a>{{/if}}
+            <i class="fa-solid fa-link"></i> {{localize "N5E.NpcSheet.SummonedBy"}} {{#if head.summon.missing}}<span class="warn">{{localize "N5E.NpcSheet.ACreatureThatCanT"}}</span>{{else}}<a data-action="npcOpenSummoner">{{head.summon.name}}</a>{{/if}}{{#if head.summon.rank}} {{localize "N5E.NpcSheet.Rank2" rank=head.summon.rank}}{{/if}}{{#if head.summon.linked}}<span class="sub"> {{localize "N5E.NpcSheet.TakesIts" linked=head.summon.linked}}</span>{{/if}}
+            {{#if editable}}<a class="ctl" data-action="npcLinkSummoner" data-tooltip="{{localize "N5E.NpcSheet.ChangeTheSummoner"}}" aria-label="{{localize "N5E.NpcSheet.ChangeTheSummoner"}}"><i class="fa-solid fa-pen"></i></a><a class="ctl" data-action="npcUnlinkSummoner" data-tooltip="{{localize "N5E.NpcSheet.Unlink"}}" aria-label="{{localize "N5E.NpcSheet.Unlink"}}"><i class="fa-solid fa-link-slash"></i></a>{{/if}}
           {{else}}
-            <i class="fa-solid fa-link-slash"></i> No summoner linked{{#if head.summon.linked}}<span class="sub"> (it takes its summoner's {{head.summon.linked}})</span>{{/if}}
-            {{#if editable}}<button type="button" class="link" data-action="npcLinkSummoner">Link summoner</button><span class="sub"> or drop a character here</span>{{/if}}
+            <i class="fa-solid fa-link-slash"></i> {{localize "N5E.NpcSheet.NoSummonerLinked"}}{{#if head.summon.linked}}<span class="sub"> {{localize "N5E.NpcSheet.ItTakesItsSummonerS" linked=head.summon.linked}}</span>{{/if}}
+            {{#if editable}}<button type="button" class="link" data-action="npcLinkSummoner">{{localize "N5E.NpcSheet.LinkSummoner"}}</button><span class="sub"> {{localize "N5E.NpcSheet.OrDropACharacterHere"}}</span>{{/if}}
           {{/if}}
         </div>
       {{/if}}
     </div>
     {{#if editable}}
       <div class="buttons">
-        <button type="button" class="rest" data-action="rest" data-rest="short" data-tooltip="1 hour">Short Rest</button>
-        <button type="button" class="rest" data-action="rest" data-rest="long" data-tooltip="8 hours">Long Rest</button>
+        <button type="button" class="rest" data-action="rest" data-rest="short" data-tooltip="{{localize "N5E.NpcSheet.1Hour"}}">{{localize "N5E.NpcSheet.ShortRest"}}</button>
+        <button type="button" class="rest" data-action="rest" data-rest="long" data-tooltip="{{localize "N5E.NpcSheet.8Hours"}}">{{localize "N5E.NpcSheet.LongRest"}}</button>
         <button type="button" class="mode {{#if editMode}}on{{/if}}" data-action="toggleMode" aria-pressed="{{editMode}}"
-          data-tooltip="{{#if editMode}}Back to play mode{{else}}Edit mode (notes, items){{/if}}" aria-label="Toggle edit mode"><i class="fa-solid fa-pen"></i></button>
+          data-tooltip="{{#if editMode}}{{localize "N5E.NpcSheet.BackToPlayMode"}}{{else}}{{localize "N5E.NpcSheet.EditModeNotesItems"}}{{/if}}" aria-label="{{localize "N5E.NpcSheet.ToggleEditMode"}}"><i class="fa-solid fa-pen"></i></button>
       </div>
     {{/if}}
   </div>
   <div class="npc-trackers">
     <div class="trk hp" data-tooltip-html="{{head.hp.tip}}">
-      <div class="trk-head"><span class="lbl">Hit Points</span>{{#if head.hp.bloodied}}<span class="state">Bloodied</span>{{/if}}</div>
-      <div class="trk-val"><input type="number" name="system.hp.value" value="{{head.hp.value}}" aria-label="Current HP" {{#unless editable}}disabled{{/unless}}><span>/ {{head.hp.max}}</span>
-        <label class="temp">temp <input type="number" name="system.hp.temp" value="{{head.hp.temp}}" aria-label="Temporary HP" {{#unless editable}}disabled{{/unless}}></label></div>
+      <div class="trk-head"><span class="lbl">{{localize "N5E.NpcSheet.HitPoints"}}</span>{{#if head.hp.bloodied}}<span class="state">{{localize "N5E.NpcSheet.Bloodied"}}</span>{{/if}}</div>
+      <div class="trk-val"><input type="number" name="system.hp.value" value="{{head.hp.value}}" aria-label="{{localize "N5E.NpcSheet.CurrentHP"}}" {{#unless editable}}disabled{{/unless}}><span>/ {{head.hp.max}}</span>
+        <label class="temp">{{localize "N5E.NpcSheet.Temp"}} <input type="number" name="system.hp.temp" value="{{head.hp.temp}}" aria-label="{{localize "N5E.NpcSheet.TemporaryHP"}}" {{#unless editable}}disabled{{/unless}}></label></div>
       <div class="track"><div class="fill" style="width: {{head.hp.pct}}%"></div></div>
     </div>
     <div class="trk cp" data-tooltip-html="{{head.cp.tip}}">
-      <div class="trk-head"><span class="lbl">Chakra</span>{{#if head.cp.drained}}<span class="state">Drained</span>{{/if}}</div>
-      {{#if head.noChakra}}<div class="trk-val"><span>none</span></div>{{else}}
-      <div class="trk-val"><input type="number" name="system.cp.value" value="{{head.cp.value}}" aria-label="Current CP" {{#unless editable}}disabled{{/unless}}><span>/ {{head.cp.max}}</span>
-        <label class="temp">temp <input type="number" name="system.cp.temp" value="{{head.cp.temp}}" aria-label="Temporary CP" {{#unless editable}}disabled{{/unless}}></label></div>
+      <div class="trk-head"><span class="lbl">{{localize "N5E.NpcSheet.Chakra"}}</span>{{#if head.cp.drained}}<span class="state">{{localize "N5E.NpcSheet.Drained"}}</span>{{/if}}</div>
+      {{#if head.noChakra}}<div class="trk-val"><span>{{localize "N5E.NpcSheet.None2"}}</span></div>{{else}}
+      <div class="trk-val"><input type="number" name="system.cp.value" value="{{head.cp.value}}" aria-label="{{localize "N5E.NpcSheet.CurrentCP"}}" {{#unless editable}}disabled{{/unless}}><span>/ {{head.cp.max}}</span>
+        <label class="temp">{{localize "N5E.NpcSheet.Temp"}} <input type="number" name="system.cp.temp" value="{{head.cp.temp}}" aria-label="{{localize "N5E.NpcSheet.TemporaryCP"}}" {{#unless editable}}disabled{{/unless}}></label></div>
       <div class="track"><div class="fill" style="width: {{head.cp.pct}}%"></div></div>{{/if}}
     </div>
     <div class="trk conds">
-      <div class="trk-head"><span class="lbl">Conditions</span>
-        {{#if editable}}<select data-add-condition aria-label="Add a condition"><option value="">+ Add</option>{{#each conditionChoices}}<option value="{{key}}">{{label}}</option>{{/each}}</select>{{/if}}</div>
+      <div class="trk-head"><span class="lbl">{{localize "N5E.NpcSheet.Conditions"}}</span>
+        {{#if editable}}<select data-add-condition aria-label="{{localize "N5E.NpcSheet.AddACondition"}}"><option value="">{{localize "N5E.NpcSheet.Add3"}}</option>{{#each conditionChoices}}<option value="{{key}}">{{label}}</option>{{/each}}</select>{{/if}}</div>
       <div class="chips">
         {{#each head.conditions}}
           <span class="cond {{#if disabled}}off{{/if}}" data-effect-id="{{id}}" data-tooltip-text="{{summary}}">{{label}}{{#if ranked}} {{ranks}}{{/if}}
-            {{#if @root.editable}}{{#if ranked}}<a class="ctl" data-action="changeRanks" data-delta="-1" aria-label="Lower rank">−</a><a class="ctl" data-action="changeRanks" data-delta="1" aria-label="Raise rank">+</a>{{else}}<a class="ctl" data-action="deleteEffect" aria-label="Remove {{label}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}{{/if}}
+            {{#if @root.editable}}{{#if ranked}}<a class="ctl" data-action="changeRanks" data-delta="-1" aria-label="{{localize "N5E.NpcSheet.LowerRank"}}">−</a><a class="ctl" data-action="changeRanks" data-delta="1" aria-label="{{localize "N5E.NpcSheet.RaiseRank"}}">+</a>{{else}}<a class="ctl" data-action="deleteEffect" aria-label="{{localize "N5E.NpcSheet.Remove" label=label}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}{{/if}}
           </span>
-        {{else}}<span class="muted small">None</span>{{/each}}
+        {{else}}<span class="muted small">{{localize "N5E.NpcSheet.None"}}</span>{{/each}}
       </div>
     </div>
   </div>

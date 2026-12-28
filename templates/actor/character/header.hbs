@@ -3,32 +3,32 @@
   <div class="identity">
     <div class="name-row">
       {{#if editMode}}
-        <input class="name-input" type="text" name="name" value="{{vm.name}}" aria-label="Name">
+        <input class="name-input" type="text" name="name" value="{{vm.name}}" aria-label="{{localize "N5E.Sheet.Name"}}">
       {{else}}
         <h1 class="name">{{vm.name}}</h1>
       {{/if}}
-      <span class="level">Level {{vm.level}}</span>
+      <span class="level">{{localize "N5E.Sheet.Level" level=vm.level}}</span>
     </div>
     <div class="bubbles">
       {{#each vm.origins}}
         {{#if empty}}
           {{!-- CREATE1 C2: an empty origin opens the compendium to choose one (or drop one on the sheet). --}}
-          {{#if @root.editable}}<button type="button" class="bubble empty pick" data-origin="{{kind}}" data-action="pickOrigin" data-kind="{{kind}}" data-tooltip="Choose a {{label}} from the compendium"><span class="lbl">{{label}}</span><b><i class="fa-solid fa-plus"></i> Add {{label}}</b></button>
+          {{#if @root.editable}}<button type="button" class="bubble empty pick" data-origin="{{kind}}" data-action="pickOrigin" data-kind="{{kind}}" data-tooltip="{{localize "N5E.Sheet.ChooseAFromTheCompendium" label=label}}"><span class="lbl">{{label}}</span><b><i class="fa-solid fa-plus"></i> {{localize "N5E.Sheet.Add" label=label}}</b></button>
           {{else}}<div class="bubble empty" data-origin="{{kind}}"><span class="lbl">{{label}}</span><b>{{name}}</b></div>{{/if}}
         {{else}}
-          <div class="bubble n5e-row {{kind}}" data-item-id="{{id}}" data-action="editItem" data-tooltip="Open {{label}}">
+          <div class="bubble n5e-row {{kind}}" data-item-id="{{id}}" data-action="editItem" data-tooltip="{{localize "N5E.Sheet.Open" label=label}}">
             <img src="{{img}}" alt="" width="34" height="34">
             <span class="txt"><b>{{name}}</b><span class="sub">{{sub}}</span></span>
           </div>
-          {{#if @root.editMode}}<button type="button" class="bubble-swap" data-action="pickOrigin" data-kind="{{kind}}" data-tooltip="Replace the {{label}} (choose another)" aria-label="Replace {{label}}"><i class="fa-solid fa-right-left"></i></button>{{/if}}
+          {{#if @root.editMode}}<button type="button" class="bubble-swap" data-action="pickOrigin" data-kind="{{kind}}" data-tooltip="{{localize "N5E.Sheet.ReplaceTheChooseAnother" label=label}}" aria-label="{{localize "N5E.Sheet.Replace" label=label}}"><i class="fa-solid fa-right-left"></i></button>{{/if}}
         {{/if}}
       {{/each}}
     </div>
     <div class="xp">
-      <span class="lbl">XP</span>
+      <span class="lbl">{{localize "N5E.Sheet.XP"}}</span>
       <span class="bar"><span class="fill" style="width: {{vm.xp.pct}}%"></span></span>
       {{#if editMode}}
-        <input type="number" name="system.details.xp" value="{{vm.xp.value}}" aria-label="Experience">
+        <input type="number" name="system.details.xp" value="{{vm.xp.value}}" aria-label="{{localize "N5E.Sheet.Experience"}}">
       {{else}}
         <span class="val">{{vm.xp.value}}{{#if vm.xp.next}} / {{vm.xp.next}}{{/if}}</span>
       {{/if}}
@@ -37,35 +37,35 @@
   <div class="head-right">
     <div class="buttons">
       {{#if editable}}{{#if vm.canLevelUp}}
-        <button type="button" class="level-up {{#if vm.levelUp.ready}}ready{{/if}}" data-action="levelUp" data-class-id="{{vm.classId}}" data-tooltip="Gain level {{vm.nextLevel}}: {{vm.levelUp.reason}}" {{#unless vm.levelUp.allowed}}disabled{{/unless}}><i class="fa-solid fa-arrow-up"></i> Level Up</button>
+        <button type="button" class="level-up {{#if vm.levelUp.ready}}ready{{/if}}" data-action="levelUp" data-class-id="{{vm.classId}}" data-tooltip="{{localize "N5E.Sheet.GainLevel" nextLevel=vm.nextLevel reason=vm.levelUp.reason}}" {{#unless vm.levelUp.allowed}}disabled{{/unless}}><i class="fa-solid fa-arrow-up"></i> {{localize "N5E.Sheet.LevelUp"}}</button>
       {{/if}}{{#if vm.classId}}
-        <button type="button" class="level-history" data-action="levelHistory" data-class-id="{{vm.classId}}" data-tooltip="Level History: what each level gave; change a past level's choices" aria-label="Level History"><i class="fa-solid fa-clock-rotate-left"></i></button>
+        <button type="button" class="level-history" data-action="levelHistory" data-class-id="{{vm.classId}}" data-tooltip="{{localize "N5E.Sheet.LevelHistoryWhatEachLevel"}}" aria-label="{{localize "N5E.Sheet.LevelHistory"}}"><i class="fa-solid fa-clock-rotate-left"></i></button>
       {{/if}}{{#if vm.needsScores}}
-        <button type="button" class="ability-scores ready" data-action="startingScores" data-tooltip="Set the starting ability scores (Standard Array, Point Buy or Roll) before the clan, background and class"><i class="fa-solid fa-dice-d20"></i> Ability Scores</button>
+        <button type="button" class="ability-scores ready" data-action="startingScores" data-tooltip="{{localize "N5E.Sheet.SetTheStartingAbilityScores"}}"><i class="fa-solid fa-dice-d20"></i> {{localize "N5E.Sheet.AbilityScores"}}</button>
       {{else if editMode}}
-        <button type="button" class="ability-scores" data-action="startingScores" data-tooltip="Change the starting ability scores (increases gained so far are kept)" aria-label="Starting ability scores"><i class="fa-solid fa-dice-d20"></i></button>
+        <button type="button" class="ability-scores" data-action="startingScores" data-tooltip="{{localize "N5E.Sheet.ChangeTheStartingAbilityScores"}}" aria-label="{{localize "N5E.Sheet.StartingAbilityScores"}}"><i class="fa-solid fa-dice-d20"></i></button>
       {{/if}}{{#if editMode}}{{#if vm.classId}}
-        <button type="button" data-action="levelDown" data-class-id="{{vm.classId}}" data-tooltip="Remove the highest level and what it granted" aria-label="Remove the highest level and what it granted"><i class="fa-solid fa-arrow-down"></i></button>
+        <button type="button" data-action="levelDown" data-class-id="{{vm.classId}}" data-tooltip="{{localize "N5E.Sheet.RemoveTheHighestLevelAnd"}}" aria-label="{{localize "N5E.Sheet.RemoveTheHighestLevelAnd"}}"><i class="fa-solid fa-arrow-down"></i></button>
       {{/if}}{{/if}}{{/if}}
-      <button type="button" class="quick-ref" data-action="quickRef" data-tooltip="Quick Reference: every feature and jutsu in one plain line" aria-label="Quick Reference"><i class="fa-solid fa-book-open"></i></button>
-      <button type="button" class="report" data-action="report" data-tooltip="Report an N5e bug or request" aria-label="Report a bug or request"><i class="fa-solid fa-bug"></i></button>
+      <button type="button" class="quick-ref" data-action="quickRef" data-tooltip="{{localize "N5E.Sheet.QuickReferenceEveryFeatureAnd"}}" aria-label="{{localize "N5E.Sheet.QuickReference"}}"><i class="fa-solid fa-book-open"></i></button>
+      <button type="button" class="report" data-action="report" data-tooltip="{{localize "N5E.Sheet.ReportAnN5eBugOr"}}" aria-label="{{localize "N5E.Sheet.ReportABugOrRequest"}}"><i class="fa-solid fa-bug"></i></button>
       {{#if editable}}
-        <button type="button" class="rest" data-action="rest" data-rest="short" data-tooltip="1 hour: spend Hit and Chakra Dice">Short Rest</button>
-        <button type="button" class="rest" data-action="rest" data-rest="long" data-tooltip="8 hours: half HP and CP, half spent dice">Long Rest</button>
-        <button type="button" class="rest" data-action="rest" data-rest="full" data-tooltip="24 hours: everything back, persisting conditions end">Full Rest</button>
+        <button type="button" class="rest" data-action="rest" data-rest="short" data-tooltip="{{localize "N5E.Sheet.1HourSpendHitAnd"}}">{{localize "N5E.Sheet.ShortRest"}}</button>
+        <button type="button" class="rest" data-action="rest" data-rest="long" data-tooltip="{{localize "N5E.Sheet.8HoursHalfHPAnd"}}">{{localize "N5E.Sheet.LongRest"}}</button>
+        <button type="button" class="rest" data-action="rest" data-rest="full" data-tooltip="{{localize "N5E.Sheet.24HoursEverythingBackPersisting"}}">{{localize "N5E.Sheet.FullRest"}}</button>
       {{/if}}
       {{#if editable}}
         <button type="button" class="mode {{#if editMode}}on{{/if}}" data-action="toggleMode" aria-pressed="{{editMode}}"
-          data-tooltip="{{#if editMode}}Back to play mode{{else}}Edit mode{{/if}}" aria-label="Toggle edit mode"><i class="fa-solid fa-pen"></i></button>
+          data-tooltip="{{#if editMode}}{{localize "N5E.Sheet.BackToPlayMode"}}{{else}}{{localize "N5E.Sheet.EditMode"}}{{/if}}" aria-label="{{localize "N5E.Sheet.ToggleEditMode"}}"><i class="fa-solid fa-pen"></i></button>
       {{/if}}
     </div>
     <div class="ability-strip">
       {{#each vm.abilities}}
         <div class="ab-tile" data-tooltip="{{label}}">
           <span class="abbr">{{abbr}}</span>
-          <b class="mod rollable" data-action="roll" data-roll="ability" data-key="{{key}}" data-tooltip="Roll {{label}} check (Shift: options, Alt: advantage, Ctrl: disadvantage)">{{mod}}</b>
+          <b class="mod rollable" data-action="roll" data-roll="ability" data-key="{{key}}" data-tooltip="{{localize "N5E.Sheet.RollCheckShiftOptionsAlt" label=label}}">{{mod}}</b>
           {{#if @root.editMode}}
-            <input type="number" name="system.abilities.{{key}}.value" value="{{value}}" min="0" max="30" aria-label="{{label}} score">
+            <input type="number" name="system.abilities.{{key}}.value" value="{{value}}" min="0" max="30" aria-label="{{localize "N5E.Sheet.Score" label=label}}">
           {{else}}
             <span class="score">{{value}}</span>
           {{/if}}

@@ -36,7 +36,7 @@ test("DEF1: condition and state Vulnerability are data (effect keys, traits) and
 test("DEF1: on the default rail and every design rail but the Scroll (which has its own rows), before Resources", () => {
   const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
   const def = read("templates/actor/character/rail.hbs");
-  assert.ok(def.indexOf("shared/defenses.hbs") < def.indexOf("<h3>Resources</h3>") && def.indexOf("shared/defenses.hbs") > def.indexOf("die cd"));
+  assert.ok(def.indexOf("shared/defenses.hbs") < def.indexOf('<h3>{{localize "N5E.Sheet.Resources"}}</h3>') && def.indexOf("shared/defenses.hbs") > def.indexOf("die cd"));
   for ( const d of ["classic", "dossier", "glass", "ink", "oneui"] ) {
     const r = read(`templates/actor/designs/${d}/rail.hbs`);
     assert.ok(r.indexOf("shared/dice.hbs") < r.indexOf("shared/defenses.hbs") && r.indexOf("shared/defenses.hbs") < r.indexOf("shared/resources.hbs"), d);

@@ -8,6 +8,7 @@
  * as the input name, so the sheet saves it with no extra code. Values come from the item's _source
  * (what's stored), not the prepared data, so derived numbers never get saved back by accident.
  */
+import { t } from "../i18n.mjs";
 import { abilities, ranks, rankOrder, disciplines, skills, toolkits } from "../config/core.mjs";
 import { keywords, jutsuSections, upcastPresets, stimuli, affinities } from "../config/jutsu.mjs";
 import { activationTypes, rangeTypes, areaShapes, durationUnits, recoveryPeriods, damageTypes } from "../config/combat.mjs";
@@ -129,9 +130,9 @@ const abilityChoices = Object.fromEntries(Object.entries(abilities).map(([k, v])
  */
 function learnedSection(src, item) {
   const mode = ["granted", "bonus"].includes(src.learned?.mode) ? "bonus" : "class";
-  const fields = [{ kind: "select", path: "system.learned.mode", label: "Learned as",
-    options: [{ value: "class", label: "Class (counts toward Jutsu Known)", selected: mode === "class" },
-      { value: "bonus", label: "Bonus Jutsu (feat, feature, trait...)", selected: mode === "bonus" }] }];
+  const fields = [{ kind: "select", path: "system.learned.mode", label: t("N5E.ItemSheet.LearnedAs", null, "Learned as"),
+    options: [{ value: "class", label: t("N5E.ItemSheet.ClassCountsTowardJutsuKnown", null, "Class (counts toward Jutsu Known)"), selected: mode === "class" },
+      { value: "bonus", label: t("N5E.ItemSheet.BonusJutsuFeatFeatureTrait", null, "Bonus Jutsu (feat, feature, trait...)"), selected: mode === "bonus" }] }];
   if ( mode === "bonus" ) {
     const owner = item?.actor;
     const sources = owner ? list(owner.items?.contents ?? owner.items).filter(i => i.type === "feat" && i.id !== item.id) : [];
@@ -139,8 +140,8 @@ function learnedSection(src, item) {
       const cur = src.learned?.source ?? "";
       const value = s => s._stats?.compendiumSource ?? s.flags?.core?.sourceId ?? s.id;
       const matched = sources.find(s => [s.id, value(s), s.uuid].includes(cur));
-      fields.push({ kind: "select", path: "system.learned.source", label: "From",
-        options: [{ value: "", label: "Other (type it below)", selected: !matched },
+      fields.push({ kind: "select", path: "system.learned.source", label: t("N5E.ItemSheet.From", null, "From"),
+        options: [{ value: "", label: t("N5E.ItemSheet.OtherTypeItBelow", null, "Other (type it below)"), selected: !matched },
           ...sources.map(s => ({ value: value(s), label: s.name, selected: s === matched }))] });
     }
     fields.push(F.text(src, "learned.grantedBy", "Granted by", { placeholder: "e.g. a GM reward" }));
@@ -253,7 +254,7 @@ const DETAILS = {
       F.tags(src, "requirement.tools", "Proficient in toolkits", Object.fromEntries(Object.entries(toolkits).map(([k, v]) => [k, v.label]))),
       F.select(src, "requirement.affinity", "Affinity", { "": "—", fire: "Fire Release", water: "Water Release", wind: "Wind Release", earth: "Earth Release", lightning: "Lightning Release" }),
       F.select(src, "requirement.keyword", "Knows a jutsu with", { "": "—", ...Object.fromEntries(Object.entries(keywords).map(([k, v]) => [k, labelOf(v) || k]).sort((a, b) => a[1].localeCompare(b[1]))) }),
-      F.uuids(src, "requirement.feats", "Has (feats or features)", nameOf ?? (u => u), { accept: "feat", hint: "Drag feats or features here." }),
+      F.uuids(src, "requirement.feats", "Has (feats or features)", nameOf ?? (u => u), { accept: "feat", hint: t("N5E.ItemSheet.DragFeatsOrFeaturesHere", null, "Drag feats or features here.") }),
       F.list(src, "prerequisites", "Other (judged by hand)")
     ]),
     section("Tags", [F.list(src, "tags", "Tags")]),
@@ -262,15 +263,15 @@ const DETAILS = {
     ]),
     // NT1: Bonus Jutsu: slots the player fills (with optional limits), and jutsu granted outright.
     section("Bonus Jutsu", [
-      F.num(src, "bonusJutsu.count", "Slots", { small: true, hint: "Bonus Jutsu the character picks; they don't use the class's Jutsu Known." }),
+      F.num(src, "bonusJutsu.count", "Slots", { small: true, hint: t("N5E.ItemSheet.BonusJutsuTheCharacterPicks", null, "Bonus Jutsu the character picks; they don't use the class's Jutsu Known.") }),
       F.select(src, "bonusJutsu.maxRank", "Up to", { "": "Any rank", ...Object.fromEntries(rankOrder.map(r => [r, `${r}-Rank`])) }),
       F.select(src, "bonusJutsu.discipline", "Discipline", { "": "Any", ...Object.fromEntries(Object.entries(disciplines).map(([k, v]) => [k, v.label])) }),
       F.select(src, "bonusJutsu.section", "Section", { "": "Any", ...Object.fromEntries(Object.entries(jutsuSections).map(([k, v]) => [k, labelOf(v) || k])) }),
       F.check(src, "bonusJutsu.nature", "Needs a Nature Release keyword"),
       F.select(src, "bonusJutsu.minRank", "At least", { "": "Any rank", ...Object.fromEntries(rankOrder.map(r => [r, `${r}-Rank`])) }),
-      F.text(src, "bonusJutsu.atLevels", "One more at levels", { placeholder: "e.g. 3, 9, 14", hint: "Instead of Slots: one slot at each of these character levels." }),
+      F.text(src, "bonusJutsu.atLevels", "One more at levels", { placeholder: "e.g. 3, 9, 14", hint: t("N5E.ItemSheet.InsteadOfSlotsOneSlot", null, "Instead of Slots: one slot at each of these character levels.") }),
       F.select(src, "bonusJutsu.countBy", "Slots equal", { "": "the Slots number", prof: "the proficiency bonus" }),
-      F.uuids(src, "bonusJutsu.uuids", "Only these jutsu", nameOf ?? (u => u), { accept: "jutsu", hint: "Drag jutsu here to limit the slots to them." }),
+      F.uuids(src, "bonusJutsu.uuids", "Only these jutsu", nameOf ?? (u => u), { accept: "jutsu", hint: t("N5E.ItemSheet.DragJutsuHereToLimit", null, "Drag jutsu here to limit the slots to them.") }),
       // LEFT1 P2: picked from a list (affinity, skill, toolkit or saving throw) instead of typed.
       F.select(src, "bonusJutsu.condition", "Only if already", {
         "": "Always",
@@ -279,12 +280,12 @@ const DETAILS = {
         ...Object.fromEntries(Object.entries(toolkits).map(([k, v]) => [`tool:${k}`, `Toolkit: ${labelOf(v) || k}`])),
         ...Object.fromEntries(Object.entries(abilities).map(([k, v]) => [`save:${k}`, `Saving throw: ${labelOf(v) || k}`])),
         ...(get(src, "bonusJutsu.condition") && !/^(affinity|skill|tool|save):/.test(get(src, "bonusJutsu.condition")) ? { [get(src, "bonusJutsu.condition")]: get(src, "bonusJutsu.condition") } : {})
-      }, { hint: "The slots count only if the character already had it when this was gained." }),
-      F.num(src, "bonusJutsu.aboveMax.count", "Above highest rank", { small: true, hint: "How many of the slots may be above the character's highest rank, up to:" }),
+      }, { hint: t("N5E.ItemSheet.TheSlotsCountOnlyIf", null, "The slots count only if the character already had it when this was gained.") }),
+      F.num(src, "bonusJutsu.aboveMax.count", "Above highest rank", { small: true, hint: t("N5E.ItemSheet.HowManyOfTheSlots", null, "How many of the slots may be above the character's highest rank, up to:") }),
       F.select(src, "bonusJutsu.aboveMax.maxRank", "Up to (above)", { "": "—", ...Object.fromEntries(rankOrder.map(r => [r, `${r}-Rank`])) }),
       F.select(src, "bonusJutsu.keyword", "Keyword", { "": "Any", ...Object.fromEntries(Object.entries(keywords).map(([k, v]) => [k, labelOf(v) || k]).sort((a, b) => a[1].localeCompare(b[1]))) }),
-      F.uuids(src, "grants.jutsu", "Granted jutsu", nameOf ?? (u => u), { accept: "jutsu", hint: "Drag jutsu here: they are granted outright as Bonus Jutsu when this is gained." }),
-      F.levelUuids(src, "grants.jutsuByLevel", "Granted at level", nameOf ?? (u => u), { accept: "jutsu", hint: "Drag jutsu here and set the character level each is granted at (as Bonus Jutsu; Remove level takes it back)." })
+      F.uuids(src, "grants.jutsu", "Granted jutsu", nameOf ?? (u => u), { accept: "jutsu", hint: t("N5E.ItemSheet.DragJutsuHereTheyAre", null, "Drag jutsu here: they are granted outright as Bonus Jutsu when this is gained.") }),
+      F.levelUuids(src, "grants.jutsuByLevel", "Granted at level", nameOf ?? (u => u), { accept: "jutsu", hint: t("N5E.ItemSheet.DragJutsuHereAndSet", null, "Drag jutsu here and set the character level each is granted at (as Bonus Jutsu; Remove level takes it back).") })
     ]),
     ...activatable(src)
   ],
@@ -348,42 +349,42 @@ const DETAILS = {
         any: "Anyone can start it from the card; it isn't listed on any sheet's Amps panel.",
         class: "Listed on the Amps panel of characters with this class.", subclass: "Listed for characters with this subclass.",
         clan: "Listed for this clan's characters. Clan Amps always count as Clan for the limits.", feat: "Listed for characters with this feat." } }),
-      F.text(src, "owner.id", "Which one", { placeholder: "identifier, e.g. inuzuka", hint: "The class, subclass, clan or feat's identifier." }),
-      F.text(src, "summary", "Summary", { wide: true, hint: "One line shown on the card and its tooltip." })
+      F.text(src, "owner.id", "Which one", { placeholder: "identifier, e.g. inuzuka", hint: t("N5E.ItemSheet.TheClassSubclassClanOr", null, "The class, subclass, clan or feat's identifier.") }),
+      F.text(src, "summary", "Summary", { wide: true, hint: t("N5E.ItemSheet.OneLineShownOnThe", null, "One line shown on the card and its tooltip.") })
     ], { structured: true }),
     section("Starting it", [
       F.select(src, "activation", "Takes", { "": "—", action: "An Action", bonus: "A Bonus Action", reaction: "A Reaction", initiative: "Rolling initiative", trigger: "A trigger" },
-        { hint: "What starting it costs. Shown on the card; the table tracks the action." }),
+        { hint: t("N5E.ItemSheet.WhatStartingItCostsShown", null, "What starting it costs. Shown on the card; the table tracks the action.") }),
       F.select(src, "startOnInitiative", "On rolling initiative", { "": "Don't start", ask: "Ask to start it", auto: "Start it automatically" }, { hints: {
         "": "It only starts when someone presses Activate or drags the card.", ask: "When its owner rolls initiative, they're asked whether to start it.",
         auto: "It starts by itself when its owner rolls initiative." } }),
-      F.check(src, "giveable", "Can be given to others", { hint: "Unticked: giving it to another creature asks for confirmation first." }),
-      F.text(src, "uses.max", "Uses", { small: true, placeholder: "unlimited", hint: "How many times it can start between rests: a number, or @prof." }),
+      F.check(src, "giveable", "Can be given to others", { hint: t("N5E.ItemSheet.UntickedGivingItToAnother", null, "Unticked: giving it to another creature asks for confirmation first.") }),
+      F.text(src, "uses.max", "Uses", { small: true, placeholder: "unlimited", hint: t("N5E.ItemSheet.HowManyTimesItCan", null, "How many times it can start between rests: a number, or @prof.") }),
       F.select(src, "uses.per", "Uses come back on", { "": "—", sr: "A Short Rest", lr: "A Long Rest", fr: "A Full Rest", day: "Each day" }),
-      F.num(src, "cooldown", "Wait after it ends (seconds)", { small: true, hint: "It can't start again until this time passes. 600 = 10 minutes." })
+      F.num(src, "cooldown", "Wait after it ends (seconds)", { small: true, hint: t("N5E.ItemSheet.ItCanTStartAgain", null, "It can't start again until this time passes. 600 = 10 minutes.") })
     ], { structured: true }),
     section("How long it lasts", [
-      F.num(src, "duration.seconds", "Duration (seconds)", { small: true, hint: "60 = 1 minute, 600 = 10 minutes, 3600 = 1 hour." }),
+      F.num(src, "duration.seconds", "Duration (seconds)", { small: true, hint: t("N5E.ItemSheet.601Minute60010", null, "60 = 1 minute, 600 = 10 minutes, 3600 = 1 hour.") }),
       F.select(src, "duration.until", "Or until", { "": "Its duration runs out", turnStart: "The start of your next turn", turnEnd: "The end of your turn",
         nextTurnEnd: "The end of your next turn", combatEnd: "The end of combat", rest: "Your next rest", dismissed: "You end it (no time limit)" }, { hints: {
         "": "Ends when the duration above runs out.", turnStart: "Ends when your next turn starts.", turnEnd: "Ends when this turn ends.",
         nextTurnEnd: "Ends at the end of your next turn.", combatEnd: "Lasts the whole fight, then ends.", rest: "Lasts until you take any rest.", dismissed: "No time limit: it lasts until you end it." } }),
-      F.check(src, "duration.concentration", "Needs concentration", { hint: "Shown on the card. Tracked automatically only when started from a concentration jutsu." })
+      F.check(src, "duration.concentration", "Needs concentration", { hint: t("N5E.ItemSheet.ShownOnTheCardTracked", null, "Shown on the card. Tracked automatically only when started from a concentration jutsu.") })
     ], { structured: true }),
     section("What ends it early", [
       F.tags(src, "endsOn", "Ends if you become", { staggered: "Staggered", blinded: "Blinded", unconscious: "Unconscious", noChakra: "Out of chakra (0)", stanceLeave: "Out of your stance", finisherCast: "Casting a Finisher" },
-        { hint: "The GM's setting decides whether these end it automatically or as a reminder." })
+        { hint: t("N5E.ItemSheet.TheGMSSettingDecides", null, "The GM's setting decides whether these end it automatically or as a reminder.") })
     ], { structured: true }),
     section("Advanced", [
-      F.text(src, "identifier", "Identifier", { hint: "The card's key. Activities name it to start this Amp." }),
-      F.text(src, "namedType", "Type the book's box names", { hint: "Kept as a note when the limits use another type (a clan Amp is Clan)." }),
-      F.check(src, "outsideLimits", "Outside the Amp limits", { hint: "Doesn't count toward Rule of 3's (DYNAMIC FORM!, Flawless)." }),
-      F.text(src, "exclusive", "Exclusive group", { placeholder: "surge", hint: "Starting one Amp of the group ends the others (Crash and Flow)." }),
-      F.text(src, "state", "Named state", { placeholder: "crash", hint: "A name other rules check while this is on." }),
-      F.text(src, "tempHp", "Temporary HP", { placeholder: "formula", hint: "Temporary HP given when it starts, such as 2d6 + @level." }),
-      F.text(src, "series", "Version of", { placeholder: "base Amp identifier", hint: "The identifier of the Amp this is a stronger version of. Blank: not a version." }),
-      F.num(src, "level", "From level", { small: true, hint: "The character level this version starts at. A character gets the highest version their level reaches." }),
-      F.text(src, "endsWith", "Ends with", { placeholder: "another Amp's identifier", hint: "This Amp ends when that Amp ends, and starting it frees that Amp from concentration. Blank: none." })
+      F.text(src, "identifier", "Identifier", { hint: t("N5E.ItemSheet.TheCardSKeyActivities", null, "The card's key. Activities name it to start this Amp.") }),
+      F.text(src, "namedType", "Type the book's box names", { hint: t("N5E.ItemSheet.KeptAsANoteWhen", null, "Kept as a note when the limits use another type (a clan Amp is Clan).") }),
+      F.check(src, "outsideLimits", "Outside the Amp limits", { hint: t("N5E.ItemSheet.DoesnTCountTowardRule", null, "Doesn't count toward Rule of 3's (DYNAMIC FORM!, Flawless).") }),
+      F.text(src, "exclusive", "Exclusive group", { placeholder: "surge", hint: t("N5E.ItemSheet.StartingOneAmpOfThe", null, "Starting one Amp of the group ends the others (Crash and Flow).") }),
+      F.text(src, "state", "Named state", { placeholder: "crash", hint: t("N5E.ItemSheet.ANameOtherRulesCheck", null, "A name other rules check while this is on.") }),
+      F.text(src, "tempHp", "Temporary HP", { placeholder: "formula", hint: t("N5E.ItemSheet.TemporaryHPGivenWhenIt", null, "Temporary HP given when it starts, such as 2d6 + @level.") }),
+      F.text(src, "series", "Version of", { placeholder: "base Amp identifier", hint: t("N5E.ItemSheet.TheIdentifierOfTheAmp", null, "The identifier of the Amp this is a stronger version of. Blank: not a version.") }),
+      F.num(src, "level", "From level", { small: true, hint: t("N5E.ItemSheet.TheCharacterLevelThisVersion", null, "The character level this version starts at. A character gets the highest version their level reaches.") }),
+      F.text(src, "endsWith", "Ends with", { placeholder: "another Amp's identifier", hint: t("N5E.ItemSheet.ThisAmpEndsWhenThat", null, "This Amp ends when that Amp ends, and starting it frees that Amp from concentration. Blank: none.") })
     ], { collapsed: true, structured: true })
   ],
   background: src => [
@@ -492,7 +493,7 @@ function summary(item) {
       add("Counts as", list(s.tags).map(t => t[0].toUpperCase() + t.slice(1)).join(", "));
       add("Ranks", s.maxRanks == null ? "No ranks" : s.maxRanks === 0 ? "Unlimited" : `Up to ${s.maxRanks}`);
       add("Ends", s.endsAt === "nextTurnEnd" ? "End of its next turn" : s.persists ? "Persists" : "");
-      chips = s.summary ? [{ label: "Drag onto a creature to apply", tone: "", tooltip: s.summary }] : [];
+      chips = s.summary ? [{ label: t("N5E.ItemSheet.DragOntoACreatureTo", null, "Drag onto a creature to apply"), tone: "", tooltip: s.summary }] : [];
       break;
     case "amp": {
       const type = s.owner?.kind === "clan" ? "clan" : s.ampType;
@@ -501,7 +502,7 @@ function summary(item) {
       add("Uses", s.uses?.max ? `${s.uses.max}${s.uses.per ? ` per ${s.uses.per}` : ""}` : "");
       add("Ends on", list(s.endsOn).join(", "));
       add("Limits", s.outsideLimits ? "Doesn't count toward Rule of 3's" : "");
-      chips = [{ label: "Drag onto a creature to start it", tone: "", tooltip: s.summary ?? "" }];
+      chips = [{ label: t("N5E.ItemSheet.DragOntoACreatureTo2", null, "Drag onto a creature to start it"), tone: "", tooltip: s.summary ?? "" }];
       break;
     }
     case "background":
@@ -543,17 +544,17 @@ export function advancementVM(item, nameOf = u => u.split(".").at(-1)) {
   if ( item.type === "class" ) {
     if ( s.subclassLevel ) {
       if ( !byLevel.has(s.subclassLevel) ) byLevel.set(s.subclassLevel, []);
-      byLevel.get(s.subclassLevel).push({ title: "Subclass", kind: "Choose", count: 1, names: list(s.subclasses).map(nameOf), chosen: [] });
+      byLevel.get(s.subclassLevel).push({ title: t("N5E.ItemSheet.Subclass", null, "Subclass"), kind: "Choose", count: 1, names: list(s.subclasses).map(nameOf), chosen: [] });
     }
     const known = list(s.jutsuKnown);
     for ( const lvl of [4, 8, 12, 16, 19] ) {
       if ( !byLevel.has(lvl) ) byLevel.set(lvl, []);
-      byLevel.get(lvl).push({ title: "Ability Score Improvement / Feat", kind: "ASI", count: null, names: ["+1 ability, a feat, a Mastery rank"], chosen: [] });
+      byLevel.get(lvl).push({ title: t("N5E.ItemSheet.AbilityScoreImprovementFeat", null, "Ability Score Improvement / Feat"), kind: "ASI", count: null, names: ["+1 ability, a feat, a Mastery rank"], chosen: [] });
     }
     return {
       levels: [...byLevel.keys()].sort((a, b) => a - b).map(l => ({ level: l, entries: byLevel.get(l),
         reached: item.actor ? l <= (s.levels ?? 0) : false,
-        columns: [{ label: "Jutsu", value: known[l - 1] ?? "" }, { label: "Max rank", value: s.maxRank?.[l - 1] || "" },
+        columns: [{ label: t("N5E.ItemSheet.Jutsu", null, "Jutsu"), value: known[l - 1] ?? "" }, { label: t("N5E.ItemSheet.MaxRank", null, "Max rank"), value: s.maxRank?.[l - 1] || "" },
           ...list(s.columns).map(c => ({ label: c.label, value: c.values?.[l - 1] ?? "" }))] }))
     };
   }

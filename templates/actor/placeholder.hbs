@@ -3,70 +3,70 @@
   <header class="n5e-header">
     <img src="{{actor.img}}" alt="" data-action="editImage" data-edit="img" width="72" height="72">
     <div class="n5e-title">
-      <input type="text" name="name" value="{{actor.name}}" placeholder="Name">
+      <input type="text" name="name" value="{{actor.name}}" placeholder="{{localize "N5E.NpcSheet.Name"}}">
       <div class="n5e-subtitle">
-        {{#if isNPC}}NPC{{else}}Character{{/if}} · Level {{sys.level}} · Proficiency +{{sys.prof}}
-        {{#if sys.mastery.asiAvailable}} · <strong>{{sys.mastery.asiAvailable}} ASI Mastery rank(s) to assign</strong>{{/if}}
+        {{#if isNPC}}{{localize "N5E.NpcSheet.NPC"}}{{else}}{{localize "N5E.NpcSheet.Character"}}{{/if}} {{localize "N5E.NpcSheet.LevelProficiency" level=sys.level prof=sys.prof}}
+        {{#if sys.mastery.asiAvailable}} · <strong>{{localize "N5E.NpcSheet.ASIMasteryRankSTo" asiAvailable=sys.mastery.asiAvailable}}</strong>{{/if}}
       </div>
-      <div class="n5e-note">Phase 1 placeholder sheet: numbers are live, layout comes in Phase 2.</div>
+      <div class="n5e-note">{{localize "N5E.NpcSheet.Phase1PlaceholderSheetNumbers"}}</div>
     </div>
   </header>
 
   <section class="n5e-body">
     <div class="n5e-stats">
-      <div class="stat"><span>HP</span><b>{{sys.hp.value}} / {{sys.hp.max}}</b>{{#if sys.hp.temp}}<em>+{{sys.hp.temp}} temp</em>{{/if}}{{#if sys.states.bloodied}}<em>Bloodied</em>{{/if}}</div>
-      <div class="stat"><span>CP</span><b>{{sys.cp.value}} / {{sys.cp.max}}</b>{{#if sys.cp.temp}}<em>+{{sys.cp.temp}} temp</em>{{/if}}{{#if sys.states.drained}}<em>Drained</em>{{/if}}</div>
-      <div class="stat"><span>AC</span><b>{{sys.ac.value}}</b><em>{{sys.ac.calc}}</em></div>
-      <div class="stat"><span>Initiative</span><b>{{sys.initiative.total}}</b></div>
-      <div class="stat"><span>Speed</span><b>{{sys.speed.walk}} ft</b></div>
-      <div class="stat"><span>DR</span><b>{{sys.dr}}</b></div>
-      <div class="stat"><span>Hit Dice</span><b>{{sys.hitDice.value}}/{{sys.hitDice.max}} {{sys.hitDice.die}}</b></div>
-      <div class="stat"><span>Chakra Dice</span><b>{{sys.chakraDice.value}}/{{sys.chakraDice.max}} {{sys.chakraDice.die}}</b></div>
-      <div class="stat"><span>Inventory</span><b>{{sys.inventory.used}} / {{sys.inventory.slots}}</b>{{#if sys.inventory.encumbered}}<em>Encumbered</em>{{/if}}</div>
-      <div class="stat"><span>Will of Fire</span><b>{{sys.willOfFire.value}} / 3</b></div>
-      <div class="stat"><span>Chain</span><b>{{sys.combat.chain.value}}</b></div>
-      <div class="stat"><span>Concentration</span><b>max {{sys.concentration.max}}</b></div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.HP"}}</span><b>{{sys.hp.value}} / {{sys.hp.max}}</b>{{#if sys.hp.temp}}<em>{{localize "N5E.NpcSheet.Temp2" temp=sys.hp.temp}}</em>{{/if}}{{#if sys.states.bloodied}}<em>{{localize "N5E.NpcSheet.Bloodied"}}</em>{{/if}}</div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.CP"}}</span><b>{{sys.cp.value}} / {{sys.cp.max}}</b>{{#if sys.cp.temp}}<em>{{localize "N5E.NpcSheet.Temp2" temp=sys.cp.temp}}</em>{{/if}}{{#if sys.states.drained}}<em>{{localize "N5E.NpcSheet.Drained"}}</em>{{/if}}</div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.AC"}}</span><b>{{sys.ac.value}}</b><em>{{sys.ac.calc}}</em></div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.Initiative"}}</span><b>{{sys.initiative.total}}</b></div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.Speed"}}</span><b>{{localize "N5E.NpcSheet.Ft2" walk=sys.speed.walk}}</b></div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.DR"}}</span><b>{{sys.dr}}</b></div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.HitDice"}}</span><b>{{sys.hitDice.value}}/{{sys.hitDice.max}} {{sys.hitDice.die}}</b></div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.ChakraDice"}}</span><b>{{sys.chakraDice.value}}/{{sys.chakraDice.max}} {{sys.chakraDice.die}}</b></div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.Inventory"}}</span><b>{{sys.inventory.used}} / {{sys.inventory.slots}}</b>{{#if sys.inventory.encumbered}}<em>{{localize "N5E.NpcSheet.Encumbered"}}</em>{{/if}}</div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.WillOfFire"}}</span><b>{{sys.willOfFire.value}} / 3</b></div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.Chain"}}</span><b>{{sys.combat.chain.value}}</b></div>
+      <div class="stat"><span>{{localize "N5E.NpcSheet.Concentration"}}</span><b>{{localize "N5E.NpcSheet.Max" max=sys.concentration.max}}</b></div>
     </div>
 
-    <h3>Abilities and saves</h3>
+    <h3>{{localize "N5E.NpcSheet.AbilitiesAndSaves"}}</h3>
     <table class="n5e-table">
       <tr><th></th>{{#each abilities}}<th>{{label}}</th>{{/each}}</tr>
-      <tr><td>Score</td>{{#each abilities}}<td><input type="number" name="system.abilities.{{key}}.value" value="{{value}}"></td>{{/each}}</tr>
-      <tr><td>Mod</td>{{#each abilities}}<td>{{mod}}</td>{{/each}}</tr>
-      <tr><td>Save</td>{{#each abilities}}<td>{{save}} <input type="checkbox" name="system.saves.{{key}}.proficient" {{#if saveProficient}}checked{{/if}} title="Proficient">{{#if saveGranted}}<i title="Granted by class">★</i>{{/if}}</td>{{/each}}</tr>
+      <tr><td>{{localize "N5E.NpcSheet.Score"}}</td>{{#each abilities}}<td><input type="number" name="system.abilities.{{key}}.value" value="{{value}}"></td>{{/each}}</tr>
+      <tr><td>{{localize "N5E.NpcSheet.Mod"}}</td>{{#each abilities}}<td>{{mod}}</td>{{/each}}</tr>
+      <tr><td>{{localize "N5E.NpcSheet.Save"}}</td>{{#each abilities}}<td>{{save}} <input type="checkbox" name="system.saves.{{key}}.proficient" {{#if saveProficient}}checked{{/if}} title="{{localize "N5E.NpcSheet.Proficient2"}}">{{#if saveGranted}}<i title="{{localize "N5E.NpcSheet.GrantedByClass"}}">★</i>{{/if}}</td>{{/each}}</tr>
     </table>
 
-    <h3>Disciplines</h3>
+    <h3>{{localize "N5E.NpcSheet.Disciplines"}}</h3>
     <table class="n5e-table">
-      <tr><th>Discipline</th><th>Ability</th><th>Attack</th><th>Save DC</th></tr>
+      <tr><th>{{localize "N5E.NpcSheet.Discipline"}}</th><th>{{localize "N5E.NpcSheet.Ability"}}</th><th>{{localize "N5E.NpcSheet.Attack"}}</th><th>{{localize "N5E.NpcSheet.SaveDC"}}</th></tr>
       {{#each disciplines}}<tr><td>{{label}}</td><td>{{ability}}</td><td>+{{attack}}</td><td>{{dc}}</td></tr>{{/each}}
     </table>
 
-    <h3>Skills</h3>
+    <h3>{{localize "N5E.NpcSheet.Skills"}}</h3>
     <table class="n5e-table skills">
-      <tr><th>Prof</th><th>Skill</th><th>Ability</th><th>Total</th><th>Passive</th><th>Mastery</th></tr>
+      <tr><th>{{localize "N5E.NpcSheet.Prof"}}</th><th>{{localize "N5E.NpcSheet.Skill"}}</th><th>{{localize "N5E.NpcSheet.Ability"}}</th><th>{{localize "N5E.NpcSheet.Total"}}</th><th>{{localize "N5E.NpcSheet.Passive"}}</th><th>{{localize "N5E.NpcSheet.Mastery"}}</th></tr>
       {{#each skills}}
       <tr>
-        <td><input type="checkbox" name="system.skills.{{key}}.proficient" {{#if proficient}}checked{{/if}}>{{#if granted}}<i title="Granted by an item">★</i>{{/if}}</td>
+        <td><input type="checkbox" name="system.skills.{{key}}.proficient" {{#if proficient}}checked{{/if}}>{{#if granted}}<i title="{{localize "N5E.NpcSheet.GrantedByAnItem"}}">★</i>{{/if}}</td>
         <td>{{label}}</td><td>{{ability}}</td><td>{{total}}</td><td>{{passive}}</td><td>{{#if mastery}}R{{mastery}}{{/if}}</td>
       </tr>
       {{/each}}
     </table>
 
     {{#if mastery.length}}
-    <h3>Mastery</h3>
+    <h3>{{localize "N5E.NpcSheet.Mastery"}}</h3>
     <table class="n5e-table">
-      <tr><th>Target</th><th>Rank</th><th>Bonus</th><th>Sources</th></tr>
-      {{#each mastery}}<tr><td>{{target}}</td><td>{{rank}}{{#if capped}} (capped){{/if}}</td><td>+{{bonus}}</td><td>{{sources}}</td></tr>{{/each}}
+      <tr><th>{{localize "N5E.NpcSheet.Target"}}</th><th>{{localize "N5E.NpcSheet.Rank"}}</th><th>{{localize "N5E.NpcSheet.Bonus"}}</th><th>{{localize "N5E.NpcSheet.Sources"}}</th></tr>
+      {{#each mastery}}<tr><td>{{target}}</td><td>{{rank}}{{#if capped}} {{localize "N5E.NpcSheet.Capped"}}{{/if}}</td><td>+{{bonus}}</td><td>{{sources}}</td></tr>{{/each}}
     </table>
     {{/if}}
 
     {{#if resources.length}}
-    <h3>Resources</h3>
+    <h3>{{localize "N5E.NpcSheet.Resources"}}</h3>
     <table class="n5e-table">{{#each resources}}<tr><td>{{label}}</td><td>{{value}} / {{max}}</td></tr>{{/each}}</table>
     {{/if}}
 
-    <h3>Items</h3>
+    <h3>{{localize "N5E.NpcSheet.Items"}}</h3>
     {{#each itemGroups}}
       <h4>{{label}}</h4>
       <ul class="n5e-items">
@@ -75,21 +75,21 @@
           <img src="{{img}}" alt="" width="24" height="24">
           <a data-action="editItem">{{name}}</a>
           {{#if rank}}<span class="tag">{{rank}}</span>{{/if}}
-          {{#if levels}}<span class="tag">Lv {{levels}}</span>{{/if}}
-          {{#if equippable}}<a class="tag ctl" data-action="toggleEquip" title="Equip / unequip">{{#if equipped}}equipped{{else}}not equipped{{/if}}</a>{{/if}}
-          {{#if review}}<span class="tag warn" title="Migrated from V3.1: check this item">review</span>{{/if}}
+          {{#if levels}}<span class="tag">{{localize "N5E.NpcSheet.Lv" levels=levels}}</span>{{/if}}
+          {{#if equippable}}<a class="tag ctl" data-action="toggleEquip" title="{{localize "N5E.NpcSheet.EquipUnequip"}}">{{#if equipped}}{{localize "N5E.NpcSheet.Equipped"}}{{else}}{{localize "N5E.NpcSheet.NotEquipped"}}{{/if}}</a>{{/if}}
+          {{#if review}}<span class="tag warn" title="{{localize "N5E.NpcSheet.MigratedFromV31Check"}}">{{localize "N5E.NpcSheet.Review"}}</span>{{/if}}
           {{#if live}}
-            <span class="live">cost {{live.cost}} CP · atk +{{live.attack}} · DC {{live.dc}}{{#if live.upcastRanks.length}} · upcast {{#each live.upcastRanks}}{{this}} {{/each}}{{/if}}{{#unless live.meetsRequirement}} · needs {{live.ability}} {{live.requirement}}{{/unless}}{{#unless live.castable}} · missing access{{/unless}}</span>
+            <span class="live">{{localize "N5E.NpcSheet.CostCPAtkDC" cost=live.cost attack=live.attack dc=live.dc}}{{#if live.upcastRanks.length}} {{localize "N5E.NpcSheet.Upcast"}} {{#each live.upcastRanks}}{{this}} {{/each}}{{/if}}{{#unless live.meetsRequirement}} {{localize "N5E.NpcSheet.Needs" ability=live.ability requirement=live.requirement}}{{/unless}}{{#unless live.castable}} {{localize "N5E.NpcSheet.MissingAccess"}}{{/unless}}</span>
           {{/if}}
-          <a class="ctl" data-action="deleteItem" title="Delete">✕</a>
+          <a class="ctl" data-action="deleteItem" title="{{localize "N5E.NpcSheet.Delete"}}">✕</a>
         </li>
         {{/each}}
       </ul>
     {{else}}
-      <p class="n5e-note">Drag items here from the compendiums or the sidebar.</p>
+      <p class="n5e-note">{{localize "N5E.NpcSheet.DragItemsHereFromThe"}}</p>
     {{/each}}
 
-    <h3>Effects and conditions</h3>
+    <h3>{{localize "N5E.NpcSheet.EffectsAndConditions"}}</h3>
     <ul class="n5e-items">
       {{#each effects}}
       <li data-effect-id="{{id}}" class="{{#if disabled}}disabled{{/if}}">
@@ -98,19 +98,19 @@
         {{#if maxRanks}}
           <a class="ctl" data-action="changeRanks" data-delta="-1">−</a><b>{{ranks}}</b>/{{maxRanks}}<a class="ctl" data-action="changeRanks" data-delta="1">+</a>
         {{/if}}
-        <a class="ctl" data-action="toggleEffect" title="Toggle">{{#if disabled}}off{{else}}on{{/if}}</a>
-        <a class="ctl" data-action="deleteEffect" title="Delete">✕</a>
+        <a class="ctl" data-action="toggleEffect" title="{{localize "N5E.NpcSheet.Toggle"}}">{{#if disabled}}{{localize "N5E.NpcSheet.Off"}}{{else}}{{localize "N5E.NpcSheet.On"}}{{/if}}</a>
+        <a class="ctl" data-action="deleteEffect" title="{{localize "N5E.NpcSheet.Delete"}}">✕</a>
       </li>
       {{else}}
-      <li class="n5e-note">Toggle conditions from the token HUD.</li>
+      <li class="n5e-note">{{localize "N5E.NpcSheet.ToggleConditionsFromTheToken"}}</li>
       {{/each}}
     </ul>
     {{#if conditionPenalties}}
-    <p class="n5e-note">Condition totals: AC {{conditionPenalties.ac}}, save DCs {{conditionPenalties.saveDC}}, all dice {{conditionPenalties.allDice}}, Ninjutsu base cost +{{conditionPenalties.baseCost.nin}}, Genjutsu base cost +{{conditionPenalties.baseCost.gen}}</p>
+    <p class="n5e-note">{{localize "N5E.NpcSheet.ConditionTotalsACSaveDCs" ac=conditionPenalties.ac saveDC=conditionPenalties.saveDC allDice=conditionPenalties.allDice nin=conditionPenalties.baseCost.nin gen=conditionPenalties.baseCost.gen}}</p>
     {{/if}}
 
     <details class="n5e-all-fields">
-      <summary>All stored fields</summary>
+      <summary>{{localize "N5E.NpcSheet.AllStoredFields"}}</summary>
       {{> "systems/n5e/templates/parts/field-rows.hbs" rows=rows editable=editable}}
     </details>
   </section>

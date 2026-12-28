@@ -1,4 +1,5 @@
 /** NPC1b: the NPC view models and templates (stat-block header, Build tab, notes, simple sheet, limited view). */
+import { registerLocalize } from "./helpers/i18n.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -13,6 +14,7 @@ import { npcSheetHeaderVM } from "../module/view-models/npc-statblock.mjs";
 const dir = path.join(import.meta.dirname, "..", "templates/actor/npc");
 const hbs = Handlebars.create();
 registerHelpers(hbs);
+registerLocalize(hbs); // I18N1: Foundry's localize helper
 const read = name => fs.readFileSync(path.join(dir, `${name}.hbs`), "utf8");
 for ( const name of ["stat-block", "casting-lines"] ) hbs.registerPartial(`systems/n5e/templates/actor/npc/${name}.hbs`, read(name));
 hbs.registerPartial("systems/n5e/templates/parts/field-rows.hbs", "");

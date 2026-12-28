@@ -1,7 +1,7 @@
 {{!-- Inventory tab. Data: vm = inventoryVM(actor). The Ammunition Die control: left click down (data-action="ammoDown"), right click up (listener in _onRender). --}}
 <section class="tab n5e-tab inventory {{tab.cssClass}}" data-tab="inventory" data-group="primary">
   <div class="slots" data-tooltip-html="{{vm.slotsTip}}">
-    <div class="line"><b>Inventory Slots</b><span><b>{{vm.used}}</b> / {{vm.slots}}{{#if vm.encumbered}} · <span class="warn">Encumbered (half speed)</span>{{/if}}</span></div>
+    <div class="line"><b>{{localize "N5E.Sheet.InventorySlots"}}</b><span><b>{{vm.used}}</b> / {{vm.slots}}{{#if vm.encumbered}} · <span class="warn">{{localize "N5E.Sheet.EncumberedHalfSpeed"}}</span>{{/if}}</span></div>
     <div class="meter-cells">{{#each vm.meter}}<span class="cell {{#if filled}}on{{/if}} {{#if over}}over{{/if}}"></span>{{/each}}</div>
   </div>
 
@@ -19,23 +19,23 @@
                 {{#if chips.length}}{{> "systems/n5e/templates/parts/chips.hbs" chips=chips}}{{/if}}
               </div>
               <div class="extras">
-                {{#if seals}}<span class="sub" data-tooltip-text="Seal slots used">Seals {{seals.used}} / {{seals.max}}</span>{{/if}}
+                {{#if seals}}<span class="sub" data-tooltip-text="Seal slots used">{{localize "N5E.Sheet.Seals" used=seals.used max=seals.max}}</span>{{/if}}
                 {{#if ammo}}
-                  <span class="ammo"><span class="lbl">Ammunition Die</span>
+                  <span class="ammo"><span class="lbl">{{localize "N5E.Sheet.AmmunitionDie"}}</span>
                     <button type="button" class="ammo-die" data-action="ammoDown" data-ammo-die {{#unless @root.editable}}disabled{{/unless}}
-                      data-tooltip="Left click: step down after a roll of 1-2 · Right click: step up when you recover ammo ({{ammo.ladder}}). Reaching 0 removes it."
-                      aria-label="Ammunition Die {{ammo.label}}">{{ammo.label}}</button></span>
+                      data-tooltip="{{localize "N5E.Sheet.LeftClickStepDownAfter" ladder=ammo.ladder}}"
+                      aria-label="{{localize "N5E.Sheet.AmmunitionDie2" label=ammo.label}}">{{ammo.label}}</button></span>
                 {{/if}}
                 {{#if charges}}
-                  <span class="charges" aria-label="Charges">{{#each charges}}<button type="button" class="pip {{#if filled}}on{{/if}}" data-action="setCharge" data-idx="{{idx}}" aria-label="Charge {{n}}" {{#unless @root.editable}}disabled{{/unless}}></button>{{/each}}</span>
+                  <span class="charges" aria-label="{{localize "N5E.Sheet.Charges"}}">{{#each charges}}<button type="button" class="pip {{#if filled}}on{{/if}}" data-action="setCharge" data-idx="{{idx}}" aria-label="{{localize "N5E.Sheet.Charge" n=n}}" {{#unless @root.editable}}disabled{{/unless}}></button>{{/each}}</span>
                 {{/if}}
               </div>
-              <span class="bulk">Bulk {{bulk}}</span>
+              <span class="bulk">{{localize "N5E.Sheet.Bulk" bulk=bulk}}</span>
               <span class="use">
                 {{#if equippable}}
-                  <button type="button" class="equip {{#if equipped}}on{{/if}}" data-action="toggleEquip" aria-pressed="{{equipped}}">{{#if equipped}}Equipped{{else}}Equip{{/if}}</button>
+                  <button type="button" class="equip {{#if equipped}}on{{/if}}" data-action="toggleEquip" aria-pressed="{{equipped}}">{{#if equipped}}{{localize "N5E.Sheet.Equipped"}}{{else}}{{localize "N5E.Sheet.Equip"}}{{/if}}</button>
                 {{else}}
-                  <button type="button" data-action="useItem">Use</button>
+                  <button type="button" data-action="useItem">{{localize "N5E.Sheet.Use"}}</button>
                 {{/if}}
                 {{> "systems/n5e/templates/parts/item-controls.hbs"}}
               </span>
@@ -46,8 +46,8 @@
     {{/unless}}
   {{/each}}
 
-  <div class="ryo"><b>Ryo</b>
-    {{#if editable}}<input type="number" name="system.currency.ryo" value="{{vm.ryo}}" min="0" aria-label="Ryo">
-    <button type="button" data-action="giveRyo"><i class="fa-solid fa-hand-holding-dollar"></i> Give ryo</button> <button type="button" data-action="craft"><i class="fa-solid fa-hammer"></i> Craft</button>{{else}}{{vm.ryo}}{{/if}}
+  <div class="ryo"><b>{{localize "N5E.Sheet.Ryo"}}</b>
+    {{#if editable}}<input type="number" name="system.currency.ryo" value="{{vm.ryo}}" min="0" aria-label="{{localize "N5E.Sheet.Ryo"}}">
+    <button type="button" data-action="giveRyo"><i class="fa-solid fa-hand-holding-dollar"></i> {{localize "N5E.Sheet.GiveRyo"}}</button> <button type="button" data-action="craft"><i class="fa-solid fa-hammer"></i> {{localize "N5E.Sheet.Craft"}}</button>{{else}}{{vm.ryo}}{{/if}}
   </div>
 </section>

@@ -6,6 +6,7 @@
  * field name must appear once. The templates are also checked as text (partials expanded), so blocks
  * the test actor does not show (death saves, pins) are compared too.
  */
+import { registerLocalize } from "./helpers/i18n.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -20,6 +21,7 @@ const ROOT = path.join(import.meta.dirname, "..");
 const file = p => path.join(ROOT, p.replace(/^systems\/n5e\//, ""));
 const hbs = Handlebars.create();
 registerHelpers(hbs);
+registerLocalize(hbs); // I18N1: Foundry's localize helper
 for ( const p of DESIGN_TEMPLATE_PATHS ) hbs.registerPartial(p, fs.readFileSync(file(p), "utf8"));
 // PLAY2: the shared design partials use the Mastery boxes partial (loaded at init with the character parts).
 hbs.registerPartial("systems/n5e/templates/parts/mastery-boxes.hbs", fs.readFileSync(file("templates/parts/mastery-boxes.hbs"), "utf8"));

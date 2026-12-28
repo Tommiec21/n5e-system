@@ -1,19 +1,19 @@
 {{!-- Item effects list (transfer effects apply to the owner; a stance's only while it is active). --}}
 <section class="n5e-item-tab effects {{tab.cssClass}}" data-tab="effects">
-  {{#if canConfigureReaction}}<button type="button" data-action="editReaction">Configure damage reaction</button>{{/if}}
-  <div class="section-head"><h2>Effects</h2>
-    {{#if editable}}<button type="button" data-action="createEffect"><i class="fa-solid fa-plus"></i> Add effect</button>{{/if}}</div>
+  {{#if canConfigureReaction}}<button type="button" data-action="editReaction">{{localize "N5E.ItemSheet.ConfigureDamageReaction"}}</button>{{/if}}
+  <div class="section-head"><h2>{{localize "N5E.ItemSheet.Effects"}}</h2>
+    {{#if editable}}<button type="button" data-action="createEffect"><i class="fa-solid fa-plus"></i> {{localize "N5E.ItemSheet.AddEffect"}}</button>{{/if}}</div>
   {{#each vm.effects}}
     <div class="effect-row {{#if disabled}}off{{/if}}" data-effect-id="{{id}}">
       <img src="{{img}}" alt="" width="24" height="24">
       <a class="name" data-action="editEffect">{{name}}</a>
-      <span class="sub">{{changes}} change{{#unless (n5eEq changes 1)}}s{{/unless}}{{#if transfer}} · applies to the owner{{/if}}</span>
+      <span class="sub">{{localize "N5E.ItemSheet.Change" changes=changes}}{{#unless (n5eEq changes 1)}}s{{/unless}}{{#if transfer}} {{localize "N5E.ItemSheet.AppliesToTheOwner"}}{{/if}}</span>
       {{#if @root.editable}}
-        <a class="ctl" data-action="toggleEffect" data-tooltip="{{#if disabled}}Enable{{else}}Disable{{/if}}" aria-label="{{#if disabled}}Enable{{else}}Disable{{/if}}"><i class="fa-solid fa-power-off"></i></a>
-        <a class="ctl" data-action="deleteEffect" data-tooltip="Delete" aria-label="Delete"><i class="fa-solid fa-trash"></i></a>
+        <a class="ctl" data-action="toggleEffect" data-tooltip="{{#if disabled}}{{localize "N5E.ItemSheet.Enable"}}{{else}}{{localize "N5E.ItemSheet.Disable"}}{{/if}}" aria-label="{{#if disabled}}{{localize "N5E.ItemSheet.Enable"}}{{else}}{{localize "N5E.ItemSheet.Disable"}}{{/if}}"><i class="fa-solid fa-power-off"></i></a>
+        <a class="ctl" data-action="deleteEffect" data-tooltip="{{localize "N5E.ItemSheet.Delete"}}" aria-label="{{localize "N5E.ItemSheet.Delete"}}"><i class="fa-solid fa-trash"></i></a>
       {{/if}}
     </div>
   {{else}}
-    <p class="muted small">No effects. Effects added here apply to whoever owns the item (Active Effects with n5e.* keys).</p>
+    <p class="muted small">{{localize "N5E.ItemSheet.NoEffectsEffectsAddedHere"}}</p>
   {{/each}}
 </section>

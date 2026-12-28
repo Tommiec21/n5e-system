@@ -4,6 +4,7 @@
  * Advancement (classes, subclasses, clans) and Effects. Details are typed fields per item type from
  * the item view model, so one template serves every type.
  */
+import { t } from "../../i18n.mjs";
 import { automationOf, STATUS_LABELS } from "../../rules/automation-summary.mjs";
 import { itemVM } from "../../view-models/item.mjs";
 import { quickSummary } from "../../rules/quick-summary.mjs";
@@ -84,12 +85,12 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const vm = itemVM(item, { source: item._source.system, nameOf: ItemSheet.#nameOf });
     this.#listPaths = new Set(vm.details.flatMap(s => s.fields).filter(f => f.kind === "list").map(f => f.path));
     const tabs = [
-      { id: "description", label: "Description" },
-      { id: "details", label: "Details" },
+      { id: "description", label: t("N5E.ItemSheet.Description", null, "Description") },
+      { id: "details", label: t("N5E.ItemSheet.Details", null, "Details") },
       ...(vm.advancement ? [{ id: "advancement", label: item.type === "class" ? "Progression" : "Advancement" }] : []),
-      { id: "effects", label: "Effects" },
-      { id: "automation", label: "Automation" },
-      { id: "notes", label: "Notes" }
+      { id: "effects", label: t("N5E.ItemSheet.Effects", null, "Effects") },
+      { id: "automation", label: t("N5E.ItemSheet.Automation", null, "Automation") },
+      { id: "notes", label: t("N5E.ItemSheet.Notes", null, "Notes") }
     ];
     if ( !tabs.some(t => t.id === this.#tab) ) this.#tab = "description";
     return Object.assign(context, {
@@ -225,7 +226,7 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     try { data = JSON.parse(event.dataTransfer.getData("text/plain")); } catch { return; }
     const doc = data?.uuid ? await fromUuid(data.uuid) : null;
     if ( !doc ) return;
-    if ( zone.dataset.accept && doc.type !== zone.dataset.accept ) return ui.notifications.warn(`Drop a ${zone.dataset.accept} here.`);
+    if ( zone.dataset.accept && doc.type !== zone.dataset.accept ) return ui.notifications.warn(t("N5E.ItemSheet.DropAHere", { accept: zone.dataset.accept }, "Drop a {accept} here."));
     const path = zone.dataset.uuidDrop;
     const uuid = doc._stats?.compendiumSource ?? doc.uuid;
     const cur = [...(foundry.utils.getProperty(this.document._source, path) ?? [])];
@@ -249,7 +250,7 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   static async #onCreateEffect() {
     const cls = CONFIG.ActiveEffect.documentClass;
-    return cls.create({ name: `${this.document.name} effect`, img: this.document.img, type: "generic",
+    return cls.create({ name: t("N5E.ItemSheet.Effect", { documentName: this.document.name }, "{documentName} effect"), img: this.document.img, type: "generic",
       transfer: true, origin: this.document.uuid }, { parent: this.document });
   }
 

@@ -3,10 +3,10 @@
   <header class="npc-player-head">
     <img src="{{limited.img}}" alt="" width="64" height="64">
     <div><h1>{{limited.name}}</h1>{{#if limited.blurb}}<div class="blurb">{{limited.blurb}}</div>{{/if}}</div>
-    <div class="cond-word"><span class="lbl">Condition</span><b>{{limited.condition}}</b></div>
+    <div class="cond-word"><span class="lbl">{{localize "N5E.NpcSheet.Condition"}}</span><b>{{limited.condition}}</b></div>
   </header>
-  <h2>What you know</h2>
+  <h2>{{localize "N5E.NpcSheet.WhatYouKnow"}}</h2>
   {{#each limited.learned}}<div class="learned-entry"><b>{{label}}.</b> <span class="text">{{{text}}}</span>{{#if note}} <em>{{note}}</em>{{/if}}</div>
-  {{else}}<p class="muted">Nothing learned yet.</p>{{/each}}
-  {{#if limited.publicHTML}}<h2>Public notes</h2><div class="bio-text">{{{limited.publicHTML}}}</div>{{/if}}
+  {{else}}<p class="muted">{{localize "N5E.NpcSheet.NothingLearnedYet"}}</p>{{/each}}
+  {{#if limited.publicHTML}}<h2>{{localize "N5E.NpcSheet.PublicNotes"}}</h2><div class="bio-text">{{{limited.publicHTML}}}</div>{{/if}}
 </section>

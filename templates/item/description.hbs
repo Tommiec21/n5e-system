@@ -2,20 +2,20 @@
 <section class="n5e-item-tab description {{tab.cssClass}}" data-tab="description">
   {{!-- QREF1: one plain line for the Quick Reference window; empty = written automatically from the automation. --}}
   <div class="qr-edit">
-    <label for="{{@root.item.id}}-quick-summary">Quick summary</label>
+    <label for="{{@root.item.id}}-quick-summary">{{localize "N5E.ItemSheet.QuickSummary"}}</label>
     {{#if @root.editable}}
       <input type="text" id="{{@root.item.id}}-quick-summary" name="system.quickSummary" value="{{@root.item.system.quickSummary}}" placeholder="{{@root.quickSummaryAuto}}">
     {{else}}
       <span>{{#if @root.item.system.quickSummary}}{{@root.item.system.quickSummary}}{{else}}{{@root.quickSummaryAuto}}{{/if}}</span>
     {{/if}}
-    <p class="hint">One plain line for the Quick Reference window. Leave it empty to use the automatic line shown in grey.</p>
+    <p class="hint">{{localize "N5E.ItemSheet.OnePlainLineForThe"}}</p>
   </div>
   {{!-- FX1: an animation played when this is cast or used (needs the Sequencer module). --}}
   {{#if @root.editable}}<div class="qr-edit fx-edit">
-    <label for="{{@root.item.id}}-fx-file">Animation</label>
-    <input type="text" id="{{@root.item.id}}-fx-file" name="flags.n5e.fx.file" value="{{@root.item.flags.n5e.fx.file}}" placeholder="modules/jb2a_patreon/... .webm">
+    <label for="{{@root.item.id}}-fx-file">{{localize "N5E.ItemSheet.Animation"}}</label>
+    <input type="text" id="{{@root.item.id}}-fx-file" name="flags.n5e.fx.file" value="{{@root.item.flags.n5e.fx.file}}" placeholder="{{localize "N5E.ItemSheet.ModulesJb2aPatreonWebm"}}">
     <select name="flags.n5e.fx.mode">{{#each @root.fxModeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
-    <p class="hint">Played with the Sequencer module when the jutsu is cast. Leave empty for none.</p>
+    <p class="hint">{{localize "N5E.ItemSheet.PlayedWithTheSequencerModule"}}</p>
   </div>{{/if}}
   {{#each blocks}}
     <div class="desc-block {{#if main}}main{{/if}}">

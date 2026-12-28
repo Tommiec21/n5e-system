@@ -3,20 +3,20 @@
   <header class="n5e-header">
     <img src="{{item.img}}" alt="" data-action="editImage" data-edit="img" width="64" height="64">
     <div class="n5e-title">
-      <input type="text" name="name" value="{{item.name}}" placeholder="Name">
-      <div class="n5e-subtitle">{{typeLabel}}{{#if legacyType}} · migrated from V3.1 {{legacyType}}{{/if}}</div>
-      {{#if review}}<div class="n5e-note warn">Migrated automatically: check rank, cost, and discipline.</div>{{/if}}
+      <input type="text" name="name" value="{{item.name}}" placeholder="{{localize "N5E.ItemSheet.Name"}}">
+      <div class="n5e-subtitle">{{typeLabel}}{{#if legacyType}} {{localize "N5E.ItemSheet.MigratedFromV31" legacyType=legacyType}}{{/if}}</div>
+      {{#if review}}<div class="n5e-note warn">{{localize "N5E.ItemSheet.MigratedAutomaticallyCheckRankCost"}}</div>{{/if}}
     </div>
   </header>
   <section class="n5e-body">
     {{#if live}}
     <div class="n5e-stats">
-      <div class="stat"><span>Cost</span><b>{{live.cost}} CP</b></div>
-      <div class="stat"><span>Attack</span><b>+{{live.attack}}</b></div>
-      <div class="stat"><span>Save DC</span><b>{{live.dc}}</b></div>
-      <div class="stat"><span>Ability</span><b>{{live.ability}}</b></div>
-      <div class="stat"><span>Upcast to</span><b>{{#each live.upcastRanks}}{{this}} {{else}}—{{/each}}</b></div>
-      <div class="stat"><span>Requirement</span><b>{{#if live.requirement}}{{live.ability}} {{live.requirement}}{{#unless live.meetsRequirement}} (not met){{/unless}}{{else}}—{{/if}}</b></div>
+      <div class="stat"><span>{{localize "N5E.ItemSheet.Cost"}}</span><b>{{localize "N5E.ItemSheet.CP" cost=live.cost}}</b></div>
+      <div class="stat"><span>{{localize "N5E.ItemSheet.Attack"}}</span><b>+{{live.attack}}</b></div>
+      <div class="stat"><span>{{localize "N5E.ItemSheet.SaveDC"}}</span><b>{{live.dc}}</b></div>
+      <div class="stat"><span>{{localize "N5E.ItemSheet.Ability"}}</span><b>{{live.ability}}</b></div>
+      <div class="stat"><span>{{localize "N5E.ItemSheet.UpcastTo"}}</span><b>{{#each live.upcastRanks}}{{this}} {{else}}—{{/each}}</b></div>
+      <div class="stat"><span>{{localize "N5E.ItemSheet.Requirement"}}</span><b>{{#if live.requirement}}{{live.ability}} {{live.requirement}}{{#unless live.meetsRequirement}} {{localize "N5E.ItemSheet.NotMet"}}{{/unless}}{{else}}—{{/if}}</b></div>
     </div>
     {{/if}}
     {{> "systems/n5e/templates/parts/field-rows.hbs" rows=rows editable=editable}}

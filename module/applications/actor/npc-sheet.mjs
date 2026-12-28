@@ -11,6 +11,7 @@
  * Rolls, casting, item handling and the context menu come from CharacterSheet (inherited actions);
  * none of its tab templates are drawn here.
  */
+import { t } from "../../i18n.mjs";
 import { collapseDuplicates } from "../schema-form.mjs";
 import CharacterSheet from "./character-sheet.mjs";
 import { headerVM } from "../../view-models/character.mjs";
@@ -66,11 +67,11 @@ export default class NPCSheet extends CharacterSheet {
   static TABS = {
     primary: {
       tabs: [
-        { id: "statblock", label: "Stat Block" },
-        { id: "build", label: "Build" },
-        { id: "inventory", label: "Inventory" },
-        { id: "effects", label: "Effects" },
-        { id: "biography", label: "Notes" }
+        { id: "statblock", label: "N5E.NpcSheet.Tabs.statblock" },
+        { id: "build", label: "N5E.NpcSheet.Tabs.build" },
+        { id: "inventory", label: "N5E.NpcSheet.Tabs.inventory" },
+        { id: "effects", label: "N5E.NpcSheet.Tabs.effects" },
+        { id: "biography", label: "N5E.NpcSheet.Tabs.biography" }
       ],
       initial: "statblock"
     }
@@ -234,7 +235,7 @@ export default class NPCSheet extends CharacterSheet {
         sz.classList.remove("over");
         const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(ev);
         const actor = data?.type === "Actor" && data.uuid ? await fromUuid(data.uuid) : null;
-        if ( !actor || actor === this.actor ) return ui.notifications.warn("Drop a character (or another creature) from the Actors directory.");
+        if ( !actor || actor === this.actor ) return ui.notifications.warn(t("N5E.NpcSheet.DropACharacterOrAnother", null, "Drop a character (or another creature) from the Actors directory."));
         await this.#linkSummoner(actor);
       });
     }
@@ -248,7 +249,7 @@ export default class NPCSheet extends CharacterSheet {
       zone.classList.remove("over");
       const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(ev);
       const item = data?.type === "Item" && data.uuid ? await fromUuid(data.uuid) : null;
-      if ( !item || item.parent !== this.actor ) return ui.notifications.warn("Drag a feature, trait, jutsu or item from this NPC's own sheet.");
+      if ( !item || item.parent !== this.actor ) return ui.notifications.warn(t("N5E.NpcSheet.DragAFeatureTraitJutsu", null, "Drag a feature, trait, jutsu or item from this NPC's own sheet."));
       await this.#addKnowledge({ kind: "item", ref: item.id, label: item.name });
     });
   }
@@ -260,9 +261,9 @@ export default class NPCSheet extends CharacterSheet {
   async #linkSummoner(summoner, rank) {
     const { linksNeedRank } = await import("../../rules/summoner-links.mjs");
     if ( rank === undefined && linksNeedRank(this.actor.flags?.n5e?.fromSummoner) ) {
-      rank = await foundry.applications.api.DialogV2.prompt({ window: { title: `${this.actor.name}: summoned at which rank?` },
+      rank = await foundry.applications.api.DialogV2.prompt({ window: { title: t("N5E.NpcSheet.SummonedAtWhichRank", { actorName: this.actor.name }, "{actorName}: summoned at which rank?") },
         content: `<label>Rank its jutsu was cast at <select name="rank">${["D", "C", "B", "A", "S"].map(r => `<option value="${r}" ${r === (this.actor.system.details.summonRank || "C") ? "selected" : ""}>${r}-Rank</option>`).join("")}</select></label>`,
-        ok: { label: "Link", callback: (e, b) => b.form.elements.rank.value }, rejectClose: false });
+        ok: { label: t("N5E.NpcSheet.Link", null, "Link"), callback: (e, b) => b.form.elements.rank.value }, rejectClose: false });
       if ( !rank ) return;
     }
     await this.actor.update({ "system.details.summoner": summoner.uuid, "system.details.summonRank": String(rank ?? this.actor.system.details.summonRank ?? "") });
@@ -270,12 +271,12 @@ export default class NPCSheet extends CharacterSheet {
 
   static async #onLinkSummoner() {
     const pool = game.actors.filter(a => a.type === "character" && (game.user.isGM || a.isOwner));
-    if ( !pool.length ) return ui.notifications.warn("You have no characters to link. Drop a creature on the line instead.");
+    if ( !pool.length ) return ui.notifications.warn(t("N5E.NpcSheet.YouHaveNoCharactersTo", null, "You have no characters to link. Drop a creature on the line instead."));
     const current = this.actor.system.details.summoner;
     const esc = s => foundry.utils.escapeHTML(String(s));
-    const uuid = await foundry.applications.api.DialogV2.prompt({ window: { title: `${this.actor.name}: link summoner` },
+    const uuid = await foundry.applications.api.DialogV2.prompt({ window: { title: t("N5E.NpcSheet.LinkSummoner2", { actorName: this.actor.name }, "{actorName}: link summoner") },
       content: `<label>Summoner <select name="who">${pool.map(a => `<option value="${a.uuid}" ${a.uuid === current ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>`,
-      ok: { label: "Next", callback: (e, b) => b.form.elements.who.value }, rejectClose: false });
+      ok: { label: t("N5E.NpcSheet.Next", null, "Next"), callback: (e, b) => b.form.elements.who.value }, rejectClose: false });
     const actor = uuid ? await fromUuid(uuid) : null;
     if ( actor ) await this.#linkSummoner(actor);
   }
@@ -292,7 +293,7 @@ export default class NPCSheet extends CharacterSheet {
   /** Add one learnable entry (no duplicates). */
   async #addKnowledge(entry) {
     const k = foundry.utils.deepClone(this.actor._source.system.knowledge ?? { entries: [], learned: [] });
-    if ( k.entries.some(e => e.kind === entry.kind && e.ref && e.ref === entry.ref) ) return ui.notifications.info(`${entry.label} is already on the list.`);
+    if ( k.entries.some(e => e.kind === entry.kind && e.ref && e.ref === entry.ref) ) return ui.notifications.info(t("N5E.NpcSheet.IsAlreadyOnTheList", { entryLabel: entry.label }, "{entryLabel} is already on the list."));
     k.entries.push({ id: foundry.utils.randomID(), note: "", ...entry });
     return this.actor.update({ "system.knowledge.entries": k.entries });
   }
@@ -341,7 +342,7 @@ export default class NPCSheet extends CharacterSheet {
     }
     const text = row?.querySelector("[data-n5e-learn-text]")?.value.trim();
     if ( !text ) return;
-    return this.#addKnowledge({ kind: "text", ref: "", label: "Note", note: text });
+    return this.#addKnowledge({ kind: "text", ref: "", label: t("N5E.NpcSheet.Note", null, "Note"), note: text });
   }
 
   static async #onRemoveKnowledge(event, target) {
@@ -384,7 +385,7 @@ export default class NPCSheet extends CharacterSheet {
   /** @override  The GM's "Leave loot" in the window header. */
   _getHeaderControls() {
     const controls = super._getHeaderControls();
-    if ( game.user.isGM ) controls.push({ icon: "fa-solid fa-sack-dollar", label: "Leave loot", action: "npcLeaveLoot" });
+    if ( game.user.isGM ) controls.push({ icon: "fa-solid fa-sack-dollar", label: t("N5E.NpcSheet.LeaveLoot", null, "Leave loot"), action: "npcLeaveLoot" });
     return controls;
   }
 

@@ -10,7 +10,7 @@
     {{#if sub}}<span class="sub {{warn}}">{{sub}}</span>{{/if}}
   </a>
   {{#if concentration}}{{#if @root.editable}}
-    <a class="conc-toggle" data-action="toggleConcentration" aria-label="{{#if concentrating}}Stop concentrating on{{else}}Concentrate on{{/if}} {{name}}"
-      data-tooltip="{{#if concentrating}}Stop concentrating{{else}}Mark as concentrating{{/if}}"><i class="fa-solid fa-{{#if concentrating}}circle-dot{{else}}circle{{/if}}"></i></a>
+    <a class="conc-toggle" data-action="toggleConcentration" aria-label="{{#if concentrating}}{{localize "N5E.Sheet.StopConcentratingOn"}}{{else}}{{localize "N5E.Sheet.ConcentrateOn"}}{{/if}} {{name}}"
+      data-tooltip="{{#if concentrating}}{{localize "N5E.Sheet.StopConcentrating"}}{{else}}{{localize "N5E.Sheet.MarkAsConcentrating"}}{{/if}}"><i class="fa-solid fa-{{#if concentrating}}circle-dot{{else}}circle{{/if}}"></i></a>
   {{/if}}{{/if}}
 </span>

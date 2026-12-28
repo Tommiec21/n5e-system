@@ -80,7 +80,8 @@ export function convertTemplate(src, keyFor) {
 /** The text attributes of one tag. */
 function convertTag(tag, keyFor, strings) {
   if ( tag.startsWith("<!--") || /^<\/?(script|style)\b/i.test(tag) ) return tag;
-  return tag.replace(new RegExp(`\\b(${ATTRS.join("|")})="([^"]*)"`, "g"), (all, name, value) => {
+  // A value may hold {{localize "KEY"}} (quotes inside mustaches), so mustaches are read whole.
+  return tag.replace(new RegExp(`\\b(${ATTRS.join("|")})="((?:\\{\\{[\\s\\S]*?\\}\\}|[^"])*)"`, "g"), (all, name, value) => {
     if ( !hasWords(value) || /\{\{\{/.test(value) ) return all;
     const tokens = value.split(TOKEN).filter(p => p !== "");
     // With block helpers ({{#if}}…{{else}}…): each text piece between them on its own.

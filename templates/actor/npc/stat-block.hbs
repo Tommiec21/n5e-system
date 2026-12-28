@@ -2,21 +2,21 @@
 <div class="n5e-stat-block">
   {{#if block.blurb}}<div class="blurb">{{block.blurb}}</div>{{/if}}
   <div class="identity-line">{{block.identity}}</div>
-  <div class="sb-line"><span><b>Level</b> {{block.level}}</span><span><b>Proficiency</b> {{block.prof}}</span></div>
+  <div class="sb-line"><span><b>{{localize "N5E.NpcSheet.Level"}}</b> {{block.level}}</span><span><b>{{localize "N5E.NpcSheet.Proficiency"}}</b> {{block.prof}}</span></div>
   <div class="sb-line">
-    <span data-tooltip-html="{{block.ac.tip}}"><b>Armor Class</b> {{block.ac.value}}</span>
-    <span data-tooltip-html="{{block.dr.tip}}"><b>DR</b> {{block.dr.value}}</span>
+    <span data-tooltip-html="{{block.ac.tip}}"><b>{{localize "N5E.NpcSheet.ArmorClass"}}</b> {{block.ac.value}}</span>
+    <span data-tooltip-html="{{block.dr.tip}}"><b>{{localize "N5E.NpcSheet.DR"}}</b> {{block.dr.value}}</span>
   </div>
   <div class="sb-line">
-    <span data-tooltip-html="{{block.hp.tip}}"><b>Hit Points</b> {{block.hp.value}} / {{block.hp.max}}</span>
-    {{#if block.cp.none}}<span><b>Chakra Points</b> none</span>{{else}}<span data-tooltip-html="{{block.cp.tip}}"><b>Chakra Points</b> {{block.cp.value}} / {{block.cp.max}}</span>{{/if}}
+    <span data-tooltip-html="{{block.hp.tip}}"><b>{{localize "N5E.NpcSheet.HitPoints"}}</b> {{block.hp.value}} / {{block.hp.max}}</span>
+    {{#if block.cp.none}}<span><b>{{localize "N5E.NpcSheet.ChakraPoints"}}</b> {{localize "N5E.NpcSheet.None2"}}</span>{{else}}<span data-tooltip-html="{{block.cp.tip}}"><b>{{localize "N5E.NpcSheet.ChakraPoints"}}</b> {{block.cp.value}} / {{block.cp.max}}</span>{{/if}}
   </div>
   <div class="sb-line">
-    <span><b>Speed</b> {{block.speed}}</span>
-    <span data-tooltip-html="{{block.initiative.tip}}"><b>Initiative</b> <a class="rollable" data-action="roll" data-roll="initiative">{{block.initiative.value}}</a></span>
+    <span><b>{{localize "N5E.NpcSheet.Speed"}}</b> {{block.speed}}</span>
+    <span data-tooltip-html="{{block.initiative.tip}}"><b>{{localize "N5E.NpcSheet.Initiative"}}</b> <a class="rollable" data-action="roll" data-roll="initiative">{{block.initiative.value}}</a></span>
   </div>
   <table class="sb-abilities">
-    <thead><tr><th></th><th>Mod</th><th>Save</th></tr></thead>
+    <thead><tr><th></th><th>{{localize "N5E.NpcSheet.Mod"}}</th><th>{{localize "N5E.NpcSheet.Save"}}</th></tr></thead>
     <tbody>
       {{#each block.abilities}}
         <tr>
@@ -27,13 +27,13 @@
       {{/each}}
     </tbody>
   </table>
-  {{#if block.autoFailSaves}}<div class="sb-note">Minion: saving throws fail automatically.</div>{{/if}}
+  {{#if block.autoFailSaves}}<div class="sb-note">{{localize "N5E.NpcSheet.MinionSavingThrowsFailAutomatically"}}</div>{{/if}}
   {{#if block.skills.length}}
-    <div class="sb-line wrap"><b>Skills</b>
+    <div class="sb-line wrap"><b>{{localize "N5E.NpcSheet.Skills"}}</b>
       {{#each block.skills}}<a class="rollable" data-action="roll" data-roll="skill" data-key="{{key}}" data-tooltip-html="{{tip}}">{{label}} {{total}}{{#if situational}} ({{situational}}){{/if}}</a>{{/each}}
     </div>
   {{/if}}
   {{#each block.defenses}}<div class="sb-line"><span><b>{{label}}</b> {{value}}</span></div>{{/each}}
-  <div class="sb-line"><span><b>Senses</b> {{block.senses}}</span></div>
-  {{#if block.languages}}<div class="sb-line"><span><b>Languages</b> {{block.languages}}</span></div>{{/if}}
+  <div class="sb-line"><span><b>{{localize "N5E.NpcSheet.Senses"}}</b> {{block.senses}}</span></div>
+  {{#if block.languages}}<div class="sb-line"><span><b>{{localize "N5E.NpcSheet.Languages"}}</b> {{block.languages}}</span></div>{{/if}}
 </div>

@@ -20,6 +20,7 @@
  * The NPC sheet (npc-sheet.mjs) extends this class, so new tabs and actions appear there too
  * unless it removes them.
  */
+import { t } from "../../i18n.mjs";
 import { scrollContextOptions } from "../../workflow/scrolls.mjs";
 import { wandContextOptions } from "../../workflow/wands.mjs";
 import {
@@ -151,13 +152,13 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     primary: {
       tabs: [
         // Icons are shown by the sheet designs (SHEETS1) that use icon tabs.
-        { id: "main", label: "Main", icon: "fa-solid fa-id-card" },
-        { id: "combat", label: "Combat", icon: "fa-solid fa-hand-fist" },
-        { id: "jutsu", label: "Jutsu", icon: "fa-solid fa-scroll" },
-        { id: "inventory", label: "Inventory", icon: "fa-solid fa-suitcase" },
-        { id: "features", label: "Features", icon: "fa-solid fa-list" },
-        { id: "effects", label: "Effects", icon: "fa-solid fa-bolt" },
-        { id: "biography", label: "Biography", icon: "fa-solid fa-feather" }
+        { id: "main", label: "N5E.Sheet.Tabs.main", icon: "fa-solid fa-id-card" },
+        { id: "combat", label: "N5E.Sheet.Tabs.combat", icon: "fa-solid fa-hand-fist" },
+        { id: "jutsu", label: "N5E.Sheet.Tabs.jutsu", icon: "fa-solid fa-scroll" },
+        { id: "inventory", label: "N5E.Sheet.Tabs.inventory", icon: "fa-solid fa-suitcase" },
+        { id: "features", label: "N5E.Sheet.Tabs.features", icon: "fa-solid fa-list" },
+        { id: "effects", label: "N5E.Sheet.Tabs.effects", icon: "fa-solid fa-bolt" },
+        { id: "biography", label: "N5E.Sheet.Tabs.biography", icon: "fa-solid fa-feather" }
       ],
       initial: "main"
     }
@@ -374,7 +375,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       if ( await transferFromDrop(item, actor) ) return null;
       // King Q-F2: no copying items out of a sheet you don't own.
       if ( !game.user.isGM && !item.parent.isOwner ) {
-        ui.notifications.warn("You can't take items from a creature you don't own. Ask the GM.");
+        ui.notifications.warn(t("N5E.Sheet.YouCanTTakeItems", null, "You can't take items from a creature you don't own. Ask the GM."));
         return null;
       }
     }
@@ -398,7 +399,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
         const multiclass = item.type === "class" && game.settings.get("n5e", "multiclassing");
         if ( !multiclass ) {
           const ok = await foundry.applications.api.DialogV2.confirm({
-            window: { title: `Replace ${existing.name}?` },
+            window: { title: t("N5E.Sheet.Replace2", { existingName: existing.name }, "Replace {existingName}?") },
             content: `<p>${this.actor.name} already has the ${game.i18n.localize(`TYPES.Item.${item.type}`)} `
               + `<strong>${existing.name}</strong>. Replace it with <strong>${item.name}</strong>?</p>`,
             rejectClose: false
@@ -413,7 +414,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     if ( item.type === "jutsu" ) {
       const key = item.system.identifier || item.name;
       if ( actor.items.some(i => i.type === "jutsu" && (i.system.identifier || i.name) === key) ) {
-        ui.notifications.warn(`${actor.name} already knows ${item.name}.`);
+        ui.notifications.warn(t("N5E.Sheet.AlreadyKnows", { actorName: actor.name, itemName: item.name }, "{actorName} already knows {itemName}."));
         return null;
       }
       // NT1: it takes a class or bonus slot and is stamped with this level; broken rules only alert.
@@ -468,7 +469,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     if ( actor.items.some(i => i.type === "class") ) return true;
     const { ensureStartingScores } = await import("../../workflow/ability-scores.mjs");
     if ( await ensureStartingScores(actor) ) return true;
-    ui.notifications.warn(`Set ${actor.name}'s starting ability scores first (or choose "Already set by hand").`);
+    ui.notifications.warn(t("N5E.Sheet.SetSStartingAbilityScores", { actorName: actor.name }, "Set {actorName}'s starting ability scores first (or choose \"Already set by hand\")."));
     return false;
   }
 
@@ -479,7 +480,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     const existing = actor.items.find(i => i.type === "class");
     if ( existing && !game.settings.get("n5e", "multiclassing") ) {
       const ok = await foundry.applications.api.DialogV2.confirm({
-        window: { title: `Replace ${existing.name}?` },
+        window: { title: t("N5E.Sheet.Replace2", { existingName: existing.name }, "Replace {existingName}?") },
         content: `<p>${actor.name} already has the class <strong>${existing.name}</strong> (level ${existing.system.levels}). `
           + `Replacing it removes every feature, choice, ASI and jutsu its levels granted, then starts <strong>${item.name}</strong> at 1st level.</p>`,
         rejectClose: false
@@ -505,22 +506,22 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       // PRESTD1 Part B: jutsu scrolls.
       ...scrollContextOptions(item, owner),
       ...wandContextOptions(item, owner),
-      { name: "Edit in Freeform window", icon: "<i class=\"fa-solid fa-wand-sparkles\"></i>",
+      { name: t("N5E.Sheet.EditInFreeformWindow", null, "Edit in Freeform window"), icon: "<i class=\"fa-solid fa-wand-sparkles\"></i>",
         condition: li => owner() && !!item(li)?.flags?.n5e?.freeform,
         callback: li => import("../npc/freeform-window.mjs").then(m => m.default.openFor(item(li))) },
-      { name: "Edit", icon: "<i class=\"fa-solid fa-pen-to-square\"></i>", condition: owner,
+      { name: t("N5E.Sheet.Edit", null, "Edit"), icon: "<i class=\"fa-solid fa-pen-to-square\"></i>", condition: owner,
         callback: li => item(li)?.sheet.render(true) },
-      { name: "Post to chat", icon: "<i class=\"fa-solid fa-comment\"></i>",
+      { name: t("N5E.Sheet.PostToChat", null, "Post to chat"), icon: "<i class=\"fa-solid fa-comment\"></i>",
         callback: li => { const i = item(li); if ( i ) postItemCard(i); } },
-      { name: "Equip / Unequip", icon: "<i class=\"fa-solid fa-shield-halved\"></i>",
+      { name: t("N5E.Sheet.EquipUnequip", null, "Equip / Unequip"), icon: "<i class=\"fa-solid fa-shield-halved\"></i>",
         condition: li => owner() && ["weapon", "armor", "container"].includes(item(li)?.type),
         callback: li => { const i = item(li); i?.update({ "system.equipped": !i.system.equipped }); } },
-      { name: "Pin / Unpin", icon: "<i class=\"fa-solid fa-thumbtack\"></i>", condition: owner,
+      { name: t("N5E.Sheet.PinUnpin", null, "Pin / Unpin"), icon: "<i class=\"fa-solid fa-thumbtack\"></i>", condition: owner,
         callback: li => this.#pin(li.dataset.itemId) },
-      { name: "Duplicate", icon: "<i class=\"fa-solid fa-copy\"></i>",
+      { name: t("N5E.Sheet.Duplicate", null, "Duplicate"), icon: "<i class=\"fa-solid fa-copy\"></i>",
         condition: li => owner() && !["class", "clan", "background", "jutsu"].includes(item(li)?.type),
-        callback: li => { const i = item(li); if ( i ) i.clone({ name: `${i.name} (copy)` }, { save: true }); } },
-      { name: "Delete", icon: "<i class=\"fa-solid fa-trash\"></i>", condition: owner,
+        callback: li => { const i = item(li); if ( i ) i.clone({ name: t("N5E.Sheet.Copy", { iName: i.name }, "{iName} (copy)") }, { save: true }); } },
+      { name: t("N5E.Sheet.Delete", null, "Delete"), icon: "<i class=\"fa-solid fa-trash\"></i>", condition: owner,
         callback: li => item(li)?.deleteDialog() }
     ];
   }
@@ -575,7 +576,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     const key = target.closest("[data-condition-key]")?.dataset.conditionKey;
     const targets = [...game.user.targets].map(t => t.actor).filter(Boolean);
     if ( !key ) return;
-    if ( !targets.length ) return ui.notifications.info("Target one or more creatures first (or drag the card onto a token).");
+    if ( !targets.length ) return ui.notifications.info(t("N5E.Sheet.TargetOneOrMoreCreatures", null, "Target one or more creatures first (or drag the card onto a token)."));
     const { applyConditionCard } = await import("../../workflow/condition-cards.mjs");
     for ( const t of targets ) await applyConditionCard(t, key, { applier: this.actor }).catch(e => ui.notifications.warn(e.message));
   }
@@ -913,7 +914,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
         [`flags.n5e.concentrationPaid.-=${id}`]: null });
     }
     if ( current.length >= (this.actor.system.concentration?.max ?? 2) ) {
-      ui.notifications.warn(`${this.actor.name} is already concentrating on the maximum number of jutsu. End one first.`);
+      ui.notifications.warn(t("N5E.Sheet.IsAlreadyConcentratingOnThe", { actorName: this.actor.name }, "{actorName} is already concentrating on the maximum number of jutsu. End one first."));
       return null;
     }
     return this.actor.update({ "system.combat.concentrating": [...current, id],
@@ -940,9 +941,9 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   /** Level Up: the next level of the character's class. */
   static async #onLevelUp(event, target) {
     const cls = this.actor.items.get(target.dataset.classId) ?? this.actor.items.find(i => i.type === "class");
-    if ( !cls ) return ui.notifications.warn("Drop a class on the sheet first.");
+    if ( !cls ) return ui.notifications.warn(t("N5E.Sheet.DropAClassOnThe", null, "Drop a class on the sheet first."));
     const next = (cls.system.levels ?? 0) + 1;
-    if ( next > 20 ) return ui.notifications.info(`${cls.name} is already level 20.`);
+    if ( next > 20 ) return ui.notifications.info(t("N5E.Sheet.IsAlreadyLevel20", { clsName: cls.name }, "{clsName} is already level 20."));
     // LVL1 L6: the GM's leveling rules (XP, granted levels, the gate).
     const { actorLevelState } = await import("../../rules/leveling.mjs");
     const { rule } = await import("../../rules-settings.mjs");
@@ -954,7 +955,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   /** LVL1 L5: open the Level History (what each level gave; change a past level's choices). */
   static async #onLevelHistory(event, target) {
     const cls = this.actor.items.get(target.dataset.classId) ?? this.actor.items.find(i => i.type === "class");
-    if ( !cls ) return ui.notifications.warn("Drop a class on the sheet first.");
+    if ( !cls ) return ui.notifications.warn(t("N5E.Sheet.DropAClassOnThe", null, "Drop a class on the sheet first."));
     const { default: LevelHistory } = await import("../level-history.mjs");
     return new LevelHistory(this.actor, cls).render(true);
   }
@@ -965,7 +966,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     if ( !cls ) return null;
     const level = cls.system.levels;
     const ok = await foundry.applications.api.DialogV2.confirm({
-      window: { title: `Remove ${cls.name} level ${level}?` },
+      window: { title: t("N5E.Sheet.RemoveLevel", { clsName: cls.name, level }, "Remove {clsName} level {level}?") },
       content: `<p>This removes the features, choices, jutsu, feat and ability increase gained at ${cls.name} level ${level}`
         + `${level === 1 ? ", and the class itself" : ""}, and gives back the XP or granted level it spent.</p>`,
       rejectClose: false

@@ -1,6 +1,7 @@
 /**
  * Combat tab view model and template.
  */
+import { registerLocalize } from "./helpers/i18n.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -93,6 +94,7 @@ test("combat: template and action card render", () => {
   const ROOT = path.join(import.meta.dirname, "..");
   const hbs = Handlebars.create();
   registerHelpers(hbs);
+  registerLocalize(hbs); // I18N1: Foundry's localize helper
   for ( const p of ["parts/chips", "parts/item-controls", "parts/field-rows", "parts/action-pill"] ) {
     hbs.registerPartial(`systems/n5e/templates/${p}.hbs`, fs.readFileSync(path.join(ROOT, "templates", `${p}.hbs`), "utf8"));
   }

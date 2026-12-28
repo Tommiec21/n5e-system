@@ -1,10 +1,10 @@
 {{!-- SHEETS1e One UI header: a large, calm viewing area (portrait, big name, origins) with the actions in reach below it. --}}
 <header class="n5e-head d-head">
   <div class="d-view">
-    <img class="d-portrait" src="{{d.rail.img}}" alt="{{d.rail.name}}" {{#if editable}}data-action="editImage" data-tooltip="Change portrait"{{/if}}>
+    <img class="d-portrait" src="{{d.rail.img}}" alt="{{d.rail.name}}" {{#if editable}}data-action="editImage" data-tooltip="{{localize "N5E.Sheet.ChangePortrait"}}"{{/if}}>
     <div class="d-title">
       {{> "systems/n5e/templates/actor/designs/shared/identity.hbs" h=d.header}}
-      <span class="d-level-line">Level {{d.header.level}}</span>
+      <span class="d-level-line">{{localize "N5E.Sheet.Level" level=d.header.level}}</span>
     </div>
   </div>
   <div class="d-actions">

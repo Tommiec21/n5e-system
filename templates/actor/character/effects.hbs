@@ -2,14 +2,14 @@
 <section class="tab n5e-tab effects {{tab.cssClass}}" data-tab="effects" data-group="primary">
   {{!-- Roll modes (King 2026-11-13): Advantage/Disadvantage per roll group until switched back to Normal. --}}
   <div class="effect-group roll-modes">
-    <div class="section-head"><h2>Roll modes</h2></div>
+    <div class="section-head"><h2>{{localize "N5E.Sheet.RollModes"}}</h2></div>
     {{#each rollModes}}
       <div class="roll-mode-row" data-group="{{group}}">
         <span class="name">{{label}}</span>
-        <span class="roll-mode" role="group" aria-label="{{label}}: roll mode">
-          <button type="button" class="{{#if dis}}on{{/if}}" data-action="setRollMode" data-group="{{group}}" data-mode="disadvantage" aria-pressed="{{#if dis}}true{{else}}false{{/if}}" {{#unless @root.editable}}disabled{{/unless}}>Dis</button>
-          <button type="button" class="{{#if normal}}on{{/if}}" data-action="setRollMode" data-group="{{group}}" data-mode="normal" aria-pressed="{{#if normal}}true{{else}}false{{/if}}" {{#unless @root.editable}}disabled{{/unless}}>Normal</button>
-          <button type="button" class="{{#if adv}}on{{/if}}" data-action="setRollMode" data-group="{{group}}" data-mode="advantage" aria-pressed="{{#if adv}}true{{else}}false{{/if}}" {{#unless @root.editable}}disabled{{/unless}}>Adv</button>
+        <span class="roll-mode" role="group" aria-label="{{localize "N5E.Sheet.RollMode" label=label}}">
+          <button type="button" class="{{#if dis}}on{{/if}}" data-action="setRollMode" data-group="{{group}}" data-mode="disadvantage" aria-pressed="{{#if dis}}true{{else}}false{{/if}}" {{#unless @root.editable}}disabled{{/unless}}>{{localize "N5E.Sheet.Dis"}}</button>
+          <button type="button" class="{{#if normal}}on{{/if}}" data-action="setRollMode" data-group="{{group}}" data-mode="normal" aria-pressed="{{#if normal}}true{{else}}false{{/if}}" {{#unless @root.editable}}disabled{{/unless}}>{{localize "N5E.Sheet.Normal"}}</button>
+          <button type="button" class="{{#if adv}}on{{/if}}" data-action="setRollMode" data-group="{{group}}" data-mode="advantage" aria-pressed="{{#if adv}}true{{else}}false{{/if}}" {{#unless @root.editable}}disabled{{/unless}}>{{localize "N5E.Sheet.Adv"}}</button>
         </span>
       </div>
     {{/each}}
@@ -21,17 +21,17 @@
         <div class="effect-row {{#if disabled}}off{{/if}}" data-effect-id="{{id}}" {{#if tip}}data-tooltip-html="{{tip}}" data-tooltip-direction="LEFT"{{/if}}>
           <img src="{{img}}" alt="" width="24" height="24">
           <a class="name" data-action="editEffect">{{name}}</a>
-          {{#if max}}<span class="ranks">{{#if @root.editable}}<a class="ctl" data-action="changeRanks" data-delta="-1" aria-label="Lower rank">−</a>{{/if}}<b>{{ranks}}</b> / {{max}}{{#if @root.editable}}<a class="ctl" data-action="changeRanks" data-delta="1" aria-label="Raise rank">+</a>{{/if}}</span>{{/if}}
+          {{#if max}}<span class="ranks">{{#if @root.editable}}<a class="ctl" data-action="changeRanks" data-delta="-1" aria-label="{{localize "N5E.Sheet.LowerRank"}}">−</a>{{/if}}<b>{{ranks}}</b> / {{max}}{{#if @root.editable}}<a class="ctl" data-action="changeRanks" data-delta="1" aria-label="{{localize "N5E.Sheet.RaiseRank"}}">+</a>{{/if}}</span>{{/if}}
           <span class="sub">{{source}}</span>
           {{#if @root.editable}}
             <span class="row-controls always">
-              <a class="ctl" data-action="toggleEffect" data-tooltip="{{#if disabled}}Enable{{else}}Disable{{/if}}" aria-label="{{#if disabled}}Enable{{else}}Disable{{/if}}"><i class="fa-solid {{#if disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
-              <a class="ctl danger" data-action="deleteEffect" data-tooltip="Delete" aria-label="Delete"><i class="fa-solid fa-trash"></i></a>
+              <a class="ctl" data-action="toggleEffect" data-tooltip="{{#if disabled}}{{localize "N5E.Sheet.Enable"}}{{else}}{{localize "N5E.Sheet.Disable"}}{{/if}}" aria-label="{{#if disabled}}{{localize "N5E.Sheet.Enable"}}{{else}}{{localize "N5E.Sheet.Disable"}}{{/if}}"><i class="fa-solid {{#if disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
+              <a class="ctl danger" data-action="deleteEffect" data-tooltip="{{localize "N5E.Sheet.Delete"}}" aria-label="{{localize "N5E.Sheet.Delete"}}"><i class="fa-solid fa-trash"></i></a>
             </span>
           {{/if}}
         </div>
       {{else}}
-        <p class="muted small">None.</p>
+        <p class="muted small">{{localize "N5E.Sheet.None"}}</p>
       {{/each}}
     </div>
   {{/each}}

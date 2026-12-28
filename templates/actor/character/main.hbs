@@ -1,74 +1,74 @@
 {{!-- Main tab. Data: vm = mainVM(actor). Rollable labels use data-action="roll" with data-roll (type) and data-key. --}}
 <section class="tab n5e-tab main {{tab.cssClass}}" data-tab="main" data-group="primary">
   <div class="pins" data-pin-zone>
-    <span class="lbl"><i class="fa-solid fa-thumbtack"></i> Pinned</span>
+    <span class="lbl"><i class="fa-solid fa-thumbtack"></i> {{localize "N5E.Sheet.Pinned"}}</span>
     {{#each vm.pinned}}
       <span class="pin n5e-row" data-item-id="{{id}}">
         <img src="{{img}}" alt="" width="22" height="22">
         {{{glyph}}}
-        <a data-action="useItem" data-tooltip="Use">{{name}}</a>
+        <a data-action="useItem" data-tooltip="{{localize "N5E.Sheet.Use"}}">{{name}}</a>
         {{#if detail}}<span class="sub">{{detail}}</span>{{/if}}
-        <a class="ctl" data-action="togglePin" aria-label="Unpin {{name}}"><i class="fa-solid fa-xmark"></i></a>
+        <a class="ctl" data-action="togglePin" aria-label="{{localize "N5E.Sheet.Unpin" name=name}}"><i class="fa-solid fa-xmark"></i></a>
       </span>
     {{else}}
-      <span class="muted small">Drag a jutsu or item here, or use its pin, to keep it one click away.</span>
+      <span class="muted small">{{localize "N5E.Sheet.DragAJutsuOrItem"}}</span>
     {{/each}}
   </div>
 
   <div class="main-top">
     <div class="panel saves">
-      <h3>Saving Throws</h3>
+      <h3>{{localize "N5E.Sheet.SavingThrows"}}</h3>
       <div class="save-grid">
         {{#each vm.abilities}}
           <div class="save-row rollable {{#if saveProficient}}prof{{/if}}" data-tooltip-html="{{saveTip}}" {{#unless @root.editMode}}data-action="roll" data-roll="save" data-key="{{key}}"{{/unless}}>
             {{#if @root.editMode}}
-              <input type="checkbox" name="system.saves.{{key}}.proficient" {{#if saveProficient}}checked{{/if}} aria-label="{{label}} save proficiency">{{> "systems/n5e/templates/parts/mastery-boxes.hbs" manualMastery}}
+              <input type="checkbox" name="system.saves.{{key}}.proficient" {{#if saveProficient}}checked{{/if}} aria-label="{{localize "N5E.Sheet.SaveProficiency" label=label}}">{{> "systems/n5e/templates/parts/mastery-boxes.hbs" manualMastery}}
             {{else}}
               <span class="dot {{#if saveProficient}}on{{/if}}"></span>
             {{/if}}
             <span class="label">{{label}}</span>
-            {{#if saveMastery}}<span class="mastery" data-tooltip="Mastery {{saveMastery}}">◆{{saveMastery}}</span>{{/if}}
+            {{#if saveMastery}}<span class="mastery" data-tooltip="{{localize "N5E.Sheet.Mastery" saveMastery=saveMastery}}">◆{{saveMastery}}</span>{{/if}}
             <b>{{save}}</b>
           </div>
         {{/each}}
       </div>
     </div>
     <div class="panel disciplines">
-      <h3>Disciplines</h3>
+      <h3>{{localize "N5E.Sheet.Disciplines"}}</h3>
       {{#each vm.disciplines}}
         <div class="discipline {{key}}">
           <div><b class="title">{{label}}</b><span class="sub">{{ability}}{{#if mastery}} · ◆{{mastery}}{{/if}}</span>{{> "systems/n5e/templates/parts/mastery-boxes.hbs" manualMastery}}</div>
-          <div class="nums"><b class="rollable" data-action="roll" data-roll="attack" data-key="{{key}}" data-tooltip-html="{{attackTip}}">{{attack}}</b><span data-tooltip-html="{{dcTip}}">DC {{dc}}</span></div>
+          <div class="nums"><b class="rollable" data-action="roll" data-roll="attack" data-key="{{key}}" data-tooltip-html="{{attackTip}}">{{attack}}</b><span data-tooltip-html="{{dcTip}}">{{localize "N5E.Sheet.DC" dc=dc}}</span></div>
         </div>
       {{/each}}
     </div>
   </div>
 
   {{#if vm.freeFeats}}
-    <div class="callout"><b>Free feat track: {{vm.freeFeats.count}} feat{{#if (n5eGt vm.freeFeats.count 1)}}s{{/if}}</b>
-      <span>earned by this level{{#if vm.freeFeats.group}} ({{vm.freeFeats.group}}){{/if}}, on top of the usual feats.</span></div>
+    <div class="callout"><b>{{localize "N5E.Sheet.FreeFeatTrackFeat" count=vm.freeFeats.count}}{{#if (n5eGt vm.freeFeats.count 1)}}s{{/if}}</b>
+      <span>{{localize "N5E.Sheet.EarnedByThisLevel"}}{{#if vm.freeFeats.group}} ({{vm.freeFeats.group}}){{/if}}{{localize "N5E.Sheet.OnTopOfTheUsual"}}</span></div>
   {{/if}}
   {{#if vm.asiAvailable}}
     <div class="callout">
-      <b>{{vm.asiAvailable}} Mastery rank{{#if (n5eGt vm.asiAvailable 1)}}s{{/if}} to assign</b>
-      <span>from your ASI levels (skill or toolkit). Until the level-up dialog arrives, add it in edit mode under Biography → All stored fields → mastery, with source "ASI 4".</span>
+      <b>{{localize "N5E.Sheet.MasteryRank" asiAvailable=vm.asiAvailable}}{{#if (n5eGt vm.asiAvailable 1)}}s{{/if}} {{localize "N5E.Sheet.ToAssign"}}</b>
+      <span>{{localize "N5E.Sheet.FromYourASILevelsSkill"}}</span>
     </div>
   {{/if}}
 
   <div class="skills">
-    <div class="section-head"><h2>Skills</h2>
-      <span class="sub">● proficient · ◆ Mastery · Passive Perception {{vm.passives.perception}} · Insight {{vm.passives.insight}} · Investigation {{vm.passives.investigation}}</span></div>
+    <div class="section-head"><h2>{{localize "N5E.Sheet.Skills"}}</h2>
+      <span class="sub">{{localize "N5E.Sheet.ProficientMasteryPassivePerceptionInsight" perception=vm.passives.perception insight=vm.passives.insight investigation=vm.passives.investigation}}</span></div>
     <div class="skill-cols">
       {{#each vm.skillColumns}}
         <ul class="skill-list">
           {{#each this}}
             <li class="skill rollable {{#if proficient}}prof{{/if}}" data-tooltip-html="{{tip}}" {{#unless @root.editMode}}data-action="roll" data-roll="skill" data-key="{{key}}"{{/unless}}>
               {{#if @root.editMode}}
-                <input type="checkbox" name="system.skills.{{key}}.proficient" {{#if ownProficient}}checked{{/if}} aria-label="{{label}} proficiency">{{> "systems/n5e/templates/parts/mastery-boxes.hbs" manualMastery}}
+                <input type="checkbox" name="system.skills.{{key}}.proficient" {{#if ownProficient}}checked{{/if}} aria-label="{{localize "N5E.Sheet.Proficiency" label=label}}">{{> "systems/n5e/templates/parts/mastery-boxes.hbs" manualMastery}}
               {{else}}
                 <span class="dot {{#if proficient}}on{{/if}}"></span>
               {{/if}}
-              <span class="label">{{label}} <span class="ab">{{ability}}{{#if granted}} · granted{{/if}}</span></span>
+              <span class="label">{{label}} <span class="ab">{{ability}}{{#if granted}} {{localize "N5E.Sheet.Granted"}}{{/if}}</span></span>
               <span class="mastery">{{#each masteryPips}}{{#if filled}}◆{{/if}}{{/each}}</span>
               <b>{{total}}</b>
             </li>
@@ -79,7 +79,7 @@
   </div>
 
   {{#if vm.toolkits.length}}
-    <div class="toolkits"><span class="lbl">Toolkits</span>
+    <div class="toolkits"><span class="lbl">{{localize "N5E.Sheet.Toolkits"}}</span>
       {{#each vm.toolkits}}<span class="chip rollable" data-action="roll" data-roll="tool" data-key="{{key}}">● {{label}}{{#if mastery}} ◆{{mastery}}{{/if}}</span>{{/each}}
     </div>
   {{/if}}

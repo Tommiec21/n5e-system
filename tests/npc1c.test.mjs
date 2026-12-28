@@ -1,4 +1,5 @@
 /** NPC1c: defenses, senses and switches; simple sheet; journal stat block; reset; situational bonuses; what the players can learn. */
+import { registerLocalize } from "./helpers/i18n.mjs";
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -16,6 +17,7 @@ import { validateIntent, INTENT_TYPES } from "../module/automation/owner-intents
 const dir = path.join(import.meta.dirname, "..", "templates/actor/npc");
 const hbs = Handlebars.create();
 registerHelpers(hbs);
+registerLocalize(hbs); // I18N1: Foundry's localize helper
 const read = name => fs.readFileSync(path.join(dir, `${name}.hbs`), "utf8");
 for ( const name of ["stat-block", "casting-lines"] ) hbs.registerPartial(`systems/n5e/templates/actor/npc/${name}.hbs`, read(name));
 const tpl = name => hbs.compile(read(name));

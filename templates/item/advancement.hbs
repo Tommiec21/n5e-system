@@ -2,7 +2,7 @@
 <section class="n5e-item-tab advancement {{tab.cssClass}}" data-tab="advancement">
   {{#if vm.advancement}}
     <table class="adv-table">
-      <thead><tr><th>Lv</th><th>Gains</th>{{#each vm.advancement.levels.[0].columns}}<th class="c">{{label}}</th>{{/each}}</tr></thead>
+      <thead><tr><th>{{localize "N5E.ItemSheet.Lv"}}</th><th>{{localize "N5E.ItemSheet.Gains"}}</th>{{#each vm.advancement.levels.[0].columns}}<th class="c">{{label}}</th>{{/each}}</tr></thead>
       <tbody>
         {{#each vm.advancement.levels}}
           <tr class="{{#if reached}}reached{{/if}}">
@@ -13,7 +13,7 @@
                   <span class="kind">{{kind}}{{#if count}} {{count}}{{/if}}</span>
                   <b>{{title}}</b>
                   <span class="names">{{#each names}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span>
-                  {{#if chosen.length}}<span class="chosen">Chosen: {{#each chosen}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span>{{/if}}
+                  {{#if chosen.length}}<span class="chosen">{{localize "N5E.ItemSheet.Chosen"}} {{#each chosen}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span>{{/if}}
                 </div>
               {{/each}}
             </td>
@@ -22,6 +22,6 @@
         {{/each}}
       </tbody>
     </table>
-    <p class="muted small">Level-up applies these automatically (Level Up on the character sheet).</p>
+    <p class="muted small">{{localize "N5E.ItemSheet.LevelUpAppliesTheseAutomatically"}}</p>
   {{/if}}
 </section>

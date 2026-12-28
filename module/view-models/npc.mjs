@@ -2,6 +2,7 @@
  * NPC view models (NPC1b): the stat block in the Bingo Book's layout, and the Build tab.
  * Pure: they read prepared data and return plain objects for the templates.
  */
+import { t } from "../i18n.mjs";
 import { abilities, skills, ranks, rankOrder } from "../config/core.mjs";
 import { npcTemplates, damageTypes, sizes, senses as senseLabels } from "../config/combat.mjs";
 import { languages as languageLabels } from "../config/character.mjs";
@@ -11,7 +12,8 @@ import { states as stateDefs } from "../config/conditions.mjs";
 
 // Condition resistances can name a whole group (King 2026-11-16): "All Physical conditions".
 const resistStates = Object.fromEntries(RESISTIBLE_STATES.map(k => [k, stateDefs[k] ?? { label: k }]));
-const resistDefs = { ...Object.fromEntries(Object.entries(CONDITION_GROUPS).map(([k, v]) => [`group:${k}`, { label: `All ${v} conditions` }])), ...conditionDefs };
+// I18N1: built when used, after the language file has loaded.
+const resistDefsNow = () => ({ ...Object.fromEntries(Object.entries(CONDITION_GROUPS).map(([k, v]) => [`group:${k}`, { label: t("N5E.NpcSheet.AllConditions", { group: v }, "All {group} conditions") }])), ...conditionDefs });
 import { weaponAttackSpec } from "../workflow/attack.mjs";
 import { reachOf, attackRange } from "../rules/weapon-properties.mjs";
 import { adversaryClasses, adversaryRoles, adversaryArmor, adversaryBuilds, hpSources } from "../config/adversary.mjs";
@@ -62,13 +64,13 @@ export function statBlockVM(actor) {
     passivePerception: sys.skills.prc?.passive ?? 10,
     // NPC1c A5: the book's defense, sense and language lines, shown only when filled.
     defenses: [["Damage Resistances", names(t.resist, damageTypes)], ["Damage Immunities", names(t.immune, damageTypes)],
-      ["Damage Vulnerabilities", names(t.vuln, damageTypes)], ["Condition Immunities", names(t.conditionImmune, resistDefs)],
-      ["Condition Resistances", names(t.conditionResist, resistDefs)],
+      ["Damage Vulnerabilities", names(t.vuln, damageTypes)], ["Condition Immunities", names(t.conditionImmune, resistDefsNow())],
+      ["Condition Resistances", names(t.conditionResist, resistDefsNow())],
       ["State Immunities", names(t.stateImmune, resistStates)], ["State Resistances", names(t.stateResist, resistStates)]].filter(([, v]) => v).map(([label, value]) => ({ label, value })),
     senses: [...specialSenses, `passive Perception ${sys.skills.prc?.passive ?? 10}`].join(", "),
     languages: names(t.languages, languageLabels),
     lines,
-    freeform: freeform ? { label: "Weapon/Freeform", ability: freeform.ability.toUpperCase(), attack: signed(freeform.attack), dc: freeform.dc,
+    freeform: freeform ? { label: t("N5E.NpcSheet.WeaponFreeform", null, "Weapon/Freeform"), ability: freeform.ability.toUpperCase(), attack: signed(freeform.attack), dc: freeform.dc,
       attackTip: tip("freeform.attack"), dcTip: tip("freeform.dc") } : null
   };
 }
@@ -140,7 +142,7 @@ export function npcBuildVM(actor, { partyManual = false } = {}) {
     lines: [...DISC.map(([key, label]) => ({ label, key,
       attack: row(`${label} attack`, `adversary.overrides.attack.${key}`, sys.disciplines[key].attack, `${key}.attack`),
       dc: row(`${label} save DC`, `adversary.overrides.dc.${key}`, sys.disciplines[key].dc, `${key}.dc`, { plain: true }) })),
-    { label: "Weapon/Freeform", key: "freeform",
+    { label: t("N5E.NpcSheet.WeaponFreeform", null, "Weapon/Freeform"), key: "freeform",
       attack: row("Weapon/Freeform attack", "adversary.overrides.attack.freeform", build.freeform?.attack ?? 0, "freeform.attack"),
       dc: row("Freeform save DC", "adversary.overrides.dc.freeform", build.freeform?.dc ?? 0, "freeform.dc", { plain: true }) }],
     skills: Object.entries(sys.skills).map(([key, s]) => ({ key, label: skills[key]?.label ?? key, total: signed(s.total),
@@ -204,8 +206,8 @@ export function npcDefensesVM(actor) {
   const t = src.traits ?? {};
   const sets = [
     ["traits.resist", "Damage resistances", damageTypes], ["traits.immune", "Damage immunities", damageTypes],
-    ["traits.vuln", "Damage vulnerabilities", damageTypes], ["traits.conditionImmune", "Condition immunities", resistDefs],
-    ["traits.conditionResist", "Condition resistances", resistDefs],
+    ["traits.vuln", "Damage vulnerabilities", damageTypes], ["traits.conditionImmune", "Condition immunities", resistDefsNow()],
+    ["traits.conditionResist", "Condition resistances", resistDefsNow()],
     ["traits.stateImmune", "State immunities", resistStates], ["traits.stateResist", "State resistances", resistStates], ["traits.languages", "Languages", languageLabels]
   ].map(([field, label, labels]) => {
     const value = field.split(".").reduce((o, k) => o?.[k], src);
