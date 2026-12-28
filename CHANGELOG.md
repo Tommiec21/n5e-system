@@ -1,3 +1,9 @@
+## 0.118.0-alpha.1 — N5eB conversion: match table (MIG1a)
+
+- First step towards converting worlds built in **N5eB** (the original N5e system) to N5e 4.0. No change in play.
+- A match table pairs N5eB's compendium content with its N5e 4.0 version: of 12,262 N5eB documents, 1,651 match (most core jutsu, clans, classes and subclasses), 44 are suggested matches awaiting review, 11 have more than one candidate, and the rest (third-party and homebrew packs, classmods, older features) will come in as Legacy items for review.
+- Review report: `docs/migration/N5EB_MATCH_REPORT.md`. Plan: `docs/migration/MIG1_PLAN.md`.
+
 ## 0.117.1-alpha.1 — New defaults
 
 - **Shinobi Dossier** is now the default character sheet. The base design and the other designs stay selectable from each character's Sheet menu; characters already set to a design keep it.

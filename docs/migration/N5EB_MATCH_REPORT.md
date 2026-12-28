@@ -1,0 +1,10811 @@
+# N5eB → N5e 4.0 match report
+
+Generated 2026-12-28 by `tools/migration/n5eb-match.mjs` from N5eB 3.1.1's compendiums. MIG1a (docs/migration/MIG1_PLAN.md).
+
+Of 12262 N5eB compendium documents: **1651 matched** (13%), **44 suggested** for review, **11 ambiguous**, 10556 with no N5e 4.0 version (imported as Legacy items for review).
+
+## By pack
+
+| Pack | Documents | Exact | Alias | Suggested | Ambiguous | None |
+|---|---|---|---|---|---|---|
+| adversary-passives | 99 | 0 | 0 | 0 | 0 | 99 |
+| adversary-traits | 738 | 26 | 4 | 3 | 1 | 704 |
+| backgrounds | 38 | 20 | 0 | 0 | 0 | 18 |
+| clan | 1595 | 282 | 12 | 18 | 0 | 1283 |
+| class | 443 | 136 | 4 | 2 | 1 | 300 |
+| classmod | 379 | 1 | 0 | 2 | 0 | 376 |
+| conditions | 31 | 0 | 0 | 0 | 0 | 31 |
+| downtime-activities | 14 | 0 | 0 | 0 | 0 | 14 |
+| feats | 249 | 19 | 0 | 1 | 0 | 229 |
+| hb-adversary | 157 | 0 | 0 | 0 | 0 | 157 |
+| hb-clan | 1182 | 1 | 0 | 1 | 0 | 1180 |
+| hb-classmod | 625 | 0 | 0 | 1 | 0 | 624 |
+| hb-items | 22 | 0 | 0 | 0 | 0 | 22 |
+| hb-npc | 10 | 0 | 0 | 0 | 0 | 10 |
+| hb-summons | 19 | 0 | 0 | 0 | 0 | 19 |
+| items | 574 | 54 | 2 | 0 | 0 | 518 |
+| jutsus | 1429 | 828 | 10 | 8 | 1 | 582 |
+| npc | 45 | 17 | 0 | 0 | 0 | 28 |
+| subclass | 1262 | 120 | 88 | 3 | 5 | 1046 |
+| summons | 76 | 0 | 0 | 0 | 0 | 76 |
+| t7-backgrounds | 184 | 9 | 1 | 0 | 0 | 174 |
+| t7-clan | 1248 | 1 | 0 | 1 | 0 | 1246 |
+| t7-class | 111 | 1 | 0 | 0 | 2 | 108 |
+| t7-feats | 72 | 0 | 5 | 0 | 0 | 67 |
+| t7-items | 257 | 0 | 0 | 0 | 0 | 257 |
+| t7-jutsus | 335 | 6 | 2 | 2 | 0 | 325 |
+| t7-npc | 30 | 0 | 0 | 0 | 0 | 30 |
+| t7-subclass | 834 | 0 | 0 | 1 | 1 | 832 |
+| traits-quirks | 204 | 2 | 0 | 1 | 0 | 201 |
+
+## Suggested matches (need your yes or no)
+
+Reply with the numbers to reject; every other suggestion is accepted.
+
+| # | N5eB | N5e 4.0 suggestion | Similarity |
+|---|---|---|---|
+| S1 | Shikotsumayaku Stance <sub>feat · Clan / Kaguya</sub> | Shikotsumyaku Stance <sub>feat · Land of Water / Kaguya / Features</sub> | 0.95 |
+| S2 | Demonic Instrument Chains of Phantasia <sub>spell · A · Kashu / Clan Hijutsu / A-Rank</sub> | Demonic Instrument: Chains of Fantasia <sub>jutsu · Land of Sound / Kashu / Hijutsu · A-Rank</sub> | 0.94 |
+| S3 | Biding Fury Stance <sub>spell · D · Bukijutsu / D Rank</sub> | Binding Fury Stance <sub>jutsu · Bukijutsu / Power / D-Rank</sub> | 0.94 |
+| S4 | Sealing Art Lock <sub>spell · D · Non-Elemental / D Rank</sub> | Sealing Art: Block <sub>jutsu · Ninjutsu / Non-Elemental / D-Rank</sub> | 0.93 |
+| S5 | Passinate Flame Technique <sub>feat · Taijutsu Specialist / Passionate Flame / Subclass Features</sub> | Passionate Flame Technique (Passionate) <sub>feat · Taijutsu Specialist / Passionate</sub> | 0.93 |
+| S6 | Double Weapon <sub>feat · Science-Nin / Ninjaneer / Greater Modifications</sub> | Doubled Weapon <sub>feat · Genjutsu Specialist / Malleable Mirages</sub> | 0.92 |
+| S7 | Hidden Sand <sub>feat · Genwa / Clan Features / Data Channels</sub> | Hidden hand <sub>feat · Weapon Specialist / Katas / Kata: Versatility</sub> | 0.9 |
+| S8 | Beast Bomb <sub>spell · ART · Sealed Beast Redux / Beast Bomb</sub> | Explosion Release: Blast Bomb <sub>jutsu · Land of Earth / Bakuton / Hijutsu · C-Rank</sub> | 0.89 |
+| S9 | Pain Dance <sub>spell · D · Bukijutsu / D Rank</sub> | Rain Dance <sub>jutsu · Land of Water / Hozuki / Hijutsu · C-Rank</sub> | 0.89 |
+| S10 | Wind Release Wind Clone <sub>spell · B · Wind Release / B Rank</sub> | Mind Clone Technique <sub>jutsu · Land of Fire / Yamanaka / Hijutsu · C-Rank</sub> | 0.89 |
+| S11 | Latent Blood of The Dragon <sub>feat · Ryu / Latent Ability</sub> | Ryu: Latent Blood of The Dragon <sub>feat · Minor Land / Non-Clan / Latent Bloodlines</sub> | 0.88 |
+| S12 | Magnet Release Dust Wings <sub>spell · C · Jiton / Clan Hijutsu / C-Rank</sub> | Wind Release: Dust Wind <sub>jutsu · Ninjutsu / Wind Release / D-Rank</sub> | 0.88 |
+| S13 | Quickened Onijutsu <sub>feat · Kurama / Clan Features / Onijutsu</sub> | Quickened Ninjutsu <sub>feat · Ninjutsu Specialist / Moldings</sub> | 0.88 |
+| S14 | Tenacious Onijutsu <sub>feat · Kurama / Clan Features / Onijutsu</sub> | Tenacious Ninjutsu <sub>feat · Ninjutsu Specialist / Moldings</sub> | 0.88 |
+| S15 | Critical Moment <sub>feat · Genjutsu Specialist / Mirages</sub> | Critical movement <sub>feat · Weapon Specialist / Katas / Kata: Versatility</sub> | 0.88 |
+| S16 | Soul Read <sub>spell · C · Seol / Clan Hijutsu / C-Rank</sub> | Soul Rend <sub>jutsu · Bukijutsu / Blade / D-Rank</sub> | 0.88 |
+| S17 | Careful Genjutsu <sub>feat · Clan / Kurama</sub> | Careful Ninjutsu <sub>feat · Ninjutsu Specialist / Moldings</sub> | 0.87 |
+| S18 | Fuinjutsu Master <sub>feat · Clan / Uzumaki</sub> | Ninjutsu Master <sub>feat · Ninjutsu Specialist / Core features</sub> | 0.87 |
+| S19 | Fuinjutsu Master <sub>feat · Uzumaki / Clan Features</sub> | Ninjutsu Master <sub>feat · Ninjutsu Specialist / Core features</sub> | 0.87 |
+| S20 | Careful Onijutsu <sub>feat · Kurama / Clan Features / Onijutsu</sub> | Careful Ninjutsu <sub>feat · Ninjutsu Specialist / Moldings</sub> | 0.87 |
+| S21 | Offensive Tactics <sub>feat · Puppet Master / Puppet Master Features / Tactics</sub> | Defensive Tactics <sub>feat · Hunter-Nin / Core features</sub> | 0.87 |
+| S22 | Yang Seal Release <sub>feat · Yang Seal / Class Mod Features</sub> | Yin Seal: Release (Combat Medic) <sub>feat · Medical-Nin / Combat Medic</sub> | 0.87 |
+| S23 | Swifter Response <sub>feat · Feats / Class Feats / Martial Class Feats</sub> | Swift Response <sub>feat · Hunter-Nin / Core features</sub> | 0.87 |
+| S24 | Lightning Release Lightning Flash <sub>spell · C · Lightning Release / C Rank</sub> | Storm Release: Lightning Splash <sub>jutsu · Land of Lightning / Ranton / Hijutsu · C-Rank</sub> | 0.87 |
+| S25 | Medical Release Scorpions Sting <sub>spell · A · Medical Release / A Rank</sub> | Boil Release: Scorpions Stinger <sub>jutsu · Land of Earth / Futton / Hijutsu · B-Rank</sub> | 0.87 |
+| S26 | Fuinjutsu Master <sub>feat</sub> | Ninjutsu Master <sub>feat · Ninjutsu Specialist / Core features</sub> | 0.87 |
+| S27 | Latent Dragon's Rage IV <sub>feat · Ryu / Latent Ability</sub> | Ryu: Latent Dragon’s  Rage IV <sub>feat · Minor Land / Non-Clan / Latent Bloodlines</sub> | 0.86 |
+| S28 | Subtle Onijutsu <sub>feat · Kurama / Clan Features / Onijutsu</sub> | Subtle Ninjutsu <sub>feat · Ninjutsu Specialist / Moldings</sub> | 0.86 |
+| S29 | Latent Dragon's Rage III <sub>feat · Ryu / Latent Ability</sub> | Ryu: Latent Dragon’s  Rage III <sub>feat · Minor Land / Non-Clan / Latent Bloodlines</sub> | 0.86 |
+| S30 | Potent Genjutsu <sub>feat · Kashu / Clan Features</sub> | Potent Ninjutsu <sub>feat · Ninjutsu Specialist / Moldings</sub> | 0.86 |
+| S31 | Latent Dragon Claws II <sub>feat · Ryu / Latent Ability</sub> | Ryu: Latent Dragon Claws II <sub>feat · Minor Land / Non-Clan / Latent Bloodlines</sub> | 0.86 |
+| S32 | Latent Dragon's Rage II <sub>feat · Ryu / Latent Ability</sub> | Ryu: Latent Dragon’s Rage II <sub>feat · Minor Land / Non-Clan / Latent Bloodlines</sub> | 0.86 |
+| S33 | Latent Dragon Claws III <sub>feat · Ryu / Latent Ability</sub> | Ryu: Latent Dragon Claws III <sub>feat · Minor Land / Non-Clan / Latent Bloodlines</sub> | 0.86 |
+| S34 | Spider Art Terrible Split <sub>spell · B · Tsuchigumo / Clan Hijutsu / B-Rank</sub> | Spider Art: Terrible Shot <sub>jutsu · Land of Sound / Tsuchigumo / Hijutsu · D-Rank</sub> | 0.86 |
+| S35 | Amplified Focus <sub>feat · Cursed Seal / Cursed Mutations / Recessive Mutations</sub> | Amplified Force <sub>feat · Scout-Nin / Assault Scout / Assault Maneuvers</sub> | 0.86 |
+| S36 | Cleaving Strike <sub>spell · D · Claymore / Clan Hijutsu / D-Rank</sub> | Leaping Strike <sub>jutsu · Taijutsu / General / D-Rank</sub> | 0.86 |
+| S37 | Beast Imitating Art Bear <sub>spell · C · Non-Elemental / C Rank</sub> | Beast Imitating Art: Rats <sub>jutsu · Ninjutsu / Non-Elemental / D-Rank</sub> | 0.86 |
+| S38 | Lightning Release Lightning Rope <sub>spell · C · Lightning Release / C Rank</sub> | Lightning Release: Lightning Repel <sub>jutsu · Ninjutsu / Lightning Release / D-Rank</sub> | 0.86 |
+| S39 | Flying Swallow Cross Cut <sub>spell · D · Bukijutsu / D Rank</sub> | Flying Swallow: Cross <sub>jutsu · Bukijutsu / Shinobi Basics / D-Rank</sub> | 0.86 |
+| S40 | Hijutsu Master <sub>feat · Ninjutsu Specialist / Hijutsu Elitist / Subclass Features</sub> | Ninjutsu Master <sub>feat · Ninjutsu Specialist / Core features</sub> | 0.86 |
+| S41 | The One <sub>feat · Taijutsu Specialist / Matrix / Subclass Features</sub> | The Zone <sub>amp · Self-buffs and jutsu</sub> | 0.86 |
+| S42 | Latent Dragon's Rage I <sub>feat · Ryu / Latent Ability</sub> | Ryu: Latent Dragon’s Rage I <sub>feat · Minor Land / Non-Clan / Latent Bloodlines</sub> | 0.85 |
+| S43 | Latent Dragon Claws I <sub>feat · Ryu / Latent Ability</sub> | Ryu: Latent Dragon Claws I <sub>feat · Minor Land / Non-Clan / Latent Bloodlines</sub> | 0.85 |
+| S44 | Beast Imitating Art Cub <sub>spell · D · Non-Elemental / D Rank</sub> | Beast Imitating Art: Rats <sub>jutsu · Ninjutsu / Non-Elemental / D-Rank</sub> | 0.85 |
+
+## Ambiguous (same name, more than one N5e 4.0 document)
+
+Reply with the letter of the right candidate, or "none".
+
+| # | N5eB | Candidates |
+|---|---|---|
+| A1 | White Wolf <sub>feat · Affiliation / Wolf</sub> | a) White Wolf <sub>Land of Fire / Hatake / Features</sub><br>b) White Wolf <sub>Clans</sub> |
+| A2 | Extra Attack <sub>feat · Puppet Master / Puppet Master Features</sub> | a) Extra Attack <sub>Scout-Nin / Core features</sub><br>b) Extra Attack <sub>Weapon Specialist / Core features</sub><br>c) Extra Attack <sub>Taijutsu Specialist / Core features</sub> |
+| A3 | Brutal Block <sub>spell · C · Bukijutsu / C Rank</sub> | a) Brutal Block <sub>Bukijutsu / Power / C-Rank</sub><br>b) Brutal Block <sub>Bukijutsu / Shinobi Basics / C-Rank</sub> |
+| A4 | Stone Crusher Technique <sub>feat · Ninjutsu Specialist / Stone Crusher / Subclass Features</sub> | a) Earth Release (Stone Crusher) <sub>Ninjutsu Specialist / Stone Crusher</sub><br>b) Stone Crusher (Stone Crusher) <sub>Ninjutsu Specialist / Stone Crusher</sub> |
+| A5 | Tsunami Technique <sub>feat · Ninjutsu Specialist / Tsunami / Subclass Features</sub> | a) Tsunami (Tsunami) <sub>Ninjutsu Specialist / Tsunami</sub><br>b) Water Release (Tsunami) <sub>Ninjutsu Specialist / Tsunami</sub> |
+| A6 | Lightning Breaker Technique <sub>feat · Ninjutsu Specialist / Lightning Breaker / Subclass Features</sub> | a) Lightning Breaker (Lightning Breaker) <sub>Ninjutsu Specialist / Lightning Breaker</sub><br>b) Lightning Release (Lightning Breaker) <sub>Ninjutsu Specialist / Lightning Breaker</sub> |
+| A7 | Storm Terror Technique <sub>feat · Ninjutsu Specialist / Storm Terror / Subclass Features</sub> | a) Storm Terror (Storm Terror) <sub>Ninjutsu Specialist / Storm Terror</sub><br>b) Wind Release (Storm Terror) <sub>Ninjutsu Specialist / Storm Terror</sub> |
+| A8 | Blaze Walker Technique <sub>feat · Ninjutsu Specialist / Blaze Walker / Subclass Features</sub> | a) Blaze Walker (Blaze Walker) <sub>Ninjutsu Specialist / Blaze Walker</sub><br>b) Fire Release (Blaze Walker) <sub>Ninjutsu Specialist / Blaze Walker</sub> |
+| A9 | Extra Attack <sub>feat · Jujutsu Sorcerer / Jujutsu Sorcerer Features</sub> | a) Extra Attack <sub>Scout-Nin / Core features</sub><br>b) Extra Attack <sub>Weapon Specialist / Core features</sub><br>c) Extra Attack <sub>Taijutsu Specialist / Core features</sub> |
+| A10 | Extra Attack <sub>feat · Lunar Slayer / Lunar Slayer Features</sub> | a) Extra Attack <sub>Scout-Nin / Core features</sub><br>b) Extra Attack <sub>Weapon Specialist / Core features</sub><br>c) Extra Attack <sub>Taijutsu Specialist / Core features</sub> |
+| A11 | Battle Medic <sub>feat · Scout-Nin / Physician Scout / Subclass Features</sub> | a) Battle Medic <sub>Weapon Specialist / Katas / Kata: Versatility</sub><br>b) Battle Medic <sub>Classes</sub> |
+
+## No N5e 4.0 version
+
+<details><summary>adversary-passives (99)</summary>
+
+- Supporter 1 <sub>feat</sub>
+- Uchiha Passive <sub>feat</sub>
+- Caster (Taijutsu) Ability <sub>feat</sub>
+- Hoshi Passive <sub>feat</sub>
+- Caster (Ninjutsu) 1 <sub>feat</sub>
+- Non-Clan Passive <sub>feat</sub>
+- Defender 2 <sub>feat</sub>
+- Sarutobi Passive <sub>feat</sub>
+- Fuma Passive <sub>feat</sub>
+- Kozu Passive <sub>feat</sub>
+- Hyuga Passive <sub>feat</sub>
+- Hoshigaki Passive <sub>feat</sub>
+- Demon Passive <sub>feat</sub>
+- Celestial Passive <sub>feat</sub>
+- Hatake Passive <sub>feat</sub>
+- Striker (Ninjutsu) 2 <sub>feat</sub>
+- Akimichi Passive <sub>feat</sub>
+- Defender 1 <sub>feat</sub>
+- Generalist 2 <sub>feat</sub>
+- Synthetic Human Passive <sub>feat · nearest: Synthetic Human: Clan Feats (0.68)</sub>
+- Fushin Passive <sub>feat</sub>
+- Caster (Ninjutsu) Ability <sub>feat</sub>
+- Striker (Genjutsu) Ability <sub>feat</sub>
+- Caster (Taijutsu) 1 <sub>feat</sub>
+- Striker (Ninjutsu) 1 <sub>feat</sub>
+- Aburame Passive <sub>feat</sub>
+- Lurker Ability <sub>feat</sub>
+- Genwa Passive <sub>feat</sub>
+- Caster (Genjutsu) 2 <sub>feat</sub>
+- Striker (Genjutsu) 2 <sub>feat</sub>
+- Futton Passive <sub>feat</sub>
+- Konjiki Passive <sub>feat</sub>
+- Kageyama Passive <sub>feat</sub>
+- Haruno Passive <sub>feat</sub>
+- Controller 1 <sub>feat</sub>
+- Defender Ability <sub>feat</sub>
+- Jugo Passive <sub>feat</sub>
+- Kato Passive <sub>feat</sub>
+- Controller 2 <sub>feat</sub>
+- Variant Senju Passive <sub>feat</sub>
+- Hebi Passive <sub>feat</sub>
+- Yamanaka Passive <sub>feat</sub>
+- Supporter 2 <sub>feat</sub>
+- Hozuki Passive <sub>feat</sub>
+- Caster (Genjutsu) 1 <sub>feat</sub>
+- Controller  Ability <sub>feat</sub>
+- Undead Passive <sub>feat</sub>
+- Mugen Passive <sub>feat</sub>
+- Otsutsuki Passive <sub>feat</sub>
+- Cerealian Passive <sub>feat</sub>
+- Beast Passive <sub>feat</sub>
+- Iburi Passive <sub>feat</sub>
+- Tsuchigumo Passive <sub>feat · nearest: Tsuchigumo: Clan Feats (0.61)</sub>
+- Kaguya Passive <sub>feat</sub>
+- Plant Passive <sub>feat</sub>
+- Kuru Passive <sub>feat</sub>
+- Sage Creature Passive <sub>feat</sub>
+- Ranton Passive <sub>feat</sub>
+- Inuzuka Passive <sub>feat</sub>
+- Lurker 2 <sub>feat</sub>
+- Caster (Genjutsu) Ability <sub>feat</sub>
+- Wukong Passive <sub>feat</sub>
+- Yuki Passive <sub>feat</sub>
+- Lurker 1 <sub>feat</sub>
+- Jiton Passive <sub>feat</sub>
+- Namikaze Passive <sub>feat</sub>
+- Ninneko Passive <sub>feat</sub>
+- Shoton Passive <sub>feat</sub>
+- Yoton Passive <sub>feat</sub>
+- Striker (Taijutsu) 2 <sub>feat</sub>
+- Bakuton Passive <sub>feat</sub>
+- Supporter Ability <sub>feat</sub>
+- Construct Passive <sub>feat · nearest: Construct Stance (0.63)</sub>
+- Generalist Ability <sub>feat</sub>
+- Chinoike Passive <sub>feat</sub>
+- Uzumaki Passive <sub>feat</sub>
+- Abberation Passive <sub>feat</sub>
+- Mutant Passive <sub>feat</sub>
+- Kashu Passive <sub>feat</sub>
+- Kurama Passive <sub>feat</sub>
+- Polendina Passive <sub>feat</sub>
+- Nara Passive <sub>feat</sub>
+- Monstrosity Passive <sub>feat</sub>
+- Ouyoku Passive <sub>feat</sub>
+- Shinigami Passive <sub>feat</sub>
+- Gansuringa Passive <sub>feat</sub>
+- Ryu Passive <sub>feat</sub>
+- Shakuton Passive <sub>feat</sub>
+- Striker (Ninjutsu) Ability <sub>feat</sub>
+- Generalist 1 <sub>feat</sub>
+- Striker (Taijutsu) Ability <sub>feat</sub>
+- Caster (Taijutsu) 2 <sub>feat</sub>
+- Senju Passive <sub>feat</sub>
+- Caster (Ninjutsu) 2 <sub>feat</sub>
+- Striker (Taijutsu) 1 <sub>feat</sub>
+- Hakaiton Passive <sub>feat</sub>
+- Shikigami Passive <sub>feat</sub>
+- Yamada Passive <sub>feat</sub>
+- Striker (Genjutsu) 1 <sub>feat</sub>
+
+</details>
+
+<details><summary>adversary-traits (704)</summary>
+
+- Wanning Moon <sub>feat</sub>
+- Iconic Tenacity <sub>feat</sub>
+- Crystal Release <sub>feat · nearest: Yin Seal: Release (Combat Medic) (0.71)</sub>
+- Combat Insight <sub>feat</sub>
+- Breaking Down <sub>feat</sub>
+- The Darkness <sub>feat · nearest: One with the Darkness (Grave stalker) (0.61)</sub>
+- Herbavorian Training <sub>feat</sub>
+- Darkness's Grasp <sub>feat</sub>
+- Beetles <sub>feat</sub>
+- For My Lord <sub>feat</sub>
+- Yang Chakra Mode <sub>feat · nearest: Lava Chakra Mode (0.79)</sub>
+- Static Cling <sub>feat</sub>
+- Pact Tactics <sub>feat · nearest: Tactics (0.6)</sub>
+- Amorphous <sub>feat</sub>
+- Aura: Recovery <sub>feat · nearest: Primal Recovery (0.64)</sub>
+- Blue Bird <sub>feat</sub>
+- Constructed Strength <sub>feat</sub>
+- Madara Cells <sub>feat</sub>
+- Go! <sub>feat</sub>
+- Copy Wheel <sub>feat</sub>
+- Husk <sub>feat</sub>
+- Bug Host <sub>feat</sub>
+- Rampage <sub>feat</sub>
+- Efficient Casting <sub>feat · nearest: Efficient Chain (0.75)</sub>
+- Bestial Senses <sub>feat</sub>
+- Iconic Will <sub>feat · nearest: Iron will (0.7)</sub>
+- Duality <sub>feat · nearest: Flow Duality (15th) (0.64)</sub>
+- Bloodfury <sub>feat</sub>
+- Carnivoran Training <sub>feat</sub>
+- Dazzling Presence <sub>feat · nearest: Beguiling Presence (0.71)</sub>
+- Kinetic Boost <sub>feat</sub>
+- Modified Biology <sub>feat · nearest: Transmogrified Biology (Transmuter) (0.67)</sub>
+- Twisted Cloak, Stage 2 <sub>feat</sub>
+- Wrath Of The Deep <sub>feat · nearest: Wrath of the Dragon (0.69)</sub>
+- Advanced Chakra Control <sub>feat</sub>
+- Natures Gift <sub>feat · nearest: Nature’s Voice (0.64)</sub>
+- Sharingan Dodge <sub>feat · nearest: Sharingan (0.64)</sub>
+- Eight Inner Gates (3) <sub>feat</sub>
+- Brave <sub>feat</sub>
+- Jutsu Of War <sub>feat</sub>
+- Yin Chakra Adept <sub>feat</sub>
+- Departure Song <sub>feat</sub>
+- Burning Loyalty <sub>feat</sub>
+- Malefic Efficiency <sub>feat</sub>
+- Our Lord <sub>feat</sub>
+- Iconic Presence <sub>feat · nearest: Commanding Presence (Arbiter Scout) (0.61)</sub>
+- Unnerve <sub>feat</sub>
+- Regeneration <sub>feat</sub>
+- Iconic Force <sub>feat</sub>
+- Brutal Brawler <sub>feat</sub>
+- Above All <sub>feat</sub>
+- Chakra Network Damage <sub>feat</sub>
+- Mental Gymnastics <sub>feat</sub>
+- Life Conversion <sub>feat</sub>
+- Greater Cursed Seal <sub>feat</sub>
+- Their Machinations <sub>feat</sub>
+- Hero's Come Back <sub>feat</sub>
+- Blood Circulator <sub>feat</sub>
+- Medic Master <sub>feat · nearest: Beast Master (0.64)</sub>
+- Tsunami Training <sub>feat</sub>
+- Regeneration <sub>feat</sub>
+- Self-Taught Skills <sub>feat</sub>
+- Never saw me coming <sub>feat</sub>
+- Yin Drive <sub>feat</sub>
+- Greater Yin Seal <sub>feat</sub>
+- Dirty Tricks <sub>feat</sub>
+- Savage Battle Instincts <sub>feat</sub>
+- Alien Existence <sub>feat</sub>
+- Skill Issue <sub>feat</sub>
+- Yang Assault <sub>feat · nearest: Savage Assault (0.69)</sub>
+- Adjudication of God <sub>feat</sub>
+- Slayer <sub>feat</sub>
+- Backstab <sub>feat</sub>
+- Zero-Tails <sub>feat</sub>
+- Sign <sub>feat</sub>
+- New Moon <sub>feat</sub>
+- Dragons Wrath <sub>feat · nearest: Dragons Rage (0.73)</sub>
+- Alien Anatomy <sub>feat</sub>
+- Tenseigan <sub>feat</sub>
+- Rising Star <sub>feat</sub>
+- Lesser Sage Mode <sub>feat</sub>
+- Sage Cloak <sub>feat</sub>
+- Crystals are Forever <sub>feat</sub>
+- Shikigami Techniques <sub>feat</sub>
+- Sands of Fate <sub>feat</sub>
+- Sneak Attack <sub>feat · nearest: Savage Attack (0.67)</sub>
+- King Of The Hill <sub>feat · nearest: King of the Deep (0.69)</sub>
+- Thrusters and Jets <sub>feat</sub>
+- Legendary Yang Seal <sub>feat</sub>
+- Yang Armor <sub>feat · nearest: Earth Release: Sand Armor (A-Rank) (0.78)</sub>
+- Patrons Devotee <sub>feat</sub>
+- Earth Boost <sub>feat</sub>
+- Patrons Elite <sub>feat</sub>
+- Light-Footed <sub>feat</sub>
+- Primal Serum <sub>feat · nearest: Primal Storm (Elemental Scout) (0.73)</sub>
+- The Abyss Blinked <sub>feat</sub>
+- Demonic Strength <sub>feat · nearest: Debilitate: Strength (0.61)</sub>
+- Stolen Kekkei Genkai <sub>feat</sub>
+- Reflective Surface <sub>feat · nearest: Reflective Sunder (Primal Weapon) (0.71)</sub>
+- Suppression <sub>feat</sub>
+- Hatred <sub>feat</sub>
+- Camouflage <sub>feat</sub>
+- Sage Armor <sub>feat · nearest: Earth Release: Sand Armor (A-Rank) (0.78)</sub>
+- Akatsuki Faithful <sub>feat</sub>
+- Green Spinach Pill <sub>feat</sub>
+- The Taker <sub>feat</sub>
+- Yang Barrier <sub>feat · nearest: Rallying Barrier (Barrier Scout) (0.67)</sub>
+- Improved Critical <sub>feat</sub>
+- Ranged Weapon Expert <sub>feat</sub>
+- Elemental Wrath <sub>feat · nearest: Elemental Aura (Elemental Scout) (0.71)</sub>
+- Full Moon <sub>feat</sub>
+- Land of Spring <sub>feat</sub>
+- Manipulative Control <sub>feat</sub>
+- Cleave <sub>feat</sub>
+- Sleeper Cell <sub>feat</sub>
+- Press The Attack <sub>feat · nearest: Aggressive Attack (Blade Warden) (0.69)</sub>
+- Avenger <sub>feat</sub>
+- Transient Fireworks <sub>feat</sub>
+- Sound Divide <sub>feat</sub>
+- Churning Magma <sub>feat</sub>
+- Impenetrable <sub>feat</sub>
+- Genjutsu Resistance <sub>feat · nearest: Mental Resistance (0.72)</sub>
+- Web pull <sub>feat</sub>
+- Legendary Cursed Seal <sub>feat</sub>
+- Servant of The Puppet and The Artist <sub>feat</sub>
+- Where's Your Motivation? <sub>feat</sub>
+- Lesser Yang Seal <sub>feat</sub>
+- Servant of  the Traitors <sub>feat</sub>
+- Split <sub>feat</sub>
+- First Impressions <sub>feat</sub>
+- Iconic Power <sub>feat</sub>
+- Shadow Techniques <sub>feat · nearest: Reapers Techniques (0.67)</sub>
+- Strength in Numbers <sub>feat</sub>
+- Yang Senjutsu <sub>feat</sub>
+- Yang Power <sub>feat</sub>
+- Beacon of Light <sub>feat</sub>
+- Sage Ward <sub>feat</sub>
+- Will to Power <sub>feat · nearest: Rise to Power (0.73)</sub>
+- Paper Expert <sub>feat</sub>
+- Swift Technique <sub>feat</sub>
+- Combat Seal Weaving <sub>feat</sub>
+- Moon Boost <sub>feat</sub>
+- Malefic Armor <sub>feat</sub>
+- Catalysmic <sub>feat</sub>
+- Strong Arm <sub>feat</sub>
+- Get Behind Me <sub>feat</sub>
+- Birth of Power <sub>feat · nearest: Aura of Power (in the aura) (0.67)</sub>
+- Expert Sensory Shinobi <sub>feat</sub>
+- Blood Frenzy <sub>feat</sub>
+- Life Conversion <sub>feat</sub>
+- Adaptive Elements <sub>feat · nearest: Adaptive Orders (Arbiter Scout) (0.6)</sub>
+- Mangekyo Sharingan Variants <sub>feat</sub>
+- Corrosive Aura <sub>feat · nearest: Corrosive Kisses (0.64)</sub>
+- Elite Tenacity (Solo) <sub>feat</sub>
+- Chronographic Trance <sub>feat</sub>
+- War Boost <sub>feat</sub>
+- Rainy Days <sub>feat</sub>
+- Snowy Spring <sub>feat</sub>
+- Inhuman Lifeforce <sub>feat</sub>
+- Superior Potential <sub>feat · nearest: Superior Momentum (0.71)</sub>
+- Storm Release <sub>feat · nearest: Scorch Release (0.77)</sub>
+- Void Boost <sub>feat</sub>
+- Overload <sub>feat</sub>
+- Unnatural Toughness <sub>feat</sub>
+- Elite Tenacity (Elite) <sub>feat</sub>
+- Constructed Fortitude <sub>feat</sub>
+- Kage Support <sub>feat · nearest: Clones Support (0.67)</sub>
+- Bestowed Strength <sub>feat</sub>
+- Wood Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.85)</sub>
+- Corrosive Arts <sub>feat · nearest: Corrosive Kisses (0.64)</sub>
+- Iron Mind <sub>feat · nearest: Iron will (0.63)</sub>
+- Adept Elementalist <sub>feat</sub>
+- Strong Natures <sub>feat</sub>
+- Battle Hungry <sub>feat · nearest: Battle Cry (0.67)</sub>
+- Unmatchable Casting <sub>feat</sub>
+- Damage Absorption <sub>feat</sub>
+- Inscrutable <sub>feat</sub>
+- Eight Inner Gates (1) <sub>feat</sub>
+- Supernatural Speed <sub>feat · nearest: Superior Speed (Pathfinder Scout) (0.65)</sub>
+- Iconic Reactions <sub>feat</sub>
+- Papercraft <sub>feat</sub>
+- Crippling Strike <sub>feat · nearest: Arresting Strike (0.67)</sub>
+- Evokers Boost <sub>feat</sub>
+- Photosynthesis <sub>feat</sub>
+- Storm Training <sub>feat</sub>
+- Torque Casting <sub>feat</sub>
+- Boosted Boosts <sub>feat</sub>
+- Torque Casting <sub>feat</sub>
+- Agile Wits <sub>feat · nearest: Agile Fist (0.78)</sub>
+- Sky Tech <sub>feat</sub>
+- Pincer Movement <sub>feat · nearest: Enhanced Movement (0.69)</sub>
+- Force Of Will <sub>feat</sub>
+- Siege Master <sub>feat · nearest: Clone Master (Cloning Scout) (0.64)</sub>
+- Lightning Adept <sub>feat · nearest: Chaining Adept (0.64)</sub>
+- Alarm <sub>feat</sub>
+- Fatso <sub>feat</sub>
+- Fundamental Difference <sub>feat · nearest: Uzumaki: Latent Fundamental Difference I (0.6)</sub>
+- Rodent Training <sub>feat</sub>
+- Susanoo Expert <sub>feat · nearest: Summoning Expert (Summoner) (0.6)</sub>
+- THEY HAVE CURSED YOU! <sub>feat</sub>
+- Shinobi Slayer <sub>feat</sub>
+- Never saw me leave <sub>feat</sub>
+- Sage Technique <sub>feat</sub>
+- Feinting Attack <sub>feat</sub>
+- Sealed Beast <sub>feat · nearest: Tempered Beast (0.62)</sub>
+- Star Boost <sub>feat</sub>
+- Reincarnation Eye <sub>feat</sub>
+- Aura: Entanglement <sub>feat</sub>
+- Greater Sage Mode <sub>feat</sub>
+- Aura: Reversal <sub>feat</sub>
+- Neglectful of Self <sub>feat</sub>
+- Yellow Curry Pill <sub>feat</sub>
+- Bloodthirsty <sub>feat</sub>
+- Radiating Star <sub>feat</sub>
+- Demonic Legacy <sub>feat · nearest: Dragon Kings Legacy (0.63)</sub>
+- Whats yours is mine <sub>feat</sub>
+- Adpet Transfer <sub>feat</sub>
+- Mountain Training <sub>feat</sub>
+- Light Weapon Expert <sub>feat</sub>
+- Savage Strike <sub>feat · nearest: Savage Attacker (0.64)</sub>
+- Reptilian Training <sub>feat</sub>
+- Superior Ability <sub>feat · nearest: Superior Feint (0.67)</sub>
+- Bestial Instinct <sub>feat</sub>
+- Patrons Guard <sub>feat</sub>
+- Strikers Focus <sub>feat</sub>
+- Magnetic Mark <sub>feat · nearest: Magnetic Surge (0.69)</sub>
+- Chimeric Boost <sub>feat</sub>
+- Unnatural Strength <sub>feat</sub>
+- Eye Mind Reading <sub>feat</sub>
+- Parasites <sub>feat</sub>
+- Aura: Chakra Disruption <sub>feat · nearest: Chakra Disruption (0.8)</sub>
+- Savage Strike <sub>feat · nearest: Savage Attacker (0.64)</sub>
+- Reckless <sub>feat</sub>
+- Symbol of Substance <sub>feat</sub>
+- Efficient Casting <sub>feat · nearest: Efficient Chain (0.75)</sub>
+- Shadow Possesion <sub>feat · nearest: Shadow Execution (0.6)</sub>
+- Bestial Aggression <sub>feat · nearest: Brutish Aggression (Assault Scout) (0.76)</sub>
+- Potent Casting <sub>feat</sub>
+- Heavy Defence <sub>feat</sub>
+- Modified Physique <sub>feat · nearest: Soft Physique (0.63)</sub>
+- Hell Boost <sub>feat</sub>
+- Fortress <sub>feat</sub>
+- Malefic Resilience <sub>feat</sub>
+- Rampage <sub>feat</sub>
+- Epic Jutsu <sub>feat</sub>
+- Prime Byakugan <sub>feat · nearest: Byakugan (0.62)</sub>
+- Expert Elementalist <sub>feat</sub>
+- Life Conversion <sub>feat</sub>
+- Legendary Mangekyo Sharingan <sub>feat</sub>
+- Susanoo Boost <sub>feat</sub>
+- Well of Me <sub>feat</sub>
+- Demonic Mist <sub>feat</sub>
+- Sages Strength <sub>feat</sub>
+- Iconic Aura <sub>feat</sub>
+- Crystalized Focus <sub>feat</sub>
+- Clone Adept <sub>feat · nearest: Clone Swap (0.6)</sub>
+- Power Of Age <sub>feat · nearest: Power Stance (0.64)</sub>
+- Grains of Focus <sub>feat</sub>
+- Gray Wolf <sub>feat</sub>
+- Relentless Assault <sub>feat · nearest: Relentless Pain (0.65)</sub>
+- Dark Release <sub>feat · nearest: Earth Release (Stone Crusher) (0.75)</sub>
+- Liberation Boost <sub>feat</sub>
+- Elite Action (Elite) <sub>feat · nearest: Elite Clone (0.64)</sub>
+- Chakra Protection <sub>feat · nearest: Aura of Protection (Obsidian Guard) (0.69)</sub>
+- Sacrifices must be Made <sub>feat</sub>
+- Versatile Weapon Expert <sub>feat</sub>
+- Barbed Hide <sub>feat</sub>
+- Sage Boost <sub>feat</sub>
+- You scream, I scream <sub>feat</sub>
+- Lesser Mangekyo Sharingan <sub>feat</sub>
+- Chakra Feathers <sub>feat · nearest: Chakra Stance (0.62)</sub>
+- Power Of Ignorance <sub>feat</sub>
+- Master Tactician <sub>feat · nearest: Master of Tactics (Tactical Scout) (0.67)</sub>
+- Light Gift <sub>feat</sub>
+- Greater Mangekyo Sharingan <sub>feat</sub>
+- Susanoo Adept <sub>feat</sub>
+- Third Eye <sub>feat</sub>
+- Coorrosive Blood <sub>feat</sub>
+- Jutsu Of War <sub>feat</sub>
+- Bestial Pack Tactics <sub>feat</sub>
+- Specialized Casting <sub>feat · nearest: Specialized Clones (Cloning Scout) (0.72)</sub>
+- Cosmic Focus <sub>feat</sub>
+- Water Reservoirs <sub>feat</sub>
+- Synchronized Hive Mind <sub>feat</sub>
+- Otsutsuki Passive <sub>feat</sub>
+- Celestial Oversight <sub>feat</sub>
+- Dragon Fist <sub>feat</sub>
+- Rappity, Rap, Tag Team Attack <sub>feat</sub>
+- Hero Water <sub>feat</sub>
+- Heaven Boost <sub>feat</sub>
+- Sage Mode Varriants <sub>feat</sub>
+- Diplomatic Interferance <sub>feat</sub>
+- Blight <sub>feat</sub>
+- Incorporeal <sub>feat</sub>
+- Modified Mind <sub>feat</sub>
+- Don't Look Away <sub>feat</sub>
+- Genjutsu Conversion <sub>feat · nearest: Genjutsu Inception (0.72)</sub>
+- Unnatural Power <sub>feat</sub>
+- Dark Bribe <sub>feat</sub>
+- Iconic Resistance <sub>feat · nearest: Mental Resistance (0.63)</sub>
+- Light Release <sub>feat · nearest: Lightning Release (Lightning Breaker) (0.75)</sub>
+- Clone Defense <sub>feat</sub>
+- Constructed Power <sub>feat</sub>
+- Freedom Of Movement <sub>feat</sub>
+- Akuta Enhanced <sub>feat</sub>
+- Hold Still <sub>feat</sub>
+- Martyr Boost <sub>feat</sub>
+- Fatal Wind <sub>feat</sub>
+- Modified Constitution <sub>feat</sub>
+- Blood Prison Guard <sub>feat</sub>
+- Curse of Love <sub>feat</sub>
+- Blood of The Dragon <sub>feat · nearest: Blood of the Fan (0.75)</sub>
+- Scorch Technique <sub>feat</sub>
+- Efficient Casting <sub>feat · nearest: Efficient Chain (0.75)</sub>
+- Undying Fortitude <sub>feat · nearest: Enduring Fortitude (0.82)</sub>
+- Iconic Awareness <sub>feat · nearest: Keen Awareness (0.67)</sub>
+- Immortal <sub>feat</sub>
+- Purple Lightning <sub>feat</sub>
+- Rinnegan <sub>feat</sub>
+- Explosion Release <sub>feat · nearest: Bakuton: Explosion Release I (0.67)</sub>
+- Twisted Cloak, Stage 4 <sub>feat</sub>
+- Life Eater <sub>feat</sub>
+- Made of Water <sub>feat</sub>
+- Rallying Cry <sub>feat · nearest: Rallying Barrier (Barrier Scout) (0.6)</sub>
+- Malefic Technique <sub>feat</sub>
+- Thunderous Drive <sub>feat</sub>
+- Prime Gentle Fist <sub>feat · nearest: Gentle Fist (0.67)</sub>
+- Ricochet <sub>feat</sub>
+- Sages Focus <sub>feat</sub>
+- Molten Core <sub>feat · nearest: Molten (0.6)</sub>
+- Explorer <sub>feat</sub>
+- Dangerous Body <sub>feat</sub>
+- Ricochet <sub>feat</sub>
+- Dormant Beast <sub>feat</sub>
+- Web Weapons <sub>feat</sub>
+- Strikers Focus <sub>feat</sub>
+- Move in Silence <sub>feat</sub>
+- Guerilla <sub>feat</sub>
+- Chakra Protection <sub>feat · nearest: Aura of Protection (Obsidian Guard) (0.69)</sub>
+- Parry <sub>feat</sub>
+- Yin Chakra Molding <sub>feat</sub>
+- Unmeasured Rage <sub>feat</sub>
+- Silent Revenge <sub>feat</sub>
+- Cursed Seal Variants <sub>feat</sub>
+- Lesser Cursed Seal <sub>feat</sub>
+- Lethal Hunter <sub>feat · nearest: The Hunter (0.67)</sub>
+- Servant of God & His Angel <sub>feat</sub>
+- Reckless <sub>feat</sub>
+- Feral Ability <sub>feat</sub>
+- Three Wolves Fang <sub>feat</sub>
+- Izuna's Influence <sub>feat · nearest: Bad Influence (0.64)</sub>
+- My Pain, is your Pain <sub>feat</sub>
+- Adhesive <sub>feat</sub>
+- Boiling Aura <sub>feat</sub>
+- Falling Heaven <sub>feat</sub>
+- Sage Blooded <sub>feat</sub>
+- Gods Law <sub>feat</sub>
+- Outer Arts <sub>feat</sub>
+- Vanguard <sub>feat</sub>
+- Unrivaled Tactics <sub>feat</sub>
+- Drunken Fist <sub>feat · nearest: Drunken Fist Stance (0.65)</sub>
+- Poisoner <sub>feat</sub>
+- Hold Still <sub>feat</sub>
+- Measured Insanity <sub>feat</sub>
+- Martial Advantage <sub>feat · nearest: Martial Adept (0.63)</sub>
+- Sage Guard <sub>feat</sub>
+- Samurai Armor Mastery <sub>feat</sub>
+- Patrons Chosen <sub>feat</sub>
+- Creation Arts <sub>feat</sub>
+- Genjutsu Resistance <sub>feat · nearest: Mental Resistance (0.72)</sub>
+- First Impressions <sub>feat</sub>
+- Untainted Focus <sub>feat · nearest: Refined Focus (0.62)</sub>
+- Whats mine is yours <sub>feat</sub>
+- Light Chakra Cloak <sub>feat</sub>
+- Patrons Tenacity <sub>feat</sub>
+- Amazing Accuracy <sub>feat</sub>
+- Revenge <sub>feat</sub>
+- Boiling Chakra <sub>feat · nearest: Toxic Chakra (0.62)</sub>
+- Bloodfury <sub>feat</sub>
+- Ice Release <sub>feat · nearest: Fire Release (Blaze Walker) (0.82)</sub>
+- Dead Bone Pulse <sub>feat</sub>
+- Blink of an Eye <sub>feat</sub>
+- Phase Transition <sub>feat</sub>
+- Paper Reservoir <sub>feat</sub>
+- Unmatchable Casting <sub>feat</sub>
+- Demonic Blood <sub>feat</sub>
+- Quickened Assault <sub>feat</sub>
+- Poisonous Grass <sub>feat · nearest: Poisonous Touch (Black Medicine) (0.62)</sub>
+- Never Ending Drive <sub>feat · nearest: Never Ending Combo (0.69)</sub>
+- Jutsu Of War <sub>feat</sub>
+- Critical Fury <sub>feat · nearest: Critical Focus (0.75)</sub>
+- Endurance <sub>feat</sub>
+- Power Of Youth <sub>feat</sub>
+- Commander <sub>feat</sub>
+- Critical Defense <sub>feat · nearest: Critical movement (0.63)</sub>
+- Awalened Mind <sub>feat · nearest: Chained Mind (0.67)</sub>
+- Immortal Love <sub>feat</sub>
+- Great Weapon Master <sub>feat · nearest: Primal Weapon mastery (Primal Weapon) (0.74)</sub>
+- Stars After Death <sub>feat</sub>
+- A, B, C's of Defeat <sub>feat</sub>
+- Celestial Chakra Mode, Stage 1 <sub>feat</sub>
+- Never Abandon a Friend <sub>feat · nearest: Nindo: Never Abandon A Friend (0.79)</sub>
+- Specialized Casting <sub>feat · nearest: Specialized Clones (Cloning Scout) (0.72)</sub>
+- Immutable Form <sub>feat</sub>
+- Red Chili Pill <sub>feat</sub>
+- Medic Adept <sub>feat</sub>
+- Desert Ruthlessness <sub>feat</sub>
+- Lion Fist <sub>feat</sub>
+- Elite Action (Solo) <sub>feat · nearest: Elite Clone (0.64)</sub>
+- Bestial Self Preservation <sub>feat</sub>
+- Evokers Ambition <sub>feat</sub>
+- Storm Technique <sub>feat</sub>
+- Charger <sub>feat</sub>
+- Scattershot <sub>feat</sub>
+- Tireless Focus <sub>feat</sub>
+- Scattershot <sub>feat</sub>
+- Genjutsu Counter <sub>feat · nearest: Sharingan: Genjutsu Counter (0.63)</sub>
+- Reckless <sub>feat</sub>
+- Waterfall Elite <sub>feat</sub>
+- Curse of Hatred <sub>feat</sub>
+- Order Boost <sub>feat</sub>
+- Scorching Hell <sub>feat · nearest: Scorching Heat (0.85)</sub>
+- Advanced Chakra Transformation <sub>feat · nearest: Advanced Transformations (0.79)</sub>
+- Demonic Endurance <sub>feat</sub>
+- Knowledge is Power <sub>feat</sub>
+- Savage Strike <sub>feat · nearest: Savage Attacker (0.64)</sub>
+- Rampage <sub>feat</sub>
+- Bonds of the Blade <sub>feat</sub>
+- Twisted Cloak, Stage 5 <sub>feat</sub>
+- Servant of the Undying <sub>feat</sub>
+- Uncanny Senses <sub>feat · nearest: Uncanny Dodge (0.67)</sub>
+- Cursed Technique <sub>feat</sub>
+- Aura: Guarded Support <sub>feat</sub>
+- No Luck Just Skill <sub>feat</sub>
+- Zombie <sub>feat</sub>
+- Heroes Thirst <sub>feat</sub>
+- Dark Chakra Cloak <sub>feat</sub>
+- Typhoon Training <sub>feat</sub>
+- Protector <sub>feat</sub>
+- Carnivorous <sub>feat</sub>
+- Modified Spirit <sub>feat</sub>
+- Patrons Focus <sub>feat · nearest: Weapon Focus (0.6)</sub>
+- Black Wolf <sub>feat</sub>
+- Grim <sub>feat</sub>
+- Tenacious Support <sub>feat · nearest: Tenacious Chakra (0.6)</sub>
+- Savior <sub>feat</sub>
+- Grappler <sub>feat</sub>
+- Greater Yang Seal <sub>feat</sub>
+- Yang Ward <sub>feat</sub>
+- Specialized Casting <sub>feat · nearest: Specialized Clones (Cloning Scout) (0.72)</sub>
+- Star Predation <sub>feat</sub>
+- Lava Release <sub>feat · nearest: Earth Release (Stone Crusher) (0.67)</sub>
+- Stone Breaker <sub>feat · nearest: Bone Breaker (0.83)</sub>
+- Iconic Reflexes <sub>feat</sub>
+- Test Subject (Mental) <sub>feat</sub>
+- Cuirsed Efficiency <sub>feat</sub>
+- Paths of Creation <sub>feat</sub>
+- Yang Weapon <sub>feat</sub>
+- Shooting Star <sub>feat</sub>
+- Rock Solid Ambition <sub>feat</sub>
+- Legendary Yin Seal <sub>feat</sub>
+- Celestial Empowerment <sub>feat</sub>
+- Incomprehensible Fortitude <sub>feat</sub>
+- The Giver <sub>feat</sub>
+- Protect The Young <sub>feat</sub>
+- Got Your Back <sub>feat</sub>
+- Absolute Inscription <sub>feat</sub>
+- Leaf Legacy <sub>feat</sub>
+- Thermal Vision <sub>feat</sub>
+- Yo, Yo, Yo, My NINJA! <sub>feat</sub>
+- Waxing Moon <sub>feat</sub>
+- Chakra Armour <sub>feat · nearest: Chakra Barrier (Barrier Scout) (0.69)</sub>
+- Demonic Power <sub>feat</sub>
+- First Impressions <sub>feat</sub>
+- Shadow Stealth <sub>feat · nearest: Shadow Snatch (0.69)</sub>
+- Healer <sub>feat</sub>
+- Sage Mantle <sub>feat</sub>
+- Hold Still <sub>feat</sub>
+- Water Dependant <sub>feat</sub>
+- Winged Dominance <sub>feat</sub>
+- Aura: Frightening Aura <sub>feat</sub>
+- Sage Resilience <sub>feat · nearest: Resilience (0.71)</sub>
+- Superior Power <sub>feat · nearest: Superior Clones (Cloning Scout) (0.69)</sub>
+- Retardant <sub>feat</sub>
+- Death Rattle <sub>feat</sub>
+- Paths of Destruction <sub>feat</sub>
+- Damage Absorption <sub>feat</sub>
+- Iron Fist <sub>feat · nearest: Iron will (0.63)</sub>
+- Aura: Lethal Ferocity <sub>feat</sub>
+- Aura Of Lighitning <sub>feat</sub>
+- Final Moments <sub>feat</sub>
+- Water Adept <sub>feat</sub>
+- Amplified Defense <sub>feat · nearest: Amplified Force (0.69)</sub>
+- Adapting Defenses <sub>feat</sub>
+- Swarm <sub>feat</sub>
+- Savage Form <sub>feat</sub>
+- Aura: Destabilized Chakra Field <sub>feat</sub>
+- Murder <sub>feat</sub>
+- Self-Destruct <sub>feat</sub>
+- Hardened Scales <sub>feat</sub>
+- Evasive Nature <sub>feat</sub>
+- Lesser Yin Seal <sub>feat</sub>
+- Blue Lullaby <sub>feat</sub>
+- Heavy Weapon Expert <sub>feat</sub>
+- Susanoo Master <sub>feat · nearest: Summoning Master (Summoner) (0.6)</sub>
+- Magnet Techniques <sub>feat · nearest: Warden Techniques (0.73)</sub>
+- Redirect <sub>feat</sub>
+- Exoskeleton <sub>feat</sub>
+- The King <sub>feat</sub>
+- Sages Wisdom <sub>feat</sub>
+- Sound-Tech <sub>feat</sub>
+- Yin Senjutsu <sub>feat</sub>
+- Revenge <sub>feat</sub>
+- Power Of Pride <sub>feat</sub>
+- Shock and Awe <sub>feat</sub>
+- Provocation <sub>feat</sub>
+- Floating Majesty <sub>feat</sub>
+- Unmatchable Casting <sub>feat</sub>
+- Press The Attack <sub>feat · nearest: Aggressive Attack (Blade Warden) (0.69)</sub>
+- Yin Chakra Imitation <sub>feat</sub>
+- Elemental Protection <sub>feat · nearest: Elemental Disruption (0.68)</sub>
+- Alien Presence <sub>feat · nearest: Warden’s Presence (Blade Warden) (0.79)</sub>
+- Sun Boost <sub>feat</sub>
+- Efficient Mind <sub>feat · nearest: Efficient Chain (0.71)</sub>
+- Mist Sight <sub>feat</sub>
+- Artificial Endurance <sub>feat</sub>
+- Grimy <sub>feat</sub>
+- Enhanced Genjutsu <sub>feat</sub>
+- Abandon A Friend <sub>feat</sub>
+- Chakra Protection <sub>feat · nearest: Aura of Protection (Obsidian Guard) (0.69)</sub>
+- Graceful Charity <sub>feat</sub>
+- Lethal Edge <sub>feat</sub>
+- Chakra Efficiency <sub>feat</sub>
+- Zenith <sub>feat</sub>
+- Hazardous Atmosphere <sub>feat</sub>
+- Explosive Techniques <sub>feat</sub>
+- Aura: Defensive Commands <sub>feat</sub>
+- Kinetic Ambition <sub>feat</sub>
+- False Appearance <sub>feat</sub>
+- Unrestrainable <sub>feat</sub>
+- Coordinate <sub>feat</sub>
+- Cursed Resilience <sub>feat · nearest: Resilience (0.63)</sub>
+- Finger Break <sub>feat</sub>
+- Aggressive <sub>feat · nearest: Aggressive Attack (Blade Warden) (0.63)</sub>
+- Chimera Technique <sub>feat</sub>
+- Aura: Destabilization <sub>feat</sub>
+- The [Macguffin] <sub>feat</sub>
+- Ghoul <sub>feat</sub>
+- Avian Training <sub>feat</sub>
+- Fabrication of Stone <sub>feat</sub>
+- Scorching Aura <sub>feat · nearest: Scorching Heat (0.69)</sub>
+- Ricochet <sub>feat</sub>
+- Lava Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.69)</sub>
+- Can't Escape <sub>feat</sub>
+- Inspiring Leader <sub>feat · nearest: Inspiring Words (0.67)</sub>
+- Earth Glide <sub>feat</sub>
+- Combat Medic <sub>feat</sub>
+- Unnatural Resistance <sub>feat · nearest: Mental Resistance (0.74)</sub>
+- Expert Seal Weaver <sub>feat</sub>
+- Dead To Rights <sub>feat</sub>
+- Helpful <sub>feat</sub>
+- Hide In Plain Sight <sub>feat</sub>
+- Bestial Fury <sub>feat</sub>
+- Primate Training <sub>feat</sub>
+- Dark Gift <sub>feat</sub>
+- Get Into Position <sub>feat</sub>
+- Twisted Cloak, Stage 3 <sub>feat</sub>
+- Elemental Wrath <sub>feat · nearest: Elemental Aura (Elemental Scout) (0.71)</sub>
+- Teamwork <sub>feat</sub>
+- Patrons Power <sub>feat · nearest: Aura of Power (in the aura) (0.64)</sub>
+- Adept Sensory Shinobi <sub>feat</sub>
+- Insectoid Training <sub>feat</sub>
+- Tough <sub>feat</sub>
+- Celestial Chakra Mode, Stage 2 <sub>feat</sub>
+- Bone Weapons Enhancement <sub>feat</sub>
+- Bombastic <sub>feat</sub>
+- Potent Casting <sub>feat</sub>
+- Serrated Edges <sub>feat</sub>
+- Frigid Cold <sub>feat</sub>
+- Bloodfury <sub>feat</sub>
+- Chimeric Ambition <sub>feat · nearest: Chimeric Mutation (0.75)</sub>
+- Spider Climb <sub>feat</sub>
+- Home Turf Advantage <sub>feat</sub>
+- Never Back Down <sub>feat · nearest: Nindo: Never Back Down (0.72)</sub>
+- Cleave <sub>feat</sub>
+- Clone Expert <sub>feat</sub>
+- Celestial Truth Orbs <sub>feat</sub>
+- Believe It! <sub>feat</sub>
+- Apex Territory <sub>feat</sub>
+- Chilled Body <sub>feat</sub>
+- Overwhelming Presence <sub>feat · nearest: Overwhelming Malice (0.7)</sub>
+- Sages Endurance <sub>feat</sub>
+- Serpent Senses <sub>feat</sub>
+- Shark Skin <sub>feat</sub>
+- Eight Inner Gates (2) <sub>feat</sub>
+- Desperate Rage <sub>feat</sub>
+- War Born Prejudice <sub>feat</sub>
+- Peace Boost <sub>feat</sub>
+- Indominable <sub>feat</sub>
+- Durable <sub>feat</sub>
+- Snow Tech <sub>feat</sub>
+- Can't Hold Me Down <sub>feat</sub>
+- Short Fuse, Long Memory <sub>feat</sub>
+- Evasive <sub>feat</sub>
+- Unnatural Ferocity <sub>feat · nearest: Unbound Ferocity (0.65)</sub>
+- Augmented Physicality <sub>feat</sub>
+- Genius Potential <sub>feat</sub>
+- Primalist Wrath <sub>feat</sub>
+- Frost <sub>feat</sub>
+- Alien Logic <sub>feat</sub>
+- Savage Flurry <sub>feat</sub>
+- Primalist Wrath <sub>feat</sub>
+- Master Mental Alteration <sub>feat · nearest: Yamanaka: Latent Master Mental Alteration (0.61)</sub>
+- Cleave <sub>feat</sub>
+- Aura: Damaging <sub>feat</sub>
+- Cosmic Backlash <sub>feat</sub>
+- Enhanced Nature Release <sub>feat · nearest: Prime Nature Release (0.67)</sub>
+- Mental Domination <sub>feat · nearest: Mental Recalibration (0.63)</sub>
+- Natural Growth <sub>feat</sub>
+- Corrosive Body <sub>feat · nearest: Corrosive Kisses (0.64)</sub>
+- Sage Efficiency <sub>feat</sub>
+- Hard To Hit <sub>feat</sub>
+- Test Subject (Physical) <sub>feat</sub>
+- The Light <sub>feat</sub>
+- Shark Tooth <sub>feat</sub>
+- GLI̷̡͔̭̞̞͚̬͈͍̟̳͉̮̜̼͋͐͌͑̈͜͜T̴̳̅̽̀̋͝͝ C̴̳̅̽̀̆͝͝ H̴̳̅̽̀̔͝͝ ED Boost <sub>feat</sub>
+- Pervasive Lightning <sub>feat</sub>
+- Flight <sub>feat</sub>
+- Key to Espionage <sub>feat</sub>
+- Malefic Guard <sub>feat</sub>
+- Dragon Training <sub>feat · nearest: Unreasonable Training (Passionate) (0.6)</sub>
+- Powerful Penetration <sub>feat</sub>
+- Dragons Wrathful Aura <sub>feat</sub>
+- Lightning Sabre <sub>feat · nearest: Lightning Breaker (Lightning Breaker) (0.63)</sub>
+- Guardian <sub>feat · nearest: Guardian Force (Obsidian Guard) (0.62)</sub>
+- Elemental Wrath <sub>feat · nearest: Elemental Aura (Elemental Scout) (0.71)</sub>
+- Never Give Up <sub>feat · nearest: Nindo: Never Give up (0.69)</sub>
+- Revenge <sub>feat</sub>
+- Escape <sub>feat</sub>
+- Primalist Wrath <sub>feat</sub>
+- Gritty Survivalist <sub>feat</sub>
+- Malefic Boost <sub>feat</sub>
+- Chakra Protection <sub>feat · nearest: Aura of Protection (Obsidian Guard) (0.69)</sub>
+- Damage Transfer <sub>feat</sub>
+- Medic Expert <sub>feat</sub>
+- Destruction Arts <sub>feat</sub>
+- Nin-Dog Attack <sub>feat · nearest: Nin-Dog Traits (0.67)</sub>
+- Snow Release <sub>feat · nearest: Wood Release (0.73)</sub>
+- Savage Flurry <sub>feat</sub>
+- Iconic Focus <sub>feat</sub>
+- Tyrant Boost <sub>feat</sub>
+- Seven Swordsman <sub>feat</sub>
+- Superior Skill <sub>feat · nearest: Superior Scout (0.69)</sub>
+- Divine Shikigami <sub>feat</sub>
+- Inferno Training <sub>feat</sub>
+- Press The Attack <sub>feat · nearest: Aggressive Attack (Blade Warden) (0.69)</sub>
+- Perfect Chakra Control <sub>feat</sub>
+- Quicklime <sub>feat</sub>
+- Terrain Advantage <sub>feat</sub>
+- Iconic Strength <sub>feat</sub>
+- Aura: Combat Guidance <sub>feat</sub>
+- Bane of Dark <sub>feat</sub>
+- Long Lasting Grudge <sub>feat</sub>
+- Mistchivious Gambit <sub>feat</sub>
+- Can't Fool The Byakugan <sub>feat</sub>
+- Silent Fist <sub>feat · nearest: Agile Fist (0.6)</sub>
+- Chakra Weapons <sub>feat</sub>
+- Invisible <sub>feat</sub>
+- Elemental Savagery <sub>feat · nearest: Elemental Malady (0.71)</sub>
+- Alien Abilities <sub>feat</sub>
+- Sacred Body <sub>feat</sub>
+- You Can't Hide <sub>feat</sub>
+- Mobile <sub>feat</sub>
+- Bane of Light <sub>feat</sub>
+- Torque Casting <sub>feat</sub>
+- Layered Genjutsu <sub>feat</sub>
+- Honorable <sub>feat</sub>
+- Prideful Gaze <sub>feat</sub>
+- Faithful <sub>feat</sub>
+- Twisted Cloak, Stage 1 <sub>feat</sub>
+- Unreadable <sub>feat</sub>
+- Rock Hard <sub>feat</sub>
+- Magnet Release <sub>feat · nearest: Water Release (Tsunami) (0.69)</sub>
+- Strikers Focus <sub>feat</sub>
+- THEY HAVE BLESSED ME! <sub>feat</sub>
+- Iconic Legacy <sub>feat</sub>
+- Crystaline Stone <sub>feat</sub>
+- Tactical Focus <sub>feat · nearest: Critical Focus (0.75)</sub>
+- Legendary Sage Mode <sub>feat</sub>
+- Puff of Smoke <sub>feat</sub>
+- Scattershot <sub>feat</sub>
+- Savage Flurry <sub>feat</sub>
+- Fatso Fortitude <sub>feat</sub>
+- Sure-Footed <sub>feat</sub>
+- Sensory Shinobi <sub>feat · nearest: Sensory Stance (0.64)</sub>
+- Potent Poison <sub>feat</sub>
+- Elemental Weapons <sub>feat · nearest: Elemental Aura (Elemental Scout) (0.67)</sub>
+- Strength Of Will <sub>feat · nearest: Medical Release: Strength of 100 (0.71)</sub>
+- Advanced Study <sub>feat</sub>
+- Unlimited Potential <sub>feat · nearest: Untapped Potential (Assault Scout) (0.72)</sub>
+- Stance Break <sub>feat</sub>
+- Raw Chakra <sub>feat · nearest: Star Chakra (0.7)</sub>
+- Fortuitous <sub>feat</sub>
+- Potent Casting <sub>feat</sub>
+
+</details>
+
+<details><summary>backgrounds (18)</summary>
+
+- Exotic Gaming Set <sub>loot</sub>
+- Poorly Written Map <sub>loot</sub>
+- Shelter of the Faithful <sub>feat</sub>
+- Small Token <sub>loot</sub>
+- Clan Emblem <sub>loot</sub>
+- 3 Training Strategies Books <sub>loot</sub>
+- Heirloom <sub>loot</sub>
+- Signet Ring <sub>loot</sub>
+- Coin Pouch <sub>container</sub>
+- Small Jewel <sub>loot</sub>
+- Last Letter <sub>loot</sub>
+- Bingo Book <sub>loot</sub>
+- Set Of Weights (50+ Lbs.) <sub>loot</sub>
+- Love Letter <sub>loot</sub>
+- Manifesto <sub>loot</sub>
+- Old Map <sub>loot</sub>
+- Teachings Books <sub>loot</sub>
+- Diary Of Your Experiences <sub>loot</sub>
+
+</details>
+
+<details><summary>clan (1283)</summary>
+
+- Latent Advanced Nature Transformation I <sub>feat · nearest: Sarutobi: Latent Advanced Nature Transformation I (0.81)</sub>
+- Sharingan Advancement 2 <sub>feat</sub>
+- Spider Techniques <sub>feat · nearest: Reapers Techniques (0.73)</sub>
+- Boil Release Unrivaled Strength <sub>spell</sub>
+- Hozuki Blade <sub>spell</sub>
+- Hoshi Clan Jutsu <sub>feat</sub>
+- Latent Concussive Blasts II <sub>feat · nearest: Bakuton: Latent Concussive Blasts II (0.77)</sub>
+- Dark Contingency <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Soft Physique Modification II <sub>feat · nearest: Synthetic Human: Latent Soft Physique Modification II (0.7)</sub>
+- Mastered Sharingan <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Tsunade's Legacy <sub>feat</sub>
+- Blood of the Dragon <sub>feat · nearest: Blood of the Fan (0.75)</sub>
+- Vulgar Mockery <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Speed Blitz <sub>feat</sub>
+- Gathering of the Snakes <sub>spell</sub>
+- Uchiha Techniques <sub>feat · nearest: Burst Techniques (0.6)</sub>
+- Gentle Fist Stance <sub>feat · nearest: Scroll Fist Stance (0.69)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Explosion Release Clay Chase Down <sub>spell</sub>
+- Razors Edge <sub>feat</sub>
+- Snake Speech <sub>feat · nearest: Beast Speech (0.64)</sub>
+- Latent Paper Reservoir I <sub>feat · nearest: Hozuki: Latent Water Reservoirs I (0.7)</sub>
+- Latent Sharpened Edge <sub>feat · nearest: Yamada: Latent Sharpened Edge (0.76)</sub>
+- Inuzuka Clan Jutsu <sub>feat · nearest: Inuzuka: Clan Feats (0.73)</sub>
+- Latent Genwa <sub>feat</sub>
+- Latent Immune System II <sub>feat</sub>
+- Genjutsu Counter 1 <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Storming Waves <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Red Death <sub>spell</sub>
+- Latent Ketsuryūgan II <sub>feat · nearest: Chinoike: Latent Ketsuryūgan II (0.7)</sub>
+- Latent Plasma Release II <sub>feat · nearest: Keton: Latent Plasma Release II (0.81)</sub>
+- Chilling Realization <sub>feat</sub>
+- Latent Storm Release II <sub>feat · nearest: Ranton: Latent Storm  Release II (0.77)</sub>
+- Folding Petals <sub>feat</sub>
+- Swift Release Spiraling Flash <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Crystal Release <sub>feat · nearest: Yin Seal: Release (Combat Medic) (0.71)</sub>
+- 1 Tomoe Sharingan <sub>feat · nearest: Sharingan (0.6)</sub>
+- Latent Galvanation <sub>feat · nearest: Ranton: Latent Galvanation (0.74)</sub>
+- Latent Boiling Chakra I <sub>feat · nearest: Futton: Latent Boiling Chakra I (0.77)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Fuma <sub>race</sub>
+- Plasma Release Neon Marker <sub>spell · nearest: Plasma Release: Stellar Web (0.7)</sub>
+- Quickened Assault <sub>feat</sub>
+- Typhoon Release <sub>feat · nearest: Wood Release (0.64)</sub>
+- Storm Release Storm Wave <sub>spell</sub>
+- Latent Fuinjutsu Master II <sub>feat · nearest: Uzumaki: Latent Fuinjutsu Master II (0.77)</sub>
+- Latent Sanguine Prowess V <sub>feat · nearest: Chinoike: Latent Sanguine Prowess V (0.73)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Yamnaka <sub>feat</sub>
+- Mind Detection Technique <sub>spell · nearest: Non-detection (0.77)</sub>
+- Galvanation <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Sharingan Dodge 1 <sub>feat · nearest: Sharingan (0.6)</sub>
+- Latent Advanced Nature Proficiency I <sub>feat · nearest: Sarutobi: Latent Advanced Nature Proficiency I (0.8)</sub>
+- Latent Supreme Nightvision II <sub>feat · nearest: Vesper: Latent Supreme Nightvision II (0.81)</sub>
+- Latent Nara <sub>feat</sub>
+- Sharingan Advancement <sub>feat</sub>
+- Sacred Body <sub>feat</sub>
+- Yamada Asaemon <sub>feat</sub>
+- Iburi Techniques <sub>feat · nearest: Burst Techniques (0.79)</sub>
+- Falling Heaven Focus <sub>spell · nearest: Falling Heaven: Cross (0.78)</sub>
+- Latent Plasma Release I <sub>feat · nearest: Keton: Latent Plasma Release I (0.8)</sub>
+- Uchiha Shuriken Rain <sub>spell</sub>
+- Water Escape <sub>spell</sub>
+- Advanced Chakra Control <sub>feat</sub>
+- Latent Bone Weapons II <sub>feat · nearest: Kaguya: Latent Bone  Weapons II (0.75)</sub>
+- Latent Divine Shikigami <sub>feat · nearest: Shikigami: Latent Divine Shikigami (0.7)</sub>
+- Kujaku Art Peacock Wings <sub>spell</sub>
+- Copy Wheel 1 <sub>feat</sub>
+- Guardian Spirit <sub>feat · nearest: Guardian Knight (0.71)</sub>
+- Latent Yin Chakra Adept III <sub>feat · nearest: Kuru: Latent Yin Chakra Adept III (0.85)</sub>
+- Latent Supernatural Speed V <sub>feat · nearest: Namikaze: Latent Supernatural Speed V (0.75)</sub>
+- Latent Data Release II <sub>feat · nearest: Genwa: Latent Data Release II (0.79)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Formation Casting <sub>feat</sub>
+- Windborne <sub>feat</sub>
+- Latent Supreme Being II <sub>feat · nearest: Vesper: Latent Supreme Being II (0.77)</sub>
+- Young Tamaskan <sub>feat</sub>
+- Jet Propulsion Barrage <sub>spell</sub>
+- Dragon Clan Jutsu <sub>feat</sub>
+- Broiling Body <sub>feat</sub>
+- Latent Fushin <sub>feat</sub>
+- Demonic Instrument Amped Shot <sub>spell · nearest: Demonic Instrument: Raging Demon (0.71)</sub>
+- Razor Sharp Senses <sub>feat</sub>
+- Latent Enlightening Grasp II <sub>feat · nearest: Keton: Latent Enlightening Grasp II (0.83)</sub>
+- Latent Food Conversion II <sub>feat · nearest: Akimichi: Latent Food Conversion II (0.73)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Food Born Hardiness <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Supernatural Speed VI <sub>feat · nearest: Namikaze: Latent Supernatural Speed VI (0.76)</sub>
+- Churning Magma <sub>feat</sub>
+- Latent Supernatural Speed II <sub>feat · nearest: Namikaze: Latent Supernatural Speed II (0.76)</sub>
+- Latent Cataclysmic II <sub>feat · nearest: Bakuton: Latent Cataclysmic II (0.73)</sub>
+- Hydrofication <sub>spell</sub>
+- Comet Beam <sub>spell</sub>
+- Latent Third Eye III <sub>feat · nearest: Tsuchigumo: Latent Third Eye III (0.63)</sub>
+- Latent Crystalized Focus I <sub>feat · nearest: Shoton: Latent Crystalized Focus I (0.79)</sub>
+- Ranged Artillery <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Serpent Adaptation <sub>spell</sub>
+- Latent Monkeys Paw I <sub>feat · nearest: Shí Hóu: Latent Monkeys Paw I (0.73)</sub>
+- Corrosive Aura <sub>feat · nearest: Corrosive Kisses (0.64)</sub>
+- Flash of Defense <sub>feat</sub>
+- Latent Kashu <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Mass Release <sub>feat · nearest: Earth Release (Stone Crusher) (0.67)</sub>
+- Latent Onijutsu III <sub>feat · nearest: Kurama: Latent Onijutsu III (0.74)</sub>
+- Owl Form <sub>feat</sub>
+- Boiling Chakra <sub>feat · nearest: Toxic Chakra (0.62)</sub>
+- Latent Ravenous Chakra II <sub>feat · nearest: Hoshigaki: Latent Ravenous  Chakra II (0.7)</sub>
+- Swirling Cyclone <sub>feat · nearest: Swirling Currents (0.67)</sub>
+- Latent Inuzuka <sub>feat</sub>
+- Latent Auditory Weaponry III <sub>feat · nearest: Kashu: Latent Auditory Weaponry III (0.83)</sub>
+- Single-Swing Style Disabling Cut <sub>spell</sub>
+- Kashu Hijutsu <sub>feat · nearest: Kashu: A-Rank Hijutsu (0.71)</sub>
+- Latent Chinoike <sub>feat</sub>
+- Regeneration <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Kurugan Bonus Action <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Battle Hungry II <sub>feat · nearest: Kaguya: Latent Battle Hungry II (0.77)</sub>
+- Amphibious <sub>feat</sub>
+- Auditory Literacy <sub>feat</sub>
+- Spider Art Brood Mother Summoning <sub>spell</sub>
+- Cataclysmic <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Iron-Shine Guard <sub>spell · nearest: Iron Vanguard (0.71)</sub>
+- Latent Fuma <sub>feat</sub>
+- Echo-Location <sub>feat</sub>
+- Insect Clone <sub>spell · nearest: Ink Clone (0.64)</sub>
+- Latent Supernatural Speed I <sub>feat · nearest: Namikaze: Latent Supernatural Speed I (0.75)</sub>
+- Latent Vesper <sub>feat</sub>
+- Crystal Release Shuriken Wild Dance <sub>spell</sub>
+- Latent Yin Chakra Adept I <sub>feat · nearest: Kuru: Latent Yin Chakra Adept I (0.84)</sub>
+- Vesper Clan Techniques <sub>feat · nearest: Reapers Techniques (0.68)</sub>
+- Formation of Ten Thousand Snakes <sub>spell · nearest: Basilisk Art: Formation of One Thousand Snakes (0.63)</sub>
+- Genjutsu Resistance II <sub>feat · nearest: Kurama: Genjutsu Resistance II (0.77)</sub>
+- Augmented Explosives <sub>feat</sub>
+- Empowered Healing <sub>feat · nearest: Empowered Medicine (0.71)</sub>
+- Raw Chakra <sub>feat · nearest: Star Chakra (0.7)</sub>
+- Latent Exoskeleton II <sub>feat · nearest: Tsuchigumo: Latent Exoskeleton II (0.66)</sub>
+- Mind Connection Technique <sub>spell</sub>
+- Meteoric Caster <sub>feat · nearest: Meteoric Dowsing (0.6)</sub>
+- Latent Reinforced and Pressurized III <sub>feat · nearest: Konjiki: Latent Reinforced and Pressurized III (0.83)</sub>
+- Shocking Storm <sub>feat</sub>
+- Chakra Tenacity <sub>feat</sub>
+- Magnet Techniques <sub>feat · nearest: Warden Techniques (0.73)</sub>
+- Latent Frigid Cold III <sub>feat · nearest: Yuki: Latent Frigid Cold III (0.83)</sub>
+- Latent Corrupted Chakra Mode I <sub>feat · nearest: Synthetic Human: Latent Corrupted Chakra Mode I (0.65)</sub>
+- Inhuman Lifeforce <sub>feat</sub>
+- Sanguine Adept <sub>feat</sub>
+- Explosion Release Prime <sub>spell</sub>
+- Bug Host <sub>feat</sub>
+- Adamantine Striking Chains <sub>spell</sub>
+- Web-Weaving Predator <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Corrosive Techniques <sub>feat · nearest: Corrosive Kisses (0.61)</sub>
+- Latent Fuinjutsu Master I <sub>feat · nearest: Uzumaki: Latent Fuinjutsu Master I (0.76)</sub>
+- Combination Master <sub>feat · nearest: Combination Technique (Summoner) (0.65)</sub>
+- Adamantine Binding Chains <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Overloaded Regeneration <sub>feat · nearest: Hanami: Latent Overloaded Regeneration (0.82)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Raw Chakra Form II <sub>feat · nearest: Jugo: Latent Raw Chakra Form II (0.84)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Broiling Mind <sub>feat · nearest: Broiling Rampart (0.6)</sub>
+- Latent White Chakra II <sub>feat · nearest: Hatake: Latent White Chakra II (0.76)</sub>
+- Latent Hoshi <sub>feat</sub>
+- Coordinate <sub>feat</sub>
+- Crystal Release Jade Crystal Hexagonal Pillars <sub>spell</sub>
+- Latent 72 Transformations I <sub>feat · nearest: Shí Hóu: Latent 72 Transformations I (0.79)</sub>
+- Latent Bug Host I <sub>feat · nearest: Aburame: Latent Bug Host I (0.67)</sub>
+- Latent Swirling Currents I <sub>feat · nearest: Jiton: Latent Swirling Currents I (0.81)</sub>
+- Hypnotic Eye 1 <sub>feat</sub>
+- 8-Trigrams Spiraling Heaven Palm <sub>spell</sub>
+- Latent Exoskeleton I <sub>feat · nearest: Tsuchigumo: Latent Exoskeleton I (0.64)</sub>
+- Latent Bug Host II <sub>feat · nearest: Aburame: Latent Bug Host II (0.68)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Food Pill III <sub>feat · nearest: Akimichi: Latent Food Pill III (0.68)</sub>
+- Serpent Mimicry <sub>feat</sub>
+- Dragon's Blood <sub>feat</sub>
+- Latent Water Reservoirs IV <sub>feat · nearest: Hozuki: Latent Water Reservoirs IV (0.79)</sub>
+- Water Release Simplicity <sub>feat</sub>
+- Shadow Possession Techniques <sub>feat</sub>
+- Latent Magnetic Mark I <sub>feat · nearest: Jiton: Latent Magnetic Mark I (0.79)</sub>
+- Maneuvering Shuriken <sub>feat</sub>
+- Latent Shakuton <sub>feat</sub>
+- Single-Swing Style Multi-Cut <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Synthetic Sage <sub>feat · nearest: Synthetic Awakening (0.61)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Will- O-Wisps II <sub>feat · nearest: Iburi: Latent Will-O-Wisps II (0.77)</sub>
+- Explosion Release Clay Flight <sub>spell</sub>
+- Self-Taught Skills <sub>feat</sub>
+- Misty Leap <sub>spell</sub>
+- Poison Adept <sub>feat</sub>
+- Bestial Fury <sub>feat</sub>
+- Latent Chakra Sense I <sub>feat · nearest: Aburame: Latent Chakra Sense I (0.72)</sub>
+- Latent Shark Skinned Predator <sub>feat · nearest: Hoshigaki: Latent Shark Skinned Predator (0.74)</sub>
+- Efficient Byakugan <sub>feat · nearest: Efficient Chain (0.65)</sub>
+- Shikigami Techniques <sub>feat</sub>
+- Latent Scorch Release III <sub>feat · nearest: Shakuton: Latent Scorch  Release III (0.73)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Kujaku Beast <sub>spell</sub>
+- Latent Shoton <sub>feat</sub>
+- Latent 72 Transformations II <sub>feat · nearest: Shí Hóu: Latent 72 Transformations II (0.8)</sub>
+- Overwhelming Onijutsu <sub>feat · nearest: Overwhelming Malice (0.6)</sub>
+- Monster Of The Mist <sub>feat · nearest: Heir of the Mist (0.63)</sub>
+- Savage Attack <sub>feat · same name, another class or clan: Hunter-Nin / Hunters Exploits / Combat Exploits</sub>
+- Iron Fangs <sub>spell</sub>
+- Uchiha Flame Flower <sub>spell · nearest: Uchiha Flame Spiral (0.65)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Rock-Hard Stability I <sub>feat · nearest: Shoton: Latent Rock-Hard Stability I (0.8)</sub>
+- Reckless Style <sub>feat · nearest: Reckless Payloads (0.67)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Single- Swing Style II <sub>feat · nearest: Yamada: Latent Single-Swing Style II (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Boil Release I <sub>feat · nearest: Futton: Latent Boil Release I (0.75)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Master of Transformations <sub>feat · nearest: Advanced Transformations (0.64)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Third Eye II <sub>feat · nearest: Tsuchigumo: Latent Third Eye II (0.62)</sub>
+- Hidden Sound <sub>feat · nearest: Hidden hand (0.73)</sub>
+- Crystalline Stone <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Boil Release <sub>feat · nearest: Wood Release (0.73)</sub>
+- Latent Master Mental Alteration <sub>feat · nearest: Yamanaka: Latent Master Mental Alteration (0.78)</sub>
+- 6-Armed Predator <sub>feat · nearest: Apex Predator (11th) (0.71)</sub>
+- Latent Smoke Aberration II <sub>feat · nearest: Iburi: Latent Smoke Aberration II (0.82)</sub>
+- Disorienting Chords <sub>feat · nearest: Disorienting Strike (0.67)</sub>
+- Latent Byakugan III <sub>feat · nearest: Hyuga: Latent Byakugan III (0.77)</sub>
+- Battle Hunger <sub>feat</sub>
+- Hozuki Executioner <sub>feat · nearest: Executioner (0.65)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Specialized training <sub>feat · nearest: Specialized Clones (Cloning Scout) (0.63)</sub>
+- Latent Frigid Cold II <sub>feat · nearest: Yuki: Latent Frigid Cold II (0.82)</sub>
+- Hyuga Clan Jutsu <sub>feat · nearest: Hyuga: Clan Feats (0.69)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Hardened Body, Hardened Mind <sub>feat · nearest: Hanami: Latent Hardened Body, Hardened Mind (0.83)</sub>
+- Bountiful Light <sub>feat</sub>
+- Charming Gaze <sub>spell · nearest: Fire Release: Burning Gaze (0.67)</sub>
+- Steel Release Steel Shield Technique <sub>spell · nearest: Steel Release: Steel Suit (0.64)</sub>
+- Latent Genjutsu Specialty I <sub>feat · nearest: Kurama: Latent Genjutsu Specialty I (0.8)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Crystal Empowerment <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Wild Sense II <sub>feat · nearest: Inuzuka: Latent Wild Sense II (0.71)</sub>
+- Data Release Surge <sub>spell · nearest: Data Release: Torrent (0.72)</sub>
+- Host Of Flames <sub>feat</sub>
+- Young Kugsha <sub>feat</sub>
+- Dragon Breath <sub>spell · nearest: Dragon Crush (0.67)</sub>
+- Adept Kurugan <sub>feat</sub>
+- Human Cocoon <sub>spell</sub>
+- Latent Shuriken Master II <sub>feat · nearest: Fuma: Latent Shuriken Master II (0.85)</sub>
+- Latent Insect Focus III <sub>feat · nearest: Aburame: Latent Insect  Focus III (0.73)</sub>
+- Latent Scorching Heat II <sub>feat · nearest: Shakuton: Latent Scorching  Heat II (0.72)</sub>
+- Latent One with Earth <sub>feat · nearest: Shoton: Latent One with Earth (0.75)</sub>
+- Yamanaka Techniques <sub>feat</sub>
+- Genjutsu Specialty <sub>feat</sub>
+- Phoenix Form <sub>feat</sub>
+- Typhoon Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.63)</sub>
+- Reality Bender <sub>feat</sub>
+- Latent Beast Master I <sub>feat · nearest: Inuzuka: Latent Beast Master I (0.72)</sub>
+- Latent Onijutsu II <sub>feat · nearest: Kurama: Latent Onijutsu II (0.73)</sub>
+- Latent Sharingan II <sub>feat · nearest: Uchiha: Latent Sharingan II (0.74)</sub>
+- Latent Lava Release III <sub>feat · nearest: Yoton: Latent Lava Release III (0.8)</sub>
+- Mitotic Regeneration <sub>feat · nearest: Quickened Regeneration (0.62)</sub>
+- Sharingan Advancement 4 <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Plasma Release Projected Chaotic Explosion <sub>spell</sub>
+- Latent Savage Attack III <sub>feat · nearest: Inuzuka: Latent Savage Attack III (0.75)</sub>
+- Latent Typhoon Release II <sub>feat · nearest: Fūshin: Latent Typhoon Release II (0.79)</sub>
+- Explosion Release I <sub>feat</sub>
+- Latent Draining Seals I <sub>feat · nearest: Uzumaki: Latent Draining Seals I (0.73)</sub>
+- Zero To Hero <sub>feat</sub>
+- Passive Affinity <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Wolf Form <sub>feat</sub>
+- Latent Paper Expert I <sub>feat · nearest: Shikigami: Latent Paper Expert I (0.67)</sub>
+- Swift Focus <sub>feat · nearest: Split Focus (Layered Reality) (0.67)</sub>
+- Endless Spiral of Burning Death and Never-Ending Hatred <sub>feat</sub>
+- Multi-Swing Style First Cut <sub>spell</sub>
+- Steel Release <sub>feat · nearest: Water Release (Tsunami) (0.67)</sub>
+- Reinforced and Pressurized <sub>feat · nearest: Konjiki: Latent Reinforced and Pressurized I (0.63)</sub>
+- Akimichi Clan Jutsu <sub>feat · nearest: Akimichi: Clan Feats (0.75)</sub>
+- Working the Angles <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Shark Tooth <sub>feat</sub>
+- Hidden Shadow Snake Burial <sub>spell</sub>
+- Rock Hard Stability <sub>feat</sub>
+- Lifeforce Connection <sub>feat</sub>
+- Spider Nest Summoning Rain of Spiders <sub>spell · nearest: Spider Art: Rain of Spiders (0.61)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Dark Blade <sub>spell · nearest: Black Blade (0.7)</sub>
+- Masterwork Skills <sub>feat</sub>
+- Latent Fundamental Difference I <sub>feat · nearest: Uzumaki: Latent Fundamental Difference I (0.8)</sub>
+- Unfettered Foresight <sub>spell</sub>
+- Swift Release Phase <sub>spell</sub>
+- Cursed Onijutsu <sub>feat</sub>
+- Energy Overflow <sub>feat · nearest: Healing Overflow (Adept Medic) (0.6)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Dragon's Claws <sub>feat · nearest: Dragons Rage (0.6)</sub>
+- Water Dependency <sub>feat</sub>
+- Never Give In <sub>feat · nearest: Nindo: Never Give In (0.69)</sub>
+- Latent Enlightening Grasp I <sub>feat · nearest: Keton: Latent Enlightening Grasp I (0.83)</sub>
+- Yin Chakra Mastery <sub>feat</sub>
+- Latent Shocking Wave I <sub>feat · nearest: Ranton: Latent Shocking  Wave I (0.76)</sub>
+- Latent Magnet Release I <sub>feat · nearest: Jiton: Latent Magnet  Release I (0.8)</sub>
+- Plasma Release Chaos Rising <sub>spell · nearest: Plasma Release: Nova Ascension (0.62)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Butterfly Mode <sub>spell · nearest: Butterfly Kick (0.69)</sub>
+- Crystal Release Hexagonal Crystal Shuriken <sub>spell</sub>
+- Latent Shi Hou <sub>feat</sub>
+- Copy Wheel 2 <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Medical Fist III <sub>feat · nearest: Hanami: Latent Medical Fist III (0.77)</sub>
+- Adaptive Camouflage Technique <sub>spell · nearest: Basilisk Art: Adaptive Camouflage (0.62)</sub>
+- Latent Boil Over II <sub>feat · nearest: Futton: Latent Boil Over II (0.73)</sub>
+- Aggressive Assault <sub>feat · nearest: Aggressive Attack (Blade Warden) (0.71)</sub>
+- Latent Steel Release II <sub>feat · nearest: Konjiki: Latent Steel Release II (0.74)</sub>
+- Data Release Blade Crash <sub>spell · nearest: Data Release: Data Crash (0.81)</sub>
+- Latent Raw Chakra III <sub>feat · nearest: Jugo: Latent Raw Chakra III (0.82)</sub>
+- Agile Stance <sub>feat · nearest: Blade Stance (0.64)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Mental Boon <sub>feat</sub>
+- Sharpened Edge <sub>feat</sub>
+- Lava Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.69)</sub>
+- Latent Weapon Formation I <sub>feat · nearest: Konjiki: Latent Weapon Formation I (0.76)</sub>
+- Latent Charming Persona <sub>feat · nearest: Vesper: Latent Charming Persona (0.78)</sub>
+- Ice Dome of Nothingness <sub>spell</sub>
+- Latent Dust Layer I <sub>feat · nearest: Jiton: Latent Dust Layer I (0.76)</sub>
+- Rend <sub>spell</sub>
+- Plasma Techniques <sub>feat · nearest: Burst Techniques (0.67)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Unremarkable Legacy <sub>feat</sub>
+- Incomprehensible Fortitude <sub>feat</sub>
+- Latent Savage Attack II <sub>feat · nearest: Inuzuka: Latent Savage Attack II (0.74)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Celestial Apparition <sub>spell</sub>
+- Mokuton's Suppression <sub>feat · nearest: Superior Suppression (0.63)</sub>
+- Guardians Of Will <sub>feat</sub>
+- Slithering Snake Mode <sub>spell</sub>
+- Divine Shikigami <sub>feat</sub>
+- Blazing Blood <sub>feat</sub>
+- Dragon Form <sub>feat</sub>
+- Weaponized Nin-Dog <sub>feat</sub>
+- Latent Chakra Reserves II <sub>feat · nearest: Uzumaki: Latent Chakra  Reserves II (0.75)</sub>
+- Latent Raw Chakra Form III <sub>feat · nearest: Jugo: Latent Raw Chakra Form II (0.8)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Plasma Release Sparkler Chain Explosion <sub>spell · nearest: Plasma Release: Sparkler Chain (0.74)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Corrosive Pressure <sub>feat · nearest: Corrosive Kisses (0.71)</sub>
+- Hanami Style Medical Fist <sub>spell · nearest: Hanami Style: Sapping Fist (0.68)</sub>
+- Chinoike Techniques <sub>feat</sub>
+- Latent Calcified Structure <sub>feat · nearest: Kaguya: Latent Calcified Structure (0.8)</sub>
+- Passive Affinity Hatake <sub>feat</sub>
+- Latent Advanced Nature Transformation II <sub>feat · nearest: Sarutobi: Latent Advanced Nature Transformation II (0.82)</sub>
+- Wild Sense <sub>feat · nearest: Void Sense (Void Walker) (0.67)</sub>
+- Charming Persona <sub>feat</sub>
+- Latent Keton <sub>feat</sub>
+- Legacy of Heroes <sub>feat</sub>
+- Lightning Release Inability <sub>feat</sub>
+- Latent Concussive Blasts III <sub>feat · nearest: Bakuton: Latent Concussive Blasts III (0.77)</sub>
+- Claws of Night <sub>spell</sub>
+- Hanami Clan Jutsu <sub>feat · nearest: Hanami: Clan Feats (0.71)</sub>
+- Lightning Literacy <sub>feat · nearest: Lightning Release (Lightning Breaker) (0.65)</sub>
+- Latent Hatake <sub>feat · nearest: Captain, Hatake (0.62)</sub>
+- Latent Scorching Heat I <sub>feat · nearest: Shakuton: Latent Scorching  Heat I (0.71)</sub>
+- Latent Branch Style <sub>feat · nearest: Bakuton: Latent Branch Style (0.71)</sub>
+- Latent Single- Swing Style I <sub>feat · nearest: Yamada: Latent Single-Swing Style I (0.79)</sub>
+- Master Tactician <sub>feat · nearest: Master of Tactics (Tactical Scout) (0.67)</sub>
+- Unrelenting Focus <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Kurugan Action <sub>feat</sub>
+- Latent Sanguine Prowess III <sub>feat · nearest: Chinoike: Latent Sanguine Prowess III (0.75)</sub>
+- Latent Advanced Chakra Control I <sub>feat · nearest: Sarutobi: Latent Advanced Chakra Control I (0.78)</sub>
+- Latent Dimension Walker <sub>feat · nearest: Genwa: Latent Dimension Walker (0.81)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Paper Expert <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Pervasive Jolts <sub>feat</sub>
+- Latent Blood of the Earth II <sub>feat · nearest: Konjiki: Latent Blood of the Earth II (0.77)</sub>
+- Kujaku Flourish <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Crystalized Focus III <sub>feat · nearest: Shoton: Latent Crystalized Focus III (0.8)</sub>
+- Master Tactician <sub>feat · nearest: Master of Tactics (Tactical Scout) (0.67)</sub>
+- Multi-Swing Style Second Cut <sub>spell</sub>
+- Serpentine Affinity <sub>feat</sub>
+- Latent Talented Blade II <sub>feat · nearest: Yamada: Latent Talented Blade II (0.78)</sub>
+- Efficient Ketsuryugan <sub>feat · nearest: Chinoike: Latent Ketsuryūgan (0.6)</sub>
+- Latent Concussive Blasts I <sub>feat · nearest: Bakuton: Latent Concussive Blasts I (0.76)</sub>
+- Precise Performance <sub>feat · nearest: Kashu: Latent Precise Performance (0.62)</sub>
+- Go With The Flow <sub>feat</sub>
+- Dark Wave <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Advanced Adaptation I <sub>feat · nearest: Uchiha: Latent Advanced Adaptation I (0.81)</sub>
+- Latent Chilled Body I <sub>feat · nearest: Yuki: Latent Chilled Body I (0.82)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Data Release I <sub>feat · nearest: Genwa: Latent Data Release I (0.78)</sub>
+- Asayama Pills <sub>feat</sub>
+- Web Weapons <sub>feat</sub>
+- Magnet Release Magnetic Dust Fist <sub>spell</sub>
+- Latent Swift Release II <sub>feat · nearest: Namikaze: Latent Swift  Release II (0.71)</sub>
+- Dragons Ascension <sub>spell · nearest: Blood Dragon Ascension (0.75)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Empowered Healing I <sub>feat · nearest: Hanami: Latent Empowered Healing I (0.79)</sub>
+- Bull Form <sub>feat</sub>
+- Latent Raw Chakra V <sub>feat · nearest: Jugo: Latent Raw Chakra V (0.8)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Molten Core <sub>feat · nearest: Molten (0.6)</sub>
+- Chakra Cannon <sub>spell · nearest: Chakra Hands (0.67)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Genjutsu Numbness! <sub>spell · nearest: Genjutsu Break (0.63)</sub>
+- Evasive Nature <sub>feat</sub>
+- Water Literacy <sub>feat</sub>
+- Latent Crystalline Stone II <sub>feat · nearest: Shoton: Latent Crystalline Stone II (0.8)</sub>
+- Single-Swing Style Entry Cut <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Food Pill II <sub>feat · nearest: Akimichi: Latent Food Pill II (0.67)</sub>
+- Latent Go with the Flow II <sub>feat · nearest: Fūshin: Latent Go with the Flow II (0.78)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Ash and Dust <sub>feat</sub>
+- Dragon Aura <sub>spell · nearest: Dragon Crush (0.64)</sub>
+- Fire Release Simplicity <sub>feat</sub>
+- Uzumaki Stubbornness <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Dance of Clematis Flower <sub>spell · nearest: Dance of Clematis: Stem, Thorn and Flower (0.63)</sub>
+- Latent Blood of the Leaf <sub>feat · nearest: Senju: Latent Blood of the Leaf (0.8)</sub>
+- Speed die <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Beacon Of Fire <sub>feat</sub>
+- Paper Coffin <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Single-Swing Style I <sub>feat</sub>
+- Boil Release Erupting Physique <sub>spell</sub>
+- Misted Avoidance <sub>spell</sub>
+- Latent Blood Pact <sub>feat · nearest: Chinoike: Latent Blood Pact (0.65)</sub>
+- Blade of Darkness <sub>feat</sub>
+- 1s and 0s <sub>feat</sub>
+- Latent Typhoon Release I <sub>feat · nearest: Fūshin: Latent Typhoon Release I (0.78)</sub>
+- Latent Weapon Formation II <sub>feat · nearest: Konjiki: Latent Weapon Formation II (0.77)</sub>
+- Never Lose <sub>feat · nearest: Never Alone (Cloning Scout) (0.8)</sub>
+- Pythons Gaze <sub>spell</sub>
+- Kashu Sound Techniques <sub>feat</sub>
+- Broiling Rage <sub>feat · nearest: Broiling Rampart (0.67)</sub>
+- Swift Release Flash Step <sub>spell</sub>
+- Turtle Form <sub>feat</sub>
+- Latent Ketsuryūgan III <sub>feat · nearest: Chinoike: Latent Ketsuryūgan III (0.71)</sub>
+- Nature Snake Great Snake Strike <sub>spell</sub>
+- Latent Insect Focus II <sub>feat · nearest: Aburame: Latent Insect  Focus II (0.72)</sub>
+- Latent Boiling Mind <sub>feat · nearest: Futton: Latent Boiling Mind (0.74)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Lightning Release Adept III <sub>feat · nearest: Hatake: Latent Lightning Release Adept III (0.83)</sub>
+- Steel Weapon Manifestation <sub>feat · nearest: Superego Manifestation (Void heart Scout) (0.71)</sub>
+- Latent Scorch Release IV <sub>feat · nearest: Shakuton: Latent Scorch  Release IV (0.72)</sub>
+- Latent Mental Clarity III <sub>feat · nearest: Yamanaka: Latent Mental  Clarity III (0.73)</sub>
+- Soft Physiques Modification <sub>feat</sub>
+- Explosion Release II <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Feral Ability <sub>feat</sub>
+- Superior Being <sub>feat · nearest: Superior Feint (0.85)</sub>
+- Perceptive Resilience <sub>feat</sub>
+- Rebellious Cinders <sub>feat</sub>
+- Latent Immune System III <sub>feat · nearest: Synthetic Human: Latent Immune System III (0.6)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Steel Smith <sub>feat</sub>
+- Latent Talented Blade I <sub>feat · nearest: Yamada: Latent Talented Blade I (0.77)</sub>
+- Progenitor Of Will <sub>feat</sub>
+- Latent Draining Seals II <sub>feat · nearest: Uzumaki: Latent Draining Seals II (0.74)</sub>
+- Monstrous Reserves <sub>feat</sub>
+- Concussive Blasts <sub>feat</sub>
+- Latent Go with the Flow I <sub>feat · nearest: Fūshin: Latent Go with the Flow I (0.77)</sub>
+- Snake Techniques <sub>feat · nearest: Reapers Techniques (0.73)</sub>
+- Latent Cunning Genjutsu <sub>feat · nearest: Kashu: Latent Cunning Genjutsu (0.81)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Hidden Mist <sub>feat · nearest: Hidden hand (0.6)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Psycho Mind Flux <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Tsuchigumo Senses <sub>feat · nearest: Tsuchigumo: Clan Feats (0.67)</sub>
+- Serpentine Ally <sub>feat</sub>
+- Latent Combat Medicine I <sub>feat · nearest: Hanami: Latent Combat Medicine I (0.78)</sub>
+- Magnet Release Sealing Dust Sphere <sub>spell</sub>
+- Refined Chakra Network <sub>feat</sub>
+- Genjutsu Literacy <sub>feat</sub>
+- Genwa Clan Jutsu <sub>feat · nearest: Genwa: Clan Feats (0.69)</sub>
+- Latent Water Reservoirs III <sub>feat · nearest: Hozuki: Latent Water Reservoirs III (0.79)</sub>
+- Latent Enthralling Strength II <sub>feat · nearest: Vesper: Latent Enthralling Strength II (0.82)</sub>
+- Supernatural Speed <sub>feat · nearest: Superior Speed (Pathfinder Scout) (0.65)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Tail <sub>feat</sub>
+- Ice Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.69)</sub>
+- Uchiha Awaiting Stance <sub>spell</sub>
+- Latent Designated Existence <sub>feat · nearest: Synthetic Human: Latent Designated Existence (0.64)</sub>
+- Dark Vision <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Immaculate Precision I <sub>feat · nearest: Fuma: Latent Immaculate Precision I (0.87)</sub>
+- Dark Rift <sub>spell · nearest: Earth Release: Dark Rock (0.63)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Lava Release II <sub>feat · nearest: Yoton: Latent Lava Release II (0.79)</sub>
+- Synthetic Techniques <sub>feat</sub>
+- Latent Gentle Fist IV <sub>feat · nearest: Hyuga: Latent Gentle Fist IV (0.78)</sub>
+- Storm Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.71)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Swift Release: Expedience <sub>spell</sub>
+- Hidden Leaf <sub>feat · nearest: Hidden hand (0.6)</sub>
+- Latent Star Chakra III <sub>feat · nearest: Jugo: Latent Raw Chakra III (0.68)</sub>
+- Supreme Nightvision <sub>feat</sub>
+- Explosion Release Repelling Blast <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Battle Hardened <sub>feat</sub>
+- Hashirama's Legacy <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Third Eye I <sub>feat · nearest: Tsuchigumo: Latent Third Eye I (0.6)</sub>
+- Uzumaki Sealing Techniques <sub>feat</sub>
+- Bloodletting Weaponry <sub>spell</sub>
+- Ashen Resilience <sub>feat · nearest: Resilience (0.67)</sub>
+- 72 Earthly Transformations <sub>feat · nearest: Advanced Transformations (0.65)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Crystalized Focus II <sub>feat · nearest: Shoton: Latent Crystalized Focus II (0.79)</sub>
+- Fat Conversion <sub>feat</sub>
+- Latent Mitotic Regeneration I <sub>feat · nearest: Senju: Latent Mitotic Regeneration I (0.84)</sub>
+- Latent Kujaku Mode I <sub>feat · nearest: Hoshigaki: Latent Kujaku Mode I (0.65)</sub>
+- Latent Disorientation I <sub>feat · nearest: Kashu: Latent Disorientation I (0.81)</sub>
+- Latent Energy Overflow II <sub>feat · nearest: Keton: Latent Energy Overflow II (0.81)</sub>
+- Thrall <sub>spell</sub>
+- Latent Precise Performance <sub>feat · nearest: Kashu: Latent Precise Performance (0.83)</sub>
+- Silver Cobras Blessing <sub>spell</sub>
+- Origami Servitor <sub>spell</sub>
+- Latent Regeneration II <sub>feat · nearest: Hebi: Latent Regeneration II (0.83)</sub>
+- Latent Jiton <sub>feat</sub>
+- Water Gun Double <sub>spell</sub>
+- Latent Dust Layer III <sub>feat · nearest: Jiton: Latent Dust Layer III (0.78)</sub>
+- Storm Release Storm's Shock <sub>spell · nearest: Lightning Release: Aftershock (0.6)</sub>
+- Reckless Genjutsu <sub>feat</sub>
+- Web Throw <sub>spell</sub>
+- Water Reservoirs <sub>feat</sub>
+- Lightning Release Adept <sub>feat · same name, another class or clan: Minor Land / Kuru / Features</sub>
+- Molten Blood <sub>feat</sub>
+- Improved Combat Medicine <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Mental Clarity II <sub>feat · nearest: Yamanaka: Latent Mental Clarity II (0.72)</sub>
+- Insect Focus <sub>feat</sub>
+- Paper Clone <sub>spell · nearest: Water Release: Water Clone (0.8)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Hozuki <sub>feat</sub>
+- Storming Rain <sub>feat</sub>
+- Raw Chakra Transference <sub>spell · nearest: Medical Release: Chakra Transfer (0.67)</sub>
+- Lethal Accuracy <sub>feat · nearest: Lethal Attack (0.64)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Ice Release IV <sub>feat · nearest: Yuki: Latent Ice Release IV (0.82)</sub>
+- Smoke form <sub>spell · nearest: Stone Form (0.78)</sub>
+- Latent Kurugan I <sub>feat · nearest: Kuru: Latent Kurugan I (0.78)</sub>
+- Hidden Rain <sub>feat · nearest: Hidden hand (0.7)</sub>
+- Ten Thousand Hairs <sub>feat</sub>
+- Latent Dragon's Rage V <sub>feat · nearest: Ryu: Latent Dragon’s  Rage IV (0.81)</sub>
+- Great Mind-Body Synchronization <sub>spell</sub>
+- Latent Weapon Formation III <sub>feat · nearest: Konjiki: Latent Weapon Formation III (0.77)</sub>
+- Latent Swift Release I <sub>feat · nearest: Namikaze: Latent Swift  Release I (0.7)</sub>
+- Magnet Release <sub>feat · nearest: Water Release (Tsunami) (0.69)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Artistic Style <sub>feat · nearest: Artistic Payloads (0.67)</sub>
+- Latent Wood Release I <sub>feat · nearest: Senju: Latent Wood  Release I (0.78)</sub>
+- Metal Techniques <sub>feat · nearest: Reapers Techniques (0.67)</sub>
+- Spider Web Unrolling <sub>spell · nearest: Spider Web Wall (0.61)</sub>
+- Paper Shuriken <sub>spell · nearest: Water Release: Syrup Water Shuriken (0.67)</sub>
+- Mind Body Transfer <sub>spell · nearest: Mind-Body recovery (0.63)</sub>
+- Go With The Flow <sub>feat</sub>
+- Yang Chakra Adept <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Iburi <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Hypnotic Eye 2 <sub>feat</sub>
+- Master Metabolic Manipulation <sub>feat</sub>
+- Toughened Forest <sub>spell</sub>
+- Latent Medical Fist II <sub>feat · nearest: Hanami: Latent Medical Fist II (0.76)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Curse of the Demon World <sub>feat · nearest: Curse of the Reaper (0.6)</sub>
+- Latent Kuru <sub>feat</sub>
+- Immune System <sub>feat</sub>
+- Latent Razor-Sharp Senses I <sub>feat · nearest: Fuma: Latent Razor-Sharp Senses I (0.85)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Armor Of Bone <sub>feat</sub>
+- Total Overload <sub>feat</sub>
+- Latent Hanami <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Mortal Fear <sub>spell</sub>
+- Young Inuit <sub>feat</sub>
+- Dragon Vision <sub>spell</sub>
+- Crystal Release Crystal Fruit <sub>spell · nearest: Crystal Release: Crystal Rabbit (0.69)</sub>
+- Paper Chakram <sub>spell</sub>
+- Tobirama's Legacy <sub>feat</sub>
+- Inheritors Of The Willl Of Fire <sub>feat</sub>
+- Star Chakra Resilience <sub>feat</sub>
+- Latent Balance of Emotion II <sub>feat · nearest: Yamada: Latent Balance of Emotion II (0.8)</sub>
+- Latent Insect Focus I <sub>feat · nearest: Aburame: Latent Insect  Focus I (0.71)</sub>
+- Latent Reinforced and Pressurized I <sub>feat · nearest: Konjiki: Latent Reinforced and Pressurized I (0.82)</sub>
+- Latent Calcified Skin I <sub>feat · nearest: Yoton: Latent Calcified Skin I (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Lethal Precision I <sub>feat · nearest: Fuma: Latent Lethal Precision I (0.85)</sub>
+- Crystal Release Jade Crystal Blade <sub>spell</sub>
+- Latent Swift Release IV <sub>feat · nearest: Namikaze: Latent Swift  Release IV (0.71)</sub>
+- Latent Poison Potency II <sub>feat · nearest: Hebi: Latent Poison  Potency II (0.84)</sub>
+- Cosmic Kujaku <sub>feat</sub>
+- Latent Scorch Release I <sub>feat · nearest: Shakuton: Latent Scorch  Release I (0.71)</sub>
+- Blood Medicine <sub>feat · nearest: Overloaded Medicine (0.61)</sub>
+- Explosion Release Fury <sub>spell</sub>
+- Latent Yin Chakra Adept II <sub>feat · nearest: Kuru: Latent Yin Chakra Adept II (0.85)</sub>
+- Kujaku Dragon <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Churning Magma II <sub>feat · nearest: Yoton: Latent Churning Magma II (0.81)</sub>
+- Latent Raw Chakra Form I <sub>feat · nearest: Jugo: Latent Raw Chakra Form I (0.83)</sub>
+- Latent Calories I <sub>feat · nearest: Akimichi: Latent Calories I (0.64)</sub>
+- Raw Chakra Form <sub>feat</sub>
+- Branch Family Training <sub>feat</sub>
+- Latent Master Tactician II <sub>feat · nearest: Nara: Latent Master  Tactician II (0.85)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Genjutsu Resilience <sub>feat · nearest: Genjutsu Pledge (0.61)</sub>
+- Mental Connections <sub>feat</sub>
+- Crystal Soul <sub>feat · nearest: Crystal Form (0.73)</sub>
+- Kurugan <sub>feat</sub>
+- Latent Paper Expert II <sub>feat · nearest: Shikigami: Latent Paper Expert II (0.68)</sub>
+- Striking Stance Python <sub>spell</sub>
+- Aburame Latent <sub>feat · nearest: Aburame: Clan Feats (0.73)</sub>
+- Latent Hebi <sub>feat</sub>
+- Latent Superior Being III <sub>feat · nearest: Vesper: Latent Superior Being III (0.79)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Byakugan II <sub>feat · nearest: Hyuga: Latent Byakugan II (0.76)</sub>
+- Latent Kurugan II <sub>feat · nearest: Kuru: Latent Kurugan II (0.79)</sub>
+- Corroded Steel <sub>feat</sub>
+- Latent Yamada <sub>feat</sub>
+- Latent Raging Tempest I <sub>feat · nearest: Fūshin: Latent Raging Tempest I (0.77)</sub>
+- Fang Tearing Fang <sub>spell · nearest: Tail Chasing Fang (0.6)</sub>
+- Latent Beast Master V <sub>feat · nearest: Inuzuka: Latent Beast Master V (0.72)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Regeneration III <sub>feat · nearest: Hebi: Latent Regeneration III (0.84)</sub>
+- Latent Steel Release I <sub>feat · nearest: Konjiki: Latent Steel Release I (0.73)</sub>
+- Latent Plasma Release III <sub>feat · nearest: Keton: Latent Plasma Release III (0.81)</sub>
+- Latent Battle Hungry I <sub>feat · nearest: Kaguya: Latent Battle Hungry I (0.76)</sub>
+- Latent Byakugan IV <sub>feat · nearest: Hyuga: Latent Byakugan IV (0.76)</sub>
+- Latent Sacred Body <sub>feat · nearest: Senju: Latent Sacred Body (0.76)</sub>
+- Insect Nest Integrity <sub>feat</sub>
+- Paper Drizzle <sub>spell</sub>
+- Symbiotic Shark <sub>feat · nearest: Symbiotic Hive (0.71)</sub>
+- Demonic Instrument Amped Wave <sub>spell · nearest: Demonic Instrument: Cursed Verse (0.71)</sub>
+- Storm Current <sub>feat · nearest: Storm Circuit (0.67)</sub>
+- Latent Regeneration I <sub>feat · nearest: Hebi: Latent Regeneration I (0.83)</sub>
+- Latent Boiling Chakra II <sub>feat · nearest: Futton: Latent Boiling Chakra II (0.78)</sub>
+- Obliteration Warp Cannon <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Blinding Light <sub>feat · same name, another class or clan: Genjutsu Specialist / Malleable Mirages</sub>
+- Single-Swing Style Disarming Cut <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Forceful Gale I <sub>feat · nearest: Fūshin: Latent Forceful Gale I (0.76)</sub>
+- Meteoric Casting <sub>feat · nearest: Meteoric Dowsing (0.73)</sub>
+- Calories <sub>feat</sub>
+- Multi-Swing Style Third Cut <sub>spell</sub>
+- Specialized tools <sub>feat · nearest: Specialized Clones (Cloning Scout) (0.75)</sub>
+- Latent Kurama <sub>feat</sub>
+- Striking Stance Viper <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Ranton <sub>feat</sub>
+- Latent Superheated Chakra II <sub>feat · nearest: Keton: Latent Superheated Chakra II (0.83)</sub>
+- Amplified Defense <sub>feat · nearest: Amplified Force (0.69)</sub>
+- Aggressive Jutsu Augmentation 1 <sub>feat</sub>
+- Data Release Zip Blade <sub>spell · nearest: Data Release: Firewall (0.68)</sub>
+- Madara's Hatred <sub>feat</sub>
+- Latent Yoton <sub>feat</sub>
+- Latent Master Tactician I <sub>feat · nearest: Nara: Latent Master  Tactician I (0.85)</sub>
+- Dragon Cloak <sub>spell · nearest: Dragon Crush (0.64)</sub>
+- Kashu Clan Feats <sub>feat · nearest: Kuru: Clan Feats (0.77)</sub>
+- Latent Bestial Fury <sub>feat · nearest: Inuzuka: Latent Bestial Fury (0.71)</sub>
+- Latent Boiling Determination <sub>feat · nearest: Futton: Latent Boiling Determination (0.81)</sub>
+- Pierce The Veil <sub>spell</sub>
+- Web Traps <sub>feat</sub>
+- Advanced Nature Transformation <sub>feat · nearest: Advanced Transformations (0.79)</sub>
+- Mental Clarity <sub>feat · nearest: Mental Overwrite (0.6)</sub>
+- Latent Immaculate Precision II <sub>feat · nearest: Fuma: Latent Immaculate Precision II (0.87)</sub>
+- Latent Serpent Mimicry II <sub>feat · nearest: Hebi: Latent Serpent  Mimicry II (0.85)</sub>
+- Latent Gentle Fist II <sub>feat · nearest: Hyuga: Latent Gentle Fist II (0.78)</sub>
+- Latent Shocking Wave II <sub>feat · nearest: Ranton: Latent Shocking  Wave II (0.77)</sub>
+- Even Hotter <sub>feat</sub>
+- Boil Release Steam Armor <sub>spell · nearest: Earth Release: Sand Armor (0.6)</sub>
+- Calcified Armory <sub>feat · nearest: Calcified Structure (0.61)</sub>
+- Furious Fists <sub>spell</sub>
+- Latent Uzumaki <sub>feat</sub>
+- Wood Release: Great Spear Tree <sub>spell</sub>
+- Explosion Release Tower of The Sun <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Paper Reservoir <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Dust Layer <sub>feat</sub>
+- Lethal Precision <sub>feat · same name, another class or clan: Hunter-Nin / Core features</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent 1s and 0s II <sub>feat · nearest: Genwa: Latent 1s and 0s II (0.75)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Advanced Coils <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Multi-Swing Style Final Cut <sub>spell</sub>
+- Latent Smoke Aberration I <sub>feat · nearest: Iburi: Latent Smoke Aberration I (0.81)</sub>
+- Mambas Hardened Scales <sub>spell · nearest: Basilisk Art: Hardened Scales (0.63)</sub>
+- Chakra Cannon Overdrive <sub>spell</sub>
+- Nin-Dog Training <sub>feat · nearest: Nin-Dog Traits (0.71)</sub>
+- Novacharge <sub>spell</sub>
+- Aquatic Adaptation <sub>feat · nearest: Advanced Adaptation (0.67)</sub>
+- Like the Wind <sub>feat</sub>
+- Dark Devotion Fist <sub>spell · nearest: Black Art: Devotion Fist (0.7)</sub>
+- Vesper Clan Feats <sub>feat · nearest: Vesper: Vesper Clan Feats (0.7)</sub>
+- Lightning Release Simplicity <sub>feat</sub>
+- Latent Superior Being I <sub>feat · nearest: Vesper: Latent Superior Being I (0.77)</sub>
+- Superior Speed <sub>feat · same name, another class or clan: Scout-Nin / Pathfinder Scout</sub>
+- Latent Gentle Fist I <sub>feat · nearest: Hyuga: Latent Gentle Fist I (0.77)</sub>
+- Latent Web Weapons II <sub>feat · nearest: Tsuchigumo: Latent Web Weapons II (0.63)</sub>
+- Talented Blade <sub>feat</sub>
+- Pegasus Form <sub>feat</sub>
+- Hebi Clan Jutsu <sub>feat · nearest: Hebi: Clan Feats (0.67)</sub>
+- Hawk Form <sub>feat</sub>
+- Raw Chakra Techniques <sub>feat · nearest: Reapers Techniques (0.61)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Chakra Consumption I <sub>feat · nearest: Aburame: Latent Chakra Consumption I (0.77)</sub>
+- Latent Wood Release III <sub>feat · nearest: Senju: Latent Wood  Release III (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Paper Trap <sub>spell</sub>
+- Latent Lightning Release Adept II <sub>feat · nearest: Hatake: Latent Lightning Release Adept II (0.83)</sub>
+- Rampaging Wind <sub>feat</sub>
+- Weaponized Fumes <sub>feat</sub>
+- Latent Lava Release IV <sub>feat · nearest: Yoton: Latent Lava Release IV (0.79)</sub>
+- Latent Medical Fist IV <sub>feat · nearest: Hanami: Latent Medical Fist IV (0.76)</sub>
+- Nature Release Nature Snake <sub>spell</sub>
+- Explosion Release Landmine Fist <sub>spell</sub>
+- Nature's Ally <sub>feat</sub>
+- Chakra Sense <sub>feat · nearest: Chakra Stance (0.75)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Web-Walking Hunter (Ch) <sub>feat</sub>
+- Latent Shikigami <sub>feat</sub>
+- Shadow Techniques <sub>feat · nearest: Reapers Techniques (0.67)</sub>
+- Latent Balance of Emotion I <sub>feat · nearest: Yamada: Latent Balance of Emotion I (0.79)</sub>
+- Latent Rock-Hard Stability II <sub>feat · nearest: Shoton: Latent Rock-Hard Stability II (0.81)</sub>
+- Apex Heritage <sub>feat</sub>
+- Chilled Body <sub>feat</sub>
+- Latent Bakuton <sub>feat</sub>
+- Latent Poison Potency I <sub>feat · nearest: Hebi: Latent Poison  Potency I (0.83)</sub>
+- Enlightening Grasp <sub>feat</sub>
+- Latent White Lightning I <sub>feat · nearest: Hatake: Latent White Lightning I (0.78)</sub>
+- Aggressive Jutsu Augmentation 2 <sub>feat</sub>
+- Latent Konjiki <sub>feat</sub>
+- Earthen Blood <sub>feat</sub>
+- Hydrofication Expert <sub>feat</sub>
+- Latent Jugo <sub>feat</sub>
+- Latent Calories II <sub>feat · nearest: Akimichi: Latent Calories II (0.65)</sub>
+- Genjutsu Counter 2 <sub>feat</sub>
+- Wood Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.85)</sub>
+- Latent White Chakra I <sub>feat · nearest: Hatake: Latent White Chakra I (0.75)</sub>
+- Combative Vision <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Dance of Clematis Vine <sub>spell</sub>
+- Crystalized Focus <sub>feat</sub>
+- Latent Auditory Weaponry I <sub>feat · nearest: Kashu: Latent Auditory Weaponry I (0.82)</sub>
+- Twin Snakes Mutual Death Technique <sub>spell</sub>
+- Binding Glare Snake Spell <sub>spell</sub>
+- Iron Gut <sub>feat</sub>
+- Latent Smoke Release I <sub>feat · nearest: Iburi: Latent Smoke Release I (0.79)</sub>
+- Latent Senju <sub>feat</sub>
+- Latent Storm Release III <sub>feat · nearest: Ranton: Latent Storm  Release III (0.78)</sub>
+- Plasma Release Neon Step <sub>spell · nearest: Plasma Release: Light Binding Step (0.66)</sub>
+- Mind Over Matter <sub>feat · same name, another class or clan: Genjutsu Specialist / Core features</sub>
+- Latent Made of Water II <sub>feat · nearest: Hozuki: Latent Made of Water II (0.76)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Demonic Ice Mirrors <sub>spell</sub>
+- Latent Master of Shadows I <sub>feat · nearest: Nara: Latent Master of Shadows I (0.84)</sub>
+- Third Eye <sub>feat</sub>
+- Hidden Shadow Snake Hands <sub>spell</sub>
+- Latent Kujaku Mode II <sub>feat · nearest: Hoshigaki: Latent Kujaku Mode II (0.67)</sub>
+- Slipstream <sub>feat</sub>
+- Latent Sanguine Prowess I <sub>feat · nearest: Chinoike: Latent Sanguine Prowess I (0.73)</sub>
+- Dark Drain <sub>spell</sub>
+- Latent Single- Swing Style III <sub>feat · nearest: Yamada: Latent Single-Swing Style III (0.81)</sub>
+- Aburame Clan Jutsu <sub>feat · nearest: Aburame: Clan Feats (0.73)</sub>
+- Latent Inhuman Lifeforce <sub>feat · nearest: Uzumaki: Latent Inhuman Lifeforce (0.76)</sub>
+- Feinting Attack <sub>feat</sub>
+- Storm Release Laser Dance <sub>spell · nearest: Storm Release: Laser Dance Party (0.67)</sub>
+- Visual Literacy <sub>feat</sub>
+- Latent Chakra Sense II <sub>feat · nearest: Aburame: Latent Chakra Sense II (0.73)</sub>
+- Latent Disorientation II <sub>feat · nearest: Kashu: Latent Disorientation II (0.81)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Kirigami <sub>feat</sub>
+- Latent Water Reservoirs I <sub>feat · nearest: Hozuki: Latent Water Reservoirs I (0.78)</sub>
+- Latent Storm Release I <sub>feat · nearest: Ranton: Latent Storm  Release I (0.76)</sub>
+- Shark Skinned Predator <sub>feat</sub>
+- Web Bind <sub>spell</sub>
+- Latent Inner Chi II <sub>feat · nearest: Shí Hóu: Latent Inner Chi II (0.73)</sub>
+- Earth Release Simplicity <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Fundamental Difference <sub>feat · nearest: Uzumaki: Latent Fundamental Difference I (0.6)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Draining Seals <sub>feat</sub>
+- Advanced Nature Proficiency <sub>feat · nearest: Sarutobi: Latent Advanced Nature Proficiency I (0.63)</sub>
+- Purple Lightning <sub>feat</sub>
+- Latent Futton <sub>feat</sub>
+- Latent Blood of the Earth I <sub>feat · nearest: Konjiki: Latent Blood of the Earth I (0.76)</sub>
+- Latent Storm Release IV <sub>feat · nearest: Ranton: Latent Storm  Release IV (0.77)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Superior Being II <sub>feat · nearest: Vesper: Latent Superior Being II (0.78)</sub>
+- One with Earth <sub>feat · nearest: One with Shadows (0.62)</sub>
+- Frigid Cold <sub>feat</sub>
+- Latent Genjutsu Specialty II <sub>feat · nearest: Kurama: Latent Genjutsu Specialty II (0.81)</sub>
+- Forceful Gale <sub>feat · nearest: Forceful Gale Wind (0.75)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Fat Insulation <sub>feat</sub>
+- Falling Heaven Penetrate <sub>spell · nearest: Falling Heaven: Protect (0.73)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Single-Swing Style Kisho Guard <sub>spell</sub>
+- Blood Daggers <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Constant Progression <sub>feat</sub>
+- Storm Release Tri-Beam <sub>spell</sub>
+- Latent Supernatural Speed III <sub>feat · nearest: Namikaze: Latent Supernatural Speed III (0.76)</sub>
+- Perfected Creation <sub>feat</sub>
+- Ice Release <sub>feat · nearest: Fire Release (Blaze Walker) (0.82)</sub>
+- Latent Ice Release III <sub>feat · nearest: Yuki: Latent Ice Release III (0.83)</sub>
+- Latent Coordinate III <sub>feat · nearest: Nara: Latent Coordinate III (0.83)</sub>
+- Latent Advanced Nature Proficiency III <sub>feat · nearest: Sarutobi: Latent Advanced Nature Proficiency III (0.81)</sub>
+- Bone Weapons <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Corrupted Chakra Mode IV <sub>feat · nearest: Synthetic Human: Latent Corrupted Chakra Mode IV (0.66)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Raging Tempest II <sub>feat · nearest: Fūshin: Latent Raging Tempest II (0.78)</sub>
+- Liveleak <sub>feat</sub>
+- Latent Ravenous Chakra I <sub>feat · nearest: Hoshigaki: Latent Ravenous  Chakra I (0.69)</sub>
+- Scorch Techniques <sub>feat · nearest: Burst Techniques (0.67)</sub>
+- Latent Monkeys Paw III <sub>feat · nearest: Shí Hóu: Latent Monkeys Paw III (0.75)</sub>
+- Mental Boons <sub>feat</sub>
+- Latent Chilled Body II <sub>feat · nearest: Yuki: Latent Chilled Body II (0.83)</sub>
+- Balance of Emotion <sub>feat</sub>
+- Latent Working the Angles I <sub>feat · nearest: Fuma: Latent Working the Angles I (0.85)</sub>
+- Forceful Interrogation <sub>spell</sub>
+- 2 Tomoe Sharingan <sub>feat · nearest: Sharingan (0.6)</sub>
+- Latent Churning Magma I <sub>feat · nearest: Yoton: Latent Churning Magma I (0.8)</sub>
+- Latent Hanami Boons <sub>feat · nearest: Hanami: Latent Hanami Boons (0.73)</sub>
+- Star Rope <sub>spell · nearest: Star Shower (0.6)</sub>
+- Latent Combat Medicine II <sub>feat · nearest: Hanami: Latent Combat Medicine II (0.79)</sub>
+- Latent Advanced Adaptation II <sub>feat · nearest: Uchiha: Latent Advanced Adaptation II (0.81)</sub>
+- Hidden Cloud <sub>feat · nearest: Hidden hand (0.64)</sub>
+- Latent Byakugan I <sub>feat · nearest: Hyuga: Latent Byakugan I (0.75)</sub>
+- Hidden Stone <sub>feat · nearest: Hidden hand (0.64)</sub>
+- Hoshi Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.71)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Lightning Tamer <sub>feat · nearest: Lightning Breaker (Lightning Breaker) (0.75)</sub>
+- Elemental Onijutsu <sub>feat</sub>
+- Latent Brute Strength I <sub>feat · nearest: Hoshigaki: Latent Brute Strength I (0.69)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Smoke Release II <sub>feat · nearest: Iburi: Latent Smoke Release II (0.8)</sub>
+- Wielder Of A Legend <sub>feat</sub>
+- Twin Style <sub>feat · nearest: Twin Step (Battle Dancer) (0.67)</sub>
+- Latent Immaculate Precision V <sub>feat · nearest: Fuma: Latent Immaculate Precision V (0.87)</sub>
+- Earth Literacy <sub>feat</sub>
+- Hive Minded <sub>feat</sub>
+- Latent Data Channels I <sub>feat · nearest: Genwa: Latent Data Channels I (0.78)</sub>
+- Demonic Instrument Psychic Interruption <sub>spell · nearest: Demonic Instrument: Sonic Interruption (0.89)</sub>
+- Warp Beam Reflection <sub>spell</sub>
+- Striking Stance Cobra <sub>spell</sub>
+- Brute Strength <sub>feat · nearest: Debilitate: Strength (0.61)</sub>
+- Wind Release Simplicity <sub>feat</sub>
+- Latent Serpent Mimicry III <sub>feat · nearest: Hebi: Latent Serpent  Mimicry II (0.81)</sub>
+- Latent Sanguine Prowess II <sub>feat · nearest: Chinoike: Latent Sanguine Prowess II (0.74)</sub>
+- Latent Auditory Weaponry II <sub>feat · nearest: Kashu: Latent Auditory Weaponry II (0.83)</sub>
+- Latent Coordinate I <sub>feat · nearest: Nara: Latent Coordinate I (0.81)</sub>
+- Storm Release Laser Circus <sub>spell · nearest: Storm Release: Laser Sight (0.6)</sub>
+- Latent Mitotic Regeneration II <sub>feat · nearest: Senju: Latent Mitotic Regeneration II (0.84)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- D-Fighter <sub>feat</sub>
+- Mamba Poisonous Blade <sub>spell · nearest: Medical Release: Poisonous Blast (0.61)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Formation of One Thousand Snakes <sub>spell · nearest: Basilisk Art: Formation of One Thousand Snakes (0.71)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Tethered Plasma <sub>feat</sub>
+- Latent Namikaze <sub>feat</sub>
+- Poison Potency <sub>feat</sub>
+- Latent Reflective Surface <sub>feat · nearest: Hozuki: Latent Reflective Surface (0.79)</sub>
+- Eye of Insight <sub>feat</sub>
+- Dance of the Camellia <sub>spell · nearest: Dance of the Willow (0.67)</sub>
+- Dragons Bomb <sub>spell</sub>
+- Storm Release <sub>feat · nearest: Scorch Release (0.77)</sub>
+- Sharingan Dodge 2 <sub>feat · nearest: Sharingan (0.6)</sub>
+- Latent Commander of the Deep <sub>feat · nearest: Hoshigaki: Latent Commander of the Deep (0.73)</sub>
+- Branch Family <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Energy Overflow I <sub>feat · nearest: Keton: Latent Energy Overflow I (0.81)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Smoke Release <sub>feat · nearest: Scorch Release (0.69)</sub>
+- Blistering Heat <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Sharingan III <sub>feat · nearest: Uchiha: Latent Sharingan III (0.75)</sub>
+- Latent Star Chakra II <sub>feat · nearest: Hoshigaki: Latent Star Chakra II (0.67)</sub>
+- Latent Made of Water I <sub>feat · nearest: Hozuki: Latent Made of Water I (0.75)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Water Body <sub>spell · nearest: Fire Release: Heated Body (0.7)</sub>
+- Dragon's Wrath <sub>spell</sub>
+- Throatslicer <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Medical Simplicity <sub>feat</sub>
+- Never Back Down <sub>feat · nearest: Nindo: Never Back Down (0.72)</sub>
+- Yin Chakra Adept <sub>feat</sub>
+- Never Fail <sub>feat · nearest: Nindo: Never Fail (0.64)</sub>
+- Latent Boiling Body <sub>feat · nearest: Futton: Latent Boiling Body (0.74)</sub>
+- Latent Lightning Release Inability <sub>feat · nearest: Hozuki: Latent Lightning Release Inability (0.84)</sub>
+- Latent Sharingan I <sub>feat · nearest: Uchiha: Latent Sharingan I (0.73)</sub>
+- Latent Supreme Being I <sub>feat · nearest: Vesper: Latent Supreme Being I (0.76)</sub>
+- Speed Amplification <sub>feat</sub>
+- Latent Supernatural Speed VII <sub>feat · nearest: Namikaze: Latent Supernatural Speed VII (0.76)</sub>
+- Single-Swing Style Quick Cut <sub>spell</sub>
+- Latent Dust Layer II <sub>feat · nearest: Jiton: Latent Dust Layer II (0.77)</sub>
+- Storm Release Raging Wave <sub>spell · nearest: Wind Release: Raging Gale (0.8)</sub>
+- Latent Akimichi <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Combat Medicine <sub>feat · nearest: Combat Doctrine (0.64)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Thought Breaker <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Bone Weapons I <sub>feat · nearest: Kaguya: Latent Bone Weapons I (0.74)</sub>
+- Latent Beast Master III <sub>feat · nearest: Inuzuka: Latent Beast Master III (0.74)</sub>
+- Latent Lightning Release Adept I <sub>feat · nearest: Hatake: Latent Lightning Release Adept I (0.82)</sub>
+- Latent Data Channels III <sub>feat · nearest: Genwa: Latent Data Channels III (0.8)</sub>
+- Latent Hoshigaki <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Weapon Formation <sub>feat</sub>
+- Blood of the Earth <sub>feat · nearest: Blood of the leaf (0.73)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Ice Release II <sub>feat · nearest: Yuki: Latent Ice Release II (0.82)</sub>
+- Shi Hou Agility <sub>feat</sub>
+- 3 Tomoe Sharingan <sub>feat · nearest: Sharingan (0.6)</sub>
+- Charismatic Design <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Poison Cobra Dance <sub>spell</sub>
+- Frigid Frost <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Overwhelming Intellect <sub>feat · nearest: Overwhelming Malice (0.67)</sub>
+- Swift Shield <sub>feat</sub>
+- Chakra Consumption <sub>feat · nearest: Chakra Disruption (0.71)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Dragon Aegis <sub>spell</sub>
+- Latent Scorching Heat III <sub>feat · nearest: Shakuton: Latent Scorching  Heat III (0.73)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Tsuchigumo <sub>feat</sub>
+- Sharingan Adaptation <sub>feat</sub>
+- Magnet Release Magnet Wave <sub>spell</sub>
+- Boil Release Affinity <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Shadow Possession <sub>spell</sub>
+- Bear Form <sub>feat</sub>
+- Steel Release Affinity <sub>feat</sub>
+- Plasma Release Neon Flash <sub>spell · nearest: Plasma Release: Plasma Flash (0.75)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Tearing Dragon Fierce Tiger <sub>spell</sub>
+- Latent Mental Boon III <sub>feat · nearest: Yamanaka: Latent Mental Boon III (0.7)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Emotional Nirvana <sub>feat</sub>
+- Spider Web Flower <sub>spell · nearest: Spider Art: Web Flower (0.83)</sub>
+- Genjutsu Resistance I <sub>feat · nearest: Kurama: Genjutsu Resistance I (0.76)</sub>
+- Latent Magnetic Mark II <sub>feat · nearest: Jiton: Latent Magnetic Mark II (0.8)</sub>
+- Latent White Lightning II <sub>feat · nearest: Hatake: Latent White Lightning II (0.79)</sub>
+- Shapeshifter's Arsenal <sub>feat</sub>
+- Latent Fat Insulation I <sub>feat · nearest: Akimichi: Latent Fat Insulation I (0.71)</sub>
+- Plasma release Chaos Destruction Wave <sub>spell</sub>
+- Commander of the Deep <sub>feat</sub>
+- Plasma Release Plasma Swallow <sub>spell · nearest: Plasma Release: Plasma Straight (0.78)</sub>
+- Kurugan Reaction <sub>feat</sub>
+- Boil Over <sub>feat</sub>
+- Latent Stargazer <sub>feat · nearest: Keton: Latent Stargazer (0.75)</sub>
+- Nature's Brute <sub>feat · nearest: Nature’s Voice (0.64)</sub>
+- Superheated Chakra <sub>feat</sub>
+- Boil Release Acidic Explosion <sub>spell</sub>
+- Latent Energy Overflow III <sub>feat · nearest: Keton: Latent Energy Overflow III (0.82)</sub>
+- Preplanned Jutsu <sub>feat</sub>
+- Blood Pact <sub>feat</sub>
+- Demonic Wavelength <sub>feat</sub>
+- Combat Insight <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Dance of the Shikigami <sub>spell · nearest: Dance of the Setsugekka (0.6)</sub>
+- Latent Kaguya <sub>feat</sub>
+- Latent Star Chakra IV <sub>feat · nearest: Hoshigaki: Latent Star Chakra IV (0.67)</sub>
+- Latent Wood Release IV <sub>feat · nearest: Senju: Latent Wood  Release IV (0.79)</sub>
+- Illusory Focus <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Crystal Release Crystal Imprisonment Wave <sub>spell</sub>
+- Papercraft <sub>feat</sub>
+- Latent Corrupted Chakra Mode III <sub>feat · nearest: Synthetic Human: Latent Corrupted Chakra Mode III (0.67)</sub>
+- Latent Onijutsu I <sub>feat · nearest: Kurama: Latent Onijutsu I (0.71)</sub>
+- Parasitic Technique <sub>feat</sub>
+- White Chakra Surge <sub>feat · nearest: White Chakra (0.69)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Precise Strikes <sub>feat · nearest: Primal Strikes (0.62)</sub>
+- Maximum Volume <sub>feat</sub>
+- Parasitic Touch <sub>spell · nearest: Parasitic Rider (0.64)</sub>
+- Volatile Swarm <sub>spell</sub>
+- Magnetic Mark <sub>feat · nearest: Magnetic Surge (0.69)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Scorching Aura <sub>feat · nearest: Scorching Heat (0.69)</sub>
+- Genjutsu Conversions <sub>feat · nearest: Genjutsu Inception (0.72)</sub>
+- Data Release <sub>feat · nearest: Earth Release (Stone Crusher) (0.75)</sub>
+- Perceptive Predictions <sub>feat</sub>
+- Latent Advanced Chakra Control III <sub>feat · nearest: Sarutobi: Latent Advanced Chakra Control III (0.79)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Chakra Reserves I <sub>feat · nearest: Uzumaki: Latent Chakra  Reserves I (0.74)</sub>
+- Latent Beast Master IV <sub>feat · nearest: Inuzuka: Latent Beast Master IV (0.73)</sub>
+- Genius Potential <sub>feat</sub>
+- Latent Forceful Gale II <sub>feat · nearest: Fūshin: Latent Forceful Gale II (0.77)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Genjutsu Resilience <sub>feat · nearest: Vesper: Latent Genjutsu Resilience (0.8)</sub>
+- Latent Mental Boon II <sub>feat · nearest: Yamanaka: Latent Mental Boon II (0.69)</sub>
+- Broiling Recharge <sub>feat · nearest: Broiling Rampart (0.69)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Exoskeleton <sub>feat</sub>
+- Latent Supreme Nightvision I <sub>feat · nearest: Vesper: Latent Supreme Nightvision I (0.81)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Scorch Release II <sub>feat · nearest: Shakuton: Latent Scorch Release II (0.72)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Kurugan III <sub>feat · nearest: Kuru: Latent Kurugan III (0.8)</sub>
+- Latent Go with the Flow III <sub>feat · nearest: Fūshin: Latent Go with the Flow III (0.79)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- All Seeing White Eye <sub>feat</sub>
+- Heaven's Hellfire <sub>feat</sub>
+- Latent Calcified Skin II <sub>feat · nearest: Yoton: Latent Calcified Skin II (0.81)</sub>
+- Latent Swift Release III <sub>feat · nearest: Namikaze: Latent Swift  Release III (0.72)</sub>
+- Latent Perfected Creation <sub>feat · nearest: Konjiki: Latent Perfected Creation (0.77)</sub>
+- Vipers Poisonous Wave <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Enthralling Strength <sub>feat</sub>
+- Latent Sarutobi <sub>feat</sub>
+- Genjutsu Resistance <sub>feat · nearest: Mental Resistance (0.72)</sub>
+- Murdering Hellfire Of Majestic Violence And Destruction <sub>feat</sub>
+- Single-Swing Practitioner <sub>feat</sub>
+- Sharingan Advancement 3 <sub>feat</sub>
+- Latent Raw Chakra II <sub>feat · nearest: Jugo: Latent Raw Chakra II (0.81)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Penetrative Vision <sub>feat</sub>
+- White Lightning <sub>feat</sub>
+- Latent Chakra Consumption II <sub>feat · nearest: Aburame: Latent Chakra Consumption II (0.78)</sub>
+- Iron Poisoning <sub>feat</sub>
+- Master Of the Shadows <sub>feat · nearest: Master of the Mundane (0.67)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Blink of an Eye <sub>feat</sub>
+- Partial Expansion <sub>spell</sub>
+- Medical Proficiency <sub>feat · same name, another class or clan: Hunter-Nin / Necrotic Hand</sub>
+- General Literacy Sarutobi <sub>feat</sub>
+- Tracking Tag <sub>spell</sub>
+- Latent Boil Release II <sub>feat · nearest: Futton: Latent Boil Release II (0.76)</sub>
+- Latent Web Weapons I <sub>feat · nearest: Tsuchigumo: Latent Web Weapons I (0.62)</sub>
+- Hidden Stars <sub>feat · nearest: Hidden hand (0.6)</sub>
+- Latent Reinforced and Pressurized II <sub>feat · nearest: Konjiki: Latent Reinforced and Pressurized II (0.82)</sub>
+- Latent Corrupted Chakra Mode II <sub>feat · nearest: Synthetic Human: Latent Corrupted Chakra Mode II (0.66)</sub>
+- Wind Literacy <sub>feat</sub>
+- Latent Yuki <sub>feat</sub>
+- Latent Wild Sense I <sub>feat · nearest: Inuzuka: Latent Wild Sense I (0.7)</sub>
+- Latent Shikotsumyaku Stance II <sub>feat · nearest: Kaguya: Latent Shikotsumyaku Stance II (0.82)</sub>
+- Reflective Surface <sub>feat · nearest: Reflective Sunder (Primal Weapon) (0.71)</sub>
+- Swift Release <sub>feat · nearest: Wind Release (Storm Terror) (0.75)</sub>
+- Latent Water Reservoirs II <sub>feat · nearest: Hozuki: Latent Water Reservoirs II (0.79)</sub>
+- Latent Data Channels II <sub>feat · nearest: Genwa: Latent Data Channels II (0.79)</sub>
+- Dark Displacement <sub>spell · nearest: Black Art:  Dark Displacement (0.67)</sub>
+- Latent Bone Weapons III <sub>feat · nearest: Kaguya: Latent Bone  Weapons III (0.76)</sub>
+- Sharingan Dodge 3 <sub>feat · nearest: Sharingan (0.6)</sub>
+- Falling Heaven Calamity <sub>spell · nearest: Falling Heaven: Split (0.76)</sub>
+- Latent Hyuga <sub>feat</sub>
+- Never Abandon a Friend <sub>feat · nearest: Nindo: Never Abandon A Friend (0.79)</sub>
+- Single-Swing Style II <sub>feat · nearest: Yamada: Latent Single-Swing Style II (0.6)</sub>
+- Latent Inner Chi I <sub>feat · nearest: Shí Hóu: Latent Inner Chi I (0.71)</sub>
+- Blessing of the Sage Bat <sub>feat · nearest: Blessing of the Flame (0.7)</sub>
+- Latent Magnet Release II <sub>feat · nearest: Jiton: Latent Magnet  Release II (0.81)</sub>
+- Latent Crystalline Stone I <sub>feat · nearest: Shoton: Latent Crystalline Stone I (0.79)</sub>
+- Latent Enthralling Strength I <sub>feat · nearest: Vesper: Latent Enthralling Strength I (0.81)</sub>
+- Supreme Being <sub>feat</sub>
+- Chi Master <sub>feat · nearest: Clone Master (Cloning Scout) (0.64)</sub>
+- Side House <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Chakra Reserves <sub>feat · nearest: Chakra Surge (0.69)</sub>
+- Destructive Wave <sub>spell</sub>
+- Latent Advanced Nature Proficiency II <sub>feat · nearest: Sarutobi: Latent Advanced Nature Proficiency II (0.8)</sub>
+- Made of Water <sub>feat</sub>
+- Genjutsu Resistance III <sub>feat · nearest: Kurama: Genjutsu Resistance III (0.78)</sub>
+- General Literacy <sub>feat</sub>
+- Striking Shadow Snake Assault <sub>spell · nearest: Striking Shadow Snake (0.73)</sub>
+- Magnetic Pull <sub>feat · nearest: Magnetic Surge (0.69)</sub>
+- Master Mental Alteration <sub>feat · nearest: Yamanaka: Latent Master Mental Alteration (0.61)</sub>
+- Shocking Wave <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Superheated Chakra I <sub>feat · nearest: Keton: Latent Superheated Chakra I (0.83)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Swift Techniques <sub>feat · nearest: Burst Techniques (0.71)</sub>
+- Cunning Genjutsu <sub>feat</sub>
+- Latent Will- O-Wisps I <sub>feat · nearest: Iburi: Latent Will-O-Wisps I (0.76)</sub>
+- Food Pills <sub>feat</sub>
+- Freezing Facade <sub>feat</sub>
+- Explosive Technique <sub>feat · nearest: Explosive Art! (0.75)</sub>
+- Latent Serpent Mimicry I <sub>feat · nearest: Hebi: Latent Serpent  Mimicry I (0.84)</sub>
+- Aggressive Foresight <sub>feat · nearest: Aggressive Reprisal (Fang Breaker) (0.63)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Star Chakra I <sub>feat · nearest: Hoshigaki: Latent Star Chakra I (0.65)</sub>
+- Double Headed Wolf <sub>spell</sub>
+- Lightning Rod <sub>feat · nearest: Lightning Breaker (Lightning Breaker) (0.63)</sub>
+- Speed Dodge <sub>feat</sub>
+- Latent Cataclysmic I <sub>feat · nearest: Bakuton: Latent Cataclysmic I (0.72)</sub>
+- Latent Swirling Currents II <sub>feat · nearest: Jiton: Latent Swirling Currents II (0.82)</sub>
+- Latent Immune System I <sub>feat</sub>
+- Never Give Up <sub>feat · nearest: Nindo: Never Give up (0.69)</sub>
+- Genjutsu: Sharingan! <sub>spell · nearest: Genjutsu: Ketsuryūgan! (0.63)</sub>
+- Spider Web Area <sub>spell · nearest: Spider Web Wall (0.69)</sub>
+- Punishing Onijutsu <sub>feat</sub>
+- True Dragons Blood <sub>feat</sub>
+- Latent Advanced Nature Proficiency IV <sub>feat · nearest: Sarutobi: Latent Advanced Nature Proficiency II (0.78)</sub>
+- Art Is An Explosion! <sub>feat</sub>
+- Latent Immolation <sub>feat · nearest: Shakuton: Latent Immolation (0.67)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Ice Release I <sub>feat · nearest: Yuki: Latent Ice  Release I (0.81)</sub>
+- Demon Wave <sub>spell · nearest: Demon Wave Sniper (0.6)</sub>
+- Poisonous Diet <sub>feat · nearest: Poisonous Touch (Black Medicine) (0.62)</sub>
+- Latent Twin Style <sub>feat · nearest: Ranton: Latent Twin Style (0.71)</sub>
+- Snake Clone Technique <sub>spell · nearest: Haze Clone (0.7)</sub>
+- Latent Regeneration IV <sub>feat · nearest: Hebi: Latent Regeneration IV (0.83)</sub>
+- Latent Mental Clarity I <sub>feat · nearest: Yamanaka: Latent Mental Clarity I (0.71)</sub>
+- Genjutsu Matrix <sub>feat</sub>
+- Water Gun <sub>spell · nearest: Water Release: Water Fang (0.67)</sub>
+- Mink Form <sub>feat</sub>
+- Water Muscles <sub>spell</sub>
+- Sanguine Prowess <sub>feat</sub>
+- Latent Advanced Chakra Control II <sub>feat · nearest: Sarutobi: Latent Advanced Chakra Control II (0.78)</sub>
+- Hozuki Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.67)</sub>
+- Immaculate Precision <sub>feat · nearest: Fuma: Latent Immaculate Precision I (0.63)</sub>
+- Latent Supernatural Speed IV <sub>feat · nearest: Namikaze: Latent Supernatural Speed IV (0.76)</sub>
+- Main House <sub>feat</sub>
+- Latent Boil Over III <sub>feat · nearest: Futton: Latent Boil Over III (0.74)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- 360 Vision <sub>feat</sub>
+- Latent Uchiha <sub>feat</sub>
+- Latent Papercraft I <sub>feat · nearest: Shikigami: Latent Papercraft I (0.65)</sub>
+- Latent Savage Attack I <sub>feat · nearest: Inuzuka: Latent Savage Attack I (0.73)</sub>
+- Uzumaki Sealing Adept <sub>feat</sub>
+- Pervasive Lightning <sub>feat</sub>
+- Chi Expert <sub>feat</sub>
+- Four Legs Technique <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Shikotsumyaku Stance I <sub>feat · nearest: Kaguya: Latent Shikotsumyaku Stance I (0.81)</sub>
+- Latent Medical Fist I <sub>feat · nearest: Hanami: Latent Medical Fist I (0.75)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Immortal <sub>feat</sub>
+- Plasma Release <sub>feat · nearest: Yin Seal: Release (Combat Medic) (0.64)</sub>
+- Latent Lava Release I <sub>feat · nearest: Yoton: Latent Lava  Release I (0.78)</sub>
+- Hardworking <sub>feat</sub>
+- Latent Boil Over I <sub>feat · nearest: Futton: Latent Boil Over I (0.71)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- House of Flying Daggers <sub>feat</sub>
+- Data Release Compile <sub>spell · nearest: Data Release: Jack-In (0.67)</sub>
+- Latent Ashen Resilience I <sub>feat · nearest: Iburi: Latent Ashen Resilience I (0.81)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Empowered Healing II <sub>feat · nearest: Hanami: Latent Empowered Healing II (0.8)</sub>
+- Latent Ryu <sub>feat</sub>
+- Latent Coordinate II <sub>feat · nearest: Nara: Latent Coordinate II (0.82)</sub>
+- Demonic Instrument Psychic Enhancement <sub>spell · nearest: Demonic Instrument: Always in Danger (0.63)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Razor-Sharp Senses II <sub>feat · nearest: Fuma: Latent Razor-Sharp Senses II (0.85)</sub>
+- Tiger Form <sub>feat</sub>
+- Detonator's Gambit <sub>feat</sub>
+- Explosion Release Break <sub>spell</sub>
+- Latent Wood Release II <sub>feat · nearest: Senju: Latent Wood  Release II (0.79)</sub>
+- Latent Typhoon Release III <sub>feat · nearest: Fūshin: Latent Typhoon Release III (0.79)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Personified Leadership <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Dark Isolation <sub>spell</sub>
+- Latent Advanced Adaptation IV <sub>feat · nearest: Uchiha: Latent Advanced Adaptation IV (0.81)</sub>
+- Explosion Release Punch! <sub>spell</sub>
+- Paper Substitution <sub>spell · nearest: Fume Substitution (0.76)</sub>
+- Latent Star Chakra V <sub>feat · nearest: Hoshigaki: Latent Star Chakra V (0.65)</sub>
+- Latent Paper Reservoir II <sub>feat · nearest: Hozuki: Latent Water Reservoirs II (0.71)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Food Pill I <sub>feat · nearest: Akimichi: Latent Food Pill I (0.65)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Shuriken Master I <sub>feat · nearest: Fuma: Latent Shuriken Master I (0.84)</sub>
+- Vacuum Wall Palm <sub>spell · nearest: Vacuum Palm (0.71)</sub>
+- Latent Frigid Cold I <sub>feat · nearest: Yuki: Latent Frigid Cold I (0.81)</sub>
+- Latent Beast Master II <sub>feat · nearest: Inuzuka: Latent Beast Master II (0.73)</sub>
+- Auditory Weaponry <sub>feat</sub>
+- Latent Raw Chakra IV <sub>feat · nearest: Jugo: Latent Raw Chakra IV (0.81)</sub>
+- Latent Brute Strength II <sub>feat · nearest: Hoshigaki: Latent Brute Strength II (0.7)</sub>
+- Lava Release Rubber Ball <sub>spell · nearest: Rubber Mind (0.6)</sub>
+- Latent Dragon's Rage VI <sub>feat · nearest: Ryu: Latent Dragon’s Rage II (0.81)</sub>
+- Corrupted Chakra Mode <sub>feat</sub>
+- Latent Soft Physique Modification I <sub>feat · nearest: Synthetic Human: Latent Soft Physique Modification I (0.69)</sub>
+- Latent Master of Shadows II <sub>feat · nearest: Nara: Latent Master of Shadows II (0.85)</sub>
+- Immortal Techniques <sub>feat</sub>
+- Tailless Tailed Beasts <sub>feat</sub>
+- Immense Distance <sub>feat · nearest: Close the Distance (Disturbance) (0.63)</sub>
+- Latent Reckless Genjutsu <sub>feat · nearest: Kashu: Latent Reckless Genjutsu (0.81)</sub>
+- Monkey Paw <sub>feat</sub>
+- Latent Mental Boon I <sub>feat · nearest: Yamanaka: Latent Mental Boon I (0.68)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Sharingan IV <sub>feat · nearest: Uchiha: Latent Sharingan IV (0.74)</sub>
+- Plasma Release Nova <sub>spell · nearest: Plasma Release: Nova Ascension (0.65)</sub>
+- Snake Form <sub>feat</sub>
+- Overloaded Regeneration <sub>feat · nearest: Hanami: Latent Overloaded Regeneration (0.65)</sub>
+- Infectious Onijutsu <sub>feat</sub>
+- Dead Bone Pulse <sub>feat</sub>
+- Latent Synthetic Human <sub>feat</sub>
+- Falling Heaven Execution <sub>spell · nearest: Falling Heaven: Rain (0.68)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Perceptive Insight <sub>feat</sub>
+- Lava Release <sub>feat · nearest: Earth Release (Stone Crusher) (0.67)</sub>
+- Latent 1s and 0s I <sub>feat · nearest: Genwa: Latent 1s and 0s I (0.74)</sub>
+- Amplified Flames <sub>feat · nearest: Amplified Force (0.79)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Spiraling Dark Wall <sub>spell · nearest: Black Art: Spiraling Dark wall (0.68)</sub>
+- Amphibious <sub>feat</sub>
+- Lazy Savant <sub>feat</sub>
+- Yamanaka Hijutsu <sub>feat · nearest: Yamanaka: A-Rank Hijutsu (0.75)</sub>
+- Intelligent Design <sub>feat</sub>
+- Authoritative Onijutsu <sub>feat · nearest: Authoritative Strike (0.62)</sub>
+- Latent Sanguine Prowess IV <sub>feat · nearest: Chinoike: Latent Sanguine Prowess IV (0.74)</sub>
+- Latent Kujaku Mode III <sub>feat · nearest: Hoshigaki: Latent Kujaku Mode III (0.68)</sub>
+- Lava Release Lava Chakra Mode <sub>spell</sub>
+- Symbiotic Insects <sub>feat · nearest: Symbiotic Hive: Ants (0.69)</sub>
+- Beast Human Clone <sub>spell · nearest: Earth Release: Earth Clone (0.6)</sub>
+- Latent Yin Chakra Adept IV <sub>feat · nearest: Kuru: Latent Yin Chakra Adept IV (0.85)</sub>
+- Hardened Body, Hardened Mind <sub>feat · nearest: Hardened Body & Mind (0.79)</sub>
+- Empty Blade <sub>feat</sub>
+- Uplink <sub>feat</sub>
+- Latent Yin Chakra Adept V <sub>feat · nearest: Kuru: Latent Yin Chakra Adept V (0.84)</sub>
+- Uchiha Great Assault <sub>spell</sub>
+- Latent Immaculate Precision IV <sub>feat · nearest: Fuma: Latent Immaculate Precision II (0.84)</sub>
+- Vampyr <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Raw Chakra I <sub>feat · nearest: Jugo: Latent Raw Chakra I (0.8)</sub>
+- Juggernaut <sub>feat</sub>
+- Latent Advanced Adaptation III <sub>feat · nearest: Uchiha: Latent Advanced Adaptation III (0.82)</sub>
+- Latent Gentle Fist III <sub>feat · nearest: Hyuga: Latent Gentle Fist III (0.79)</sub>
+- Latent Branch Family <sub>feat · nearest: Hyuga: Latent Branch Family (0.78)</sub>
+- Calcified Skin <sub>feat</sub>
+- Explosion Release <sub>feat · nearest: Bakuton: Explosion Release I (0.67)</sub>
+- Latent Ketsuryūgan I <sub>feat · nearest: Chinoike: Latent Ketsuryūgan II (0.67)</sub>
+- Latent Monkeys Paw II <sub>feat · nearest: Shí Hóu: Latent Monkeys Paw II (0.74)</sub>
+- Latent 1s and 0s III <sub>feat · nearest: Genwa: Latent 1s and 0s III (0.76)</sub>
+- Latent Ashen Resilience II <sub>feat · nearest: Iburi: Latent Ashen Resilience II (0.82)</sub>
+- Life Ending Violence <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Magnet Release Dust Immobilization <sub>spell</sub>
+- Latent Immaculate Precision III <sub>feat · nearest: Fuma: Latent Immaculate Precision III (0.88)</sub>
+- Superior Steel <sub>feat · nearest: Superior Speed (Pathfinder Scout) (0.85)</sub>
+
+</details>
+
+<details><summary>class (300)</summary>
+
+- Fox's Sin <sub>feat</sub>
+- Wandering Aroma <sub>feat</sub>
+- Long Distance Relationship <sub>feat</sub>
+- Evasion <sub>feat</sub>
+- Electro Amplifier <sub>feat</sub>
+- Shinobi Training <sub>feat</sub>
+- Advanced Explosive Amplifier <sub>feat</sub>
+- Transmogrified Ninjutsu <sub>feat · nearest: Transmogrified Biology (Transmuter) (0.68)</sub>
+- Flurry Of Blows <sub>feat</sub>
+- Song of the End <sub>feat · nearest: Seeker of the End (Seeker) (0.64)</sub>
+- Calculated Response <sub>feat</sub>
+- Smoker <sub>feat</sub>
+- Patient Movement <sub>feat · nearest: Critical movement (0.63)</sub>
+- Hunter Patterns <sub>feat</sub>
+- Illusionary Weapon <sub>feat · nearest: Illusory Weapon (0.82)</sub>
+- Destructive Habits <sub>feat</sub>
+- Elemental Manifestation <sub>feat · nearest: Plasma Release Manifestation (0.65)</sub>
+- Enhanced Explosive Amplifier <sub>feat</sub>
+- Rooks Plan <sub>feat</sub>
+- Signature Ramping <sub>feat · nearest: Signature Path (0.63)</sub>
+- Ability Score Improvement <sub>feat</sub>
+- Brutal Taijutsu <sub>feat</sub>
+- Terrifying <sub>feat</sub>
+- Chakra Threads <sub>feat</sub>
+- Practiced Combatant <sub>feat</sub>
+- Defensive Tactics <sub>feat · same name, another class or clan: Hunter-Nin / Core features</sub>
+- Conditional Conflicts <sub>feat</sub>
+- Mass Chakra Absorption <sub>feat · nearest: Chakra Disruption (0.6)</sub>
+- Breaking Bad <sub>feat</sub>
+- Expertise <sub>feat</sub>
+- Shinobi Tactics <sub>feat</sub>
+- Supreme Illusionary Weapon <sub>feat</sub>
+- Devastating Taijutsu <sub>feat · nearest: Devastating Assault (Assault Scout) (0.63)</sub>
+- Shaken Up <sub>feat · nearest: Shaken (Okuri-Inu Fang) (0.75)</sub>
+- Helpful Operative <sub>feat</sub>
+- Canny <sub>feat</sub>
+- Freeze Ray <sub>feat</sub>
+- Shinobi Snacks <sub>feat</sub>
+- Chakra Enhanced Retrofit <sub>feat · nearest: Chakra Enhanced Combat (Combat Medic) (0.68)</sub>
+- Stubborn Target <sub>feat</sub>
+- Long Life, Short Death <sub>feat</sub>
+- Echoing Ninjutsu <sub>feat · nearest: Piercing Ninjutsu (0.69)</sub>
+- Flow of Battle <sub>feat</sub>
+- Chakra Cell Enhancement <sub>feat · nearest: Primal Enhancement (0.62)</sub>
+- Horror Films <sub>feat</sub>
+- Jutsu Channeler <sub>feat</sub>
+- Quickfooted <sub>feat</sub>
+- Perceptive Augmentation <sub>feat · nearest: Restorative Augmentation (0.74)</sub>
+- Scientific Inquiry <sub>feat</sub>
+- Resourceful Tactics <sub>feat</sub>
+- Actualized Perception <sub>feat · nearest: Shared Perception (0.65)</sub>
+- Improved Illusionary Weapon <sub>feat</sub>
+- Always Prepared <sub>feat</sub>
+- Signature Power <sub>feat · nearest: Signature Path (0.71)</sub>
+- Skill-Based Tactics <sub>feat</sub>
+- Shinobi Precision <sub>feat</sub>
+- Tsume <sub>feat</sub>
+- Checkmate <sub>feat</sub>
+- Expertise <sub>feat</sub>
+- Enhanced Biotic Amplifier <sub>feat</sub>
+- Evasion <sub>feat</sub>
+- Jack Of All, Master Of None <sub>feat</sub>
+- Hyper Critical Eye <sub>feat</sub>
+- Enhanced Durability <sub>feat</sub>
+- Armory: Mirage Disc <sub>feat</sub>
+- Chakra Cannon <sub>feat</sub>
+- Holographic Cloak <sub>feat</sub>
+- Cooking-Nin <sub>class</sub>
+- Biotic Amplifier <sub>feat</sub>
+- Chakra Regulators <sub>feat</sub>
+- Undying Form <sub>feat</sub>
+- Unbreakable Will <sub>feat · same name, another class or clan: Land of Fire / Uzumaki / Mutations</sub>
+- Drinker <sub>feat</sub>
+- Deployable Shield <sub>feat</sub>
+- Perfect Body <sub>feat</sub>
+- Efficient Molding <sub>feat · nearest: Efficient Chain (0.69)</sub>
+- Accumulated Strength <sub>feat</sub>
+- Shinobi Adept <sub>feat · nearest: Chaining Adept (0.62)</sub>
+- Puppet Technique <sub>feat</sub>
+- Shinobi General Literacy <sub>feat</sub>
+- Greater Mastery <sub>feat · nearest: Light Step Mastery (0.63)</sub>
+- Armory: Needle Wave <sub>feat</sub>
+- Incurable Affliction <sub>feat</sub>
+- War of Information <sub>feat</sub>
+- Hovering Mechanism <sub>feat</sub>
+- Puppet Master <sub>class</sub>
+- Puppet Tool <sub>feat</sub>
+- Martial Defense <sub>feat</sub>
+- Exploding Puppet Mechanism <sub>feat</sub>
+- Thieving Confidence <sub>feat</sub>
+- Subdued Illusion <sub>feat</sub>
+- Chakra Resonance <sub>feat · nearest: Chakra Stance (0.73)</sub>
+- Science-Nin <sub>class</sub>
+- Advanced Biotic Amplifier <sub>feat</sub>
+- Brutal Technique <sub>feat</sub>
+- Precise Taijutsu <sub>feat · nearest: Precise Ninjutsu (0.8)</sub>
+- Superior Weapon Flurry <sub>feat</sub>
+- Agile Tactics <sub>feat · nearest: Clone Tactics (Cloning Scout) (0.64)</sub>
+- Strategic Timing <sub>feat</sub>
+- Devilish Vigor <sub>feat · nearest: Devilish Recovery (0.63)</sub>
+- Tag-Team <sub>feat · same name, another class or clan: Ninjutsu Specialist / Summoner</sub>
+- Resilient Genjutsu <sub>feat</sub>
+- Illicit Literature <sub>feat</sub>
+- Eye Lights <sub>feat</sub>
+- Mining Drill <sub>feat</sub>
+- Battle Readiness <sub>feat · nearest: Battle Ready Minds (0.67)</sub>
+- Mixed Studies <sub>feat</sub>
+- Deft Explorer <sub>feat</sub>
+- Exploit Weakness <sub>feat</sub>
+- Flurry Of Guards <sub>feat</sub>
+- Medical Doctrine <sub>feat · nearest: Medical Domain (0.73)</sub>
+- The Turn <sub>feat</sub>
+- Weapon Flurry <sub>feat</sub>
+- Escaping Danger <sub>feat</sub>
+- Intelligence Operative <sub>class</sub>
+- Unarmed Technique <sub>feat</sub>
+- Advanced Geo Amplifier <sub>feat</sub>
+- Actualized Duplicity <sub>feat · nearest: BEGUILING Duplicity (0.63)</sub>
+- Chains of Madness <sub>feat</sub>
+- Master Planner <sub>feat</sub>
+- Pawns Plan <sub>feat</sub>
+- Chained Element <sub>feat · nearest: Chained Mind (0.64)</sub>
+- Real World Conversion <sub>feat</sub>
+- Tool Expertise <sub>feat</sub>
+- Sabaki <sub>feat</sub>
+- Element Eater <sub>feat</sub>
+- Enhanced Ninja Tabi <sub>feat</sub>
+- Preserve Life <sub>feat</sub>
+- Fade Into Darkness <sub>feat</sub>
+- Shinobi Of Science <sub>feat</sub>
+- Battle of Attrition <sub>feat</sub>
+- Phantasmal Force <sub>feat</sub>
+- Entrapment Mechanism <sub>feat</sub>
+- Actualized Alteration <sub>feat</sub>
+- Enhanced Geo Amplifier <sub>feat</sub>
+- Knights Plan <sub>feat</sub>
+- Fighting Stance <sub>feat · nearest: Flailing Stance (0.71)</sub>
+- Hunter's Revenge <sub>feat</sub>
+- Ricocheting Weapon <sub>feat</sub>
+- Geo Amplifier <sub>feat</sub>
+- Infused Genius <sub>feat · nearest: Focused Genius (0.75)</sub>
+- Enhanced Deflection <sub>feat · nearest: Enhanced Blocking (B-Rank) (0.61)</sub>
+- Superior Attack <sub>feat · nearest: Superior Tactics (Tactical Scout) (0.71)</sub>
+- Neuroadaptable Headgear <sub>feat</sub>
+- Bishops Plan <sub>feat</sub>
+- Semtex Serum <sub>feat</sub>
+- Mastery <sub>feat · same name, another class or clan: Hunter-Nin / Core features</sub>
+- Chakra Radar <sub>feat · nearest: Chakra Sunder (0.67)</sub>
+- Layered Chakra Barrier <sub>feat · nearest: Chakra Barrier (Barrier Scout) (0.65)</sub>
+- Protective Song <sub>feat</sub>
+- Reviewing Tactics <sub>feat</sub>
+- Patient Defense <sub>feat</sub>
+- Voice Changer And Amplifier <sub>feat</sub>
+- Void Assault <sub>feat · nearest: Blitz Assault (0.67)</sub>
+- Martial Student <sub>feat · nearest: Martial Adept (0.71)</sub>
+- Advanced Aero Amplifier <sub>feat</sub>
+- Master of Persistence <sub>feat</sub>
+- Illusionary Smite <sub>feat · nearest: Illusionary Fury (Illusionist) (0.69)</sub>
+- Illusionary Chronicle <sub>feat · nearest: Illusionary Brawler (0.65)</sub>
+- Vicious Illusion <sub>feat</sub>
+- Sharp Rain <sub>feat</sub>
+- Chakra Containment Device <sub>feat</sub>
+- Bulky Build <sub>feat</sub>
+- Step Of Darkness <sub>feat</sub>
+- Go-Pro <sub>feat</sub>
+- Autonomous Ninja Tools <sub>feat</sub>
+- Higher Understanding <sub>feat</sub>
+- Armory: Fire And Water Blaster <sub>feat</sub>
+- Kick Them While They're Down <sub>feat</sub>
+- Armory: Hook Shot <sub>feat</sub>
+- Force Of Will <sub>feat</sub>
+- Take Life <sub>feat</sub>
+- Elemental Integration <sub>feat · nearest: Elemental Disruption (0.65)</sub>
+- Cooking Focus <sub>feat</sub>
+- Cryo Amplifier <sub>feat</sub>
+- Time in a Bottle <sub>feat</sub>
+- Secondary Chakra Containment Device <sub>feat</sub>
+- Chakra Draining Mechanism <sub>feat</sub>
+- Conditional Awareness <sub>feat · nearest: Illusionary Awareness (0.6)</sub>
+- Armory: Deafening Speaker <sub>feat</sub>
+- Mobile <sub>feat</sub>
+- Scientific Ninja Tools <sub>feat</sub>
+- Preserve/Take Life <sub>feat</sub>
+- Elemental Tenacity <sub>feat · nearest: Elemental Being (0.65)</sub>
+- Weapon Form <sub>feat · nearest: Weapon Focus (0.8)</sub>
+- Genjutsu Flow <sub>feat · nearest: Genjutsu Pledge (0.64)</sub>
+- Tireless <sub>feat</sub>
+- Decoy Mode <sub>feat</sub>
+- Declaration of War <sub>feat</sub>
+- Advanced Cryo Amplifier <sub>feat</sub>
+- Enhanced Electro Amplifier <sub>feat</sub>
+- Honed Edge <sub>feat</sub>
+- Patient Offence <sub>feat</sub>
+- Chakra Enhanced Strikes <sub>feat · nearest: Chakra Enhanced Combat (Combat Medic) (0.7)</sub>
+- Victory Through Knowledge <sub>feat</sub>
+- Flow of Battle <sub>feat</sub>
+- Charismatic Presence <sub>feat</sub>
+- Countermeasures <sub>feat</sub>
+- Super Enhanced Defense Protocol <sub>feat</sub>
+- Chakra Flow Distribution Device <sub>feat</sub>
+- Habitual Researcher <sub>feat</sub>
+- Angle <sub>feat</sub>
+- Tool Expertise <sub>feat</sub>
+- Yhprum's Law <sub>feat</sub>
+- Extra Attack <sub>feat · same name, another class or clan: Scout-Nin / Core features</sub>
+- Puppet Upgrades <sub>feat</sub>
+- Supreme Healer <sub>feat · nearest: Supreme Violence (0.6)</sub>
+- Unbroken Will <sub>feat · nearest: Unbreakable Will (0.6)</sub>
+- Charming <sub>feat</sub>
+- Ascendant Image <sub>feat</sub>
+- Pause <sub>feat</sub>
+- Detrimental Retreat <sub>feat</sub>
+- Enhanced Aero Amplifier <sub>feat</sub>
+- Queens Plan <sub>feat</sub>
+- Thundering Might <sub>feat</sub>
+- Illusionary Bukijutsu <sub>feat · nearest: Illusionary Fury (Illusionist) (0.6)</sub>
+- Dreadful Word <sub>feat</sub>
+- Mental Placebo <sub>feat</sub>
+- Extended Ninjutsu <sub>feat · nearest: Widened Ninjutsu (0.75)</sub>
+- Enhanced Cryo Amplifier <sub>feat</sub>
+- Supportive Conflicts <sub>feat</sub>
+- Transforming Apparatus <sub>feat</sub>
+- Actualized Perfection <sub>feat · nearest: Student of Perfection (0.6)</sub>
+- Shinobi Tool Competency <sub>feat</sub>
+- Jutsu Specialization <sub>feat</sub>
+- Generalized Skill <sub>feat</sub>
+- Advanced Electro Amplifier <sub>feat</sub>
+- Master Strategist <sub>feat</sub>
+- War and Food <sub>feat</sub>
+- Chakra Recovery <sub>feat · nearest: Chakra Recoil (0.71)</sub>
+- Jutsu Casting <sub>feat</sub>
+- Refined Ninjutsu <sub>feat · nearest: Precise Ninjutsu (0.73)</sub>
+- Wind Release <sub>feat · same name, another class or clan: Ninjutsu Specialist / Storm Terror</sub>
+- Peerless Taste <sub>feat</sub>
+- Back-up Plans, Back-up <sub>feat</sub>
+- Cooking Tool Infusion <sub>feat · nearest: Mokuton Infusion (0.63)</sub>
+- SCUBA Equipment <sub>feat</sub>
+- Signature Control <sub>feat · nearest: Signature Work (0.69)</sub>
+- Food for the Soul <sub>feat</sub>
+- Furious Taijutsu <sub>feat</sub>
+- Chakra Scalpel <sub>feat · nearest: Chakra Stance (0.69)</sub>
+- Actualized Power <sub>feat</sub>
+- Devastating Technique <sub>feat · nearest: Devastating Assault (Assault Scout) (0.61)</sub>
+- Raw Taijutsu <sub>feat</sub>
+- Fast Forward Fate <sub>feat · nearest: Fast Forward (0.73)</sub>
+- Stopwatch <sub>tool</sub>
+- Lightweight Artillery Chakra Matrix <sub>feat</sub>
+- Controlled Aggression <sub>feat · nearest: Controlled Demolition (0.65)</sub>
+- Freedom of Frenzy <sub>feat</sub>
+- Pre-Planned Route <sub>feat</sub>
+- Furious Technique <sub>feat</sub>
+- Iron Stomach <sub>feat</sub>
+- Tactics Of The Craft <sub>feat</sub>
+- Crippling Environment <sub>feat</sub>
+- Not Allowed To Die <sub>feat</sub>
+- Agonizing Thoughts <sub>feat · nearest: Rending Thoughts (0.69)</sub>
+- Critical Confusion <sub>feat</sub>
+- Ranged Oppression <sub>feat</sub>
+- Shinobi Drive <sub>feat</sub>
+- Persistent Genjutsu <sub>feat</sub>
+- Cooking Style <sub>feat</sub>
+- Integrated Sight Mechanism <sub>feat</sub>
+- Armory: Overdrive <sub>feat · nearest: Overdrive (0.6)</sub>
+- Chained Reaction <sub>feat</sub>
+- Ultimate Illusionary Weapon <sub>feat</sub>
+- Aero Amplifier <sub>feat</sub>
+- Perfect Mind <sub>feat</sub>
+- Chakra Sealing Trap <sub>feat</sub>
+- Scout Lens <sub>feat</sub>
+- Confuse Beas <sub>feat · nearest: Confuse Beast (0.83)</sub>
+- Easy Escape <sub>feat</sub>
+- Perfect Sight <sub>feat · nearest: Perfect Physique (Talented Genius) (0.6)</sub>
+- Armory: Explosive Launcher <sub>feat</sub>
+- Medical Ninjutsu <sub>feat · nearest: Redirected Ninjutsu (0.67)</sub>
+- Floating Shoes <sub>feat</sub>
+- Clash of Wills <sub>feat</sub>
+- Super Enhanced Offense Protocol <sub>feat</sub>
+- Ninja Info Card Addict <sub>feat</sub>
+- Time Jaunt <sub>feat</sub>
+- Step Of The Moon <sub>feat · nearest: Step of the Stars (0.69)</sub>
+- Warfare Augmentation <sub>feat · nearest: Mobile Augmentation (0.68)</sub>
+- Chakra Strike <sub>feat · nearest: Chakra Stance (0.75)</sub>
+- Armory: Beheader's Blade <sub>feat</sub>
+- Overprepared <sub>feat</sub>
+- Mobility Advantage <sub>feat</sub>
+- Ghillie Coating <sub>feat</sub>
+- Shinobi Edge <sub>feat</sub>
+- Observant Gaze <sub>feat</sub>
+- Expanded Frame <sub>feat · nearest: Expanded Talent (Talented Genius) (0.64)</sub>
+- Chakra Disintegrator <sub>feat</sub>
+- Illusory Element <sub>feat · nearest: Illusory Weapon (0.6)</sub>
+- Shinobi Focus <sub>feat</sub>
+- No Light At The End <sub>feat</sub>
+- Tactical Scheme <sub>feat · nearest: Tactical Escape (0.71)</sub>
+- Caution to the Wind <sub>feat</sub>
+- Expanded Puppetry <sub>feat</sub>
+- The Right Tool <sub>feat</sub>
+- Deflection <sub>feat</sub>
+- Deceitful Duplicate <sub>feat</sub>
+- Explosive Amplifier <sub>feat</sub>
+
+</details>
+
+<details><summary>classmod (376)</summary>
+
+- Yin Release: Empty Moon <sub>spell</sub>
+- Yin Release: Authoritarian Personalism <sub>spell</sub>
+- Mistaken Birth <sub>feat</sub>
+- Malefic Severance <sub>spell</sub>
+- Chimeric Ambition <sub>feat · nearest: Chimeric Mutation (0.75)</sub>
+- Brutal Betrayal <sub>feat</sub>
+- Driven Assault <sub>feat · nearest: Wardens Assault (0.69)</sub>
+- Corrupted Seals <sub>feat</sub>
+- Sage Art: Unreliable Self <sub>spell</sub>
+- Cursed Seal Release [Lvl 1] <sub>feat</sub>
+- Truth Seeking: Twisted Seeking <sub>spell</sub>
+- Yang Weapon <sub>feat</sub>
+- Adept Yang Seal <sub>feat</sub>
+- Inside the Yin, Yang <sub>feat</sub>
+- Fledgling Sage <sub>feat</sub>
+- Cursed Power [Lvl 2 & 4] <sub>feat</sub>
+- Cursed Seal of the Moon [Description] <sub>feat</sub>
+- Passive Absorption <sub>feat</sub>
+- Sages Will <sub>feat · nearest: Sheer Will (Passionate) (0.67)</sub>
+- Sage Art: Hell Port <sub>spell</sub>
+- Yin Release: Complete Emptiness <sub>spell</sub>
+- Driven Break <sub>feat</sub>
+- Cloak of Protection <sub>feat · nearest: Aura of Protection (Obsidian Guard) (0.76)</sub>
+- Yin Release: Hinokagutsuchi <sub>spell</sub>
+- Susanoo Weapon (Defensive) <sub>weapon</sub>
+- Bonds <sub>feat</sub>
+- Yin–Yang Release <sub>feat · nearest: Yin Seal: Release (Combat Medic) (0.71)</sub>
+- Corrupted Decay <sub>feat</sub>
+- Sacrificial Debt <sub>feat</sub>
+- Driven Strike <sub>feat · nearest: Drowsy Strike (0.67)</sub>
+- Yin Release: Moonlit Sonata <sub>spell</sub>
+- Yang Release: Seal of Bravery <sub>spell</sub>
+- Yang Casting <sub>feat</sub>
+- Yin Seal Release <sub>feat · same name, another class or clan: Medical-Nin / Combat Medic</sub>
+- Driven Agility <sub>feat</sub>
+- Yang Release: Hands of Bonds <sub>spell</sub>
+- Shadow Dawn <sub>feat · nearest: Shadow Drain (0.82)</sub>
+- Malefic Armaments <sub>spell</sub>
+- Partial Manifestation (Avatar) [Lvl 2] <sub>feat</sub>
+- Yin Release: Lightning Dispatch <sub>spell · nearest: Storm Release: Lightning Splash (0.71)</sub>
+- Yang Release: Seal of Courage <sub>spell</sub>
+- Yin Seal <sub>classmod</sub>
+- Truth-Seeking: Kick <sub>spell</sub>
+- Cloak of Energy <sub>feat</sub>
+- Yang Barrier <sub>feat · nearest: Rallying Barrier (Barrier Scout) (0.67)</sub>
+- Corrupted Force <sub>feat</sub>
+- Yang Assault <sub>feat · nearest: Savage Assault (0.69)</sub>
+- Corrupted Element: Corroded & Envenomed <sub>feat</sub>
+- Yin Charges <sub>feat</sub>
+- Cloak of Power <sub>feat · nearest: Aura of Power (in the aura) (0.67)</sub>
+- Yin Release: Wanning Vengeance <sub>spell</sub>
+- Cursed Chakra [Lvl 1] <sub>feat</sub>
+- Cursed Tail <sub>feat</sub>
+- Truth Seeking: Saving Light <sub>spell</sub>
+- Patron's Knowledge <sub>feat</sub>
+- Yang Chakra Mode <sub>feat · nearest: Lava Chakra Mode (0.79)</sub>
+- Driven Wits <sub>feat</sub>
+- Sage Art: Figment Stike <sub>spell</sub>
+- Mangekyo Sharingan [Description] <sub>feat</sub>
+- Corrupted Distance <sub>feat</sub>
+- Sage Art: World Rebirth <sub>spell</sub>
+- Driven Carnage <sub>feat</sub>
+- Inside the Yang, Yin <sub>feat</sub>
+- Yin Release: Selfish Thoughts <sub>spell</sub>
+- Alone <sub>feat</sub>
+- Expert Yang Seal <sub>feat</sub>
+- Senpo: Peerless Speed <sub>feat</sub>
+- Malefic Displacement <sub>spell</sub>
+- Sage Art: Goemon <sub>spell</sub>
+- Peace Stage 2 [Lvl 3] <sub>feat</sub>
+- Yang Seal <sub>classmod</sub>
+- Yin Release: Wailing Sky <sub>spell</sub>
+- Sage Art: Inorganic Reincarnation <sub>spell</sub>
+- Corrupted Penetration <sub>feat</sub>
+- Yin Release: Shadow Strike <sub>spell · nearest: Shadow Shuriken Technique (0.79)</sub>
+- Yin Release: Tsuchigami <sub>spell</sub>
+- Truth Seeking Orbs <sub>feat</sub>
+- Sage Art: Voice of the Falling Sky <sub>spell</sub>
+- Senjutsu: Sage Mode [Description] <sub>feat</sub>
+- Hell Stage 3 [Lvl 5] <sub>feat</sub>
+- New Moon Phase <sub>feat</sub>
+- Waxing Moon Phase <sub>feat</sub>
+- Yang Power <sub>feat</sub>
+- Yin Release: Suffering <sub>spell</sub>
+- Mangekyou Light [Lvl 1] <sub>feat</sub>
+- Sages Fortitude <sub>feat</sub>
+- Superior Yin <sub>feat · nearest: Superior Feint (0.77)</sub>
+- The Avenger <sub>feat · nearest: The Hunter (0.6)</sub>
+- S̵̔ ͠ ̿ ̔ ̌ ̀ ̉̓͋̑ ̍ ̱ ̗ TAGE 1 [Lvl 1] <sub>feat</sub>
+- Six Path Arts: Passive <sub>feat</sub>
+- Yin-Yang Release: Creation of All Things Technique <sub>spell</sub>
+- Wanning Moon Phase <sub>feat</sub>
+- Driven Dodge <sub>feat</sub>
+- Corrupted Sickness <sub>feat</sub>
+- Sage Art: Scorpion Spit <sub>spell</sub>
+- Yang Chakra <sub>feat · nearest: Swarm Chakra (0.64)</sub>
+- Truth Seeking: Body Flicker <sub>spell</sub>
+- Truth Seeking: Slash <sub>spell</sub>
+- Corrupted Cruse <sub>feat</sub>
+- Yin Release: Shadow Stalker <sub>spell · nearest: Shadow Shuriken Technique (0.64)</sub>
+- Sages Wisdom <sub>feat</sub>
+- Morning Light <sub>feat</sub>
+- Demon Time <sub>feat · nearest: Demon Sight (0.6)</sub>
+- Fledgling Mangekyo <sub>feat</sub>
+- Hatred <sub>feat</sub>
+- Misery Loves Company <sub>feat</sub>
+- Yin Release: Moonglow Essence <sub>spell</sub>
+- Scales of Libra <sub>feat</sub>
+- Senjutsu Infusion [Lvl 3] <sub>feat</sub>
+- Cursed Moon <sub>feat</sub>
+- Guided Following <sub>feat</sub>
+- Cursed Seal of Order [Description] <sub>feat</sub>
+- Sealing Edge <sub>feat · nearest: Sealing Arts (Void Walker) (0.64)</sub>
+- War Stage 1 [Lvl 1] <sub>feat</sub>
+- Sage Art: Tribal Seal <sub>spell</sub>
+- Sage Art: Cornered Fang <sub>spell</sub>
+- Chimeric Type <sub>feat</sub>
+- Mangekyo Arts [Description] <sub>feat</sub>
+- Sages Agility <sub>feat</sub>
+- Sage Art: Strength of Thounsands <sub>spell</sub>
+- Half-Body Manifestation (Armor) [Lvl 3] <sub>feat</sub>
+- Corrupted Sea <sub>feat</sub>
+- Corrupted Efficiency <sub>feat</sub>
+- Malefic Empowered Assault <sub>spell</sub>
+- Malefic Moon Reader <sub>spell</sub>
+- Malefic Illumination <sub>spell</sub>
+- Peace Stage 3 [Lvl 5] <sub>feat</sub>
+- Sage Art: Tribal Focus <sub>spell</sub>
+- Fire Senjutsu <sub>feat</sub>
+- Sage Mode Feats [Description] <sub>feat</sub>
+- Six Path Art: Future <sub>spell</sub>
+- Malefic Rewind <sub>spell</sub>
+- Malefic Jet <sub>spell</sub>
+- Reptilian Senjutsu <sub>feat</sub>
+- Earth Stage 3 [Lvl 5] <sub>feat</sub>
+- Amplified Mental Accuity <sub>feat</sub>
+- Superior Cursed Seal <sub>feat · nearest: Superior Offense (Blade Warden) (0.61)</sub>
+- Susanoo Manifestation [Lvl 2] <sub>feat · nearest: Superego Manifestation (Void heart Scout) (0.63)</sub>
+- Avian Senjutsu <sub>feat</sub>
+- Six Path Arts <sub>feat</sub>
+- Cursed Arts [Lvl 1] <sub>feat</sub>
+- Malefic Weaponization <sub>spell</sub>
+- S̴̳̅̽̀͝͝ ͠ ͂ ͋̔̑̚ ͂  ͕͍̫ ̝̰̠ ͕͍̫ ̧T̸ ̄ ͒ ́ ͒ ̉ ̱ ̣ ̬͈͍̟̳͉̮̜̼͜͜ ̨ ̝̰̠ Á̶ ̂́͂ ̊ ̌̔̂ ̣̗ ͔̬̖ ͕͍̫ ͕͍̫ ͕͍̫ ̮ ͕͍̫ ̝̰̠ ̗ ͙ ͇ GE 2 [Lvl 3] <sub>feat</sub>
+- All Stages [Lvl 1] <sub>feat</sub>
+- Corrupted Element: Burned <sub>feat</sub>
+- Cursed Seal of Genesis (Special) [Description] <sub>feat</sub>
+- Susanoo Weapon (Ranged) <sub>weapon</sub>
+- Order Stage 3 [Lvl 5] <sub>feat</sub>
+- Always Too Late <sub>feat</sub>
+- Genesis Stage 2 [Level 3] <sub>feat</sub>
+- Malefic Moon Breaker <sub>spell</sub>
+- Genesis Stage 3 [Level 5] <sub>feat</sub>
+- Sage Art: Mists of Destruction <sub>spell · nearest: Parasitic Destruction (0.63)</sub>
+- War Stage 2 [Lvl 3] <sub>feat</sub>
+- Even in Death <sub>feat</sub>
+- Sage Art: Splitting Ground <sub>spell</sub>
+- Sage Chakra [Lvl 1] <sub>feat</sub>
+- Sage Art: Tribal Song <sub>spell</sub>
+- Sage Art: Sages Recovery <sub>spell</sub>
+- Secondaty Chakra Network <sub>feat</sub>
+- Sages Strength <sub>feat</sub>
+- Sage Art: Raging Power Spike <sub>spell</sub>
+- Malefic Fate <sub>spell</sub>
+- Senpo: Peerless Force <sub>feat</sub>
+- Heavens Rebirth <sub>feat</sub>
+- Sage Art: Great God Gate <sub>spell</sub>
+- Greed By Another Name <sub>feat</sub>
+- Sage Art: Hardened Sensory Block <sub>spell</sub>
+- Corrupted Presence <sub>feat</sub>
+- Malefic Dominion <sub>spell · nearest: Earth Release: Lapis Dominion (0.67)</sub>
+- Stars Stage 3 [Lvl 5] <sub>feat</sub>
+- Evokers Ambition <sub>feat</sub>
+- Sun Stage 2 [Lvl 3] <sub>feat</sub>
+- Corrupted Chakra Network <sub>feat</sub>
+- Sage Arts [Lvl 1] <sub>feat</sub>
+- Sage Art: Gods Punishment <sub>spell · nearest: Amputation Punishment (0.6)</sub>
+- Corrupted Storm <sub>feat</sub>
+- Kinetic Ambition <sub>feat</sub>
+- Senpo: Peerless Mentalist <sub>feat</sub>
+- Orders [Descriptions] <sub>feat</sub>
+- Sage Mode [Lvl 1 & 3] <sub>feat</sub>
+- Susanoo Weapons [Lvl 3] <sub>feat</sub>
+- Malefic Vibrations <sub>spell</sub>
+- Cursed Seal of Hell [Description] <sub>feat</sub>
+- Cursed Seal of ~̸̨̛͇͇̦̬͈͍̟̳͉̮̜̼̀̉̋̌̾͜͜͠ ̮ ?̸ ̋ V̶̔̄ ̉͋̔̑̚ ̔ ̊̓͋̑ ͋̔̑̚ ͕͍̫̂ 1̶̓͋̑ ̨̧̣̹̗͔̬̖ ̬͈͍̟̳͉̮̜̼͜͜ ̣ .̶̂̍ ̾ ̃̄͠ ̬͈͍̟̳͉̮̜̼͜͜ ̤ 0̶͒̄͂̋̊̉ ̹ ̦4̵̛̓͋̑ ̇ ̀ ͒ ̧̝̰̠ 3̵̂́̆͘2̸́ ͂ ̔ ͂ ̊ ̛̀́̃͠ ̱̗̀ 9̶ ̀ ̾̉̆̍ ͂ ̋ ̊ ̱ ̝̰̠ 4̵ ̧̦͙̣ ̦0̴̳̅̽̀͝͝ ̨̝̰̠ ̝̰̠ ̤#̵̿̊̆͂ ͂ ̌̀͘ ̂ ̤ ̮!̴̳̅̽̀͝͝ ̔ ̓͋̑ !̴̳̅̽̀͝͝ ̔ ̃͂ ̊ ̂̀͒ ̓͋̑ <sub>feat</sub>
+- Malefic Moon Weaver <sub>spell</sub>
+- Malefic Dimensional Collapse <sub>spell</sub>
+- All Stage 1 [Lvl1] <sub>feat</sub>
+- Sage Art: Mountain Carving Ball <sub>spell</sub>
+- Order Stage 1 [Lvl 1] <sub>feat</sub>
+- Senpo: Peerless Resistance <sub>feat</sub>
+- Corrupted Drive <sub>feat</sub>
+- Corrupted Shapes <sub>feat</sub>
+- Corrupted Flurry <sub>feat</sub>
+- Senpo: Peerless Accuracy <sub>feat</sub>
+- Corrupted Fortitude <sub>feat</sub>
+- Mangekoy Sharingan Feats [Description] <sub>feat</sub>
+- Malefic Requip <sub>spell</sub>
+- Partial Manifestation (Armor) [Lvl 2] <sub>feat</sub>
+- Corrupted Control <sub>feat</sub>
+- Genesis Stage 1 [Lvl1] <sub>feat</sub>
+- Sage Trance [Lvl 4] <sub>feat</sub>
+- Adept Sage <sub>feat</sub>
+- Sage Of Six Paths [Description] <sub>feat</sub>
+- Corrupted Tenacity Break <sub>feat</sub>
+- Senpo: Peerless Evasion <sub>feat</sub>
+- Danger Sense <sub>feat</sub>
+- War Stage 3 [Lvl 5] <sub>feat</sub>
+- My Enemy's, Enemy <sub>feat</sub>
+- Sage Art: Five Gods Fan <sub>spell</sub>
+- Cloud Gatherer <sub>feat</sub>
+- Burned Bridges <sub>feat</sub>
+- Herbavorian Senjutsu <sub>feat</sub>
+- All Stage 2 [Lvl 3] <sub>feat</sub>
+- Malefic Barrage <sub>spell · nearest: Pain Barrage (0.64)</sub>
+- Senjutsu Sage Mode <sub>classmod</sub>
+- Thin Line <sub>feat</sub>
+- Cursed Seal of War [Description] <sub>feat</sub>
+- Corrupted Focus <sub>feat</sub>
+- Mangekyo Arts [Lvl 1] <sub>feat</sub>
+- Weapon Ability [Description] <sub>feat</sub>
+- Evoker Type <sub>feat</sub>
+- Cursed Stars <sub>feat</sub>
+- Malefic Patience <sub>spell</sub>
+- Dominant Mutations [Description] <sub>feat</sub>
+- Corrupted Element: Shocked <sub>feat</sub>
+- Sage Affinity [Lvl 1] <sub>feat</sub>
+- Amphibian Senjutsu <sub>feat</sub>
+- Stolen Future <sub>feat</sub>
+- Expert Cursed Seal <sub>feat</sub>
+- Cursed Eyes <sub>feat</sub>
+- Mangekyo Sharingan [Lvl 1 & 3] <sub>feat</sub>
+- Corrupted Will <sub>feat</sub>
+- Sage Art: Broken History <sub>spell</sub>
+- Cursed Seal Feats [Description] <sub>feat</sub>
+- Heaven Stage 2 [Lvl 3] <sub>feat</sub>
+- Corrupted Weakness <sub>feat · nearest: Perceived Weakness (Elemental Scout) (0.65)</sub>
+- Sage Art: Splitting Sky <sub>spell</sub>
+- Corrupted Flames <sub>feat</sub>
+- Cursed Mutations [Lvl 2 & 4] <sub>feat</sub>
+- Broken Truths <sub>feat</sub>
+- Wind Senjutsu <sub>feat</sub>
+- Amplified Muscle Density <sub>feat · nearest: Amplified Ascension (Adept Medic) (0.68)</sub>
+- Corrupted Element: Chilled <sub>feat</sub>
+- Corrupted Earth <sub>feat</sub>
+- Moon Stage 1 [Lvl 1] <sub>feat</sub>
+- The Savior <sub>feat</sub>
+- Yin-Yang Release: Six-Paths: Chibaku Tensei <sub>spell</sub>
+- Sages Stamina <sub>feat</sub>
+- Yin Release: Kuraokami <sub>spell</sub>
+- Corrupted Effort <sub>feat</sub>
+- Malefic Telekinetic <sub>spell</sub>
+- Carnivoran Senjutsu <sub>feat</sub>
+- Adept Yin Seal <sub>feat</sub>
+- Yin Release: Waxing Blade <sub>spell · nearest: Falling Blade (0.75)</sub>
+- Truth Seeking: Chaos Bullet <sub>spell</sub>
+- Sage Art: Pacification of the Grounds <sub>spell</sub>
+- Magnified Cursed Art [Lvl 3] <sub>feat</sub>
+- Yin Release: Divine Thunder <sub>spell</sub>
+- Yang Weapon (Temporary Template) <sub>weapon</sub>
+- Yang Release: Regeneration <sub>spell · nearest: Medical Release: Regenerate (0.75)</sub>
+- Yin Release: Chaotic Rupture <sub>spell</sub>
+- Truth-Seeking Orbs <sub>feat</sub>
+- Full Moon Phase <sub>feat</sub>
+- Cloak of Restoration <sub>feat</sub>
+- Yang Release: Hurricane Barrage <sub>spell · nearest: Hurricane Flail (0.63)</sub>
+- Sage Art: Tribal Control <sub>spell</sub>
+- Sage Art: Cry of the World <sub>spell</sub>
+- Cursed Seal of Heaven [Description] <sub>feat</sub>
+- Heaven Stage 3 [Lvl 5] <sub>feat</sub>
+- Abandoned Love <sub>feat</sub>
+- Senpo: Peerless Elementalist <sub>feat</sub>
+- Cellular Multiplication <sub>feat</sub>
+- Dragon Senjutsu <sub>feat</sub>
+- Superior Yang <sub>feat · nearest: Superior Clones (Cloning Scout) (0.69)</sub>
+- Sages Knowledge <sub>feat</sub>
+- Full-Body Manifestation (Avatar) [Lvl 4] <sub>feat</sub>
+- Subsumed Wills <sub>feat</sub>
+- Yin-Yang Release: Majestic Attire: Guardian of the Land <sub>spell</sub>
+- Yang Release: Guardian of the Land <sub>spell</sub>
+- Malefic Tolerance <sub>spell</sub>
+- Malefic Instinct <sub>spell</sub>
+- Expert Sage <sub>feat</sub>
+- Cursed Seal <sub>classmod · nearest: Counter Seal (0.64)</sub>
+- Cursed Beginnings <sub>feat</sub>
+- Earth Senjutsu <sub>feat</sub>
+- Yang Release: Seal of Inspiration <sub>spell</sub>
+- Yin Release: Unleash Hatred <sub>spell</sub>
+- Cloak of Aura <sub>feat · nearest: Cloak of Shadows (A-Rank) (0.62)</sub>
+- Cursed Seal of Peace [Description] <sub>feat</sub>
+- Cursed Seal of the Sun [Description] <sub>feat</sub>
+- Truth Seeking: Umbrella <sub>spell</sub>
+- Order Stage 2 [ Lvl 3] <sub>feat</sub>
+- Expert Yin Seal <sub>feat</sub>
+- Yin Release: Ryobu <sub>spell</sub>
+- Corrupted Element: Bleed <sub>feat</sub>
+- Yang Release: Rebirth <sub>spell</sub>
+- Driven Strength <sub>feat</sub>
+- The Chosen [Lvl 5] <sub>feat</sub>
+- Cursed Wings <sub>feat</sub>
+- Senpo: Peerless Perception <sub>feat · nearest: Path of Awareness –Perception (0.6)</sub>
+- Corrupted Mind <sub>feat</sub>
+- Rodent Senjutsu <sub>feat</sub>
+- Sage Art: Ground Pulse Enhanced <sub>spell</sub>
+- Cursed Polarizer <sub>feat</sub>
+- Cursed Seal [Description] <sub>feat</sub>
+- Malefic Libre <sub>spell</sub>
+- Corrupted Armor <sub>feat</sub>
+- Lightning Senjutsu <sub>feat · nearest: Lightning Release (Lightning Breaker) (0.65)</sub>
+- Insectoid Senjutsu <sub>feat</sub>
+- Perceptive Sensory <sub>feat</sub>
+- Sage Art: Sage's Saber <sub>spell</sub>
+- Senpo: Peerlessness <sub>feat</sub>
+- Malefic Blitz <sub>spell</sub>
+- Sage Art: Veritable 10,000-Armed Kan'on <sub>spell</sub>
+- Sage Training Proficiency [Lvl 2 & 4] <sub>feat</sub>
+- Cursed Seal [Lvl 1] <sub>feat</sub>
+- Moon Stage 3 [Lvl 5] <sub>feat</sub>
+- S̷̡͔̭̞̞͚͋͐͌͑͋̔̑̚ ͔̬̖ ̨ ͇ ̹ ̨̱̗ ͕͍̫ ̹ ͙ ̗ ̤ ̬͈͍̟̳͉̮̜̼͜͜ T̴̳̅̽̀̉̿͝͝ ̓͋̑ ̈̂͠ ̃ ̓͋̑ ̊ ̛͂́ ̹ Ă̸ ̧ ̬͈͍̟̳͉̮̜̼͜͜ ̝̰̠ ̨G̴̳̅̽̀͝͝ ̆͘ ͋̔̑̃̚͠ ̀ ̝̰̠ ͕͍̫ ̤ E̸ ́͠ ̆ ̌ ̊ ̛́ ̓͋̑ ͂ ̂ ͙ ͇ ̝̰̠ ̝̰̠ ̸̌͒̀ ̇̃ 3 [Lvl 5] <sub>feat</sub>
+- Adept Cursed Seal <sub>feat</sub>
+- Mastered Sage Mode [Lvl 5] <sub>feat</sub>
+- Earth Stage 1 [Lvl 1] <sub>feat</sub>
+- Stars Stage 1 [Lvl 1] <sub>feat</sub>
+- Corrupted Healing <sub>feat · nearest: Channeled Healing (0.63)</sub>
+- Path Seeker <sub>feat</sub>
+- Senpo: Peerless Power <sub>feat</sub>
+- Sage of Six Paths Mode <sub>feat</sub>
+- Cursed Seal of Earth [Description] <sub>feat</sub>
+- Corrupted Reflexes <sub>feat</sub>
+- Sun Stage 1 [Lvl 1] <sub>feat</sub>
+- Forbidden Knowledge <sub>feat</sub>
+- Water Senjutsu <sub>feat</sub>
+- Moon Stage 2 [Lvl 3] <sub>feat</sub>
+- Eternal Mangekyo Sharingan [Lvl 3 & 5] <sub>feat</sub>
+- Susanoo Weapon (Melee) <sub>weapon</sub>
+- Corrupted Critical <sub>feat</sub>
+- Superior Sage <sub>feat · nearest: Superior Speed (Pathfinder Scout) (0.77)</sub>
+- Stars Stage 2 [Lvl 3] <sub>feat</sub>
+- Corpse March <sub>feat</sub>
+- Earth Stage 2 [Lvl 3] <sub>feat</sub>
+- Stolen Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.73)</sub>
+- Dispelling Twilight <sub>feat</sub>
+- Self-Sabotage <sub>feat</sub>
+- All Stage 3 [Lvl 5] <sub>feat</sub>
+- Peace Stage 1 [Lvl 1] <sub>feat</sub>
+- Sage Art: Ground Pulse Denial <sub>spell</sub>
+- Mangekyo Sharingan <sub>classmod</sub>
+- Bejeweled Progenitor <sub>feat</sub>
+- Malefic Recording <sub>spell</sub>
+- Malefic Moon Shatter <sub>spell</sub>
+- Sage Art: Scattering Rage <sub>spell</sub>
+- Corrupted Sky <sub>feat</sub>
+- Corrupted Power <sub>feat</sub>
+- Elemental Averse <sub>feat · nearest: Elemental Defenses (Nin-Tai) (0.75)</sub>
+- Sage Art: Tribal Teamwork <sub>spell</sub>
+- Malefic Moon Eater <sub>spell</sub>
+- Malefic Hypnosis <sub>spell</sub>
+- Hell Stage 1 [Lvl 1] <sub>feat</sub>
+- Kinetic Type <sub>feat</sub>
+- Malefic Stances <sub>spell</sub>
+- Heaven Stage 1 [Lvl 1] <sub>feat</sub>
+- Malefic Burst <sub>spell</sub>
+- Adept Mangekyo <sub>feat</sub>
+- Hell Stage 2 [Lvl 3] <sub>feat</sub>
+- Sage Blooded <sub>feat</sub>
+- Primate Senjutsu <sub>feat</sub>
+- Expert Mangekyo <sub>feat</sub>
+- Sage Art: Light Fang <sub>spell</sub>
+- Corrupted Guard Shatter <sub>feat</sub>
+- Full-Body Manifestation (Armor) [Lvl 4] <sub>feat</sub>
+- Cursed Seal of the Stars [Description] <sub>feat</sub>
+- Stolen History <sub>feat</sub>
+- Superior Mangekyo <sub>feat</sub>
+- Half-Body Manifestation (Avatar) [Lvl 3] <sub>feat</sub>
+- Sun Stage 3 [Lvl 5] <sub>feat</sub>
+- Destroying The Past <sub>feat</sub>
+
+</details>
+
+<details><summary>conditions (31)</summary>
+
+- Lacerated <sub>feat</sub>
+- Burned <sub>feat</sub>
+- Dying <sub>feat</sub>
+- Unconscious <sub>feat</sub>
+- Bruised <sub>feat</sub>
+- Demoralized <sub>feat</sub>
+- Prone <sub>feat</sub>
+- Dazzled <sub>feat</sub>
+- Envenomed <sub>feat</sub>
+- Weakened <sub>feat</sub>
+- Restrained <sub>feat</sub>
+- Sealed <sub>feat</sub>
+- Grappled <sub>feat</sub>
+- Deafened <sub>feat</sub>
+- Bleeding <sub>feat</sub>
+- Confused <sub>feat</sub>
+- Corroded <sub>feat</sub>
+- Charmed <sub>feat</sub>
+- Concussed <sub>feat</sub>
+- Invisible <sub>feat</sub>
+- Chilled <sub>feat</sub>
+- Stunned <sub>feat</sub>
+- Slowed <sub>feat</sub>
+- Dazed <sub>feat</sub>
+- Petrified <sub>feat</sub>
+- Incapacitated <sub>feat</sub>
+- Blinded <sub>feat</sub>
+- Berserk <sub>feat</sub>
+- Exhaustion <sub>feat</sub>
+- Staggered <sub>feat</sub>
+- Shocked <sub>feat</sub>
+
+</details>
+
+<details><summary>downtime-activities (14)</summary>
+
+- Carousing <sub>downtime · no 4.0 type for downtime: </sub>
+- Crafting Chakra-Enhanced Items <sub>downtime · no 4.0 type for downtime: </sub>
+- Crafting Non-Enhanced Items <sub>downtime · no 4.0 type for downtime: </sub>
+- Creating a Jutsu <sub>downtime · no 4.0 type for downtime: </sub>
+- Learning a Jutsu <sub>downtime · no 4.0 type for downtime: </sub>
+- Recuperating <sub>downtime · no 4.0 type for downtime: </sub>
+- Researching <sub>downtime · no 4.0 type for downtime: </sub>
+- Shopping <sub>downtime · no 4.0 type for downtime: </sub>
+- Working With Toolkits <sub>downtime · no 4.0 type for downtime: </sub>
+- Training: Armor Proficiency <sub>downtime · no 4.0 type for downtime: </sub>
+- Training: Feat <sub>downtime · no 4.0 type for downtime: </sub>
+- Training: Language <sub>downtime · no 4.0 type for downtime: </sub>
+- Training: Skill Proficiency <sub>downtime · no 4.0 type for downtime: </sub>
+- Training: Tool or Vehicle Proficiency <sub>downtime · no 4.0 type for downtime: </sub>
+
+</details>
+
+<details><summary>feats (229)</summary>
+
+- Knights Specialist <sub>feat</sub>
+- Poisoner <sub>feat</sub>
+- Iron Fist Expert <sub>feat</sub>
+- Psychosis Master <sub>feat</sub>
+- Bad Medicine <sub>feat · nearest: Twisted Medicine (Necrotic Hand) (0.6)</sub>
+- Animal Handler <sub>feat</sub>
+- Puppeteer Expert <sub>feat</sub>
+- Earth Release Expert <sub>feat</sub>
+- Dueling Mastery <sub>feat</sub>
+- Martial Arts Training <sub>feat</sub>
+- Athlete <sub>feat</sub>
+- Illusionist Training <sub>feat</sub>
+- Reaper Training <sub>feat</sub>
+- Superior Cooking Tool <sub>feat</sub>
+- Ninja Slayer <sub>feat</sub>
+- Ninjutsu Archivist <sub>feat · nearest: Ninjutsu Tradition (0.65)</sub>
+- Genius Toolist <sub>feat · nearest: Genius Talent (0.67)</sub>
+- Hunters Specialist <sub>feat</sub>
+- Drunken Fist Expert <sub>feat · nearest: Drunken Fist Stance (0.65)</sub>
+- Medical Chakra Penetration <sub>feat</sub>
+- Endurance, Realized <sub>feat</sub>
+- Chakra Intensity <sub>feat</sub>
+- Taijutsu Expertise <sub>feat</sub>
+- Chef <sub>feat</sub>
+- Scout Enthusiast <sub>feat</sub>
+- Wisdom Drain <sub>feat · nearest: Shadow Drain (0.64)</sub>
+- Chefs Expert <sub>feat</sub>
+- Mobile <sub>feat</sub>
+- Weapon Arts Specialist <sub>feat</sub>
+- Quick Witted <sub>feat</sub>
+- Scientist Training <sub>feat</sub>
+- Psychic Penetration <sub>feat</sub>
+- Silent Fist Stance <sub>feat · nearest: Serpent Fist Stance (0.82)</sub>
+- Elite Agility <sub>feat</sub>
+- Bloodthirsty Critical <sub>feat</sub>
+- Renaissance Shinobi <sub>feat</sub>
+- Shinobi Sentinel <sub>feat</sub>
+- Refined, Refinement <sub>feat · nearest: Tenketsu Refinement (0.61)</sub>
+- Scientist Enthusiast <sub>feat</sub>
+- Non-Elemental Specialization <sub>feat</sub>
+- Secondary Storage Device <sub>feat</sub>
+- Illusionist Enthusiast <sub>feat</sub>
+- Exploiting Exploits <sub>feat</sub>
+- Bullseye Training <sub>feat</sub>
+- Scouting Veteran <sub>feat</sub>
+- Resilient <sub>feat</sub>
+- Intelligence Drain <sub>feat</sub>
+- Medical Release Expert <sub>feat</sub>
+- Batch Cook <sub>feat</sub>
+- Agile Feint <sub>feat · nearest: Agile Fist (0.8)</sub>
+- Powerful Critical <sub>feat</sub>
+- Medical Release: Combat <sub>feat</sub>
+- A Tool For Every Occasion <sub>feat</sub>
+- Ronin Training <sub>feat</sub>
+- Chakra Construction <sub>feat · nearest: Chakra Disruption (0.72)</sub>
+- Charisma Drain <sub>feat</sub>
+- Crafter <sub>feat</sub>
+- Heavy Armor Mastery <sub>feat</sub>
+- Elemental Chakra Penetration <sub>feat · nearest: Elemental Chakra-Strike (0.69)</sub>
+- Charming Persona <sub>feat</sub>
+- 8-Inner Gates: Seimon <sub>feat</sub>
+- Inspiring Leader <sub>feat · nearest: Inspiring Words (0.67)</sub>
+- Burglar <sub>feat</sub>
+- Dragon Fist Stance <sub>feat · nearest: Iron Fist Stance (0.81)</sub>
+- Durable <sub>feat</sub>
+- Raider Training <sub>feat</sub>
+- Witches Enthusiast <sub>feat</sub>
+- Master Weaver <sub>feat · nearest: Master Silk Weaver (0.75)</sub>
+- Empowered Taijutsu <sub>feat</sub>
+- Combat Seal Weaver <sub>feat</sub>
+- Taijutsu Archivist <sub>feat · nearest: Path of the Archivist (0.61)</sub>
+- Medical Enthusiast <sub>feat</sub>
+- Rabbit Fist Expert <sub>feat · nearest: Rabbit Fist Stance (0.63)</sub>
+- Lancer Training <sub>feat</sub>
+- Practiced Adept <sub>feat</sub>
+- Brawny <sub>feat</sub>
+- Quick Fingered <sub>feat</sub>
+- Improved Critical <sub>feat</sub>
+- Empowered Bukijutsu <sub>feat</sub>
+- Thought Provoker <sub>feat</sub>
+- Scout Specialist <sub>feat</sub>
+- Actor <sub>feat</sub>
+- Ninshou Expert <sub>feat</sub>
+- Medium Armor Mastery <sub>feat</sub>
+- Medical Training <sub>feat · nearest: Medical Proficiency (0.61)</sub>
+- Clashing Expert <sub>feat · nearest: Summoning Expert (Summoner) (0.6)</sub>
+- Medical Specialization <sub>feat</sub>
+- Medical Expert <sub>feat · nearest: Medical Fist (0.62)</sub>
+- Water Release Expert <sub>feat</sub>
+- Shield Guardian Stance <sub>feat · nearest: Guardian Stance (0.7)</sub>
+- Ninshou Theorist <sub>feat</sub>
+- Medical Release: Support <sub>feat</sub>
+- Celebral Critical <sub>feat</sub>
+- Investigator <sub>feat</sub>
+- Puppeteer Specialist <sub>feat</sub>
+- Critical Defense Mastery <sub>feat</sub>
+- Lion Fist Expert <sub>feat</sub>
+- Martial Arts Enthusiast <sub>feat</sub>
+- Endurance, Latent <sub>feat</sub>
+- Sensory Specialization <sub>feat</sub>
+- Scouting Adept <sub>feat · nearest: Scouting Technique (0.62)</sub>
+- Empathic <sub>feat</sub>
+- Hungry Chakra <sub>feat</sub>
+- Light Armor Mastery <sub>feat · nearest: Light Step Mastery (0.71)</sub>
+- Martial Arts Research <sub>feat</sub>
+- Mirage Exhibition <sub>feat</sub>
+- Streamlined Chakra Efficiency <sub>feat</sub>
+- Perceptive <sub>feat</sub>
+- Dungeon Delver <sub>feat</sub>
+- Operative Specialist <sub>feat</sub>
+- Scout Expert <sub>feat</sub>
+- Clashing Adept <sub>feat · nearest: Chaining Adept (0.77)</sub>
+- Seal Resistant <sub>feat</sub>
+- Bukijutsu Archivist <sub>feat</sub>
+- Throwing Stance <sub>feat · nearest: Flailing Stance (0.64)</sub>
+- Menacing <sub>feat</sub>
+- Medical Specialist <sub>feat</sub>
+- Tough <sub>feat</sub>
+- Elemental Specialization <sub>feat · nearest: Elemental Disruption (0.61)</sub>
+- Scout Training <sub>feat</sub>
+- Helping Hand <sub>feat</sub>
+- Chefs Enthusiast <sub>feat</sub>
+- Knights Enthusiast <sub>feat</sub>
+- Tricks Of The Trade <sub>feat</sub>
+- Knights Expert <sub>feat</sub>
+- Empowered Ninjutsu <sub>feat · nearest: Heightened Ninjutsu (0.67)</sub>
+- Weapon Arts Training <sub>feat · nearest: Unreasonable Training (Passionate) (0.65)</sub>
+- The Moment I Understood <sub>feat</sub>
+- Secondary Target <sub>feat · nearest: Primary Target (0.6)</sub>
+- Terrifying Critical <sub>feat · nearest: Rending Critical (0.67)</sub>
+- Lightning Release Expert <sub>feat</sub>
+- Efficient Chef <sub>feat · nearest: Efficient Chain (0.79)</sub>
+- Elusive Target <sub>feat</sub>
+- Operative Expert <sub>feat</sub>
+- Hunters Enthusiast <sub>feat</sub>
+- Silent Fist Expert <sub>feat</sub>
+- Ninshou Specialist <sub>feat</sub>
+- Hand Seal Expert <sub>feat</sub>
+- Genjutsu Expertise <sub>feat · nearest: Genjutsu Inception (0.65)</sub>
+- Weapon Expert <sub>feat</sub>
+- Feigned Confidence <sub>feat</sub>
+- Courageous Orders <sub>feat</sub>
+- Gourmand <sub>feat</sub>
+- Lord Of Darkness <sub>feat</sub>
+- Improved Chakra Efficiency <sub>feat</sub>
+- Maneuverable <sub>feat</sub>
+- Elite Presence <sub>feat · nearest: Beguiling Presence (0.65)</sub>
+- Tools To Carry On A Legacy <sub>feat</sub>
+- Operative Training <sub>feat</sub>
+- Shadow Critical <sub>feat · nearest: Rending Critical (0.6)</sub>
+- Field Medic <sub>feat</sub>
+- 8-Inner Gates: Shimon <sub>feat</sub>
+- Witches Expert <sub>feat</sub>
+- War Cook <sub>feat</sub>
+- Efficient Breathing <sub>feat · nearest: Efficient Chain (0.67)</sub>
+- Elite Resilience <sub>feat · nearest: Resilience (0.67)</sub>
+- Exploit Knowledge <sub>feat</sub>
+- Fanatic <sub>feat</sub>
+- Advanced Study <sub>feat</sub>
+- 8-Inner Gates: Keimon <sub>feat</sub>
+- Weapon Mastery <sub>feat · nearest: Primal Weapon mastery (Primal Weapon) (0.68)</sub>
+- Puppeteer Enthusiast <sub>feat</sub>
+- Illusionist Expert <sub>feat · nearest: Illusionist Research (0.68)</sub>
+- Bloodline, Latent <sub>feat · nearest: Bloodline of the Elite (0.63)</sub>
+- Focused Healing <sub>feat · nearest: Focused Genius (0.64)</sub>
+- Scientist Specialist <sub>feat</sub>
+- Chakra Guidance <sub>feat · nearest: Chakra Stance (0.71)</sub>
+- Herbalist <sub>feat</sub>
+- Enhanced Critical <sub>feat · nearest: Rending Critical (0.63)</sub>
+- Acrobat <sub>feat</sub>
+- Backup Plan <sub>feat</sub>
+- Emphatic Expert <sub>feat</sub>
+- Frog Fist Expert <sub>feat</sub>
+- Elite Strength <sub>feat · nearest: Debilitate: Strength (0.72)</sub>
+- Seal Weaver <sub>feat</sub>
+- Witches Training <sub>feat</sub>
+- Martial Master <sub>feat · nearest: Martial Adept (0.62)</sub>
+- Chef Trainee <sub>feat</sub>
+- Disgusting Critical <sub>feat · nearest: Rending Critical (0.61)</sub>
+- Spider Web Stance <sub>feat · nearest: Power Stance (0.6)</sub>
+- Scientist Expert <sub>feat</sub>
+- Historian <sub>feat</sub>
+- Martial Arts Specialist <sub>feat</sub>
+- Hunters Expert <sub>feat · nearest: Hunters Exploits (0.77)</sub>
+- Ninshou Training <sub>feat</sub>
+- Illusionist Specialist <sub>feat · nearest: Illusionist Research (0.62)</sub>
+- Witches Specialist <sub>feat</sub>
+- Elite Intellect <sub>feat</sub>
+- Weapon Arts Expert <sub>feat</sub>
+- Nature Release <sub>feat · nearest: Water Release (Tsunami) (0.77)</sub>
+- Clone Specialization <sub>feat</sub>
+- Chakra Pressure <sub>feat · nearest: Chakra Compression (0.65)</sub>
+- Dragon Fist Expert <sub>feat</sub>
+- Ninshou Research <sub>feat</sub>
+- Elite Awareness <sub>feat · nearest: Keen Awareness (0.64)</sub>
+- Puppeteer Training <sub>feat</sub>
+- Alchemist <sub>feat</sub>
+- Ninshou Enthusiast <sub>feat</sub>
+- Alert <sub>feat</sub>
+- Empowered Genjutsu <sub>feat</sub>
+- Monkey's Grip <sub>feat</sub>
+- Illusionary Theorist <sub>feat · nearest: Illusionary Vigor (0.68)</sub>
+- Genjutsu Archivist <sub>feat</sub>
+- Knights Training <sub>feat</sub>
+- Operative Enthusiast <sub>feat</sub>
+- Martial Arts Expert <sub>feat · nearest: Martial Adept (0.69)</sub>
+- Stealthy <sub>feat</sub>
+- Psychosis Expert <sub>feat</sub>
+- Assassins Training <sub>feat</sub>
+- The Certainty Of Steel <sub>feat</sub>
+- Genjutsu Adept <sub>feat · nearest: Genjutsu Inception (0.65)</sub>
+- Weapon Arts Enthusiast <sub>feat</sub>
+- Practiced Expert <sub>feat</sub>
+- Trickster Stance <sub>feat</sub>
+- Psychic Expert <sub>feat</sub>
+- Psychosis Adept <sub>feat · nearest: Psychosis (0.62)</sub>
+- Combo Expert <sub>feat</sub>
+- Elemental Critical <sub>feat · nearest: Elemental Cloak (10th) (0.65)</sub>
+- Chemist <sub>feat</sub>
+- Free Flowing Style <sub>feat</sub>
+- Fighting Stylist <sub>feat</sub>
+- Wind Release Expert <sub>feat</sub>
+- Serpent Fist Expert <sub>feat · nearest: Serpent Fist Stance (0.65)</sub>
+- Action Surge <sub>feat</sub>
+- Hunters Training <sub>feat</sub>
+- Expanded Focus <sub>feat</sub>
+- Wolf Fist Expert <sub>feat</sub>
+- Chefs Specialist <sub>feat</sub>
+- Fire Release Expert <sub>feat</sub>
+
+</details>
+
+<details><summary>hb-adversary (157)</summary>
+
+- Red Foot Soldier <sub>npc</sub>
+- Kankuro <sub>npc</sub>
+- Killer <sub>npc</sub>
+- S-Rank Standard Edo Tensei <sub>npc</sub>
+- Uchiha Yumi <sub>npc</sub>
+- Akimichi, Genin <sub>npc</sub>
+- Mouser <sub>npc</sub>
+- Tsuchigumo Servant <sub>npc</sub>
+- Aburame, Genin <sub>npc</sub>
+- Michelangelo <sub>npc</sub>
+- Udon Ise <sub>npc</sub>
+- Ghost - Wind <sub>npc</sub>
+- Ghost - Lightning <sub>npc</sub>
+- Ghost - Fire <sub>npc</sub>
+- Jashin <sub>npc</sub>
+- C-Rank Standard Edo Tensei <sub>npc</sub>
+- B-Rank Elite Edo Tensei <sub>npc</sub>
+- Komatsu Ryobe <sub>npc</sub>
+- Goro <sub>npc</sub>
+- Ronin - Fire <sub>npc</sub>
+- Supporter Genin <sub>npc</sub>
+- Neji Hyuga <sub>npc</sub>
+- A-Rank Standard Edo Tensei <sub>npc</sub>
+- Shinobi - Wind <sub>npc</sub>
+- April O'Neil <sub>npc</sub>
+- Black Foot Soldier <sub>npc</sub>
+- Generic Shinobi - Earth <sub>npc</sub>
+- D-Rank Elite Edo Tensei <sub>npc</sub>
+- Generalist Genin <sub>npc</sub>
+- Juken no Ikki <sub>npc</sub>
+- Mecha Foot Soldier <sub>npc</sub>
+- Hinata Hyuga <sub>npc</sub>
+- Bandit <sub>npc</sub>
+- Saiferu Mizu Bunshin <sub>npc</sub>
+- Akane Hanami <sub>npc</sub>
+- Shinobi - Medical <sub>npc</sub>
+- Sasuke Uchiha <sub>npc</sub>
+- Naruto Namikaze <sub>npc</sub>
+- Specter <sub>npc</sub>
+- Uchiha Hajiro <sub>npc</sub>
+- Generic Shinobi - Wind <sub>npc</sub>
+- Shooter <sub>npc</sub>
+- Ronin - Wind <sub>npc</sub>
+- Generalist Genin <sub>npc</sub>
+- Mikhail Orochi <sub>npc</sub>
+- Ino Yamanaka <sub>npc</sub>
+- Shinobi - Water <sub>npc</sub>
+- Heart <sub>npc</sub>
+- Rekka <sub>npc</sub>
+- Leonardo <sub>npc</sub>
+- Tsuchiya Mitsuko <sub>npc</sub>
+- Demon <sub>npc</sub>
+- Kurama, Genin <sub>npc</sub>
+- Oni <sub>npc</sub>
+- Shinigami Soul Puppet <sub>npc</sub>
+- Choji Akimichi <sub>npc</sub>
+- Soldier <sub>npc</sub>
+- Alter Leonardo <sub>npc</sub>
+- Steel Arm <sub>npc</sub>
+- Donatello <sub>npc</sub>
+- Karai <sub>npc</sub>
+- Generic Shinobi - Fire <sub>npc</sub>
+- Shino Aburame <sub>npc</sub>
+- Mubi <sub>npc</sub>
+- Shikamaru Nara <sub>npc</sub>
+- Alter Donatello <sub>npc</sub>
+- Roadkill Rodney <sub>npc</sub>
+- Raphael <sub>npc</sub>
+- Asura Jin <sub>npc</sub>
+- Yasui Shizuka <sub>npc</sub>
+- Yasu <sub>npc</sub>
+- Controller Genin <sub>npc</sub>
+- Hatake, Genin <sub>npc</sub>
+- Vega Akimichi <sub>npc</sub>
+- Kazuki - Unfinished <sub>npc</sub>
+- Rock Lee <sub>npc</sub>
+- Flame Foot Soldier <sub>npc</sub>
+- Supporter Genin <sub>npc</sub>
+- Feline Akashi <sub>npc</sub>
+- Inuzake, Genin <sub>npc</sub>
+- Ruushi <sub>npc</sub>
+- Sumano <sub>npc</sub>
+- Leatherhead <sub>npc</sub>
+- Wraith <sub>npc</sub>
+- Defender <sub>npc</sub>
+- Caster Genin <sub>npc</sub>
+- Uzumaki Saori <sub>npc</sub>
+- Turtle Ninja <sub>npc</sub>
+- Controller Genin <sub>npc</sub>
+- Nalik <sub>npc</sub>
+- Splinter <sub>npc</sub>
+- Yato Yamada <sub>npc</sub>
+- S-Rank Solo Edo Tensei <sub>npc</sub>
+- Guardian <sub>npc</sub>
+- Thug <sub>npc</sub>
+- C-Rank Elite Edo Tensei <sub>npc</sub>
+- Moegi Kazamatsuri <sub>npc</sub>
+- Namikaze, Chunin <sub>npc</sub>
+- Sakura Haruno <sub>npc</sub>
+- Ultimate Divine Providence <sub>npc</sub>
+- S-Rank Elite Edo Tensei <sub>npc</sub>
+- B-Rank Standard Edo Tensei <sub>npc</sub>
+- Defender Genin <sub>npc</sub>
+- Shinobi - Fire <sub>npc</sub>
+- A-Rank Elite Edo Tensei <sub>npc</sub>
+- Spiderling <sub>npc</sub>
+- Alter Raphael <sub>npc</sub>
+- D-Rank Standard Edo Tensei <sub>npc</sub>
+- Generic Shinobi - Water <sub>npc</sub>
+- Lurker Genin <sub>npc</sub>
+- Rekka Original <sub>npc</sub>
+- Uchiha Yui <sub>npc</sub>
+- Uchiha, Genin <sub>npc</sub>
+- Striker Genin <sub>npc</sub>
+- Super Shredder <sub>npc</sub>
+- Sample Genin <sub>npc</sub>
+- Purple Foot Soldier <sub>npc</sub>
+- Temari <sub>npc</sub>
+- Tomoe <sub>npc</sub>
+- Drider Queen <sub>npc</sub>
+- Shredder <sub>npc</sub>
+- Generic Shinobi - Lightning <sub>npc</sub>
+- Konohamaru Sarutobi <sub>npc</sub>
+- Ronin - Lightning <sub>npc</sub>
+- Medical Kunoichi <sub>npc</sub>
+- Caster Genin <sub>npc</sub>
+- Shinobi - Earth <sub>npc</sub>
+- Saeki Tazu <sub>npc</sub>
+- Ninja <sub>npc</sub>
+- Shadow <sub>npc</sub>
+- Ghost - Earth <sub>npc</sub>
+- Alter Michelangelo <sub>npc</sub>
+- Yamanaka, Genin <sub>npc</sub>
+- Shinobi - Genjutsu <sub>npc</sub>
+- Saiferu <sub>npc</sub>
+- Striker Genin <sub>npc</sub>
+- Samurai <sub>npc</sub>
+- Kiba Inuzuka <sub>npc</sub>
+- Loki <sub>npc</sub>
+- Inuzaka, Puppy <sub>npc</sub>
+- Nara, Genin <sub>npc</sub>
+- Hollow <sub>npc</sub>
+- Gaara <sub>npc</sub>
+- Lurker Genin <sub>npc</sub>
+- Maruta <sub>npc</sub>
+- Sniper <sub>npc</sub>
+- Ronin - Earth <sub>npc</sub>
+- Tenten Fuma <sub>npc</sub>
+- Ronin - Water <sub>npc</sub>
+- Krone <sub>npc</sub>
+- Hyuga, Genin <sub>npc</sub>
+- Hanaishi <sub>npc</sub>
+- Millie <sub>npc</sub>
+- Assassin <sub>npc</sub>
+- Defender Genin <sub>npc</sub>
+- Obio <sub>npc</sub>
+- Ghost - Water <sub>npc</sub>
+
+</details>
+
+<details><summary>hb-clan (1180)</summary>
+
+- RC Cells <sub>feat</sub>
+- Latent Elemental Release Inability <sub>feat · nearest: Hozuki: Latent Lightning Release Inability (0.62)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Lighting in their Veins (A-Rank) <sub>feat</sub>
+- Gigantic Charge <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Quick Thinking <sub>spell</sub>
+- King Of Fighters (A-Rank) <sub>feat</sub>
+- Synchronizer <sub>feat</sub>
+- Yatagarasu's Blessing(S-Rank) <sub>feat</sub>
+- Esp Predictive Precognition <sub>feat</sub>
+- Way of Onmitsu Utsusemi <sub>spell</sub>
+- Walker <sub>race</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Spinning Blade <sub>spell · nearest: Falling Blade (0.62)</sub>
+- Radiant Release Outer Core Explosion <sub>spell</sub>
+- Final Atonement <sub>spell</sub>
+- Consecrated Material <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Otsutsuki Talent <sub>feat</sub>
+- Way of Onmitsu Shunko <sub>spell</sub>
+- Jakuho Raikoben <sub>spell</sub>
+- Transform Harpy Dance! <sub>spell</sub>
+- Latent Prideful Focus II <sub>feat</sub>
+- Desperation <sub>spell</sub>
+- Spirit Sword Convergence <sub>spell</sub>
+- Focus Spirit <sub>spell</sub>
+- See No Evil <sub>feat</sub>
+- Latent Seal Smithy <sub>feat</sub>
+- Latent Forgemaster I <sub>feat · nearest: Fuma: Latent Shuriken Master I (0.6)</sub>
+- Beauty Literacy <sub>feat</sub>
+- Beast Blooded <sub>feat</sub>
+- Advanced Chakra Tools <sub>spell</sub>
+- Transform Spider Dance! <sub>spell</sub>
+- Transform Monkey Dance! <sub>spell</sub>
+- Latent Tsukizuma <sub>feat</sub>
+- Flash Sheath Eight Falcons <sub>spell</sub>
+- Lionlike Senses <sub>feat</sub>
+- Latent Hunter's Bane II <sub>feat</sub>
+- Mechanical Maverick <sub>feat</sub>
+- Hylian Slash <sub>spell</sub>
+- Latent Optimal Matchup III <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Spark I <sub>feat</sub>
+- Kneading <sub>feat</sub>
+- Shimmering Slash <sub>spell</sub>
+- Latent Ursari <sub>feat</sub>
+- Beast Within <sub>feat</sub>
+- Battle Master (C-Rank) <sub>feat · nearest: Battle Boast (0.67)</sub>
+- Latent Flash Footwork I <sub>feat</sub>
+- Advanced Techniques <sub>feat · nearest: Reapers Techniques (0.65)</sub>
+- Latent Space Bodies III <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Midas Touch <sub>feat</sub>
+- Constructed Body <sub>feat</sub>
+- Android's Arsenal (B-Rank) <sub>feat</sub>
+- Flash Run Moon in the Water <sub>spell</sub>
+- Latent Hunter's Bane I <sub>feat</sub>
+- Diverse Arts (E-Rank) <sub>feat</sub>
+- Latent Spark II <sub>feat</sub>
+- Inured to Pain <sub>feat</sub>
+- Vector Block <sub>spell</sub>
+- Insight of the Gods (Wisdom) (B-Rank) <sub>feat</sub>
+- Radiant Release Inner Core Explosion <sub>spell</sub>
+- Latent Tatarigan I <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Unique Designation <sub>feat</sub>
+- Latent Consencrated Material I <sub>feat</sub>
+- Madness <sub>spell</sub>
+- Sting of Death <sub>feat</sub>
+- Latent Shizukugan IV <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- ☆Idol Mania☆ <sub>spell</sub>
+- Historical Triumph <sub>feat</sub>
+- Kamizuru Clan Jutsu <sub>feat</sub>
+- Man-Eater <sub>feat</sub>
+- Bee Bomb Technique <sub>spell · nearest: Wind Release: Gale Bomb (0.63)</sub>
+- Fishy Shine <sub>feat</sub>
+- Pack Queen/King <sub>feat</sub>
+- Rejuvenating Brutality <sub>spell</sub>
+- Ethereal Boomerang <sub>spell</sub>
+- ☆Idol's Reach☆ <sub>spell</sub>
+- Latent Apitherapy I <sub>feat</sub>
+- Wrath of the Phoenix <sub>spell</sub>
+- Hero's Legacy <sub>feat</sub>
+- Latent Inured to Pain III <sub>feat</sub>
+- Inspiring Idol <sub>feat · nearest: Inspiring Words (0.69)</sub>
+- Clan Passive <sub>feat</sub>
+- Demon <sub>race</sub>
+- Precision Techniques <sub>feat · nearest: Reapers Techniques (0.61)</sub>
+- Blaster Meteor <sub>spell</sub>
+- Latent Bright, Unrivaled, Perfect Idol I <sub>feat</sub>
+- Feline Blessing 3 <sub>feat</sub>
+- Latent Sword of Exorcism <sub>feat</sub>
+- Usagi Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.6)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Omega Buster <sub>spell</sub>
+- Fated Path <sub>feat · nearest: Mastered Path (Tactical Scout) (0.67)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Beastlike Appearance I <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Reiuji <sub>race</sub>
+- Trained Techniques <sub>feat · nearest: Reapers Techniques (0.69)</sub>
+- Delicate Flower <sub>feat</sub>
+- Sonic Storm <sub>spell</sub>
+- Fission <sub>feat</sub>
+- Transform Crab Dance! <sub>spell</sub>
+- Weapons of Virtue and Cruelty <sub>feat</sub>
+- Void Hunt Extrapolation <sub>feat</sub>
+- Spirit Cleave <sub>spell</sub>
+- Monsters of the Deep <sub>feat · nearest: King of the Deep (0.63)</sub>
+- Latent Chosen Journey I <sub>feat</sub>
+- Hammer Erupting Earth <sub>spell</sub>
+- Temporal Rewind <sub>spell</sub>
+- Flight of the Hornet <sub>feat</sub>
+- Feline Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.67)</sub>
+- True Raging Demon <sub>spell</sub>
+- Normal? No Problem! <sub>feat</sub>
+- Pounce <sub>feat</sub>
+- Latent Nanaya Style I <sub>feat</sub>
+- Shatterpoint <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Laten Kamizuru <sub>feat</sub>
+- Chaos Spear <sub>spell</sub>
+- Idol Performances <sub>feat</sub>
+- Unlimited Power <sub>feat · nearest: Unlimited Pleasure (0.65)</sub>
+- Drive Techniques <sub>feat · nearest: Reapers Techniques (0.67)</sub>
+- Eyes of the Overseer <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent The Mightest of Blades I <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Shunpo Expert <sub>feat</sub>
+- Bow of Light <sub>spell</sub>
+- Greedy Idol <sub>feat</sub>
+- Hungry For Knowledge <sub>feat</sub>
+- Godly Ascent <sub>feat</sub>
+- Esp Pure Eyes of Emotion <sub>feat</sub>
+- Parasitic Proficiency <sub>feat · nearest: Brutal Proficiency (0.65)</sub>
+- Attack Order <sub>spell</sub>
+- Elemental Release Inability <sub>feat</sub>
+- Royal Lineage <sub>feat</sub>
+- Latent Starry-Eyed Lies II <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Cursed Technique <sub>feat</sub>
+- Latent Mightest of Blades II <sub>feat</sub>
+- Esp Masochystic Spiritual Constitution <sub>feat</sub>
+- Accursed Existence <sub>feat</sub>
+- Flash Deity <sub>feat</sub>
+- No2 <sub>feat</sub>
+- Latent Walker <sub>feat · nearest: Blaze Walker (Blaze Walker) (0.67)</sub>
+- Ignition <sub>spell</sub>
+- Inner Flames <sub>feat</sub>
+- Graceful Restoration <sub>spell</sub>
+- Extra Training <sub>feat</sub>
+- Goddess Artifact (Wisdom) (D-Rank) <sub>feat</sub>
+- Familial Bond <sub>feat</sub>
+- Adaptive Armor <sub>spell</sub>
+- Latent Accursed Existence I <sub>feat</sub>
+- Goddess Binding Seal <sub>spell</sub>
+- Unfaltering Pride <sub>feat</sub>
+- Taijutsu Simplicity <sub>feat</sub>
+- Bunny Curse 2 <sub>feat</sub>
+- Latent Space Bodies IV <sub>feat</sub>
+- Latent Bear Fist II <sub>feat</sub>
+- Curse of Binding <sub>spell</sub>
+- Hopeless <sub>feat</sub>
+- Android Kick Sequence <sub>spell</sub>
+- Hymenoptera Focus <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Cat Reflexes <sub>feat</sub>
+- Furball <sub>spell</sub>
+- Blessing of the Gods (Wisdom) I <sub>feat · nearest: Blessing of the Flame (0.72)</sub>
+- Legend of the Chosen <sub>feat</sub>
+- Woodland Friend <sub>feat</sub>
+- Dimension Shift <sub>spell</sub>
+- Hair Whips <sub>spell · nearest: Medical Release: Acid Whips (0.63)</sub>
+- Human Ingenuity <sub>feat</sub>
+- Leone <sub>race</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Light Speed Attack <sub>spell</sub>
+- Malicious Force <sub>spell · nearest: Living Force (0.62)</sub>
+- Gouken <sub>race</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Catch Me If You Can I <sub>feat</sub>
+- Force of Courage <sub>feat · nearest: Grasp of Courage (0.64)</sub>
+- Battle Weave <sub>feat · nearest: Battle Trance (10th) (0.67)</sub>
+- Combo Striker <sub>feat</sub>
+- Disguised Heart <sub>feat</sub>
+- Latent Altered Demon State I <sub>feat</sub>
+- Latent Control Mechanism <sub>feat</sub>
+- Latent Inured to Pain II <sub>feat</sub>
+- Frost Release <sub>feat · nearest: Fire Release (Blaze Walker) (0.67)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Curse of Flight <sub>spell</sub>
+- Ignite Soul <sub>spell</sub>
+- Mastered Vector Control <sub>feat</sub>
+- Latent Demon <sub>feat</sub>
+- Powerful Physique <sub>feat · nearest: Perfect Physique (Talented Genius) (0.69)</sub>
+- Living Weapon V2 <sub>feat</sub>
+- Latent Beast's Endurance I <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Puncturing Volley <sub>spell</sub>
+- Divine Protection <sub>spell</sub>
+- Gale Force <sub>feat</sub>
+- Latent Gouken <sub>feat</sub>
+- Primal Techniques <sub>feat · nearest: Burst Techniques (0.6)</sub>
+- Latent Path of a Warrior I <sub>feat</sub>
+- Latent Crown Clown <sub>feat</sub>
+- Termination Protocol <sub>spell</sub>
+- Over 9000 <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Flash Run Six Rabbits <sub>spell</sub>
+- Peerless Power (Power) (A-Rank) <sub>feat</sub>
+- Latent Burning Flame II <sub>feat</sub>
+- Find Your Flame <sub>feat</sub>
+- Yome <sub>race</sub>
+- Void Blade Yukikaze <sub>spell</sub>
+- Latent Catch Me If You Can III <sub>feat</sub>
+- Way of Onmitsu Utsusemi <sub>spell</sub>
+- Hammer Fired Bold <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Hammer Combo Temper <sub>spell</sub>
+- Paths Convergence <sub>feat · nearest: Convergence (0.73)</sub>
+- Journey of the Chosen <sub>feat</sub>
+- Prime Directive <sub>feat</sub>
+- No Powers, No Problem! <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Flash Sheath Octagon Thrust <sub>spell</sub>
+- Soul Combatant <sub>feat · nearest: Expert Combatant (Combat Medic) (0.6)</sub>
+- Flash Sheath Stance <sub>feat</sub>
+- Feline Agility <sub>feat</sub>
+- Crippling Hazard <sub>feat</sub>
+- Head over Heels <sub>feat</sub>
+- Cross Light Fire <sub>spell · nearest: Fire Release: Crossfire (0.64)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Hachiman's Spirit <sub>spell</sub>
+- Latent Constant Infusion I <sub>feat</sub>
+- Latent Hymenoptera II <sub>feat</sub>
+- Reflective Ninjutsu Mastery <sub>feat · nearest: Reactive Ninjutsu (0.6)</sub>
+- Latent Legacy of Flame I <sub>feat</sub>
+- Radiant Release Hellfire Explosion <sub>spell</sub>
+- Latent Otsutsuki Talent II <sub>feat</sub>
+- Warrior of the Elite Wukong <sub>feat</sub>
+- Latent Space Bodies II <sub>feat</sub>
+- The Path of a Warrior <sub>feat</sub>
+- Crucible Fuinjutsu <sub>feat</sub>
+- Latent Hymenoptera Focus III <sub>feat</sub>
+- Warlock Punch <sub>spell</sub>
+- Hylia Features <sub>feat</sub>
+- Kosoku <sub>race</sub>
+- Bloom of a Thousand Arrows <sub>spell</sub>
+- Assassin Technique Numbing Strike <sub>spell</sub>
+- Latent Cursed Eye <sub>feat</sub>
+- Anti-akuma Eye <sub>feat</sub>
+- Latent Vector Evolution III <sub>feat</sub>
+- Dark Jade Fist <sub>spell</sub>
+- Elephant Foot (C-Rank) <sub>feat</sub>
+- Latent Accursed Existence II <sub>feat</sub>
+- Radiant Release Overload <sub>spell</sub>
+- Extermination Blade <sub>spell</sub>
+- Speed Clone <sub>spell · nearest: Wood Release: Wood Clone (0.6)</sub>
+- Koyumi <sub>race</sub>
+- Twisted Predator <sub>feat · nearest: Engineered Predator (0.61)</sub>
+- Ascension Cut <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Ancestral Training <sub>feat · nearest: Unreasonable Training (Passionate) (0.65)</sub>
+- Latent Quick Learner <sub>feat</sub>
+- Forge Seal Basic Reinforcement <sub>spell</sub>
+- Armor of Martial Combat <sub>spell</sub>
+- Final Fight <sub>feat</sub>
+- Energy Conversion <sub>feat</sub>
+- Parasite Accomodator <sub>feat</sub>
+- Latent Moon Child II <sub>feat</sub>
+- Hunter Instincts <sub>feat · nearest: Reaver’s Instincts (Reaver) (0.71)</sub>
+- Vector Push <sub>spell</sub>
+- Latent Belmont <sub>feat</sub>
+- True Designation <sub>feat</sub>
+- Brutality <sub>feat</sub>
+- Flash Sheath Four Ways <sub>spell</sub>
+- Ancesntral Enlightenment <sub>feat</sub>
+- Overdrive-Frost End <sub>feat</sub>
+- Latent Nanaya <sub>feat</sub>
+- Latent Parasite Accommodator <sub>feat</sub>
+- Latent Body and Spirit I <sub>feat</sub>
+- B-Rank <sub>feat</sub>
+- Flash Footwork <sub>feat</sub>
+- Latent Insulating Blows II <sub>feat</sub>
+- Ghoul <sub>race</sub>
+- Heart-Melting Idol <sub>feat</sub>
+- Battle Presence <sub>feat · nearest: Battle Trance (10th) (0.71)</sub>
+- Latent Chosen Journey III <sub>feat</sub>
+- Optimal Matchup <sub>feat</sub>
+- ☆Flawless Star☆ <sub>spell</sub>
+- Light Speed Dash <sub>spell</sub>
+- Latent Bear Fist I <sub>feat</sub>
+- Surge Fist <sub>spell</sub>
+- Latent Insulating Blows I <sub>feat</sub>
+- Latent Marine Biology II <sub>feat</sub>
+- Arsenal Program β <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Fujou <sub>race</sub>
+- Transform Mermaid Dance! <sub>spell</sub>
+- I's So Shiny! <sub>feat</sub>
+- Hopeless <sub>feat</sub>
+- Kikai! <sub>feat</sub>
+- Latent Tatarigan II <sub>feat</sub>
+- Control Mechanism <sub>feat</sub>
+- Beewax Clone <sub>spell · nearest: Mental Clone (0.64)</sub>
+- Breakthrough <sub>feat · nearest: Tactical Breakthrough (0.6)</sub>
+- Instincts <sub>feat · nearest: Feral Instincts (0.62)</sub>
+- Onmitsu Tradition Stealth <sub>feat</sub>
+- Latent Byakugan <sub>feat · nearest: Hyuga: Latent Byakugan I (0.7)</sub>
+- Enhanced Dodge <sub>feat · nearest: Enhanced Movement (0.63)</sub>
+- Homonka <sub>feat</sub>
+- Battle Master <sub>feat · nearest: Battle Boast (0.67)</sub>
+- Slayer of Beasts (Wisdom) (B-Rank) <sub>feat</sub>
+- Way of Onmitsu Shunpo <sub>spell</sub>
+- Latent Noah <sub>feat</sub>
+- Tayu <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Vermilion Eclipse <sub>spell</sub>
+- Shihoin <sub>race</sub>
+- Latent Radiant Release I <sub>feat · nearest: Jiton: Latent Magnet  Release I (0.6)</sub>
+- Cross Grave Graveyard <sub>spell</sub>
+- Shadow Stalker <sub>feat · same name, another class or clan: Hunter-Nin / Grave stalker</sub>
+- Latent Siren II <sub>feat</sub>
+- Mental Elite (S-Rank) <sub>feat · nearest: Mental Overwrite (0.67)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Beastlike Appearance <sub>feat</sub>
+- Supernatural Affinity <sub>feat</sub>
+- Undying Will (Courage) (A-Rank) <sub>feat</sub>
+- Blessing of the Gods (Power) I <sub>feat · nearest: Blessing of the Flame (0.72)</sub>
+- Latent Divine Element I <sub>feat</sub>
+- Lunar Aggression (B-Rank) <sub>feat · nearest: Blade’s Aggression (Blade Warden) (0.67)</sub>
+- Shadow Stalker <sub>feat · same name, another class or clan: Hunter-Nin / Grave stalker</sub>
+- Seal of Power <sub>feat · nearest: Aura of Power (in the aura) (0.64)</sub>
+- Brutal Technique 1 <sub>feat</sub>
+- Demon Feats <sub>feat · nearest: Demon Sight (0.6)</sub>
+- Latent Apitoxin <sub>feat</sub>
+- Latent Forgemaster II <sub>feat · nearest: Fuma: Latent Shuriken Master II (0.62)</sub>
+- ☆Idol's World☆ <sub>spell</sub>
+- Chakra Draining Rods <sub>spell</sub>
+- Blessing of the Gods (Wisdom) II <sub>feat · nearest: Blessing of the Flame (0.72)</sub>
+- Favorite Show <sub>feat</sub>
+- Latent Sting of Death II <sub>feat</sub>
+- Latent Spirit and Body I <sub>feat</sub>
+- Grizzly Takedown <sub>spell</sub>
+- Evolved Vectors <sub>feat</sub>
+- Voice of Wisdom (Wisdom) (C-Rank) <sub>feat</sub>
+- Radiant Release Decaying Glow Explosion <sub>spell</sub>
+- Curse of Weakness <sub>spell</sub>
+- Drive Zantetsu <sub>spell</sub>
+- Brutal Techniques <sub>feat · nearest: Burst Techniques (0.73)</sub>
+- Claymore <sub>race</sub>
+- Flash Sheath Expert <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Or Not To [B]e <sub>feat</sub>
+- Latent Living Weapon V2 <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Shi Usagi <sub>race</sub>
+- Ikari Incarnate <sub>feat · nearest: Storm Incarnate (0.71)</sub>
+- Starry-Eyed Lies <sub>feat</sub>
+- Peerless Focus <sub>spell</sub>
+- Latent Head over Heels II <sub>feat</sub>
+- Bend Will <sub>feat</sub>
+- Way of Onmitsu Tsurigaki <sub>spell</sub>
+- Silver Eyes (C-Rank) <sub>feat</sub>
+- Thousand Bee Stings Technique <sub>spell</sub>
+- Black Rod Defense <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Become One With The Blessing <sub>feat</sub>
+- Adaptive Footwork <sub>feat · nearest: Adaptive Orders (Arbiter Scout) (0.63)</sub>
+- Latent Shizukugan III <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Inherited, Trained, Mastery <sub>feat</sub>
+- Chakra Tool Assault <sub>spell</sub>
+- Force of Power <sub>feat · nearest: Aura of Power (in the aura) (0.67)</sub>
+- Anger Awakening <sub>feat · nearest: Synthetic Awakening (0.61)</sub>
+- Family Call <sub>spell</sub>
+- Oceanic Opera <sub>feat</sub>
+- Curse of Panic <sub>spell</sub>
+- Vector Stop <sub>spell</sub>
+- Rising Rage <sub>spell · nearest: Rising Dragon (0.75)</sub>
+- Dimensional Rift <sub>spell</sub>
+- Blazing Dome Attack <sub>spell</sub>
+- Calamitous Defense (Power) (C-Rank) <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Flash Sheath II <sub>feat</sub>
+- Way of Onmitsu <sub>feat</sub>
+- Ursari-Style Summon Bear <sub>spell</sub>
+- Latent Inured to Pain I <sub>feat</sub>
+- Kisaragi <sub>race</sub>
+- Master Swordsman (Courage) (A-Rank) <sub>feat</sub>
+- Latent Mach Σ I <sub>feat</sub>
+- Ret 2 Go <sub>feat</sub>
+- Radiant Insulation <sub>feat</sub>
+- Vector Tear <sub>spell</sub>
+- Forge Seal Heat Metal <sub>spell</sub>
+- Bearic Maul <sub>spell</sub>
+- Hornet Venom <sub>feat</sub>
+- Latent Shihoin <sub>feat</sub>
+- Way of Onmitsu <sub>feat</sub>
+- Flash Run Extreme Death <sub>spell</sub>
+- Nine Lives <sub>feat</sub>
+- Natural Predator <sub>feat · nearest: Emulate Predator (0.6)</sub>
+- Latent Crippling Hazard II <sub>feat</sub>
+- Asagami <sub>race</sub>
+- Latent Beast Blooded IV <sub>feat</sub>
+- A Wonderful Weapon (B-Rank) <sub>feat</sub>
+- Cross Grave Engrave <sub>spell</sub>
+- Latent Fon <sub>feat</sub>
+- Geisha Services <sub>feat</sub>
+- Forge Seal Advanced Reinforcement <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Bloody Feast <sub>feat</sub>
+- Perfect Block <sub>spell</sub>
+- Battleborn Talent <sub>feat</sub>
+- Arsenal Program γ <sub>spell</sub>
+- Latent Bright, Unrivaled, Perfect Idol III <sub>feat</sub>
+- Latent Armored Spirit II <sub>feat</sub>
+- Latent Powerful Physique <sub>feat</sub>
+- Ninjutsu Reactor <sub>feat · nearest: Ninjutsu Master (0.73)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Holy Machinations <sub>feat</sub>
+- Force of Wisdom <sub>feat</sub>
+- Dodge Roll <sub>spell</sub>
+- Latent Inhuman Durability <sub>feat</sub>
+- Legacy Manifest <sub>feat</sub>
+- Piercing Sky <sub>spell · nearest: Wood Release: Piercing Bark (0.67)</sub>
+- Hoshimi Style Mizutori <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Adaptive Footwork III <sub>feat</sub>
+- Raioken <sub>spell</sub>
+- Hoshimi Style Dancing Petals <sub>spell</sub>
+- Space Bodies <sub>feat</sub>
+- Latent Ikari Incarnate I <sub>feat</sub>
+- Latent Sulong I <sub>feat</sub>
+- Fish are Friends, not Food <sub>feat</sub>
+- Special Designation (C-Rank) <sub>feat</sub>
+- Transform Bat Dance! <sub>spell</sub>
+- Purgatory Hell <sub>feat</sub>
+- Latent Legacy of Flame II <sub>feat</sub>
+- Latent Bearding I <sub>feat</sub>
+- Satsui No Hado (S-Rank) <sub>feat</sub>
+- Finality of Practice <sub>feat</sub>
+- Latent Beaslike Appearance III <sub>feat</sub>
+- Living Weapon <sub>feat</sub>
+- Radiant Release Explosive Ball Storm <sub>spell</sub>
+- Fogs Of Fear <sub>spell</sub>
+- Primal Energy Rings <sub>spell</sub>
+- Latent Otsutsuki <sub>feat</sub>
+- Expert Training <sub>feat</sub>
+- Latent Adaptive Footwork II <sub>feat</sub>
+- A.I. Meet You <sub>feat</sub>
+- Radiant Release Sun Tearing Dragon Explosion <sub>spell</sub>
+- Barren Nomad <sub>feat</sub>
+- Thunderous Blows (B-Rank) <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Domain Imprisonment <sub>spell</sub>
+- Everlasting Fury (S-Rank) <sub>feat</sub>
+- Latent Spirit and Body II <sub>feat</sub>
+- YoRHa <sub>race</sub>
+- Refined Archery <sub>feat</sub>
+- Latent Battle Presence III <sub>feat</sub>
+- Walking Both Paths <sub>feat</sub>
+- Speed with Style <sub>feat</sub>
+- Latent Radiant Release II <sub>feat · nearest: Jiton: Latent Magnet  Release II (0.62)</sub>
+- Mach Σ <sub>feat</sub>
+- Mind over Matter <sub>feat · same name, another class or clan: Genjutsu Specialist / Core features</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Crown Clown <sub>feat</sub>
+- Assassin Technique Dragon Dive <sub>spell</sub>
+- The Ark <sub>feat</sub>
+- Izuno <sub>race</sub>
+- Chaos Mode <sub>spell</sub>
+- Arcade Striker (D-Rank) <sub>feat</sub>
+- Sonic Wind <sub>spell · nearest: Wind Release: Second Wind (0.6)</sub>
+- Jutsu Absorption <sub>spell · nearest: Water Release: Water Absorption (0.73)</sub>
+- Grizzly Charge <sub>spell</sub>
+- Latent Speed with Style I <sub>feat</sub>
+- Latent Telekinetic Grip I <sub>feat</sub>
+- Blazing Strike <sub>spell · nearest: Leaping Strike (0.77)</sub>
+- YoRHha Protocols <sub>feat</sub>
+- Latent Optimal Matchup II <sub>feat</sub>
+- Fierce Frenzy <sub>spell</sub>
+- Hoshimi Style Shimotsuki Fallen Frost <sub>spell</sub>
+- Battleborn Elite (D-Rank) <sub>feat</sub>
+- Object of Control (A-Rank) <sub>feat</sub>
+- Latent Wild Nature I <sub>feat</sub>
+- Blaster Shell <sub>spell</sub>
+- Latent Kosoku <sub>feat</sub>
+- Bearding <sub>feat</sub>
+- Cleansing Flames <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Geisha Clan Specialization <sub>feat</sub>
+- Queen's Privilage <sub>feat</sub>
+- Latent Flash Footwork II <sub>feat</sub>
+- Radian Release (B-Rank) <sub>feat · nearest: Medical Release (0.71)</sub>
+- Synaptic Cells <sub>feat</sub>
+- Intelligent Design <sub>feat</sub>
+- Gigantic Rage <sub>spell</sub>
+- Fiery Retreat <sub>spell · nearest: Viper’s Retreat (0.75)</sub>
+- Hecatoncheiry <sub>feat</sub>
+- Tatarigan <sub>feat</sub>
+- Another Chance <sub>feat</sub>
+- Latent Flash Sheath III/III <sub>feat</sub>
+- Latent Silver-Eyed Slayers I <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Flexible Dancer <sub>feat</sub>
+- Detect Inhuman <sub>feat</sub>
+- Latent Legendary Wukong <sub>feat</sub>
+- Auto-Reflex <sub>feat</sub>
+- Dragon Twister Kick <sub>spell</sub>
+- Latent Inspriring Voice <sub>feat</sub>
+- Feline Blessing 2 <sub>feat</sub>
+- Brutal Technique 2 <sub>feat</sub>
+- Divine Winds <sub>spell</sub>
+- Forge Seal Sharpening <sub>spell</sub>
+- Kill <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- The Sacred Weapon <sub>feat</sub>
+- Decisive Parry <sub>spell</sub>
+- Pack Leader <sub>feat · same name, another class or clan: Land of Fire / Hatake / Features</sub>
+- Latent Hyperfocus I <sub>feat</sub>
+- Zoomies <sub>spell</sub>
+- Fate Touched <sub>feat</sub>
+- Flash Sheath Eightfold Thrust <sub>spell</sub>
+- Archaic Arrow <sub>spell</sub>
+- Prodigious Talent <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Way of Onmitsu Takigoi <sub>spell</sub>
+- Divine Element <sub>feat</sub>
+- Multistrike Protocol <sub>spell</sub>
+- Hunter's Bane <sub>feat</sub>
+- Evasive Manuevers <sub>spell</sub>
+- Transform Elephant Dance! <sub>spell</sub>
+- Exor-cution <sub>spell</sub>
+- Demon Core (B-Rank) <sub>feat</sub>
+- Phoenix Release <sub>feat</sub>
+- Vector Deflect <sub>spell · nearest: Weapon Deflect (0.69)</sub>
+- Messages From the Past <sub>feat</sub>
+- Jester King <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Rock Hive <sub>spell</sub>
+- Master of all Techniques <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Sulong Form <sub>feat</sub>
+- Ursari-Style Territorial Roar <sub>spell</sub>
+- High Speed Combat <sub>feat</sub>
+- Spirit and Body <sub>feat</sub>
+- Latent Claymore <sub>feat</sub>
+- Meaningless [C]ode <sub>feat</sub>
+- Lick Wounds <sub>feat</sub>
+- Hammer Combo Flatten <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Drive-Frost Blade <sub>feat</sub>
+- ☆Idol's Gift☆ <sub>spell</sub>
+- Improved Regeneration <sub>feat · nearest: Quickened Regeneration (0.67)</sub>
+- READ ME !!! <sub>feat</sub>
+- Latent Hymenoptera Focus I <sub>feat</sub>
+- Forgemasters <sub>feat</sub>
+- Latent Burning Flame III <sub>feat</sub>
+- Shunpo Master <sub>feat</sub>
+- Frightful Visions <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Bearding II <sub>feat</sub>
+- Latent Battle Master <sub>feat</sub>
+- Malicious Shockwave <sub>spell</sub>
+- Vast Fury <sub>feat</sub>
+- Natural Purifier <sub>feat</sub>
+- Void Hunter <sub>feat · nearest: Void Sense (Void Walker) (0.6)</sub>
+- Latent Fated Path <sub>feat</sub>
+- Fused Teigu <sub>feat</sub>
+- Hoshimi Style Techniques <sub>feat</sub>
+- Otsutsuki Clan Jutsu <sub>feat</sub>
+- Cross Slashing <sub>spell</sub>
+- Inspiring Voice <sub>feat · nearest: Inspiring Words (0.71)</sub>
+- Bloody Feast <sub>feat</sub>
+- ☆Captivating Gaze☆ <sub>spell</sub>
+- Phantom Step <sub>feat · nearest: Shadow Step (0.64)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Nine Lives <sub>feat</sub>
+- Hyperfocus <sub>feat</sub>
+- Shunko Senkei <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Armored Spirit III <sub>feat</sub>
+- Fervor <sub>spell</sub>
+- Latent Constant Infusion II <sub>feat</sub>
+- Mental Talent <sub>feat · nearest: Genius Talent (0.67)</sub>
+- Honey Flow <sub>spell</sub>
+- Oshi <sub>race</sub>
+- Vermilion Lineage <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Bright, Unrivaled, Perfect Idol <sub>feat</sub>
+- Fierce Deity <sub>spell</sub>
+- Forge Seal Targeted Dismantle <sub>spell</sub>
+- Two Paths <sub>feat</sub>
+- Eyes of the Oasis <sub>feat · nearest: Eye of the Storm (Storm Terror) (0.62)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Warrior's Resolve <sub>spell · nearest: Warriors Zone (0.64)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Prime Directive (A-Rank) <sub>feat</sub>
+- Anti-Insulating Muscle Fibers <sub>feat</sub>
+- Rank 1 (S-Rank) <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Your Favorite Idol <sub>feat</sub>
+- Kamizuru Art Queen Bee Summoning <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Combo/Finisher <sub>feat</sub>
+- ☆Idol's Irresistible Dance☆ <sub>spell</sub>
+- Latent Elite Wukong <sub>feat</sub>
+- Brainwasher Detective <sub>feat</sub>
+- Latent Regeneration <sub>feat · nearest: Hebi: Latent Regeneration I (0.78)</sub>
+- Latent Head over Heels I <sub>feat</sub>
+- Blessing of the Gods <sub>feat · nearest: Blessing of the Flame (0.72)</sub>
+- Latent Ravenous Attack <sub>feat</sub>
+- Purification <sub>spell</sub>
+- Comet Burst Attack <sub>spell</sub>
+- Ursari-Style Territorial Sense <sub>spell</sub>
+- God Slaying Arrow <sub>spell</sub>
+- True Demon <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Wrathful Form III <sub>feat</sub>
+- Seal Switcher <sub>feat</sub>
+- Training Of a Lifetime <sub>feat</sub>
+- Way of Onmitsu Tsurigaki <sub>spell</sub>
+- Latent Body and Spirit II <sub>feat</sub>
+- Heartbreaker Strike <sub>spell</sub>
+- Wind Release Literacy <sub>feat</sub>
+- Freedom Fighter <sub>feat</sub>
+- Ionic Bonds <sub>feat</sub>
+- Hoshimi Style Kazahana <sub>spell</sub>
+- Shizukugan <sub>feat</sub>
+- Lacerating Wave <sub>spell · nearest: Medical Release: Healing Wave (0.64)</sub>
+- Indestructible Will <sub>spell</sub>
+- Nanaya <sub>race</sub>
+- Frenzy <sub>spell · nearest: Frenzy: Red (0.67)</sub>
+- Latent Tsukizuma Feats <sub>feat</sub>
+- Divine Wrath <sub>spell</sub>
+- Drive Hiyoku Getsumei <sub>spell</sub>
+- Frosted Blades <sub>feat</sub>
+- Wrath of the 7 Seas <sub>feat · nearest: Wrath of the Dragon (0.63)</sub>
+- Hoshimi Style Searing Cold <sub>spell · nearest: Hanami Style: Healing Cloak (0.61)</sub>
+- Latent Catch Me If You Can II <sub>feat</sub>
+- Feline Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.67)</sub>
+- Godly Talent <sub>feat · nearest: Genius Talent (0.64)</sub>
+- Feline Fighting Stance <sub>feat · nearest: Flailing Stance (0.6)</sub>
+- Latent Nanaya Style II <sub>feat</sub>
+- Void Blade Mastery <sub>feat</sub>
+- Armored Spirit <sub>feat</sub>
+- Tenacious Elite (A-Rank) <sub>feat</sub>
+- Latent Relentless Hunter II <sub>feat</sub>
+- Latent Divine Element II <sub>feat</sub>
+- Assassin Technique Snake Strike <sub>spell</sub>
+- Ningyo <sub>race</sub>
+- Latent Shizukugan VI <sub>feat</sub>
+- Suzaku Clan Jutsus <sub>feat</sub>
+- Hylia <sub>race</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Kosoku Clan Jutsu <sub>feat</sub>
+- Frost-Stained Star <sub>feat</sub>
+- Latent Regeneration III <sub>feat · nearest: Hebi: Latent Regeneration III (0.84)</sub>
+- Drive Hisouken <sub>spell</sub>
+- Latent Quick Learner V2 <sub>feat</sub>
+- Seals Of Steel <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Bloody Slam <sub>spell</sub>
+- Latent Wild Nature II <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Izuno Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.6)</sub>
+- Sperrb Tracker <sub>feat</sub>
+- Way of Onmitsu Shunpo <sub>spell</sub>
+- Path of Fate <sub>feat</sub>
+- Latent Seals Of Steel <sub>feat</sub>
+- Overwhelming Presence <sub>feat · nearest: Overwhelming Malice (0.7)</sub>
+- Onmitsu Tradition Stealth <sub>feat</sub>
+- Transformation Mastery <sub>feat</sub>
+- One-Eyed Ghoul <sub>feat</sub>
+- Latent Consencratred Material II <sub>feat</sub>
+- Active Flow <sub>feat</sub>
+- Spiritual Knowledge <sub>spell</sub>
+- Hammer Combo Fold <sub>spell</sub>
+- Latent Ancestral Blood II <sub>feat</sub>
+- Skill Transfer <sub>feat</sub>
+- Latent Mach Σ II <sub>feat</sub>
+- Blessing of the Gods (Courage) II <sub>feat · nearest: Blessing of the Flame (0.72)</sub>
+- Clan Passive <sub>feat</sub>
+- Goddess Guidance <sub>feat</sub>
+- Drive-Zero Blade <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Eternal Bow Ritual <sub>feat</sub>
+- Awaken Instincts <sub>spell</sub>
+- Phoenix Talons <sub>spell</sub>
+- Armored Spirits (B-Rank) <sub>feat</sub>
+- The Mightiest of Blades <sub>feat</sub>
+- High Nobility <sub>feat</sub>
+- Professional Dancer <sub>feat</sub>
+- Blazing Wings <sub>spell</sub>
+- Latent Adaptive Footwork I <sub>feat</sub>
+- Chaos Control <sub>spell</sub>
+- Bear Fist Expert <sub>feat</sub>
+- Blessing of the Gods (Courage) I <sub>feat · nearest: Blessing of the Flame (0.72)</sub>
+- Flash Sheath Seven Nights <sub>spell</sub>
+- Latent Space Bodies I <sub>feat</sub>
+- Latent Insulating Blows III <sub>feat</sub>
+- Gravity Bash <sub>spell · nearest: Earth Release: Gravity Break (0.67)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Sequin Transformations <sub>feat · nearest: Advanced Transformations (0.64)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Invigorating Cells <sub>feat</sub>
+- Onmitsu Tradition Force <sub>feat</sub>
+- Innocence (Cross) <sub>feat</sub>
+- Leone Grace <sub>feat</sub>
+- Naturally Gifted <sub>feat</sub>
+- Flash Sheath Death Slice <sub>spell</sub>
+- Latent Vast Fury <sub>feat</sub>
+- Nest Defense <sub>feat</sub>
+- Radiant Release Decaying Explosion <sub>spell</sub>
+- Hornet Stinger <sub>feat</sub>
+- Latent Zoldyc <sub>feat</sub>
+- ☆Idol's Veil☆ <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Primal Energy Flash <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- ☆Idol's Light Stage☆ <sub>spell</sub>
+- Latent Hymenoptera Focus II <sub>feat</sub>
+- Study and Practice <sub>feat</sub>
+- Way of Onmitu Speed Cloness <sub>spell</sub>
+- Force of Fatality <sub>feat</sub>
+- Master of Fire <sub>feat · nearest: Master of Disguise (0.63)</sub>
+- Otsutsuki Hijutsu <sub>feat</sub>
+- Latent Ikari Incarnate II <sub>feat</sub>
+- Blessing of Wisdom <sub>feat · nearest: Water Release: Blessing of Poseidon (A-Rank) (0.72)</sub>
+- Latent Beast's Endurance II <sub>feat</sub>
+- Primal Energy (B-Rank) <sub>feat · nearest: Primal Recovery (0.64)</sub>
+- Master of Styles <sub>feat · nearest: Master of Disguise (0.63)</sub>
+- Quick Learner V2 <sub>feat</sub>
+- A-Rank <sub>feat</sub>
+- Emotions Are Prohibited <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Earth-Shaking Waltz <sub>spell</sub>
+- Latent Flash Footwork III <sub>feat</sub>
+- Crown Edge <sub>spell</sub>
+- Vector Reverb <sub>spell</sub>
+- Chakra Feline <sub>feat · nearest: Chakra Valves (0.67)</sub>
+- Feline Blessing 1 <sub>feat</sub>
+- Kajiya <sub>race</sub>
+- Hulking Fiend <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Moon Child I <sub>feat</sub>
+- Fuel Efficiency <sub>feat</sub>
+- Latent Phantom Step <sub>feat</sub>
+- Hopscotch <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Wanderer's Techniques <sub>feat · nearest: Warden Techniques (0.76)</sub>
+- Vector Control <sub>feat</sub>
+- Weight of the World (B-Rank) <sub>feat</sub>
+- Catch Me If You Can <sub>feat</sub>
+- Latent Shi Usagi <sub>feat</sub>
+- Latent Flash Sheath III/II <sub>feat</sub>
+- Latent Sea-Walker <sub>feat</sub>
+- Greatest Kind of Lie Love <sub>feat</sub>
+- Latent Relentless Hunter I <sub>feat</sub>
+- Forge Seal Crucible Armor <sub>spell</sub>
+- Burning Bright <sub>feat</sub>
+- Invincible Smile <sub>feat</sub>
+- Spider-like Movement <sub>feat · nearest: Superior Movement (Pathfinder Scout) (0.67)</sub>
+- Latent Shizukugan II <sub>feat</sub>
+- Edge End <sub>spell</sub>
+- Drive Touga Hyoujin <sub>spell</sub>
+- Blessing of Power <sub>feat · nearest: Water Release: Blessing of Poseidon (A-Rank) (0.72)</sub>
+- Taijutsu Literacy <sub>feat</sub>
+- Adaptation Protocol <sub>spell</sub>
+- Ikari Awakening (B-Rank) <sub>feat</sub>
+- Cat Slashes <sub>spell</sub>
+- Ravenous Attack <sub>feat · nearest: Savage Attack (0.62)</sub>
+- Way of Onmitsu Windmill <sub>spell</sub>
+- Refined Blade <sub>feat</sub>
+- Training Regime <sub>feat</sub>
+- Latent Battle Control <sub>feat</sub>
+- Constructed Bocy (D-Rank) <sub>feat</sub>
+- Ursari <sub>race</sub>
+- Overbearing Crush <sub>spell</sub>
+- Fujou Curses <sub>feat</sub>
+- Latent Natural Gift I <sub>feat</sub>
+- Latent Style With Substance I <sub>feat</sub>
+- Chil[D]hood's End <sub>feat</sub>
+- Primal Energy Gun <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Advanced Forge Seals <sub>feat</sub>
+- Fan of Ancestral Fury <sub>spell</sub>
+- Hoshimi Style Miyuki <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Wrathful Form II <sub>feat</sub>
+- Assassin Technique Hypertrophy <sub>spell</sub>
+- Eight Gods Vacuum <sub>spell</sub>
+- Latent Flash Sheath III/I <sub>feat</sub>
+- Unadulterated Wrath (C-Rank) <sub>feat</sub>
+- Analysis Protocol <sub>spell</sub>
+- Chimera Ghoul <sub>feat</sub>
+- Radiant Techniques <sub>feat · nearest: Warden Techniques (0.69)</sub>
+- Latent Lionlike Senses I <sub>feat</sub>
+- Latent Flight of the Hornet II <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Honed Resolve <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Hylia <sub>feat</sub>
+- Napalm Spit <sub>spell</sub>
+- Drive Rehhyou <sub>spell</sub>
+- Drive Hishousetsu <sub>spell</sub>
+- Quinque Imbuement <sub>feat</sub>
+- Latent Burning Flame I <sub>feat</sub>
+- His World <sub>feat</sub>
+- Nocturnal Habits <sub>feat</sub>
+- Assassin Technique Heartbreaker <sub>spell</sub>
+- Latent Asagami <sub>feat</sub>
+- Radiant Release <sub>feat · nearest: Wind Release (Storm Terror) (0.64)</sub>
+- Wild Nature <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Nanaya Assassination Style <sub>feat</sub>
+- Unwavering Idol <sub>feat</sub>
+- Latent Shizukugan I <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Tenacious Talent <sub>feat · nearest: Genius Talent (0.71)</sub>
+- Latent Allure II <sub>feat</sub>
+- Latent Battle Presence V <sub>feat</sub>
+- Latent Armored Spirit I <sub>feat</sub>
+- Radiant Release Thunder Ray Explosion <sub>spell</sub>
+- Thirst For Preys <sub>feat</sub>
+- Ways of the Elders <sub>feat · nearest: Path of the Mender (0.67)</sub>
+- Homing Attack <sub>spell · nearest: Lashing Attack (0.69)</sub>
+- Epithet of the Worthy <sub>feat</sub>
+- Hoshimi Style Fuyubachi <sub>spell</sub>
+- Latent Hyperfocus II <sub>feat</sub>
+- Chakra Turbine <sub>feat · nearest: Chakra Surge (0.69)</sub>
+- Cross Grave Sending Cross <sub>spell</sub>
+- Bear Trap! <sub>spell</sub>
+- Latent Mystic Eyes of Distortion I <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Dark Jade Blessing <sub>spell</sub>
+- My Cherished Ones <sub>feat</sub>
+- Aquatic Adaptation <sub>feat · nearest: Advanced Adaptation (0.67)</sub>
+- Latent Natural Gift II <sub>feat</sub>
+- Latent Living Weapon <sub>feat</sub>
+- Latent Head over Heels III <sub>feat</sub>
+- Purring <sub>spell</sub>
+- Genius Idol <sub>feat</sub>
+- Silent Killer <sub>feat · nearest: Silent Killing (0.77)</sub>
+- Latent Siren I <sub>feat</sub>
+- Seal of Wisdom <sub>feat</sub>
+- Latent Innocence (Cross) <sub>feat</sub>
+- Way of Onmitsu Shunko <sub>spell</sub>
+- Latent Soul Combatant II <sub>feat</sub>
+- Latent Battle Presence II <sub>feat</sub>
+- Wise Countermeasures (Wisdom) (A-Rank) <sub>feat</sub>
+- Drive Musou Senshouzan <sub>spell</sub>
+- Blessing of Courage <sub>feat · nearest: Blessing of the Flame (0.67)</sub>
+- Latent Ningyo Feats <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Constant Infusion <sub>feat · nearest: Mokuton Infusion (0.69)</sub>
+- Superior Hunter <sub>feat · nearest: Superior Phantasm (Phantom Scout) (0.69)</sub>
+- Latent Crippling Hazard I <sub>feat</sub>
+- Latent Beast Blooded I <sub>feat</sub>
+- Feline Agility <sub>feat</sub>
+- Vector Lift <sub>spell</sub>
+- Self-Destruction <sub>spell · nearest: Wind Release: Thumb of Destruction (0.67)</sub>
+- Phantom's Embrace <sub>spell</sub>
+- A Vision <sub>feat</sub>
+- Seal Smithy <sub>feat</sub>
+- C-Rank <sub>feat</sub>
+- Latent Zenkai Boost <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Crucible <sub>feat</sub>
+- Electrifying Tango <sub>spell</sub>
+- Radiant Release Energy Ball Explosion <sub>spell</sub>
+- Latent Sulong II <sub>feat</sub>
+- Distortion Drive <sub>feat</sub>
+- Weight of the World <sub>feat</sub>
+- Latent Altered Demon State II <sub>feat</sub>
+- Evo 37 (B-Rank) <sub>feat</sub>
+- Marine Biology <sub>feat</sub>
+- Fists of Fire and Fury <sub>feat</sub>
+- Vector Fly <sub>spell</sub>
+- Flowers for M[A]chines <sub>feat</sub>
+- Android's Arsenal <sub>feat</sub>
+- Ursari Clan Jutsu <sub>feat</sub>
+- ☆Captivating Voice☆ <sub>spell</sub>
+- Dark Jade Bullet <sub>spell</sub>
+- Earthen Bite <sub>spell</sub>
+- Basic Protocols <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Forbidden Training <sub>feat</sub>
+- Otsutsuki <sub>race</sub>
+- Dominant Force (Power) (A-Rank) <sub>feat</sub>
+- Latent Ningyo <sub>feat</sub>
+- Quick Quip <sub>feat</sub>
+- Persistent Flames <sub>feat · nearest: Persistent Will (0.67)</sub>
+- Latent Unlimited Power <sub>feat</sub>
+- Evaisive Shot <sub>spell</sub>
+- Vector Ravage <sub>spell</sub>
+- Forge Seal Instant Mending <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Brink of Damnation <sub>spell</sub>
+- Phoenix Ascention <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Bear Paws <sub>spell</sub>
+- Onmitsu Tradition Shunko <sub>feat</sub>
+- Prey and Predator (C-Rank) <sub>feat · nearest: Emulate Predator (0.6)</sub>
+- Latent Izuno <sub>feat</sub>
+- Latent Silver-Eyed Slayers II <sub>feat</sub>
+- Latent Sun Sensitivity <sub>feat</sub>
+- The Sacred Weapon <sub>feat</sub>
+- Siren's Wail <sub>feat · nearest: Sirens Voice (0.6)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Rising Dragon Fist <sub>spell · nearest: Rising Dragon (0.75)</sub>
+- Kakuja <sub>feat</sub>
+- Bestial Mark <sub>feat</sub>
+- Fuel for the Fire <sub>spell</sub>
+- Radiation Mark <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Defend Order <sub>spell</sub>
+- Zenkai Boost <sub>feat</sub>
+- Cursed Eye <sub>feat</sub>
+- Flash Battle Cry <sub>feat · nearest: Battle Cry (0.64)</sub>
+- Latent White-Haired Shadow <sub>feat</sub>
+- Latent Ancestral Blood III <sub>feat</sub>
+- Hoshimi Style Nagoriyuki <sub>spell</sub>
+- Oppressive Strikes (A-Rank) <sub>feat · nearest: Deceptive Strikes (0.63)</sub>
+- Way of Onmitsu Taketonbo <sub>spell</sub>
+- Latent Frightful Visions <sub>feat</sub>
+- Prideful Focus <sub>feat · nearest: Primal Focus (0.67)</sub>
+- Favors And Skills <sub>feat</sub>
+- Latent Ikari Incarnate III <sub>feat</sub>
+- Suzaku <sub>race</sub>
+- Latent Beast Blooded III <sub>feat</sub>
+- Inhuman Durability <sub>feat</sub>
+- Byakugan <sub>feat · same name, another class or clan: Land of Fire / Hyūga / Features</sub>
+- Blade of Akuma Slaying <sub>feat</sub>
+- Latent Sting of Death I <sub>feat</sub>
+- Ancient Aptitude <sub>feat</sub>
+- Latent Bright, Unrivaled, Perfect Idol II <sub>feat</sub>
+- Latent Flash Sheath I <sub>feat</sub>
+- Way of Onmitsu Taketonbo <sub>spell</sub>
+- The Immortal Pheonix <sub>feat</sub>
+- Moon Vacuum Fist <sub>feat</sub>
+- Latent Sun Resistance <sub>feat · nearest: Mental Resistance (0.68)</sub>
+- Hurricane Spin Slash <sub>spell · nearest: Hurricane Flail (0.61)</sub>
+- Quick Learner <sub>feat</sub>
+- Mental Lock <sub>feat · nearest: Mental Refocus (0.67)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Forge Techniques <sub>feat · nearest: Warden Techniques (0.73)</sub>
+- Hoshimi Style Shimotsuki Triple Crescent <sub>spell</sub>
+- Curse of Fright <sub>spell</sub>
+- Reflective Ninjutsu Conversions <sub>feat</sub>
+- Latent Vector Evolution I <sub>feat</sub>
+- Z-Target <sub>spell</sub>
+- Cross Slashing <sub>spell</sub>
+- Vector Bend <sub>spell</sub>
+- Latent Battle Presence IV <sub>feat</sub>
+- Yellow Jacket <sub>feat</sub>
+- Calamity <sub>spell</sub>
+- Mystic Eyes of Distortion <sub>feat</sub>
+- Radiant Release Weapon Core Explosion (Optional) <sub>spell</sub>
+- Cross Paling <sub>spell</sub>
+- Preserving Drive (Courage) (C-Rank) <sub>feat</sub>
+- Assassin Technique Lethal Intent <sub>spell</sub>
+- Mass Buzz Ensemble <sub>spell</sub>
+- Aquatic Allure <sub>feat</sub>
+- Improvised Performance <sub>feat</sub>
+- Apitherapy <sub>feat</sub>
+- Latent Hunter's Bane III <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Altered Demon State <sub>feat</sub>
+- Latent Shizukugan V <sub>feat</sub>
+- Overwhelming Power (C-Rank) <sub>feat · nearest: Overwhelming Malice (0.67)</sub>
+- Latent Oshi <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Apitherapy II <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Glimmer Parry <sub>spell</sub>
+- Stalwart Defender <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Body and Spirit <sub>feat</sub>
+- Eye of the Gods <sub>feat · nearest: Eye of the Storm (Storm Terror) (0.69)</sub>
+- The Power of a Good Nap <sub>feat</sub>
+- Ancestral Blood <sub>feat</sub>
+- Battle Techniques <sub>feat · nearest: Burst Techniques (0.67)</sub>
+- Outrage <sub>spell</sub>
+- Latent Vector Evolution II <sub>feat</sub>
+- Arrogant Denial <sub>spell</sub>
+- Gigantic Roar <sub>spell</sub>
+- Latent Fujou <sub>feat</sub>
+- Latent Mach Speed Boost I <sub>feat</sub>
+- Latent Lionlike Senses II <sub>feat</sub>
+- You're Too Slow! <sub>feat</sub>
+- Diamond Barrier <sub>spell</sub>
+- Beast's Endurance <sub>feat</sub>
+- Way of Onmitsu Suppression <sub>spell</sub>
+- Ancestral Blood (C-Rank) <sub>feat</sub>
+- Fission (A-Rank) <sub>feat</sub>
+- Latent Suzaku <sub>feat</sub>
+- Lightning Reflexes (D-Rank) <sub>feat · nearest: Lightning Release (Lightning Breaker) (0.81)</sub>
+- The [E]nd of YoRHa <sub>feat</sub>
+- Scalding Waters <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Freezing Chakra <sub>feat</sub>
+- Latent Radiant Mark <sub>feat</sub>
+- Cursed Existance <sub>feat</sub>
+- Latent Mystic Eyes of Distortion II <sub>feat</sub>
+- Heal Order <sub>spell</sub>
+- Hoshimi <sub>race</sub>
+- It Calls Me <sub>feat</sub>
+- Enhanced Agility <sub>feat</sub>
+- Anomalous Frost <sub>feat</sub>
+- Overbearing Swing <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Chaos Blast <sub>spell</sub>
+- Cross Paling <sub>spell</sub>
+- Hoshimi Style Hisetsu <sub>spell</sub>
+- Latent Hornet Stinger <sub>feat</sub>
+- Latent Yome <sub>feat</sub>
+- Latent Regeneration II <sub>feat · nearest: Hebi: Latent Regeneration II (0.83)</sub>
+- Annihilation Slash <sub>spell · nearest: Annihilation (0.71)</sub>
+- Zenkai Boost (B-Rank) <sub>feat</sub>
+- Shunpo Master <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Constructed Body <sub>feat</sub>
+- Apitoxin <sub>feat</sub>
+- Expanding Interests <sub>feat</sub>
+- Latent Beast Blooded II <sub>feat</sub>
+- Telekinetic Stability <sub>feat</sub>
+- Fon <sub>race</sub>
+- Climactic Combat <sub>feat</sub>
+- Legendary Wukong <sub>feat</sub>
+- Silver-Eyed Slayers <sub>feat</sub>
+- Downside <sub>feat</sub>
+- Soothing Song <sub>feat</sub>
+- Legendary Wukong <sub>race</sub>
+- Feline Connection <sub>feat</sub>
+- Feline Avatar <sub>spell</sub>
+- Way of Onmitsu Windmill <sub>spell</sub>
+- Assassin Technique Autohypnosis <sub>spell</sub>
+- Mixing Products <sub>feat</sub>
+- Regeneration <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Flash Sheath Technique <sub>feat</sub>
+- Latent Chosen Journey II <sub>feat</sub>
+- Bear Fist Stance <sub>feat · nearest: Titan Fist Stance (0.73)</sub>
+- Arsenal Program α <sub>spell</sub>
+- Dimensional Tear <sub>spell</sub>
+- Tsukizuma <sub>race</sub>
+- Revitalizing Samba <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Endless Quiver <sub>feat</sub>
+- Beautiful But Deadly <sub>feat</sub>
+- Cursed Resilience <sub>feat · nearest: Resilience (0.63)</sub>
+- Feline Afterimage <sub>spell</sub>
+- Call of the Sea <sub>feat</sub>
+- Way of Onmitsu Takigoi <sub>spell</sub>
+- Reiuji Clan Passive <sub>feat</sub>
+- Seal of Courage <sub>feat · nearest: Grasp of Courage (0.71)</sub>
+- Beyond Strength (Power) (B-Rank) <sub>feat</sub>
+- Resolve of the Body <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Elite Wukong <sub>race</sub>
+- Sounds Of The Forge <sub>feat</sub>
+- Help from Beyond the Grave <sub>feat</sub>
+- Latent Prideful Focus I <sub>feat</sub>
+- Radiant Flight <sub>feat</sub>
+- Latent Regeneration I <sub>feat · nearest: Hebi: Latent Regeneration I (0.83)</sub>
+- Latent Style With Sybstance II <sub>feat</sub>
+- Belmont <sub>race</sub>
+- Bunny Dropkick <sub>spell</sub>
+- Onmitsu Tradition Force <sub>feat</sub>
+- Latent Optimal Matchup I <sub>feat</sub>
+- Feline Blessing <sub>feat · nearest: Basilisk’s Blessing (0.63)</sub>
+- Way of Onmitsu Suppression <sub>spell</sub>
+- Zoldyck <sub>race</sub>
+- Bestial Back-Breaker <sub>spell</sub>
+- Blazing Force <sub>feat · nearest: Beguiling Force (Beguiler) (0.64)</sub>
+- Assassin Technique Snap Track <sub>spell</sub>
+- Deep Blessing <sub>feat</sub>
+- Furious Techniques <sub>feat · nearest: Burst Techniques (0.73)</sub>
+- Bunny Curse 1 <sub>feat</sub>
+- Overheat <sub>spell</sub>
+- Deadly Spikes <sub>spell</sub>
+- Drive Hirensou <sub>spell</sub>
+- Frost Atop the Snow <sub>feat</sub>
+- Latent Battle Presence I <sub>feat</sub>
+- Profane Revitalization <sub>spell · nearest: Scorch Release: Murderous Revitalization (0.68)</sub>
+- Electro-Magnetic Aura <sub>feat</sub>
+- Blessing of the Gods (Power) II <sub>feat · nearest: Blessing of the Flame (0.72)</sub>
+- True Strikes <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Geisha <sub>race</sub>
+- Latent Marine Biology I <sub>feat</sub>
+- D-Rank <sub>feat</sub>
+- Come My Champion <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Shunko Senkei <sub>spell</sub>
+- Overflowing Reserves <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Wrathful Form <sub>feat</sub>
+- Kamizuru <sub>race</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Sonic Eagle <sub>spell</sub>
+- Sequin <sub>race</sub>
+- Kagune <sub>feat</sub>
+- Relentless Hunter <sub>feat · nearest: Relentless (Assault Scout) (0.63)</sub>
+- Enchanted Voice <sub>feat</sub>
+- Exor-cution <sub>spell</sub>
+- Latent Tatarigan III <sub>feat</sub>
+- Latent Ancestral Blood I <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Noah <sub>feat</sub>
+- Shunpo Expert <sub>feat</sub>
+- Dedication <sub>feat</sub>
+- Blaster Cannon <sub>spell · nearest: Lotus Cannon (0.62)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Two Paths <sub>feat</sub>
+- Latent Demonic Stomach <sub>feat</sub>
+- Latent Mach Speed Boost II <sub>feat</sub>
+- Sword of Exorcism <sub>feat</sub>
+- Overlooking View <sub>feat</sub>
+- Assassin Technique Rhythm Echo <sub>spell</sub>
+- Curse of Nightmares <sub>spell</sub>
+- Latent Speed with Style II <sub>feat</sub>
+- Controlled and Measured <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Otsutsuki Talent I <sub>feat</sub>
+- Latent Wrathful Form I <sub>feat</sub>
+- Latent Reiuji <sub>feat</sub>
+- Way of Onmitu Speed Cloness <sub>spell</sub>
+- Latent Allure I <sub>feat</sub>
+- Honed Skill <sub>feat</sub>
+- Elite/Solo Passive <sub>feat</sub>
+- Incinerate <sub>feat</sub>
+- True Anger Awakening Outrage <sub>feat</sub>
+- Latent Leone <sub>feat</sub>
+- Lunar Luck <sub>feat</sub>
+- Come on step it up! <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Curse of Clumsiness <sub>spell</sub>
+- Virtue And Cruelty (D-Rank) <sub>feat</sub>
+- Latent Flight of the Hornet I <sub>feat</sub>
+- Mach Speed Boost! <sub>feat</sub>
+- Latent Leone Grace <sub>feat</sub>
+- Flash Run Low Scoop <sub>spell</sub>
+- Radiant Hijutsu <sub>feat · nearest: Nara: D-Rank Hijutsu (0.75)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Vector Evolution <sub>feat</sub>
+- Dreams Come True <sub>feat</sub>
+- Latent Flame Stability <sub>feat</sub>
+- Burning Hatred <sub>feat</sub>
+- Onmitsu Tradition Shunko <sub>feat</sub>
+- Latent Beaslike Appearance II <sub>feat</sub>
+- Efficient Consumption <sub>feat · nearest: Efficient Chain (0.6)</sub>
+- Predatory Senses <sub>feat · nearest: Predatory Surges (0.79)</sub>
+- Can't Stop, Won't Stop <sub>feat · same name, another class or clan: Taijutsu Specialist / Passionate</sub>
+- Latent Kajiya <sub>feat</sub>
+- Drive Hizangeki <sub>spell</sub>
+- White-Haired Shadow <sub>feat</sub>
+- Latent Starry-Eyed Lies I <sub>feat</sub>
+- Murder Machine <sub>feat</sub>
+- Natural Talent <sub>feat · nearest: Natural Mutant (0.69)</sub>
+- Study and Practice <sub>feat</sub>
+- Mukyu Shunko <sub>feat</sub>
+- Powered Shell <sub>spell</sub>
+- Resolve of the Mind <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Assassin Technique Autohypnotic Hypertrophy <sub>spell</sub>
+
+</details>
+
+<details><summary>hb-classmod (624)</summary>
+
+- Collected Celestial Energy <sub>feat</sub>
+- Mechanical Body <sub>spell</sub>
+- Heavenly Angel Palm <sub>spell</sub>
+- Sealed Beast Avatar Construction <sub>feat</sub>
+- Gene Enhancement: Raw Refinement <sub>feat</sub>
+- Elongation <sub>feat</sub>
+- Soul Surge Overload <sub>spell</sub>
+- Rinnegan <sub>feat</sub>
+- Forbidden Insight <sub>feat</sub>
+- Earth Grudge Fear Mode <sub>feat</sub>
+- Exploding Rocket Punch <sub>feat</sub>
+- Stolen Hearts <sub>feat</sub>
+- Chakra Cannon II <sub>feat</sub>
+- Bone-Crushing Combination <sub>spell</sub>
+- Susanoo Weapon II <sub>feat</sub>
+- Malefic Burn <sub>feat</sub>
+- Mastered Amaterasu Awakening <sub>feat</sub>
+- Devilish Claws <sub>feat</sub>
+- Blaze Release: Honoikazuchi <sub>spell</sub>
+- Ochiru Tsuki <sub>feat</sub>
+- Rinne Bodies <sub>feat</sub>
+- Soul Anchor <sub>feat · nearest: Void Anchor (0.7)</sub>
+- Speed <sub>feat</sub>
+- Darkness <sub>feat</sub>
+- Beast Bullet <sub>spell · nearest: Boil Release: Steam Bullet (0.64)</sub>
+- Twisted Chakra Mode, Stage 2 Training <sub>feat</sub>
+- Beast Crash 1st Tier <sub>spell</sub>
+- Kagutsuchi III <sub>feat</sub>
+- Soothing Soul <sub>spell</sub>
+- Imperfect Recollection <sub>feat</sub>
+- Echo of the Fallen <sub>spell</sub>
+- Corpse Infusion <sub>spell</sub>
+- Grasping Consumption <sub>feat</sub>
+- Gene Splice Slots <sub>feat</sub>
+- Inexhaustible Soul <sub>feat</sub>
+- Reflexive Kamui I <sub>feat</sub>
+- Beast Summoning <sub>spell · nearest: Lightning Release: Beast Lightning (0.64)</sub>
+- Discombobulating <sub>feat</sub>
+- Soul Power <sub>feat</sub>
+- Thread Monsters <sub>feat</sub>
+- Martial Telekinesis <sub>feat</sub>
+- Rinne Body Construction <sub>feat</sub>
+- Naraka Path Second Art <sub>feat</sub>
+- Eye of Insight II <sub>feat</sub>
+- Divine Awakening <sub>feat · nearest: Divine Winds (0.6)</sub>
+- Stormwrought Revenant <sub>feat</sub>
+- Black Receiver Quarterstaff <sub>feat</sub>
+- Invincible Form <sub>feat</sub>
+- Jigokudo: Guilt II <sub>feat</sub>
+- Devilish Winds <sub>feat</sub>
+- Pale Lantern <sub>feat</sub>
+- Limit Removal: Hijutsu <sub>spell</sub>
+- Rend <sub>feat</sub>
+- Soothing Light <sub>spell</sub>
+- Edo Tensei Control <sub>spell</sub>
+- Light Seal Mastery <sub>feat · nearest: Light Step Mastery (0.81)</sub>
+- Overcoming Limitations <sub>feat</sub>
+- Versatile Chakra <sub>feat · nearest: Tenacious Chakra (0.6)</sub>
+- Solo Edo Tensei <sub>feat</sub>
+- Beast Deflection Training <sub>feat</sub>
+- Effortless Summoning <sub>feat</sub>
+- Kinetic Absorption <sub>feat</sub>
+- Blasphemous Transcription <sub>feat</sub>
+- Layered Genjutsu <sub>feat</sub>
+- Twisted Chakra Mode, Stage 3 <sub>spell</sub>
+- Soul Tear <sub>feat</sub>
+- Olive Branch <sub>feat</sub>
+- Amenotejikara <sub>spell</sub>
+- Splitting Light <sub>spell · nearest: Wind Release: Splitting Breeze (0.6)</sub>
+- Marked <sub>feat</sub>
+- Stacked Susanoo II <sub>feat</sub>
+- Corpseforge Arsenal <sub>feat</sub>
+- Imperial Light Swords <sub>spell</sub>
+- Master of Puppets <sub>spell</sub>
+- Twisted Chakra Cloak, Stage 2 Training <sub>feat</sub>
+- Earth Grudge Fear Lightshow <sub>spell</sub>
+- Silver Wheel Blade of Judgement <sub>spell</sub>
+- Dark Foresight <sub>spell</sub>
+- Reactive Swap <sub>feat</sub>
+- Rinnegan Mastery <sub>feat</sub>
+- Frenzy <sub>feat</sub>
+- Susanoo: Ribcage <sub>spell</sub>
+- Whispers of the Coffin <sub>spell</sub>
+- Outer Path Art Entitlement (Level 5) <sub>feat</sub>
+- Dark Speed <sub>spell</sub>
+- Sealed Beast <sub>feat · nearest: Tempered Beast (0.62)</sub>
+- Devilish Blood <sub>feat</sub>
+- Twisted Chakra Mode, Stage 3 Training <sub>feat</sub>
+- Beast Claw <sub>spell</sub>
+- Divine Talent <sub>feat</sub>
+- Dark Seal <sub>feat</sub>
+- Edo Tensei Construction Formula <sub>feat</sub>
+- Edo Tensei <sub>feat</sub>
+- Wraith's Insight <sub>feat</sub>
+- Tenseigan (3) <sub>feat</sub>
+- Full Counter <sub>feat</sub>
+- Grave Exchange <sub>spell</sub>
+- Unyielding Core <sub>feat</sub>
+- Reactive Limbo <sub>feat</sub>
+- Mastered Kamui Awakening <sub>feat</sub>
+- Jigokudo: Judgement <sub>spell</sub>
+- Sealed Beast Mode <sub>spell</sub>
+- Twisted Chakra Cloak, Stage 2 <sub>spell</sub>
+- Chains of the Death Realm <sub>spell</sub>
+- Informative Genjutsu <sub>feat</sub>
+- Aggressive Augmentation III <sub>feat</sub>
+- Flesh Stalker <sub>feat</sub>
+- Gene Enhancement: Not So Gentle Fist <sub>feat</sub>
+- Limit Removal: Speed <sub>spell</sub>
+- Gene Enhancement: Built Better <sub>feat</sub>
+- Kinjutsu Mastery <sub>feat</sub>
+- Weaponized Flames <sub>feat</sub>
+- Vermilion  Authority <sub>feat</sub>
+- Specialization: Preta Path <sub>feat</sub>
+- Susanoo Accompaniment <sub>feat</sub>
+- Jet Propulsion <sub>feat</sub>
+- Immortal Talent <sub>feat</sub>
+- Kinetic Chakra <sub>feat · nearest: Toxic Chakra (0.62)</sub>
+- Dark Chakra <sub>feat · nearest: Swarm Chakra (0.73)</sub>
+- Safety Heart <sub>spell · nearest: Safety Release (0.62)</sub>
+- Universal Pull <sub>spell</sub>
+- Dread Aura <sub>feat</sub>
+- Blaze Release: Onyx Infusion <sub>spell</sub>
+- Gene Enhancement: Artificial Inheritance <sub>feat</sub>
+- Gene Enhancement: White Surge <sub>feat</sub>
+- Immortal Body <sub>feat</sub>
+- Mastered Telekinesis Awakening <sub>feat</sub>
+- Demonic Statue <sub>feat</sub>
+- Gene Enhancement: Cobra Cells <sub>feat</sub>
+- Unholy Charges <sub>feat</sub>
+- Silver Wheel Celestial Explosion <sub>spell</sub>
+- Sharingan Dodge IV <sub>feat</sub>
+- Twisted Cloak, Stage 3 <sub>feat</sub>
+- Enchanting Light <sub>spell · nearest: Phantom Light (0.6)</sub>
+- Soul Fragment <sub>feat</sub>
+- Sharingan Adaptation II <sub>feat</sub>
+- Susanoo Arrow <sub>feat</sub>
+- Rinne-Rebirth <sub>spell</sub>
+- Twisted Chakra Cloak <sub>spell</sub>
+- Bane of the Light <sub>feat</sub>
+- Vermillion Unity <sub>feat</sub>
+- Susanoo: Full Body <sub>spell</sub>
+- Devilish Flames <sub>feat</sub>
+- Encroaching Dark <sub>spell · nearest: Encroaching Darkness (0.79)</sub>
+- Twisted Chakra Mode, Stage 2 <sub>spell</sub>
+- Skilldrinker's Legacy <sub>feat</sub>
+- Gift of the Dark <sub>spell</sub>
+- Jigokudo: Rapid Recovery <sub>feat</sub>
+- Devilish Mobility <sub>feat</sub>
+- Chibaku Tensei II <sub>feat</sub>
+- Focused Beast Bomb <sub>feat</sub>
+- Martial Revenant <sub>feat · nearest: Martial Adept (0.6)</sub>
+- Gene Enhancement: Reject Reality <sub>feat</sub>
+- Serrated Blades <sub>feat</sub>
+- Vessel Reforging <sub>spell</sub>
+- Bane of the Dark <sub>feat · nearest: Dance of the Dawn (Battle Dancer) (0.71)</sub>
+- Genetic Overdrive: Grace <sub>feat</sub>
+- Divine Potential <sub>feat · nearest: Limitless Potential (0.67)</sub>
+- Threaded Weapons <sub>spell</sub>
+- Dark Domain <sub>spell</sub>
+- Absorbed Hearts Progression <sub>feat</sub>
+- Vermillion Instincts <sub>feat · nearest: Feral Instincts (0.61)</sub>
+- Gene Enhancement: Scientifically Enhanced Burning Agony <sub>feat</sub>
+- Vermillion Resistance <sub>feat · nearest: Mental Resistance (0.6)</sub>
+- Devilish Waves <sub>feat · nearest: Devilish Recovery (0.63)</sub>
+- Unshackled Immortal <sub>feat</sub>
+- Deathmask Performer <sub>feat</sub>
+- Master Geneticist <sub>classmod</sub>
+- Kagutsuchi II <sub>feat</sub>
+- Gene Enhancement: Efficient Fluids <sub>feat</sub>
+- Blaze Release: Flame Blade <sub>spell · nearest: Wind Release: Gale Blade (0.7)</sub>
+- Twisted Chakra Cloak <sub>feat</sub>
+- Vermilion Toughness <sub>feat</sub>
+- Implanted Knowledge <sub>feat</sub>
+- Demonic Chains <sub>spell</sub>
+- Sustained Barrier <sub>feat · nearest: Mastered Barrier (Barrier Scout) (0.69)</sub>
+- Gene Splicing <sub>feat</sub>
+- Forbidden Insight (Deepened) <sub>feat</sub>
+- Limit Removal: Technique <sub>spell</sub>
+- Spirit Sealing <sub>spell</sub>
+- Specialization: Naraka Path <sub>feat</sub>
+- Corpse Tracker <sub>feat</sub>
+- Dominating Flame I <sub>feat</sub>
+- Versatile Rinne-Beast <sub>feat</sub>
+- Gene Enhancement: Glimpse the Future <sub>feat</sub>
+- Specialization: Human Path <sub>feat</sub>
+- Soul Bond <sub>spell · nearest: Soul Rend (0.75)</sub>
+- Dark Release <sub>classmod · nearest: Earth Release (Stone Crusher) (0.75)</sub>
+- Beast Bomb Training <sub>feat</sub>
+- True Rebirth <sub>feat</sub>
+- Vermilion Regeneration <sub>feat · nearest: Hebi: Latent Regeneration I (0.65)</sub>
+- Dark Chakra Cloak <sub>feat</sub>
+- Vermillion Fortitude <sub>feat</sub>
+- Edo Tensei Summoning Roles <sub>feat</sub>
+- Copy Wheel III <sub>feat</sub>
+- Jigokudo: Jaws of Hell <sub>feat</sub>
+- Strengthening Light <sub>spell</sub>
+- Heating Up <sub>feat · same name, another class or clan: Land of Wind / Shakuton / Features</sub>
+- Ninshou Revenant <sub>feat</sub>
+- Durable Soul <sub>feat · nearest: Durable Clone (0.67)</sub>
+- Genetic Overdrive: Charm <sub>feat</sub>
+- Tempest Wraith <sub>feat</sub>
+- Gene Enhancement: Magnetic Flux <sub>feat</sub>
+- Beast Beam <sub>spell · nearest: Beast Senses (0.6)</sub>
+- Angel <sub>feat</sub>
+- Sealed Companion <sub>feat</sub>
+- Light Chakra Cloak <sub>feat</sub>
+- Evolved Chimera Technique <sub>feat</sub>
+- Bone Crown Tyrant <sub>feat</sub>
+- Reshaped Steel <sub>feat</sub>
+- Rinne-Beast Construction <sub>feat</sub>
+- Malefic Awakening <sub>feat · nearest: Synthetic Awakening (0.67)</sub>
+- Specialization: Animal Path <sub>feat</sub>
+- Abyssal Reclamation <sub>feat</sub>
+- Path of Wrath <sub>feat</sub>
+- Solidarity <sub>feat</sub>
+- Twin Pact Invocation <sub>feat</sub>
+- Dark Storm <sub>spell · nearest: Fire Release: Fire Storm (0.67)</sub>
+- Netherbrand Curse <sub>feat</sub>
+- Reflexive Kamui II <sub>feat</sub>
+- Vermillion Augmentation <sub>feat · nearest: Enduring Augmentation (0.64)</sub>
+- Beast Tail Training <sub>feat · nearest: Unreasonable Training (Passionate) (0.65)</sub>
+- Hijutsu Breaker <sub>spell</sub>
+- Earthen Juggernaut <sub>feat</sub>
+- Gene Enhancement: Aim True <sub>feat</sub>
+- Reciprocal Duality <sub>feat</sub>
+- Dark Void <sub>spell · nearest: Earth Release: Dark Rock (0.63)</sub>
+- Howl of the Forgotten <sub>feat</sub>
+- Asura Path Access <sub>feat</sub>
+- Gene Enhancement: Canine Enhancement <sub>feat</sub>
+- Path of Dominion <sub>feat</sub>
+- Former Prodigy <sub>feat</sub>
+- Gene Enhancement: Modified Insects <sub>feat</sub>
+- Grave Whisper <sub>feat</sub>
+- DNA Points <sub>feat</sub>
+- Vermillion Arts <sub>feat</sub>
+- Gene Enhancement: Can't Touch This <sub>feat</sub>
+- Desperate Rage <sub>feat</sub>
+- Malefic Prodigy <sub>feat</sub>
+- Shadow of the Past <sub>feat · nearest: Shadow Step (0.6)</sub>
+- Defensive Kamui <sub>feat · nearest: Defensive Ramping (0.75)</sub>
+- Beast Crash <sub>spell · nearest: Beast Senses (0.6)</sub>
+- Asura Path Second Art <sub>feat</sub>
+- Torrential Husk <sub>feat</sub>
+- Adamantine Skin <sub>feat</sub>
+- Chakra Barrier <sub>spell · nearest: Medical Release: Chakra Transfer (0.64)</sub>
+- Gene Enhancement: Minor Dorogan <sub>feat</sub>
+- Vermillion Tenacity <sub>feat</sub>
+- Celestial Art Mastery <sub>feat · nearest: Bestial Art: Hunter (A-Rank) (0.63)</sub>
+- Gene Enhancement: Mittsugan <sub>feat</sub>
+- Threads of Life and Death <sub>feat</sub>
+- Twisted Chakra Cloak Training <sub>feat</sub>
+- Twisted Awakening <sub>feat</sub>
+- Dark Seal Mastery <sub>feat</sub>
+- Hijutsu Prodigy <sub>spell</sub>
+- Steel Torrent <sub>feat</sub>
+- Devilish Waves <sub>feat · nearest: Devilish Recovery (0.63)</sub>
+- Beast Beam 3rd Tier <sub>spell</sub>
+- Beast Claw Training <sub>feat</sub>
+- Earth Grudge Fear Shot <sub>spell</sub>
+- Vermillion Rage <sub>feat</sub>
+- Kamui <sub>spell</sub>
+- Tarpit of Threads <sub>spell</sub>
+- Gene Enhancement: Corrosive Sublimation <sub>feat</sub>
+- Puppeteer's Monsters <sub>spell</sub>
+- Preta Path Second Art <sub>feat</sub>
+- Holy Light <sub>spell</sub>
+- Telekinesis <sub>spell · nearest: Steel Release: Steel Telekinesis (0.67)</sub>
+- Elite Edo Tensei <sub>feat</sub>
+- Voidbrand Illusionist <sub>feat</sub>
+- Celestial Truth Orbs <sub>feat</sub>
+- Rinne-Beast Summoning <sub>spell</sub>
+- Susanoo: Armored <sub>spell</sub>
+- Beast Flare Training <sub>feat · nearest: Unreasonable Training (Passionate) (0.6)</sub>
+- The Sealed Beast Redux <sub>classmod</sub>
+- Chakra Cannon I <sub>feat</sub>
+- Bound Soul Harmony <sub>spell</sub>
+- Gene Enhancement: Extreme Discharge <sub>feat</sub>
+- Immortal Soul <sub>feat</sub>
+- Genetic Superiority <sub>feat</sub>
+- Jigokudo: Respite II <sub>feat</sub>
+- Edo Tensei Recovery and Reconstruction <sub>feat</sub>
+- Ascended Light Arts <sub>feat</sub>
+- Tombborne Guile <sub>feat</sub>
+- Corpse Artisan <sub>feat</sub>
+- Divine Rebirth <sub>feat</sub>
+- Silent Scholar <sub>feat</sub>
+- Limit Removal: Power <sub>spell</sub>
+- Beast Bullet Training <sub>feat · nearest: Unreasonable Training (Passionate) (0.6)</sub>
+- Stacked Susanoo <sub>feat</sub>
+- Silent Hunter <sub>feat · nearest: Bestial Art: Hunter (A-Rank) (0.63)</sub>
+- Beast Flare <sub>spell · nearest: Beast Senses (0.6)</sub>
+- Dormant Beast <sub>feat</sub>
+- Jigokudo: Restored Vitality <sub>feat</sub>
+- Soul Distortion I <sub>feat</sub>
+- Immortal Body Realized <sub>feat</sub>
+- Corpse Healer <sub>feat</sub>
+- Beast Deflection <sub>spell</sub>
+- Multi-Arm Counter Grab <sub>feat</sub>
+- Rinnegan Redux <sub>classmod</sub>
+- Frenzied Drawbacks <sub>feat</sub>
+- Reactive Rinne-Beast <sub>feat · nearest: Reactive Ninjutsu (0.61)</sub>
+- The Perfect Splices <sub>feat</sub>
+- Jigokudo: Forgiveness <sub>spell</sub>
+- Gene Enhancement: Molten Flow <sub>feat</sub>
+- Almighty Target <sub>feat</sub>
+- Gene Enhancement: Absolute Zero <sub>feat</sub>
+- Tenseigan <sub>classmod</sub>
+- Awaiting Consumption <sub>feat</sub>
+- Bone Prowess <sub>feat · nearest: Bone Broken (0.64)</sub>
+- Creating Rinne Bodies <sub>feat</sub>
+- Black Receiver Kunai <sub>feat</sub>
+- Light Speed <sub>spell · nearest: Lightning Release: Lightning Speed (0.71)</sub>
+- Gene Enhancement: Weapon-X <sub>feat</sub>
+- Twisted Chakra <sub>feat · nearest: White Chakra (0.69)</sub>
+- Kagutsuchi I <sub>feat</sub>
+- Specialization: Asura Path <sub>feat</sub>
+- Soul Rending <sub>feat · nearest: Soul Draining (Reaper) (0.67)</sub>
+- Long Ranged Kamui II <sub>feat</sub>
+- Divine Limbo <sub>feat · nearest: Divine Winds (0.64)</sub>
+- Black Receiver <sub>feat</sub>
+- Light Chakra <sub>feat</sub>
+- Medical Threads <sub>spell · nearest: Medical Release: Medical Aura (0.69)</sub>
+- Almighty Clash <sub>feat</sub>
+- Improved Rinne-Beast <sub>feat</sub>
+- Genetic Overdrive: Endurance <sub>feat</sub>
+- Divine Arts: Eyes of Creation and Destruction <sub>feat</sub>
+- Rinne Bodies Mastery <sub>feat</sub>
+- Husk of the Forgotten <sub>feat</sub>
+- Specialization: Deva Path <sub>feat</sub>
+- Gene Enhancement: Fuinjutsu Reserves <sub>feat</sub>
+- Hijutsu Genius <sub>feat</sub>
+- Outer Path Art Entitlement (Level 4) <sub>feat</sub>
+- Preta Path Access <sub>feat</sub>
+- Creating an Edo Tensei <sub>feat</sub>
+- Absolute Edo Tensei <sub>feat</sub>
+- I Must Break You <sub>feat</sub>
+- Golden Wheel Celestial Blade <sub>spell</sub>
+- Stolen Legacy <sub>feat</sub>
+- Animal Path Access <sub>feat</sub>
+- Instantaneous Summoning <sub>spell</sub>
+- Memory Feedback <sub>feat</sub>
+- Reactive Barrier <sub>feat · nearest: Mastered Barrier (Barrier Scout) (0.6)</sub>
+- Thread Parasite <sub>spell</sub>
+- Beast Roar Training <sub>feat</sub>
+- Jigokudo: Respite I <sub>feat</sub>
+- Beast Rush <sub>feat · nearest: Beast Sense (0.6)</sub>
+- Limbo <sub>spell</sub>
+- Celestial Perfect Revolution <sub>spell</sub>
+- Warring Demon <sub>spell</sub>
+- Vermilion Bleed <sub>feat</sub>
+- Weapons of the Beast <sub>feat</sub>
+- Weapon Storm <sub>feat · nearest: Weapon Stance (0.67)</sub>
+- Bigger Bombs <sub>feat</sub>
+- Shadow Gale Movement <sub>feat</sub>
+- Golden Wheel Reincarnation Unlife <sub>spell</sub>
+- Unbreakable Susanoo <sub>feat · nearest: Unbreakable Formation (Arbiter Scout) (0.65)</sub>
+- Heavy Dark <sub>spell</sub>
+- Human Path Second Art <sub>feat</sub>
+- Susanoo Brawler <sub>feat</sub>
+- Beast Flare 1st Tier <sub>spell</sub>
+- Vermilion Defiance <sub>feat</sub>
+- Beast Consumption 3rd Tier <sub>spell</sub>
+- Demon <sub>feat</sub>
+- Last Wishes <sub>feat</sub>
+- Kinetic Cloak <sub>feat</sub>
+- Tornado Rotation <sub>spell · nearest: Wind Release: Tornado Explosion (0.63)</sub>
+- Monstrosity <sub>feat</sub>
+- Time In A Bottle <sub>spell</sub>
+- Beast Sight 0 Tier <sub>spell · nearest: Lightning Release: Beast Lightning (0.67)</sub>
+- Beast Claw 1st Tier <sub>spell</sub>
+- Devilish Will <sub>feat</sub>
+- Vermilion Tenacity <sub>feat</sub>
+- Vermilion Rage <sub>feat</sub>
+- Devilish Flames <sub>feat</sub>
+- Vermilion Augmentation <sub>feat · nearest: Enduring Augmentation (0.67)</sub>
+- Devilish Power <sub>feat · nearest: Devilish Recovery (0.69)</sub>
+- Beast Barrier 2nd Tier <sub>spell</sub>
+- Vermilion Resilience <sub>feat</sub>
+- Kinetic Arts <sub>feat</sub>
+- Desperate Times <sub>feat · nearest: Desperate Lifestyle (0.61)</sub>
+- Twisted Cloak, Stage 2 <sub>feat</sub>
+- Sealed Beast <sub>feat · nearest: Tempered Beast (0.62)</sub>
+- Vermilion Instinct <sub>feat</sub>
+- Vermilion Arts <sub>feat</sub>
+- Controled Beast <sub>feat · nearest: Confuse Beast (0.64)</sub>
+- Complete Phase <sub>spell</sub>
+- Vermilion Fortitude <sub>feat · nearest: Enduring Fortitude (0.61)</sub>
+- Scratch My Back <sub>feat</sub>
+- Sacrificial Beast <sub>feat</sub>
+- Beast Bomb 3rd Tier <sub>spell</sub>
+- Beast Devastation 3rd Tier <sub>spell</sub>
+- Baryon Mode <sub>feat</sub>
+- Reversed Summoning: Edo Tensei <sub>feat</sub>
+- Deva Path Second Art <sub>feat</sub>
+- Twisted Chakra Mode <sub>spell</sub>
+- Supreme Deflection <sub>feat</sub>
+- Chakra Consumption <sub>spell</sub>
+- Divine Needle Injection <sub>spell</sub>
+- Gift of Light <sub>spell</sub>
+- Tsukuhito <sub>feat</sub>
+- Beast Tail <sub>spell</sub>
+- Eternal Flame <sub>feat</sub>
+- Gene Enhancement: Mental Domination <sub>feat</sub>
+- Monstrous Splices <sub>feat</sub>
+- Mastering Edo Tensei <sub>feat</sub>
+- Reincarnation Eye <sub>feat</sub>
+- Genetic Overdrive: Muscles <sub>feat</sub>
+- Limit Removal: Body <sub>spell</sub>
+- Supreme Rinne-Beast <sub>feat</sub>
+- Celestial Chakra Mode <sub>feat · nearest: Lava Chakra Mode (0.63)</sub>
+- Mangekyo Sharingan <sub>feat</sub>
+- Short Range Kamui II <sub>feat</sub>
+- Limit Removal: Spliced Vision <sub>spell</sub>
+- Severed Time <sub>feat</sub>
+- Devilish Claws <sub>feat</sub>
+- Ten Tails <sub>feat</sub>
+- Gods Authority <sub>feat</sub>
+- Beast Crash Training <sub>feat</sub>
+- Disposition <sub>feat</sub>
+- Vermilion Growth <sub>feat</sub>
+- Vermillion Assault <sub>feat</sub>
+- Enduring Rinne-Beast <sub>feat</sub>
+- Path of the Beast <sub>feat · nearest: Path of The Tyrant (0.73)</sub>
+- Tsukuyomi <sub>spell</sub>
+- Bone Hydra Spawn <sub>feat</sub>
+- Dominating Flame II <sub>feat</sub>
+- Twisted Power <sub>feat</sub>
+- Almighty Charge <sub>feat</sub>
+- Black Receiver Tanto <sub>feat</sub>
+- Jigokudo: Guilt I <sub>feat</sub>
+- Gene Enhancement: Shades of Dark <sub>feat</sub>
+- Edo Tensei <sub>classmod</sub>
+- Ashen Lorekeeper <sub>feat</sub>
+- Kotoamatsukami <sub>spell</sub>
+- Dark Lancer <sub>spell</sub>
+- Susanoo: Partial <sub>spell</sub>
+- Advanced Hearts <sub>spell</sub>
+- Amaterasu <sub>spell</sub>
+- Soul Protector <sub>feat</sub>
+- Blaze Release: Black Wall <sub>spell · nearest: Black Blade (0.6)</sub>
+- Iron Husk <sub>feat</sub>
+- Celestial Chakra Short-Rest Recoveries <sub>feat</sub>
+- Path of Partnership <sub>feat</sub>
+- Earth Grudge Fear Duration <sub>feat</sub>
+- Frightful Power <sub>feat</sub>
+- Human Path Access <sub>feat</sub>
+- Seal Bleed <sub>feat</sub>
+- Profane Chakra Siphon <sub>spell</sub>
+- Devilish Earth <sub>feat</sub>
+- Genetic Degradation <sub>feat</sub>
+- Flying Threads <sub>spell</sub>
+- Outer Path Art Entitlement (Level 3) <sub>feat</sub>
+- Immortal Soul Realized <sub>feat</sub>
+- Decay <sub>feat</sub>
+- Celestial Strain <sub>feat · nearest: Celestial Body (0.6)</sub>
+- Light Seal <sub>feat</sub>
+- Soul Guardian <sub>feat · nearest: Boundless Guardian (Obsidian Guard) (0.65)</sub>
+- Echoes of Past Lives <sub>feat</sub>
+- Almighty Defense <sub>feat</sub>
+- Gene Enhancement: Enhanced Sharingan <sub>feat</sub>
+- Gene Enhancement: Blood in the Water <sub>feat</sub>
+- Chibaku Tensei I <sub>feat</sub>
+- Vermillion Athlete <sub>feat</sub>
+- Gene Enhancement: Optimized Explosions <sub>feat</sub>
+- Devilish Earth <sub>feat</sub>
+- Gene Enhancement: Origami Angel <sub>feat</sub>
+- Naraka Path Access <sub>feat</sub>
+- Soulbinding Arsenal <sub>feat</sub>
+- Gene Enhancement: Blank Slate <sub>feat</sub>
+- Beast Roar <sub>spell</sub>
+- Authoritative Duality <sub>feat · nearest: Authoritative Strike (0.7)</sub>
+- Wraith King's Stride <sub>feat</sub>
+- Summoning Edo Tensei <sub>spell</sub>
+- Sealed Beast Mode Training <sub>feat</sub>
+- Hypnotic Eye III <sub>feat</sub>
+- Velocity <sub>feat</sub>
+- Beast Beam Training <sub>feat</sub>
+- Devilish Presence <sub>feat · nearest: Beguiling Presence (0.71)</sub>
+- Earth Grudge Fear <sub>classmod</sub>
+- Soul Grasp <sub>feat</sub>
+- Heart to Heart <sub>feat</sub>
+- Genetic Refresh <sub>feat</sub>
+- Mastered Earth Grudge Fear <sub>feat</sub>
+- Dark Driver <sub>spell</sub>
+- Reflexive Susanoo <sub>feat</sub>
+- Chained Beast <sub>feat</sub>
+- Desperate Rage <sub>feat</sub>
+- Unholy Light <sub>spell</sub>
+- Vermillion Authority <sub>feat</sub>
+- Devilish Will <sub>feat</sub>
+- Heartbreaker <sub>spell</sub>
+- Light Aura <sub>spell</sub>
+- Living Bonds <sub>feat</sub>
+- Suffocating Dark <sub>spell</sub>
+- Deva Path Access <sub>feat</sub>
+- Light Absorption <sub>spell · nearest: Water Release: Water Absorption (0.67)</sub>
+- Mastered Tsukuyomi Awakening <sub>feat</sub>
+- Universal Target <sub>feat</sub>
+- Borrowed Discipline <sub>feat</sub>
+- Genjutsu Counter III <sub>feat</sub>
+- Short Range Kamui I <sub>feat</sub>
+- Gene Splices (Legacy Latent) <sub>feat</sub>
+- Death's Watch <sub>feat</sub>
+- Rot-Eater Savant <sub>feat</sub>
+- Stack Tails! <sub>feat</sub>
+- Flameforged Soul <sub>feat</sub>
+- Desperate Influence <sub>feat · nearest: Desperate Lifestyle (0.61)</sub>
+- Construct <sub>feat · nearest: Construct Stance (0.6)</sub>
+- Speed Die Enhancement <sub>feat · nearest: Defensive Enhancement (0.7)</sub>
+- Bloodstorm Reaping <sub>feat</sub>
+- Iron Will Eternal <sub>feat</sub>
+- Susanoo Brawler II <sub>feat</sub>
+- Ritual Severance Strike <sub>spell</sub>
+- Devilish Focus <sub>feat · nearest: Debilitate: Focus (0.64)</sub>
+- Effortless Rejuvenation <sub>spell</sub>
+- Light Arts <sub>feat</sub>
+- Vermillion Empowerment <sub>feat</sub>
+- Ashen Trickster <sub>feat</sub>
+- Celestial Arts <sub>feat · nearest: Celestial Body (0.69)</sub>
+- Almighty Push <sub>spell</sub>
+- Devilish Storm <sub>feat · nearest: Devilish Recovery (0.63)</sub>
+- Soul Distortion II <sub>feat</sub>
+- Light Tether <sub>spell</sub>
+- Gravebound Arsenal <sub>feat</sub>
+- Aggressive Foresight II <sub>feat</sub>
+- Judgement of Light <sub>spell · nearest: Judgement Cut (0.63)</sub>
+- Binding Threads <sub>spell · nearest: Binding Shot (0.62)</sub>
+- Neutral Chakra <sub>feat · nearest: Star Chakra (0.62)</sub>
+- Phantom Reflex <sub>feat · nearest: Phantom’s Flame (Phantom Scout) (0.62)</sub>
+- Consumed Spirits <sub>feat</sub>
+- Light Release <sub>classmod · nearest: Lightning Release (Lightning Breaker) (0.75)</sub>
+- Light Foresight <sub>spell</sub>
+- Genetic Overdrive: Cunning <sub>feat</sub>
+- Alone <sub>spell</sub>
+- Winged Susanoo <sub>feat</sub>
+- Soul Transference <sub>spell · nearest: Life Transference (0.75)</sub>
+- Ultimate Divine Providence <sub>spell</sub>
+- Heavenly Palm of Unbirth <sub>spell</sub>
+- Curse of Eternal Bonds <sub>spell</sub>
+- Unholy Arts <sub>feat</sub>
+- Celestial Palm of Peace <sub>spell</sub>
+- Susanoo Weapon <sub>feat</sub>
+- Rotting Dominion <sub>feat · nearest: Scorching Dominion (0.71)</sub>
+- Beast Summoning Training <sub>feat</sub>
+- Unity <sub>feat</sub>
+- Ascended Dark Arts <sub>feat</sub>
+- Earth Grudge Fear Mode (2) <sub>feat</sub>
+- Jigokudo: Gateway <sub>feat</sub>
+- Chimera Technique <sub>feat</sub>
+- High Caliber <sub>feat</sub>
+- Death's Mantle <sub>feat</sub>
+- Bonegrinder Momentum <sub>feat · nearest: Superior Momentum (0.63)</sub>
+- Unaware <sub>feat</sub>
+- Beast Defiance <sub>feat · nearest: Beast Sense (0.62)</sub>
+- Twisted Resilience <sub>feat · nearest: Twisted Medicine (Necrotic Hand) (0.71)</sub>
+- Black Veins Resurgence <sub>feat</sub>
+- Devilish Might <sub>feat</sub>
+- Threaded Combat <sub>spell</sub>
+- Back Up Bodies <sub>feat</sub>
+- Unholy Blessings <sub>feat</sub>
+- Celestial Chakra <sub>feat · nearest: Celestial Body (0.6)</sub>
+- Gene Enhancement: Calorie Storage <sub>feat</sub>
+- Quick Swap <sub>feat</sub>
+- Chakra Husk <sub>feat · nearest: Chakra Surge (0.64)</sub>
+- Soul Reading <sub>spell · nearest: Soul Rend (0.64)</sub>
+- Visual Link <sub>feat</sub>
+- Tenseigan <sub>feat</sub>
+- DNA Manipulation <sub>feat</sub>
+- Dark Arts <sub>feat</sub>
+- Profane Ascension <sub>feat · nearest: Healing Ascension (0.63)</sub>
+- Susanoo: Skeletal <sub>spell</sub>
+- Genetic Overdrive: Splendor <sub>feat</sub>
+- Blaze Release: Amaterasu <sub>spell</sub>
+- Gene Enhancement: Pure Crystals <sub>feat</sub>
+- Cursed Detonation <sub>spell</sub>
+- Beast Launch <sub>feat · nearest: Beast Speech (0.64)</sub>
+- Rip & Tear <sub>feat</sub>
+- Devour! <sub>spell</sub>
+- Infinite Binding <sub>spell</sub>
+- Shattering Dark <sub>spell · nearest: Swift Release: Air shattering Strike (0.63)</sub>
+- Eternal Mangekyo Sharingan <sub>feat</sub>
+- Mangekyo Redux <sub>classmod</sub>
+- Outer Path <sub>feat</sub>
+- Universal Speed <sub>feat</sub>
+- Celestial Chakra Long-Rest Recovery <sub>feat</sub>
+- Specialized Divine Awakening <sub>feat</sub>
+- Chimerification <sub>spell</sub>
+- Long Ranged Kamui I <sub>feat</sub>
+- Tortured Beast <sub>feat · nearest: Tempered Beast (0.69)</sub>
+- Twisted Cloak, Stage X <sub>feat</sub>
+- Vermilion Art Abilities <sub>feat</sub>
+- Devilish Focus <sub>feat · nearest: Debilitate: Focus (0.64)</sub>
+- Beast Field 1st Tier <sub>spell</sub>
+- Alternate Sealed Beast <sub>classmod</sub>
+- Devilish Presence <sub>feat · nearest: Beguiling Presence (0.71)</sub>
+- Kinetic Burst <sub>feat</sub>
+- Beast Deflection 1st Tier <sub>spell</sub>
+- Devilish Mobility <sub>feat</sub>
+- Beast Roar 0 Tier <sub>spell</sub>
+- Speed Boost <sub>feat</sub>
+- Devilish Storm <sub>feat · nearest: Devilish Recovery (0.63)</sub>
+- Twisted Chakra <sub>feat · nearest: White Chakra (0.69)</sub>
+- Devilish Wings/Gills <sub>feat</sub>
+- Phantasm <sub>feat · same name, another class or clan: Genjutsu Specialist / Illusionist</sub>
+- Twisted Cloak, Stage 4 <sub>feat</sub>
+- Sage Beast <sub>feat</sub>
+- Living Lightning <sub>feat</sub>
+- Vermilion Art Passives <sub>feat</sub>
+- Fastest Man Alive <sub>classmod</sub>
+- Beast Corruption 1st Tier <sub>spell</sub>
+- Twisted Cloak, Stage 5 <sub>feat</sub>
+- Devilish Might <sub>feat</sub>
+- Controlled Rage <sub>feat</sub>
+- Devilish Winds <sub>feat</sub>
+- Vermilion Empowerment <sub>feat</sub>
+- Beast Dominion 0 Tier <sub>spell</sub>
+- Vermilion Shield <sub>feat</sub>
+- Devilish Blood <sub>feat</sub>
+- Caged Beast <sub>feat</sub>
+- Vermilion Assault <sub>feat</sub>
+- Twisted Cloak, Stage 1 <sub>feat</sub>
+- Beast Bullet 1st Tier <sub>spell</sub>
+- Name of My Companion <sub>feat</sub>
+
+</details>
+
+<details><summary>hb-items (22)</summary>
+
+- Usagi Bite <sub>weapon</sub>
+- Claymore <sub>weapon</sub>
+- Test 2 <sub>loot</sub>
+- Cherished Object <sub>equipment</sub>
+- Usagi Kick <sub>weapon</sub>
+- Sword Of Exorcism <sub>weapon</sub>
+- Control Mechanism <sub>equipment</sub>
+- Rinkaku <sub>weapon</sub>
+- Bikaku <sub>weapon</sub>
+- Forge Hammer <sub>weapon</sub>
+- Hair Whip <sub>weapon</sub>
+- Morningstar <sub>weapon</sub>
+- Kamizuru Toxin <sub>consumable</sub>
+- Ukaku <sub>weapon</sub>
+- Cross α <sub>weapon</sub>
+- Ghoul Bite Attack <sub>weapon</sub>
+- Kamizuru Honey <sub>consumable</sub>
+- Izuno Claws <sub>weapon</sub>
+- Cross Spear <sub>weapon</sub>
+- Koukaku <sub>weapon</sub>
+- Goddess Artifact <sub>equipment</sub>
+- Bow Of Light <sub>weapon</sub>
+
+</details>
+
+<details><summary>hb-npc (10)</summary>
+
+- Hylian Steed <sub>npc</sub>
+- Twisted Avatar <sub>npc</sub>
+- Flamboyant Bodyguard <sub>npc</sub>
+- Gentleman Bodyguard <sub>npc</sub>
+- Ursari Grizzly <sub>npc</sub>
+- Queen Bee <sub>npc</sub>
+- Warrior Bodyguard <sub>npc</sub>
+- Crown Clown <sub>npc</sub>
+- Giant Larva <sub>npc</sub>
+- Brute Bodyguard <sub>npc</sub>
+
+</details>
+
+<details><summary>hb-summons (19)</summary>
+
+- III Omen <sub>feat</sub>
+- Linked Spirit <sub>feat</sub>
+- Murder <sub>feat</sub>
+- Shiny <sub>feat</sub>
+- One Vision <sub>feat</sub>
+- Cawtow <sub>feat</sub>
+- Talons <sub>weapon</sub>
+- Nevermore <sub>feat</sub>
+- Carrion Bringer <sub>feat</sub>
+- Corvid Mind <sub>feat</sub>
+- Movement Speed <sub>feat · nearest: Sovereign of Speed (0.63)</sub>
+- Corvid <sub>feat</sub>
+- Corvid Blessing <sub>feat</sub>
+- Rook <sub>feat</sub>
+- Crow <sub>feat</sub>
+- Raven <sub>feat</sub>
+- Corvid Senses <sub>feat</sub>
+- Corvid Marked <sub>feat</sub>
+- Nightwing <sub>feat</sub>
+
+</details>
+
+<details><summary>items (518)</summary>
+
+- Enhanced Seal (Greater) <sub>consumable</sub>
+- Survival Kit <sub>consumable</sub>
+- Greater Alchemist Kit <sub>tool</sub>
+- Crushing Seal (Mastercraft) <sub>consumable</sub>
+- Data Server Scroll <sub>loot</sub>
+- Data Scroll <sub>loot</sub>
+- Medical Seal (Minor) <sub>consumable</sub>
+- Tonkatsu Cutlet <sub>consumable</sub>
+- Supreme Breaching Tag <sub>consumable</sub>
+- Paper Bomb <sub>consumable</sub>
+- Hot Seal (Minor) <sub>consumable</sub>
+- Ronin armor <sub>equipment</sub>
+- Net <sub>weapon</sub>
+- Sickening Seal (Minor) <sub>consumable</sub>
+- Superior Weaponsmith Kit <sub>tool</sub>
+- Superior Military Ration Pill <sub>consumable</sub>
+- Lunar Seal (Refined) <sub>consumable</sub>
+- Simple Lock <sub>loot</sub>
+- Solar Seal (Superior) <sub>consumable</sub>
+- Samurai Armor <sub>equipment</sub>
+- Supreme Demolitions Kit <sub>tool</sub>
+- Greater Armorsmith Kit <sub>tool</sub>
+- Occult Seal (Superior) <sub>consumable</sub>
+- Greater Ice Bomb <sub>consumable</sub>
+- Red Chili Pill <sub>consumable</sub>
+- Supreme Shock Bomb <sub>consumable</sub>
+- Guava Juice <sub>consumable</sub>
+- Flashing Trap [S] <sub>consumable</sub>
+- Greater Breaching Tag <sub>consumable</sub>
+- Commoner Clothes <sub>equipment</sub>
+- Crushing Seal (Minor) <sub>consumable</sub>
+- Recording Scroll <sub>loot</sub>
+- Drowning Pit Trap [A] <sub>consumable</sub>
+- Restraining Trap [S] <sub>consumable</sub>
+- Rope (50 ft.) <sub>consumable</sub>
+- Explorer's Pack <sub>container</sub>
+- Greater Blood Pill <sub>consumable</sub>
+- Cold Steel Seal (Minor) <sub>consumable</sub>
+- Bloody Seal (Greater) <sub>consumable</sub>
+- Restraining Trap [D] <sub>consumable</sub>
+- Dark Blade <sub>weapon</sub>
+- Angel's Breath <sub>consumable</sub>
+- Alarming Trap [B] <sub>consumable</sub>
+- Elemental Seal (Minor) <sub>consumable</sub>
+- Pocket Watch <sub>loot</sub>
+- Forgery Kit <sub>tool</sub>
+- Stellar Seal (Refined) <sub>consumable</sub>
+- Spicy Curry <sub>consumable</sub>
+- Juicy Dumpling <sub>consumable</sub>
+- Supreme Forgery Kit <sub>tool</sub>
+- Poor Lock <sub>loot</sub>
+- Superior Medicine Kit <sub>tool</sub>
+- Poisonous Lock [B] <sub>consumable</sub>
+- Winter Clothes <sub>equipment</sub>
+- Illusory Seal (Greater) <sub>consumable</sub>
+- Toolkit Choice (1) <sub>loot</sub>
+- Occult Seal (Superior) <sub>consumable</sub>
+- Data Sword <sub>weapon</sub>
+- Sickening Seal (Greater) <sub>consumable</sub>
+- Enhanced Antidote Kit <sub>tool</sub>
+- Supreme Chakra Pill <sub>consumable</sub>
+- Flashing Trap [B] <sub>consumable</sub>
+- Solar Seal (Superior) <sub>consumable</sub>
+- Supreme Armorsmith Kit <sub>tool</sub>
+- Extending Seal (Greater) <sub>consumable</sub>
+- Supreme Forensics Kit <sub>tool</sub>
+- Hand Crossbow <sub>weapon</sub>
+- Solar Seal (Refined) <sub>consumable</sub>
+- Deathless Seal (Refined) <sub>consumable</sub>
+- Reaper Tanto <sub>weapon</sub>
+- Sail Your Sky <sub>consumable</sub>
+- Poisonous Trap [C] <sub>consumable</sub>
+- Superior Cooking Kit <sub>tool</sub>
+- Nano-Insect Swarm <sub>weapon</sub>
+- Fanged Seal (Minor) <sub>consumable</sub>
+- Supreme Flash Tag <sub>consumable</sub>
+- Superior Shock Bomb <sub>consumable</sub>
+- Veggie Paste <sub>consumable</sub>
+- Superior Hackers Kit <sub>tool</sub>
+- Elemental Seal (Minor) <sub>consumable</sub>
+- Shinobi Combat Jacket <sub>equipment · nearest: Shinobi Jacket (0.68)</sub>
+- Greater Antidote Kit <sub>tool</sub>
+- Compass <sub>tool</sub>
+- Wolfs Bane <sub>consumable</sub>
+- Field ration <sub>consumable</sub>
+- Greater Trappers Kit <sub>tool</sub>
+- Storing Seal (Superior) <sub>consumable</sub>
+- Jonin Armor <sub>equipment</sub>
+- Sickening Seal (Mastercraft) <sub>consumable</sub>
+- Restraining Trap [A] <sub>consumable</sub>
+- Glow Rod <sub>consumable</sub>
+- Strength Seal (Refined) <sub>consumable</sub>
+- Deep Fried Takoyaki <sub>consumable</sub>
+- Corrosive Seal (Greater) <sub>consumable</sub>
+- Bravery Seal (Mastercraft) <sub>consumable</sub>
+- Strength Seal (Superior) <sub>consumable</sub>
+- Superior Explosive Tag Ball <sub>consumable</sub>
+- Greater Forgery Kit <sub>tool</sub>
+- Yellow Mold [B] <sub>consumable</sub>
+- Superior Fire Bomb <sub>consumable</sub>
+- Solar Seal (Refined) <sub>consumable</sub>
+- Explosive Trap [C] <sub>consumable</sub>
+- Chilling Seal (Greater) <sub>consumable</sub>
+- Greater Military Ration Pill <sub>consumable</sub>
+- Greater Disguise Kit <sub>tool</sub>
+- Greater Cooking Kit <sub>tool</sub>
+- Security Kit <sub>tool</sub>
+- Heating Pad <sub>consumable</sub>
+- Illusionary Weapon <sub>weapon</sub>
+- Cyanide <sub>consumable</sub>
+- Disruptive Seal (Refined) <sub>consumable</sub>
+- Shocking Seal (Minor) <sub>consumable</sub>
+- Alchemist Kit <sub>tool</sub>
+- Restraining Trap [B] <sub>consumable</sub>
+- Matchlock Rifle <sub>weapon</sub>
+- Sinister Seal (Greater) <sub>consumable</sub>
+- Combat Jacket <sub>equipment · nearest: Combat Bracers (0.67)</sub>
+- Two-Person Tent <sub>loot</sub>
+- Steel Your Body <sub>consumable</sub>
+- Smoke Bomb <sub>consumable</sub>
+- Iron Clad Shield <sub>equipment</sub>
+- Vanishing Seal (Refined) <sub>consumable</sub>
+- Alarming Trap [D] <sub>consumable</sub>
+- Barrier Seal (Refined) <sub>consumable</sub>
+- Malice <sub>consumable</sub>
+- Shinobi Leg Pouch <sub>container</sub>
+- Alarming Trap [C] <sub>consumable</sub>
+- Elemental Seal (Mastercraft) <sub>consumable</sub>
+- Stellar Seal (Superior) <sub>consumable</sub>
+- Security or Hackers Kit Choice <sub>loot</sub>
+- Frightening Seal (Minor) <sub>consumable</sub>
+- Blackened Seal (Greater) <sub>consumable</sub>
+- Chilling Seal (Mastercraft) <sub>consumable</sub>
+- Sickening Seal (Greater) <sub>consumable</sub>
+- Celestial Seal (Refined) <sub>consumable</sub>
+- Blank Weapon/Item/Jutsu Scroll <sub>consumable</sub>
+- Crushing Seal (Mastercraft) <sub>consumable</sub>
+- Forensics Kit <sub>tool</sub>
+- Illusory Seal (Minor) <sub>consumable</sub>
+- Shocking Trap [A] <sub>consumable</sub>
+- Light Crossbow <sub>weapon</sub>
+- Caltrops <sub>consumable</sub>
+- Weapon Trap [A] <sub>consumable</sub>
+- Superior Disguise Kit <sub>tool</sub>
+- Bedroll <sub>loot</sub>
+- Triple Katar <sub>weapon</sub>
+- Blank Map Scroll <sub>loot</sub>
+- Supreme Trappers Kit <sub>tool</sub>
+- Hot Seal (Greater) <sub>consumable</sub>
+- Air Trecks <sub>weapon</sub>
+- Weights Of Valor <sub>equipment</sub>
+- Greater Hackers Kit <sub>tool</sub>
+- Greater Forensics Kit <sub>tool</sub>
+- Shocking Seal (Greater) <sub>consumable</sub>
+- E-Rank Jutsu Scroll <sub>consumable</sub>
+- Superior Forensics Kit <sub>tool</sub>
+- Primal Seal (Refined) <sub>consumable</sub>
+- Trap (All Types) <sub>loot</sub>
+- Black Lily <sub>consumable</sub>
+- Superior Poison Tag <sub>consumable</sub>
+- Superior Breaching Tag <sub>consumable</sub>
+- Superior Alchemist Kit <sub>tool</sub>
+- Respirator <sub>equipment</sub>
+- Supreme Explosive Tag Ball <sub>consumable</sub>
+- Supreme Cooking Kit <sub>tool</sub>
+- Keycard <sub>loot</sub>
+- Superior Ice Bomb <sub>consumable</sub>
+- Video Chat Device <sub>loot</sub>
+- Sativa Juice <sub>consumable</sub>
+- Chakra Smoke Pipe <sub>weapon</sub>
+- Battle Coat <sub>equipment · nearest: Battle Wire (0.6)</sub>
+- Toxic Mint <sub>consumable</sub>
+- Martial Seal (Greater) <sub>consumable</sub>
+- Deathless Seal (Superior) <sub>consumable</sub>
+- Salty Pesto <sub>consumable</sub>
+- Hidden Pit Trap [C] <sub>consumable</sub>
+- Explosive Trap [S] <sub>consumable</sub>
+- Hunter Seal (Superior) <sub>consumable</sub>
+- Shocking Seal (Mastercraft) <sub>consumable</sub>
+- Supreme Fire Bomb <sub>consumable</sub>
+- Superior Antidote Kit <sub>tool</sub>
+- Bracing Seal (Greater) <sub>consumable</sub>
+- Shocking Trap [D] <sub>consumable</sub>
+- Stellar Seal (Refined) <sub>consumable</sub>
+- Empty Book <sub>loot</sub>
+- Hunter Seal (Superior) <sub>consumable</sub>
+- Disruptive Seal (Refined) <sub>consumable</sub>
+- Poison Kit <sub>tool</sub>
+- Ninshou Seal (Minor) <sub>consumable</sub>
+- Armored Cloth <sub>equipment</sub>
+- Sodium Rocks <sub>consumable</sub>
+- Greater Weaponsmith Kit <sub>tool</sub>
+- Shocking Trap [S] <sub>consumable</sub>
+- Occult Seal (Refined) <sub>consumable</sub>
+- Armorsmith Kit <sub>tool</sub>
+- Glow Rod <sub>consumable</sub>
+- Kamizuru Venom <sub>consumable</sub>
+- Obsidian Steel Seal (Mastercraft) <sub>consumable</sub>
+- Hot Cocoa <sub>consumable</sub>
+- Occult Seal (Refined) <sub>consumable</sub>
+- Cinnamon Fried Dough <sub>consumable</sub>
+- Empty Book <sub>loot</sub>
+- Weapon Trap [C] <sub>consumable</sub>
+- Jitte <sub>weapon</sub>
+- High-Fashion Clothes <sub>equipment</sub>
+- Weights Of Youth <sub>equipment</sub>
+- Disguised Seal (Refined) <sub>consumable</sub>
+- Elemental Seal (Greater) <sub>consumable</sub>
+- Supreme Medicine Kit <sub>tool</sub>
+- Disruptive Seal (Superior) <sub>consumable</sub>
+- Fearsome Seal (Refined) <sub>consumable</sub>
+- Glow Rod <sub>consumable</sub>
+- Greater Fire Bomb <sub>consumable</sub>
+- Medicine Kit <sub>tool</sub>
+- Poisonous Trap [D] <sub>consumable</sub>
+- Medical Seal (Mastercraft) <sub>consumable</sub>
+- Midnight Tears <sub>consumable</sub>
+- Poison Tag <sub>consumable</sub>
+- Phantom Seal (Minor) <sub>consumable</sub>
+- Superior Lock <sub>loot</sub>
+- Heavy Crossbow <sub>weapon</sub>
+- Medical Seal (Greater) <sub>consumable</sub>
+- Croque Madame <sub>consumable</sub>
+- Cooking Kit <sub>tool</sub>
+- Heating Pad <sub>consumable</sub>
+- Padded Cloth <sub>equipment</sub>
+- Revitalizing Mushrooms <sub>consumable</sub>
+- Auditory Ninja Tool <sub>weapon</sub>
+- Poisonous Lock [S] <sub>consumable</sub>
+- Shinobi Leg Pouch <sub>container</sub>
+- B-Rank Jutsu Scroll <sub>consumable</sub>
+- Grievous Seal (Greater) <sub>consumable</sub>
+- Shinobi Weave <sub>equipment · nearest: Shinobi Jacket (0.62)</sub>
+- Rocky Road <sub>consumable</sub>
+- Yellow Mold [A] <sub>consumable</sub>
+- Tinbe Rochin <sub>weapon</sub>
+- Bravery Seal (Minor) <sub>consumable</sub>
+- Fried Rice <sub>consumable</sub>
+- Scroll <sub>loot</sub>
+- Obsidian Steel Seal (Minor) <sub>consumable</sub>
+- Combat Armor <sub>equipment · nearest: Combat Bracers (0.67)</sub>
+- Hot Seal (Greater) <sub>consumable</sub>
+- Drowning Pit Trap [C] <sub>consumable</sub>
+- Martial Seal (Mastercraft) <sub>consumable</sub>
+- Bloody Seal (Mastercraft) <sub>consumable</sub>
+- Kanabo <sub>weapon</sub>
+- Supreme Weaponsmith Kit <sub>tool</sub>
+- Primal Seal (Superior) <sub>consumable</sub>
+- Bedroll <sub>loot</sub>
+- Shocking Trap [C] <sub>consumable</sub>
+- Supreme Ice Bomb <sub>consumable</sub>
+- Coffee Treat <sub>consumable</sub>
+- Yellow Mold [D] <sub>consumable</sub>
+- Weaponsmith Kit <sub>tool</sub>
+- Enhanced Seal (Mastercraft) <sub>consumable</sub>
+- Ninshou Seal (Mastercraft) <sub>consumable</sub>
+- Chilling Seal (Mastercraft) <sub>consumable</sub>
+- Ether <sub>consumable</sub>
+- Greater Flash Tag <sub>consumable</sub>
+- Chaotic Seal (Superior) <sub>consumable</sub>
+- Yellow Mold [S] <sub>consumable</sub>
+- Hot Seal (Mastercraft) <sub>consumable</sub>
+- Tekko <sub>weapon</sub>
+- Deadfall Trap [D] <sub>consumable</sub>
+- Superior Chili Pepper Bomb <sub>consumable</sub>
+- Leather Weave <sub>equipment</sub>
+- Superior Armorsmith Kit <sub>tool</sub>
+- Spicy Bocconcini <sub>consumable</sub>
+- Deadfall Trap [A] <sub>consumable</sub>
+- Poisonous Trap [B] <sub>consumable</sub>
+- Corrosive Seal (Minor) <sub>consumable</sub>
+- Dispelling Seal (Superior) <sub>consumable</sub>
+- Black Peppers <sub>consumable</sub>
+- Primal Seal (Superior) <sub>consumable</sub>
+- Shocking Seal (Mastercraft) <sub>consumable</sub>
+- Radio Jammer <sub>loot</sub>
+- Deadfall Trap [B] <sub>consumable</sub>
+- Speed Seal (Superior) <sub>consumable</sub>
+- Ration Case <sub>container</sub>
+- Giant Folding Fan <sub>weapon · nearest: Giant Iron Fan (0.6)</sub>
+- Supreme Security Kit <sub>tool</sub>
+- Poisonous Trap [S] <sub>consumable</sub>
+- Writing Utensils <sub>loot</sub>
+- Fine Clothes <sub>equipment</sub>
+- Greater Demolitions Kit <sub>tool</sub>
+- Medical Seal (Mastercraft) <sub>consumable</sub>
+- Corrosive Seal (Greater) <sub>consumable</sub>
+- Weights Of Guts <sub>equipment</sub>
+- Standard Antidote Kit <sub>tool</sub>
+- Conicoid Salt <sub>consumable</sub>
+- Elite Jonin Armor <sub>equipment</sub>
+- Demolitions Kit <sub>tool</sub>
+- Torpor <sub>consumable</sub>
+- Bloody Seal (Mastercraft) <sub>consumable</sub>
+- Devils Kiss <sub>consumable</sub>
+- Blank Jutsu Scroll <sub>consumable</sub>
+- Ice Bomb <sub>consumable</sub>
+- Reaper Scythe <sub>weapon</sub>
+- Luminary Seal (Refined) <sub>consumable</sub>
+- Superior Security Kit <sub>tool</sub>
+- Yellow Curry Pill <sub>consumable</sub>
+- Swift Seal (Refined) <sub>consumable</sub>
+- Superior Paper Bomb <sub>consumable</sub>
+- Shock Bomb <sub>consumable</sub>
+- Star Metal Seal (Mastercraft) <sub>consumable</sub>
+- Greater Chakra Pill <sub>consumable</sub>
+- Synthetic Weave <sub>equipment</sub>
+- Hot Seal (Minor) <sub>consumable</sub>
+- Greater Poison Tag <sub>consumable</sub>
+- Blowgun <sub>weapon</sub>
+- Star Metal Seal (Greater) <sub>consumable</sub>
+- Greater Security Kit <sub>tool</sub>
+- Chilling Seal (Minor) <sub>consumable</sub>
+- Bane Seal (Minor) <sub>consumable</sub>
+- Supreme Disguise Kit <sub>tool</sub>
+- Medical Seal (Minor) <sub>consumable</sub>
+- Alarming Trap [A] <sub>consumable</sub>
+- Synthetic Armor <sub>equipment</sub>
+- White Water <sub>consumable</sub>
+- Hot Seal (Mastercraft) <sub>consumable</sub>
+- Flashing Trap [C] <sub>consumable</sub>
+- Banana Slama <sub>consumable</sub>
+- Scroll <sub>loot</sub>
+- Matchlock Pistol <sub>weapon</sub>
+- Proscuitto Bushetta <sub>consumable</sub>
+- Greater Chili Pepper Bomb <sub>consumable</sub>
+- Cleaver Sword <sub>weapon</sub>
+- Field ration <sub>consumable</sub>
+- Enhanced Seal (Minor) <sub>consumable</sub>
+- Crushing Seal (Greater) <sub>consumable</sub>
+- Flashing Trap [A] <sub>consumable</sub>
+- Stellar Seal (Superior) <sub>consumable</sub>
+- Commoner Clothes <sub>equipment</sub>
+- Primal Seal (Refined) <sub>consumable</sub>
+- Superior Chakra Pill <sub>consumable</sub>
+- Hidden Pit Trap [S] <sub>consumable</sub>
+- Supreme First Aid Kit <sub>tool</sub>
+- Explosive Trap [B] <sub>consumable</sub>
+- Moulding Mushroom <sub>consumable</sub>
+- Supreme Antidote Kit <sub>tool</sub>
+- Radion Link (Worn) <sub>loot</sub>
+- Angry Peppers <sub>consumable</sub>
+- Infiltrator's Pack <sub>container</sub>
+- Crushing Seal (Greater) <sub>consumable</sub>
+- Abyssal Seal (Superior) <sub>consumable</sub>
+- Poisonous Lock [A] <sub>consumable</sub>
+- Keycard <sub>loot</sub>
+- Hearty Sauce <sub>consumable</sub>
+- Bloody Seal (Minor) <sub>consumable</sub>
+- Laceration Seal (Superior) <sub>consumable</sub>
+- Blackened Seal (Minor) <sub>consumable</sub>
+- Disruptive Seal (Superior) <sub>consumable</sub>
+- First Aid Kit <sub>tool</sub>
+- Dexterity Seal (Refined) <sub>consumable</sub>
+- Supreme Paper Bomb <sub>consumable</sub>
+- Zetsubo Petals <sub>consumable</sub>
+- Blood Pill <sub>consumable</sub>
+- Elemental Seal (Mastercraft) <sub>consumable</sub>
+- Lunar Seal (Refined) <sub>consumable</sub>
+- Chakra Pill <sub>consumable</sub>
+- Shocking Trap [B] <sub>consumable</sub>
+- Supreme Hackers Kit <sub>tool</sub>
+- Abyssal Seal (Refined) <sub>consumable</sub>
+- D-Rank Jutsu Scroll <sub>consumable</sub>
+- Thermos <sub>container</sub>
+- Indica Butter <sub>consumable</sub>
+- Slick Seal (Greater) <sub>consumable</sub>
+- Spicy Wonton <sub>consumable</sub>
+- Bloody Seal (Greater) <sub>consumable</sub>
+- Chili Pepper Bomb <sub>consumable</sub>
+- Elemental Seal (Greater) <sub>consumable</sub>
+- Star Metal Seal (Minor) <sub>consumable</sub>
+- Deadfall Trap [C] <sub>consumable</sub>
+- Superior Trappers Kit <sub>tool</sub>
+- C-Rank Jutsu Scroll <sub>consumable</sub>
+- Data Claws <sub>weapon</sub>
+- Shocking Seal (Greater) <sub>consumable</sub>
+- Greater Lock <sub>loot</sub>
+- Training Gi <sub>equipment</sub>
+- Cold Steel Seal (Greater) <sub>consumable</sub>
+- Sickening Seal (Mastercraft) <sub>consumable</sub>
+- Sickening Seal (Minor) <sub>consumable</sub>
+- Poisonous Lock [D] <sub>consumable</sub>
+- Bloody Seal (Minor) <sub>consumable</sub>
+- Shinobi SOS <sub>consumable</sub>
+- Grievous Seal (Minor) <sub>consumable</sub>
+- Explosive Trap [D] <sub>consumable</sub>
+- Breaching Tag <sub>consumable</sub>
+- Lunar Seal (Superior) <sub>consumable</sub>
+- Poisonous Lock [C] <sub>consumable</sub>
+- Salve <sub>consumable</sub>
+- Red Velvet <sub>consumable</sub>
+- Bedroll <sub>loot</sub>
+- Commoner Clothes <sub>equipment</sub>
+- Compass <sub>tool</sub>
+- Dance of Clematis <sub>weapon</sub>
+- Hybrid Liquor <sub>consumable</sub>
+- Grappling Hook <sub>tool</sub>
+- War Club <sub>weapon</sub>
+- S-Rank Jutsu Scroll <sub>consumable</sub>
+- Kama <sub>weapon</sub>
+- Mobility Seal (Refined) <sub>consumable</sub>
+- Sinister Seal (Minor) <sub>consumable</sub>
+- Disguise Kit <sub>tool</sub>
+- Weapon Trap [B] <sub>consumable</sub>
+- Hidden Pit Trap [A] <sub>consumable</sub>
+- Greater Explosive Tag Ball <sub>consumable</sub>
+- Chakra Scalpel <sub>weapon</sub>
+- Greater Shock Bomb <sub>consumable</sub>
+- Trappers Kit <sub>tool</sub>
+- Torinawa <sub>weapon</sub>
+- Scorch Your Foes <sub>consumable</sub>
+- Deadfall Trap [S] <sub>consumable</sub>
+- Greater First Aid Kit <sub>tool</sub>
+- Greater Paper Bomb <sub>consumable</sub>
+- Hidden Pit Trap [D] <sub>consumable</sub>
+- Weights Of Determination <sub>equipment</sub>
+- Shinobi Belt Pouch <sub>container · nearest: Shinobi Backpack (0.63)</sub>
+- Item Scroll <sub>container</sub>
+- Shinobi Leg Pouch <sub>container</sub>
+- Radio Link <sub>loot</sub>
+- Thermos <sub>container</sub>
+- Shinobi Waist Bag <sub>container</sub>
+- Wallet <sub>container</sub>
+- Weapon Scroll <sub>container</sub>
+- Ninshou Seal (Greater) <sub>consumable</sub>
+- Blank Map Scroll <sub>loot</sub>
+- Cooking/Eating Utensils <sub>loot</sub>
+- Weapon Trap [S] <sub>consumable</sub>
+- Bravery Seal (Greater) <sub>consumable</sub>
+- Superior Demolitions Kit <sub>tool</sub>
+- Illusory Seal (Mastercraft) <sub>consumable</sub>
+- Flash Tag <sub>consumable</sub>
+- Flashing Trap [D] <sub>consumable</sub>
+- Armored Chunin Coat <sub>equipment</sub>
+- Shinobi Waist Bag <sub>container</sub>
+- Medical Seal (Greater) <sub>consumable</sub>
+- Explosive Tag Ball <sub>consumable</sub>
+- Martial Seal (Minor) <sub>consumable</sub>
+- Genjutsu Pill <sub>consumable</sub>
+- Drowning Pit Trap [D] <sub>consumable</sub>
+- Trail Mix <sub>consumable</sub>
+- Greater Medicine Kit <sub>tool</sub>
+- Drowning Pit Trap [B] <sub>consumable</sub>
+- Poisonous Trap [A] <sub>consumable</sub>
+- Reinforced Cloth <sub>equipment</sub>
+- Rope (50 ft.) <sub>consumable</sub>
+- Smoke Shot <sub>weapon</sub>
+- Supreme Chili Pepper Bomb <sub>consumable</sub>
+- Traveler's Pack <sub>container</sub>
+- Obsidian Steel Seal (Greater) <sub>consumable</sub>
+- Alarming Trap [S] <sub>consumable</sub>
+- Military Ration Pill <sub>consumable</sub>
+- Strike Your Earth <sub>consumable</sub>
+- Weapon Trap [D] <sub>consumable</sub>
+- Corrosive Seal (Mastercraft) <sub>consumable</sub>
+- Crystal Shuriken <sub>weapon · nearest: Monster Shuriken (0.67)</sub>
+- Blackened Seal (Mastercraft) <sub>consumable</sub>
+- Drowning Pit Trap [S] <sub>consumable</sub>
+- Heat-Generator <sub>loot</sub>
+- Restraining Trap [C] <sub>consumable</sub>
+- Swift Seal (Superior) <sub>consumable</sub>
+- Slick Seal (Minor) <sub>consumable</sub>
+- Chakra Blade <sub>weapon</sub>
+- Shinobi Waist Bag <sub>container</sub>
+- Supreme Poison Tag <sub>consumable</sub>
+- Explosive Trap [A] <sub>consumable</sub>
+- Laceration Seal (Refined) <sub>consumable</sub>
+- Chilling Seal (Greater) <sub>consumable</sub>
+- Shinobi Belt Pouch <sub>container · nearest: Shinobi Backpack (0.63)</sub>
+- Hidden Pit Trap [B] <sub>consumable</sub>
+- Lunar Seal (Superior) <sub>consumable</sub>
+- Binoculars <sub>loot</sub>
+- Chaotic Seal (Refined) <sub>consumable</sub>
+- Frightening Seal (Greater) <sub>consumable</sub>
+- Superior Blood Pill <sub>consumable</sub>
+- Creme Brulee <sub>consumable</sub>
+- Supreme Blood Pill <sub>consumable</sub>
+- Sushi Rice <sub>consumable</sub>
+- Acquatic Rebreather <sub>equipment</sub>
+- Assassins Blood <sub>consumable</sub>
+- Radio Tracing Device <sub>loot</sub>
+- Cooking Tool <sub>weapon</sub>
+- Toolkit Choice (3) <sub>loot</sub>
+- Shocking Seal (Minor) <sub>consumable</sub>
+- Serpent Venom <sub>consumable</sub>
+- Cold Steel Seal (Mastercraft) <sub>consumable</sub>
+- Ammo (All Weapons) <sub>weapon</sub>
+- Blanket <sub>loot</sub>
+- Soak Your Mind <sub>consumable</sub>
+- Crushing Seal (Minor) <sub>consumable</sub>
+- Sinister Seal (Mastercraft) <sub>consumable</sub>
+- Captain's Pack <sub>container</sub>
+- Crafter's Pack <sub>container</sub>
+- Fire Bomb <sub>consumable</sub>
+- Average Lock <sub>loot</sub>
+- Superior Forgery Kit <sub>tool</sub>
+- Supreme Military Ration Pill <sub>consumable</sub>
+- Commoner Clothes <sub>equipment</sub>
+- Yellow Mold [C] <sub>consumable</sub>
+- Grievous Seal (Mastercraft) <sub>consumable</sub>
+- Unarmed Attack <sub>weapon</sub>
+- Field ration <sub>consumable</sub>
+- A-Rank Jutsu Scroll <sub>consumable</sub>
+- Extending Seal (Minor) <sub>consumable</sub>
+- Chilling Seal (Minor) <sub>consumable</sub>
+- Green Spinach Pill <sub>consumable</sub>
+- Supreme Alchemist Kit <sub>tool</sub>
+- Dexterity Seal (Superior) <sub>consumable</sub>
+- Chunin Jacket <sub>equipment · nearest: Shinobi Jacket (0.62)</sub>
+- Supreme Lock <sub>loot</sub>
+- Superior First Aid Kit <sub>tool</sub>
+- Hackers Kit <sub>tool</sub>
+- Radio Link <sub>loot</sub>
+- Writing Utensils <sub>loot</sub>
+- Superior Flash Tag <sub>consumable</sub>
+- Fanged Seal (Greater) <sub>consumable</sub>
+- Chakra Flowing Creme <sub>consumable</sub>
+
+</details>
+
+<details><summary>jutsus (582)</summary>
+
+- Water Release Water Sealing Trap Submerge <sub>spell</sub>
+- Medical Release Metallic Rust <sub>spell</sub>
+- Relentless Barrage <sub>spell · nearest: Fire Release: Relentless Blaze (0.76)</sub>
+- Projected Force <sub>spell</sub>
+- Affection <sub>spell</sub>
+- Water Release Reflective Droplets Drip <sub>spell</sub>
+- Water Release Painful Water <sub>spell</sub>
+- Corruption Enmity <sub>spell · nearest: Corruption: Animus (0.75)</sub>
+- Biding Fury Liver Blow <sub>spell</sub>
+- Lightning Release Lightning Current <sub>spell · nearest: Lightning Release: Lightning Clone (0.69)</sub>
+- Power Trip <sub>spell</sub>
+- Psionics Sensory Overload <sub>spell</sub>
+- Beast Imitating Art Tiger <sub>spell · nearest: Beast Imitating Art: Pidgeon (0.83)</sub>
+- Wind Release Peacock Whirlwind <sub>spell · nearest: Ostrich Whirlwind (0.63)</sub>
+- Lost Lies <sub>spell</sub>
+- Lightning Release Static Weapon <sub>spell · nearest: Lightning Release: Static Falcon (0.67)</sub>
+- Crown of Stars <sub>spell · nearest: Fire Release: Rain of Stars (0.73)</sub>
+- Sword Aura Green <sub>spell · nearest: Sword Aura: Primary (0.63)</sub>
+- Psionics Dark Pulse! <sub>spell · nearest: Psionics: Dark Daze! (0.75)</sub>
+- Seidou Goitsu <sub>spell · nearest: Seikuken Goitsu (0.64)</sub>
+- Heavy Metal <sub>spell</sub>
+- Water Release Water Formation Wall <sub>spell · nearest: Water Release: Water Formation Technique (0.78)</sub>
+- Corruption Vile <sub>spell · nearest: Corruption: Gall (0.79)</sub>
+- Night Bitter Reactions <sub>spell · nearest: Night: Bitter Feelings (0.68)</sub>
+- Pain Assault <sub>spell · nearest: Spear Assault (0.67)</sub>
+- Compulsion <sub>spell</sub>
+- Straight Return <sub>spell</sub>
+- Sealing Art Mobility Restriction <sub>spell · nearest: Sealing Art: Mobility Bind (0.66)</sub>
+- Chakra Mark <sub>spell · nearest: Chakra Hands (0.7)</sub>
+- Fire Release Nova <sub>spell</sub>
+- Dragon Break <sub>spell · nearest: Weapon Break (0.73)</sub>
+- Lightning Release Thunderstorm <sub>spell · nearest: Lightning Release: Thunder Bolt (0.67)</sub>
+- Psychic Crush <sub>spell · nearest: Psionics: Crush! (0.75)</sub>
+- Water Release Raging Tide <sub>spell · nearest: Wind Release: Raging Gale (0.7)</sub>
+- Song of War <sub>spell · nearest: Fog of War (0.78)</sub>
+- Dragon-Blade <sub>spell · nearest: Dragon Fly Dash (0.62)</sub>
+- Silhouette <sub>spell · nearest: Hollow Silhouette (0.63)</sub>
+- Chakra Movement <sub>spell</sub>
+- Sword Aura Indigo <sub>spell · nearest: Sword Aura: Secondary (0.61)</sub>
+- Bestial Fury Kick <sub>spell</sub>
+- Mortal Draw <sub>spell</sub>
+- Lightning Release Lightning Transmission <sub>spell · nearest: Lightning Release: Lightning Dragon (0.62)</sub>
+- Grand Slam <sub>spell</sub>
+- Medical Release Contagion <sub>spell</sub>
+- Retreating Throw <sub>spell · nearest: Retreating Shot (0.8)</sub>
+- Fire Release Flame Bolt <sub>spell · nearest: Fire Release: Flame Coat (0.78)</sub>
+- Earth Release Stone Forest <sub>spell · nearest: Stone Form (0.73)</sub>
+- Earth Release Earthen Entanglement <sub>spell</sub>
+- Toriyama's Genius <sub>spell</sub>
+- Fists of Selene <sub>spell</sub>
+- Detonating Rounds <sub>spell</sub>
+- Monkey Kings Weight <sub>spell · nearest: Monkey Kings Fang (0.69)</sub>
+- Water Release Four Shark Rain <sub>spell</sub>
+- Hidden Shadow Shot <sub>spell</sub>
+- Medical Release Spores of Ruin <sub>spell</sub>
+- Oni's Might <sub>spell</sub>
+- Wind Release Buffeting Airwaves <sub>spell</sub>
+- Water Release Great Hydra Fang <sub>spell</sub>
+- Sword Aura Yellow <sub>spell</sub>
+- Rabenda Enigmatic Reduction <sub>spell · nearest: Rabenda: Enigmatic Storm (0.68)</sub>
+- Corruption Insolence <sub>spell · nearest: Corruption: Shock! (0.63)</sub>
+- Fire Release Ash Cloud <sub>spell</sub>
+- 1-Shot Pierce <sub>spell · nearest: Armor Pierce (0.64)</sub>
+- Power Heart <sub>spell</sub>
+- Sundering Spear <sub>spell · nearest: Sundering Strike (0.67)</sub>
+- Living Weapon <sub>spell</sub>
+- Sealing Art Bind <sub>spell · nearest: Sealing Art: Void (0.79)</sub>
+- Sword Aura Red <sub>spell · nearest: Sword Aura: Primary (0.63)</sub>
+- Pride of Leto <sub>spell</sub>
+- Hypnotic Patterns <sub>spell</sub>
+- Psionics Delay! <sub>spell · nearest: Psionics: Drain! (0.67)</sub>
+- Soul Steal <sub>spell</sub>
+- Wind Release 1 Million Blade Collision <sub>spell</sub>
+- Lightning Release Circuit Breaker <sub>spell</sub>
+- Color Spray <sub>spell</sub>
+- Sixth Heavenly Breath Gasp <sub>spell</sub>
+- Earth Release Rising Rock Technique <sub>spell</sub>
+- Eternal Edge <sub>spell</sub>
+- Sunwing Shot <sub>spell · nearest: Binding Shot (0.73)</sub>
+- Water Release Water Bullet <sub>spell · nearest: Water Balloon (0.67)</sub>
+- Breath of Rain Cumulous <sub>spell</sub>
+- Medical Release Impending End <sub>spell</sub>
+- Curved Slash <sub>spell</sub>
+- Alienation <sub>spell</sub>
+- Water Release Red Rain <sub>spell · nearest: Medical Release: Shared Pain (0.6)</sub>
+- Corruption Spite <sub>spell · nearest: Corruption: Asperity (0.78)</sub>
+- Chakra Sphere <sub>spell · nearest: Chakra Shield (0.67)</sub>
+- Fire Release Blazing Ember <sub>spell · nearest: Fire Release: Blazing Fervor (0.69)</sub>
+- Wind Release Gryphons Wing Beat <sub>spell · nearest: Wind Release: Gryphons Surge (0.6)</sub>
+- Double Trouble <sub>spell</sub>
+- Lightning Release Kingmaker <sub>spell</sub>
+- Unlimited Focus <sub>spell</sub>
+- Psionics Beam <sub>spell · nearest: Psionics: Drain! (0.67)</sub>
+- Psionics Suppress Focus <sub>spell</sub>
+- Water Release Cleansing Drop <sub>spell</sub>
+- Final Shot <sub>spell · nearest: Final Lotus (0.67)</sub>
+- Tool of Night <sub>spell</sub>
+- Wind Release Drilling Wind Bullet <sub>spell · nearest: Wind Release: Slicing Wind Bullet (0.78)</sub>
+- Bowling Spare Shot <sub>spell</sub>
+- Enthrall <sub>spell</sub>
+- Enhanced Reactions <sub>spell · nearest: Enhanced Circulation (0.68)</sub>
+- Catapult Technique <sub>spell</sub>
+- Sealing Art Curse <sub>spell · nearest: Sealing Art: Commune (0.71)</sub>
+- Seeking Arrow <sub>spell</sub>
+- Water Release Scorpion <sub>spell · nearest: Water Release: Hydra Scorpion (0.62)</sub>
+- Lightning Release Redirect Lightning <sub>spell · nearest: Lightning Release: Beast Lightning (0.65)</sub>
+- Landslide <sub>spell</sub>
+- Psionics Cut! <sub>spell · nearest: Psionics: Crush! (0.75)</sub>
+- Water Release Maelstrom <sub>spell</sub>
+- Bestial Art Lycanthrope <sub>spell · nearest: Bestial Art: Hunter (0.62)</sub>
+- Lightning Release Crackle <sub>spell</sub>
+- Fire Release Alchemist Flame <sub>spell</sub>
+- Dance Performance Gambit <sub>spell</sub>
+- Breath of Ash Chimney Clearing <sub>spell</sub>
+- Earth Release Calcite Power <sub>spell · nearest: Earth Release: Calcite Boons (0.67)</sub>
+- Long Kiss <sub>spell</sub>
+- Wind Release Backlash <sub>spell · nearest: Wind Release: Backlash Wave (0.67)</sub>
+- Bursting Fling <sub>spell</sub>
+- Command <sub>spell</sub>
+- Twin Front Lotus <sub>spell · nearest: One Man Front Lotus (0.67)</sub>
+- Crescent Moon Crippling <sub>spell · nearest: Crescent Moon Beheading (0.71)</sub>
+- Hunter's Feast <sub>spell</sub>
+- Medical Release Acid Beam <sub>spell</sub>
+- Force Wave <sub>spell</sub>
+- Forceful Bull <sub>spell</sub>
+- Puppets of Darkness <sub>spell · nearest: Bringer of Darkness (0.65)</sub>
+- Explosive Substitution Technique <sub>spell · nearest: Fume Substitution (0.62)</sub>
+- Biding Fury Velocity Untold <sub>spell</sub>
+- Lion Mane Needle Hell <sub>spell · nearest: Lion Mane: Needle Jizo (0.78)</sub>
+- Vipers Grip <sub>spell</sub>
+- Earth Release Mausoleum Dumpling <sub>spell</sub>
+- Bounce Chain Ricochet <sub>spell</sub>
+- Jolting Lightning Strum <sub>spell</sub>
+- Lightning Release Enhanced Ability <sub>spell · nearest: Enhanced Skill (0.67)</sub>
+- 36 Psi Air Cannon <sub>spell · nearest: 1080 Psi Air Cannon (0.75)</sub>
+- Dance Performance Flamenco <sub>spell</sub>
+- Dance Performance Final Step <sub>spell</sub>
+- Fire Release Rekindled Flames <sub>spell</sub>
+- Sword Aura Orange <sub>spell · nearest: Sword Aura: Primary (0.63)</sub>
+- Water Release Encouraging Droplets Thirst <sub>spell</sub>
+- Cross Slash <sub>spell · nearest: Cross Guard (0.6)</sub>
+- Lightning Release Strike Armor <sub>spell</sub>
+- Seventh Heavenly Breath Exhale <sub>spell</sub>
+- Guan Yu's Loyalty <sub>spell</sub>
+- Whirlwind Catapult <sub>spell · nearest: Whirlwind Snap (0.65)</sub>
+- Thought Shield <sub>spell · nearest: Thought Film (0.69)</sub>
+- Frenzy Purple <sub>spell · nearest: Frenzy: Cackle (0.67)</sub>
+- Breath of Enoki Invasive <sub>spell</sub>
+- Dark Night <sub>spell · nearest: Hazy Night (0.67)</sub>
+- Song of Courage <sub>spell</sub>
+- Nip At The Heels <sub>spell</sub>
+- Sealing Art Reverberate <sub>spell · nearest: Sealing Art: Reject (0.67)</sub>
+- Shadow Dancing Leaf <sub>spell</sub>
+- Medical Release Psionic Guard <sub>spell</sub>
+- Lightning Release Lightning Knuckle <sub>spell · nearest: Lightning Release: Lightning Buckler (0.81)</sub>
+- Dragon's Far-Reaching Fist <sub>spell</sub>
+- Earth Release Earthen Tremor <sub>spell</sub>
+- Fire Release Scorching Ray <sub>spell · nearest: Scorch Release: Scorching Murder (0.67)</sub>
+- Eclipsed Sun Impacts <sub>spell</sub>
+- Water Release Starch Syrup Gun <sub>spell</sub>
+- Final Fury <sub>spell · nearest: Squall's Fury (0.6)</sub>
+- Breath of Skies Storm <sub>spell · nearest: Breath of Sound: Score (0.67)</sub>
+- Monkey Kings 10000 Hairs <sub>spell · nearest: Monkey Kings Tail (0.63)</sub>
+- Crescent Moon Impact <sub>spell · nearest: Crescent Moon Dance (0.72)</sub>
+- Lion Mane Hunting Predator <sub>spell</sub>
+- Fear <sub>spell</sub>
+- Breath of Ash Scorch <sub>spell · nearest: Breath of Sound: Score (0.61)</sub>
+- Breath of Dust Instability <sub>spell · nearest: Breath of Roses: Futility (0.65)</sub>
+- Wind Release Lions Growl <sub>spell · nearest: Wind Release: Lions Roar (0.67)</sub>
+- Breath of Rain Drizzle <sub>spell</sub>
+- Water Release Deep <sub>spell</sub>
+- Double Shot <sub>spell · nearest: Counter Shot (0.64)</sub>
+- Fire Release Fiery Body <sub>spell</sub>
+- Wind Release Vacuum Bomb <sub>spell · nearest: Wind Release: Vacuum Blade (0.64)</sub>
+- Earth Release Crystallization Weiss <sub>spell</sub>
+- Arrow of Apollo <sub>spell</sub>
+- Sealing Art Fracture <sub>spell · nearest: Sealing Art: Commune (0.67)</sub>
+- Psionics Migraine! <sub>spell · nearest: Psionics: Drain! (0.73)</sub>
+- Psionics Psycho Cut! <sub>spell · nearest: Psionics: Dark Psycho Pulse! (0.64)</sub>
+- Hollow Stars <sub>spell</sub>
+- Sealing Art Sweet Dreams <sub>spell · nearest: Sealing Art: Splinter (0.6)</sub>
+- Executioner's Swing <sub>spell</sub>
+- Water Release Water Permeation <sub>spell · nearest: Water Release: Water Formation Technique (0.8)</sub>
+- Breath of Sparks Overload <sub>spell</sub>
+- Tree Binding Death <sub>spell</sub>
+- Buzzsaw Blitz <sub>spell</sub>
+- Prepared Shot <sub>spell</sub>
+- Lethal Ammo Technique <sub>spell · nearest: Neith’s Ammo (0.6)</sub>
+- Earth Release Geo Resonance <sub>spell</sub>
+- Limit Release <sub>spell · nearest: Lock/Release (0.67)</sub>
+- Dancing Blades <sub>spell · nearest: Dancing Fool’s Dance (0.63)</sub>
+- Water Release Water Prison <sub>spell · nearest: Water Release: Deep Water Prison (0.73)</sub>
+- Unlimited Pain <sub>spell · nearest: Unlimited Pleasure (0.65)</sub>
+- Frenzy Burst <sub>spell · nearest: Frenzy: Mind Burst (0.73)</sub>
+- Wind Release Fanned Wind <sub>spell</sub>
+- Fire Release Fire Devastation <sub>spell</sub>
+- Soundless, Blinding Echo <sub>spell</sub>
+- Silent Image <sub>spell</sub>
+- Shooting Star <sub>spell</sub>
+- Enemies Abound <sub>spell</sub>
+- Breath of Rain Downpour <sub>spell · nearest: Breath of Beasts: Devour (0.6)</sub>
+- Seikuken <sub>spell</sub>
+- Extrasensory <sub>spell</sub>
+- Juggernaut <sub>spell</sub>
+- Earth Release Tectonic Wave <sub>spell · nearest: Earth Release: Tectonic Palm (0.75)</sub>
+- Startle <sub>spell</sub>
+- Arrow of Artemis <sub>spell</sub>
+- Dreadful Wail <sub>spell</sub>
+- Corruption Cruelty <sub>spell · nearest: Corruption: Asperity (0.72)</sub>
+- Psionics Psycho Wave! <sub>spell · nearest: Psionics: Dark Psycho Pulse! (0.64)</sub>
+- Breath of Echo Reverb <sub>spell</sub>
+- Lightning Release Surge <sub>spell</sub>
+- Chakra Touched Ammunition <sub>spell</sub>
+- Breath of Mist Haze <sub>spell · nearest: Breath of Sun: Heat Haze (0.68)</sub>
+- Sealing Art Shining Stars Soaring Strike <sub>spell</sub>
+- Royal Revenge <sub>spell</sub>
+- Mirage <sub>spell · nearest: Mirage Crow (0.6)</sub>
+- Dance Performance Groove <sub>spell</sub>
+- Water Release Giant Vortex Tsunami <sub>spell</sub>
+- Fourth Heavenly Breath Wheeze <sub>spell</sub>
+- Mind Break <sub>spell · nearest: Titan Break (0.6)</sub>
+- Reversal <sub>spell</sub>
+- Medical Release Acidic Blood <sub>spell · nearest: Medical Release: Acidic Bolt (0.73)</sub>
+- Light Weight <sub>spell</sub>
+- Wind Release Splitting Gale <sub>spell · nearest: Wind Release: Supporting Gale (0.71)</sub>
+- Hexa Harmony <sub>spell</sub>
+- Lotus Shameful Petals <sub>spell</sub>
+- Blistering Edge <sub>spell</sub>
+- Psionics Assurance! <sub>spell · nearest: Psionics: Strike! (0.63)</sub>
+- Bone Breaker <sub>spell · nearest: Knee Breaker (0.73)</sub>
+- Bomb Arrows <sub>spell</sub>
+- Lightning Release Shattering Bolt <sub>spell</sub>
+- Earth Release Jade Rain <sub>spell · nearest: Earth Release: Jade Screen (0.6)</sub>
+- Corruption Disdain <sub>spell · nearest: Corruption: Delusions (0.72)</sub>
+- Fire Release Sanguine Blade <sub>spell · nearest: Fire Release: Sanguine Weapon (0.64)</sub>
+- Water Release Roar of Atlantis <sub>spell</sub>
+- Water Release Water Trumpet <sub>spell</sub>
+- Augmented Lethality <sub>spell</sub>
+- Demonic Dance <sub>spell</sub>
+- Crushing Thoughts <sub>spell</sub>
+- Glimmer Dragon <sub>spell · nearest: Water Release: Water Dragon (0.62)</sub>
+- Beast Imitating Art Lion <sub>spell · nearest: Beast Imitating Art: Pidgeon (0.83)</sub>
+- Frenzy Magenta <sub>spell</sub>
+- Song of Reversal <sub>spell</sub>
+- Earth Release Jade Forest <sub>spell · nearest: Earth Release: Jade Screen (0.6)</sub>
+- Illusory Misdirection <sub>spell</sub>
+- Frenzy Blades <sub>spell · nearest: Frenzy: Black (0.82)</sub>
+- Water Release Crushing Droplets Spill <sub>spell</sub>
+- Animal Companion <sub>spell</sub>
+- Breath of Dust Peacekeeper <sub>spell</sub>
+- CTE Trigger <sub>spell</sub>
+- Poison Lotus Field <sub>spell</sub>
+- Wind Release Gust Surge <sub>spell</sub>
+- Blood Shot <sub>spell</sub>
+- Light Blindness <sub>spell</sub>
+- Sealing Art Forcecage <sub>spell · nearest: Sealing Art: Commune (0.63)</sub>
+- Shattering Will <sub>spell</sub>
+- Wind Release Never Ending Fall <sub>spell · nearest: Wind Release: Neverending Breath (0.71)</sub>
+- Sealing Art Delusions <sub>spell · nearest: Sealing Art: Divination Technique (0.7)</sub>
+- Water Release Sensing Water Sphere <sub>spell · nearest: Water Release: Sensing Rain Tiger Sphere (0.77)</sub>
+- Medical Release Broken Body <sub>spell</sub>
+- Earth Release Earth Flow Spears <sub>spell · nearest: Earth Release: Earth Flow River (0.71)</sub>
+- Fifth Heavenly Breath Respire <sub>spell</sub>
+- Combo Vault <sub>spell</sub>
+- Lightning Release Retribution <sub>spell</sub>
+- Savage Roar <sub>spell</sub>
+- Fire Release Pyronado <sub>spell</sub>
+- Multishot Bow Technique <sub>spell</sub>
+- Breath of Dust Sokusei <sub>spell</sub>
+- Lotus Gloom Petals <sub>spell · nearest: Lotus: Anxious Petals (0.67)</sub>
+- False Pain <sub>spell</sub>
+- 1-Strike Piercing Blow <sub>spell</sub>
+- Song of Retreat <sub>spell</sub>
+- Confusion <sub>spell</sub>
+- Charming Dissonance <sub>spell · nearest: Corruption: Charming Dissonance (0.64)</sub>
+- First Heavenly Breath Inhale <sub>spell</sub>
+- Distort Value <sub>spell</sub>
+- Lightning Release Lightning Chakra Mode <sub>spell · nearest: Lightning Release: Lightning Chakra Armor (0.8)</sub>
+- Fire Release Dawn <sub>spell · nearest: Water Release: Drown (0.6)</sub>
+- Wind Release Spiraling Tempest <sub>spell</sub>
+- Fire Release Blue Fire <sub>spell · nearest: Blue Rose (0.63)</sub>
+- Fire Release Blazing Hands <sub>spell · nearest: Scorch Release: Blazing Murder (0.62)</sub>
+- Soul Hunt <sub>spell · nearest: Soul Rend (0.63)</sub>
+- Water Release Water Palm Blade <sub>spell</sub>
+- Lightning Release Tenacious Jolts <sub>spell</sub>
+- Earth Shatter <sub>spell · nearest: Earth Release: Star Shatter (0.67)</sub>
+- Medical Release Poison Bullet <sub>spell · nearest: Medical Release: Poisonous Blast (0.69)</sub>
+- Glibness <sub>spell</sub>
+- Medical Release Acid Tail <sub>spell · nearest: Medical Release: Acid Whips (0.63)</sub>
+- Earth Release Turning Palm <sub>spell · nearest: Fire Release: Burning Gaze (0.64)</sub>
+- Wind Release Air Bullet <sub>spell</sub>
+- Echo-Thrust <sub>spell · nearest: Mind Thrust (0.6)</sub>
+- Heavenly Punishment <sub>spell · nearest: Fire Release: Heavenly Prison (0.67)</sub>
+- Lightning Release Heaven Step <sub>spell · nearest: Heaven Cutter (0.67)</sub>
+- Wind Release Wind Cutter <sub>spell · nearest: Wind Release: Wind Rider (0.6)</sub>
+- Lotus Guilty Petals <sub>spell · nearest: Lotus: Reviled Petals (0.69)</sub>
+- Yasuke's Legacy <sub>spell</sub>
+- Heaven Killer <sub>spell · nearest: Heaven Cutter (0.67)</sub>
+- Breath of Ash Dust <sub>spell · nearest: Breath of Wind: Gusts (0.75)</sub>
+- Mind Spike <sub>spell · nearest: Mind Sliver (0.7)</sub>
+- Corruption Temerity <sub>spell · nearest: Corruption: Asperity (0.83)</sub>
+- Thousand-Armed Murder <sub>spell</sub>
+- 3-Point Pierce <sub>spell · nearest: 2-Point Penetrate (0.6)</sub>
+- Moderate Reflexes <sub>spell</sub>
+- Piercing Moon Shot <sub>spell</sub>
+- Rushing Lion <sub>spell</sub>
+- Reverse Guard <sub>spell</sub>
+- Devils Ambition <sub>spell · nearest: Devils Gambit (0.69)</sub>
+- Hypnosis <sub>spell</sub>
+- Fire Release Sanguine Spear <sub>spell · nearest: Sanguine Sphere (0.79)</sub>
+- Fire Release Ignition <sub>spell</sub>
+- Lightning Release Electromagnetic Field <sub>spell</sub>
+- Water Release Water Claws <sub>spell · nearest: Water Release: Water Clone (0.7)</sub>
+- Fire Release Blazing Ash Pile <sub>spell · nearest: Fire Release: Blazing Ash Cloud (0.67)</sub>
+- Swift Justice <sub>spell</sub>
+- Fire Release White Fire <sub>spell · nearest: Fire Release: Wildfire (0.67)</sub>
+- Bolting Sakura <sub>spell</sub>
+- Water Release Grudge Rain <sub>spell · nearest: Water Release: Red Grudge Rain (0.77)</sub>
+- Abhorrent Apparition <sub>spell · nearest: Corruption: Abhorrent Apparition (0.66)</sub>
+- Coin Toss <sub>spell</sub>
+- Wind Release Vacuum Serial Waves <sub>spell · nearest: Wind Release: Divine Serial Waves (0.63)</sub>
+- Lightning Release Lightning Fang <sub>spell · nearest: Lightning Release: Lightning Wall (0.77)</sub>
+- Devils Fears <sub>spell</sub>
+- Assassin's Breath <sub>spell</sub>
+- Insinuation <sub>spell · nearest: Psionics: Insinuation (0.61)</sub>
+- Earth Release Earthen Grasp <sub>spell</sub>
+- Fire Release Incinerating Dragon Fire <sub>spell · nearest: Incinerating Missile (0.64)</sub>
+- Sealing Art Warding Seal <sub>spell · nearest: Sealing Art: Banishing Seal (0.78)</sub>
+- Water Release Piranha Swarm <sub>spell · nearest: Water Release: Piranha Shark (0.83)</sub>
+- Cutting Vibrations <sub>spell</sub>
+- Post Setter <sub>spell</sub>
+- Detect Evil <sub>spell</sub>
+- Hidden Weapon <sub>spell</sub>
+- Song of Respite <sub>spell</sub>
+- Corruption Hostility <sub>spell · nearest: Corruption: Asperity (0.74)</sub>
+- Charming Pose <sub>spell</sub>
+- Breath of Sparks Jolt <sub>spell</sub>
+- Breath of Echo Crescendo <sub>spell</sub>
+- Water Release Armor of Poseidon <sub>spell</sub>
+- Water Release Wild Water Wave <sub>spell</sub>
+- Universe Slash <sub>spell</sub>
+- Lightning Release Lightning Liger <sub>spell · nearest: Lightning Release: Lightning Lily (0.79)</sub>
+- Wise Turtle <sub>spell</sub>
+- Earth Release Calcite Might <sub>spell</sub>
+- Ringing Bell Distortion <sub>spell</sub>
+- Keen Focus <sub>spell</sub>
+- Recurve Stance <sub>spell</sub>
+- Earth Release Tectonic Tide <sub>spell · nearest: Earth Release: Tectonic Palm (0.67)</sub>
+- Exterminate <sub>spell</sub>
+- Hurricane Dance <sub>spell · nearest: Hurricane Flail (0.64)</sub>
+- Corruption Loathing <sub>spell · nearest: Corruption: Animus (0.67)</sub>
+- Wind Release 10000 Slicing Blades <sub>spell</sub>
+- Powerful Calm <sub>spell</sub>
+- Lightning Release Panther Claw <sub>spell</sub>
+- Earth Release Calcite Swift <sub>spell</sub>
+- Pride's Fall <sub>spell</sub>
+- Earth Release Ironstone Hardening <sub>spell · nearest: Earth Release: Diamond Bone Hardening (0.75)</sub>
+- Water Release Rain Tiger At Will <sub>spell</sub>
+- Word of The Lost <sub>spell</sub>
+- Earth Release Geo Isotoma <sub>spell</sub>
+- Psionics Shock! <sub>spell · nearest: Psionics: Strike! (0.69)</sub>
+- Thousand Scattered Blossoms <sub>spell</sub>
+- Earth Release Mole Movement <sub>spell · nearest: Silent Movement (0.71)</sub>
+- Fire Release Absorb Heat <sub>spell</sub>
+- Flayed Awakening <sub>spell</sub>
+- Psionics Mind Blank! <sub>spell · nearest: Psionics: Mind Crunch! (0.71)</sub>
+- Nobunaga's Courage <sub>spell · nearest: Nobunaga’s Rage (0.8)</sub>
+- Geas <sub>spell</sub>
+- Medical Release Vitriolic Sphere <sub>spell</sub>
+- Medical Release Acidic Blade <sub>spell · nearest: Medical Release: Acidic Cleanse (0.69)</sub>
+- Tametomo's Accuracy <sub>spell</sub>
+- Ammo Heart <sub>spell</sub>
+- True Rakshasa's Palm <sub>spell · nearest: Rakshasa’s Palm (0.75)</sub>
+- Tokugawa's Pride <sub>spell</sub>
+- Sword Aura Violet <sub>spell · nearest: Sword Aura: Primary (0.63)</sub>
+- Wire Crucifixion <sub>spell · nearest: Crucifixion (0.73)</sub>
+- Medical Release Acid Spray <sub>spell · nearest: Medical Release: Acid String (0.6)</sub>
+- Mind Mist <sub>spell · nearest: Mind Prison (0.6)</sub>
+- Invisibility Cloak <sub>spell · nearest: Invisibility (0.71)</sub>
+- Fire Release Inferno Rain <sub>spell</sub>
+- Phoenix Blast <sub>spell · nearest: Fire Release: Phoenix Blessing (0.67)</sub>
+- Fire Release Greenflame Ember <sub>spell</sub>
+- Sword Aura Blue <sub>spell</sub>
+- Fire Release Blue Fire Ember <sub>spell · nearest: Fire Release: White Fire Ember (0.71)</sub>
+- The Last Waltz <sub>spell</sub>
+- Medical Release Encroaching Entropy <sub>spell</sub>
+- Wind Release Sickle Weasel <sub>spell</sub>
+- Musashi's WIll <sub>spell</sub>
+- Worst Fear <sub>spell</sub>
+- Enhanced Thoughts <sub>spell · nearest: Medical Release: Healed Thoughts (0.67)</sub>
+- Fatal Instincts <sub>spell</sub>
+- Dark Lotus Field <sub>spell</sub>
+- Light <sub>spell</sub>
+- Frenzy Orange <sub>spell</sub>
+- Medical Release Poison Weapon <sub>spell · nearest: Earth Release: Geo Stone Weapon (0.64)</sub>
+- Lightning Release Chidori Nagashi <sub>spell</sub>
+- Front Beheading <sub>spell</sub>
+- Elemental Backlash <sub>spell</sub>
+- Overlord's Decree <sub>spell</sub>
+- False Visions <sub>spell · nearest: Lotus: False Visions (0.73)</sub>
+- Breath of Enoki Infest <sub>spell</sub>
+- 3-Lateral Slash <sub>spell · nearest: Infernal Slash (0.62)</sub>
+- Fission Technique <sub>spell</sub>
+- Needle Jizo <sub>spell</sub>
+- Medical Release Stinking Cloud <sub>spell</sub>
+- Medical Release Venomous Haze <sub>spell · nearest: Medical Release: Venomous Shards (0.75)</sub>
+- Breath of Sparks Surge <sub>spell · nearest: Breath of Sound: Score (0.61)</sub>
+- Wind Release Whirlwind Thrust <sub>spell · nearest: Whirlwind Death Drop (0.61)</sub>
+- Fire Release Great Flame Bomb <sub>spell · nearest: Fire Release: Dragon Flame Bombs (0.67)</sub>
+- Medical Release Toxic Fangs <sub>spell</sub>
+- Debilitating Shot <sub>spell · nearest: Retreating Shot (0.63)</sub>
+- Lightning Release Chidori Sword <sub>spell</sub>
+- Fire Release White Fire (Burn) <sub>spell · nearest: Fire Release: Wildfire (0.67)</sub>
+- Wind Release Divine Mountain Wind <sub>spell</sub>
+- Rebound Swing <sub>spell</sub>
+- Phantasmal Force [Special] <sub>spell</sub>
+- Major Image <sub>spell · nearest: Swift Release: Mirror Image Technique (0.73)</sub>
+- Wind Release Slicing Airwaves <sub>spell</sub>
+- Night Terrors <sub>spell</sub>
+- Chakra Blow <sub>spell · nearest: Chakra Bolt (0.7)</sub>
+- Water Release Explosive Colliding Shockwave <sub>spell · nearest: Water Release: Explosive Colliding Tsunami (0.7)</sub>
+- Imperfect Silence <sub>spell</sub>
+- Reverse Seal Summoning <sub>spell</sub>
+- Frenzy Silver <sub>spell · nearest: Frenzy: Blue (0.67)</sub>
+- Unbound Laughter <sub>spell</sub>
+- Night Frigid Sight <sub>spell · nearest: Night: Frigid Thoughts (0.78)</sub>
+- Beast Imitating Art Deer <sub>spell · nearest: Beast Imitating Art: Rats (0.81)</sub>
+- Counter-Strike <sub>spell · nearest: Blunt Strike (0.69)</sub>
+- Dance Performance Preparation <sub>spell</sub>
+- Thunderstorm <sub>spell</sub>
+- 10-Count <sub>spell</sub>
+- Soul Scatter <sub>spell</sub>
+- Lightning Release Electromagnetic Annoyance <sub>spell</sub>
+- Water Release Water Shuriken <sub>spell · nearest: Water Release: Syrup Water Shuriken (0.72)</sub>
+- Fire Release Dust To Dust <sub>spell · nearest: Magnet Release: Dust Coat (0.6)</sub>
+- Far-Reaching Fang <sub>spell</sub>
+- Soul Mark <sub>spell</sub>
+- Unrelenting Pain <sub>spell</sub>
+- Painful Vision <sub>spell · nearest: Painful Voice (0.69)</sub>
+- Binding Fury: Meteor <sub>spell · nearest: Binding Fury: Onibi (0.65)</sub>
+- Water Release Whales Torrent <sub>spell</sub>
+- Wind Release: 11 Layer Binding <sub>spell</sub>
+- Command of The Found <sub>spell</sub>
+- Range Extender <sub>spell · nearest: Combo Extender (0.62)</sub>
+- Keen Thoughts <sub>spell · nearest: Medical Release: Healed Thoughts (0.69)</sub>
+- Lightning Release Overdrive <sub>spell</sub>
+- Wind Release Great Sickle Weasel <sub>spell</sub>
+- Ocean Parter <sub>spell · nearest: Ocean Parting (0.75)</sub>
+- Frenzy Cyan <sub>spell · nearest: Frenzy: Black (0.64)</sub>
+- Breath of Skies Twister <sub>spell · nearest: Breath of Wind: Cutter (0.63)</sub>
+- Flying Thunder God Guiding Thunder <sub>spell · nearest: Flying Thunder God - Barrier (0.63)</sub>
+- Medical Release Corrupt Wave <sub>spell · nearest: Medical Release: Corruption (0.64)</sub>
+- Psionics Confusion! <sub>spell · nearest: Psionics: Crush! (0.63)</sub>
+- Dance Performance Second Step <sub>spell</sub>
+- Flower Mirror <sub>spell</sub>
+- Song of the Ancients <sub>spell</sub>
+- Breath of Sparks: Swarm <sub>spell · nearest: Breath of Thunder: Swarm (0.65)</sub>
+- Riot Javelin <sub>spell</sub>
+- Psionics Pulse <sub>spell · nearest: Psionics: Pause! (0.83)</sub>
+- True Light <sub>spell</sub>
+- Wind Release Pressure Shockwave <sub>spell · nearest: Great Dragon Shockwave (0.6)</sub>
+- Psionics Expose Weakness <sub>spell · nearest: Psionics: Weapons of Darkness (0.7)</sub>
+- Fire Release Starfall <sub>spell · nearest: Earth Release: Starfall Wake (0.67)</sub>
+- Lightning Release Star Breaker <sub>spell · nearest: Lightning Release: Storm Breaker (0.83)</sub>
+- Wind Release Gryphons Talons <sub>spell</sub>
+- Earth Release Meteor Fall <sub>spell · nearest: Wind Release: Feather Fall (0.64)</sub>
+- Flying Thunder God <sub>spell · nearest: Flying Thunder God - Flash (0.76)</sub>
+- Song of Pain <sub>spell</sub>
+- Ineptitude <sub>spell</sub>
+- Nobunaga's Fury <sub>spell · nearest: Nobunaga’s Rage (0.67)</sub>
+- Lightning Release Lightning Rat <sub>spell · nearest: Lightning Release: Lightning Rod (0.83)</sub>
+- Wind Release Gale Palm <sub>spell · nearest: Grass Palm (0.67)</sub>
+- Psionics Range Crippling <sub>spell</sub>
+- Shatter <sub>spell · nearest: Earth Release: Star Shatter (0.64)</sub>
+- Breath of Fog Smog <sub>spell · nearest: Breath of Sound: Score (0.61)</sub>
+- Rasengan: Spiralling Vortex <sub>spell</sub>
+- Lightning Release Banquet of Thunder <sub>spell · nearest: Lightning Release: Banquet of Lightning (0.61)</sub>
+- Earth Release Partial Assimilation Cylinder <sub>spell · nearest: Earth Release: Partial Assimilation (0.7)</sub>
+- Breath of Sound Performance <sub>spell · nearest: Breath of Sound: Score (0.67)</sub>
+- Doubt <sub>spell</sub>
+- Lotus Panicked Petals <sub>spell · nearest: Lotus: Dancing Petals (0.71)</sub>
+- Breath of Echo Roar <sub>spell · nearest: Breath of Sound: Roar (0.71)</sub>
+- Fire Release Tempered Metals <sub>spell</sub>
+- Third Heavenly Breath Breathe <sub>spell</sub>
+- Flowing Water <sub>spell · nearest: Flowing Water: No Beat (0.67)</sub>
+- Song of the Ancient <sub>spell</sub>
+- Fire Release Flame Strike <sub>spell · nearest: Fire Release: White Flame Strike (0.69)</sub>
+- Breath of Skies Cloud Fall <sub>spell</sub>
+- Biding Fury Tiger Barrage <sub>spell</sub>
+- Dominate Man <sub>spell</sub>
+- Dark Dementing <sub>spell</sub>
+- Pain <sub>spell</sub>
+- Bowling Strike Shot <sub>spell · nearest: Coiling Strike (0.65)</sub>
+- Affligam <sub>spell</sub>
+- Mortal Defiance <sub>spell</sub>
+- Lightning Release Lightning Uppercut <sub>spell · nearest: Lightning Release: Lightning Spear (0.65)</sub>
+- Fuma Kotaro's Skill <sub>spell</sub>
+- Medical Release Acidic Blast <sub>spell · nearest: Medical Release: Acidic Bolt (0.73)</sub>
+- Earth Release Geo Rockblade <sub>spell</sub>
+- Crimson Mask <sub>spell · nearest: Crimson Skies (0.64)</sub>
+- Second Heavenly Breath Panting <sub>spell</sub>
+- Vicious Mockery <sub>spell</sub>
+- Lightning Release Vanishing Rasengan <sub>spell</sub>
+- Earth Release Particle Assimilation Cube <sub>spell · nearest: Earth Release: Partial Assimilation (0.75)</sub>
+- Point Blank Burst <sub>spell</sub>
+- Medical Release Venom Shower <sub>spell · nearest: Medical Release: Venom Shock (0.73)</sub>
+- Shadow Snake Bite <sub>spell · nearest: Shadow Bite (0.67)</sub>
+- Hair Binding Technique <sub>spell · nearest: Earth Release: Sand Binding (0.73)</sub>
+- Closing In <sub>spell</sub>
+- Water Release Water Formation Pond <sub>spell · nearest: Water Release: Water Formation Technique (0.78)</sub>
+- Graceful Cat <sub>spell</sub>
+- Biding Fury Dragon Flurry <sub>spell · nearest: Binding Fury: Dragon's Roar (0.73)</sub>
+- Ultimate Jutsu Explanation <sub>feat</sub>
+- Sealing Art Seal of Discord <sub>spell · nearest: Sealing Art: Tobirama’s Sword (0.61)</sub>
+- Medical Release Poison Stinger <sub>spell · nearest: Boil Release: Scorpions Stinger (0.67)</sub>
+- Weapons of Darkness <sub>spell · nearest: Psionics: Weapons of Darkness (0.7)</sub>
+- Asakujaku Morning Dove <sub>spell · nearest: Asakujaku: Morning Peacock (0.74)</sub>
+- Moonlight <sub>spell · nearest: Moonlight High (0.69)</sub>
+- Animate Objects <sub>spell</sub>
+- SSStylish Compliments <sub>spell</sub>
+- Chakra Threads <sub>spell · nearest: Chakra Shield (0.75)</sub>
+- 1-Shot Crushing Blow <sub>spell</sub>
+- Fists of Helios <sub>spell</sub>
+- Bestial Art Predator <sub>spell · nearest: Beast Imitating Art: Predator (0.68)</sub>
+- Beast Imitating Art Lizard <sub>spell · nearest: Beast Imitating Art: Rats (0.78)</sub>
+- Earth Release Calcite Tenacity <sub>spell</sub>
+- Earth Release Stone Fist <sub>spell · nearest: Piston Fist (0.7)</sub>
+- Earth Release Antlion Collapse <sub>spell</sub>
+- Whirlwind Strike <sub>spell · nearest: Wind Release: Whirlwind Spear (0.67)</sub>
+- Wind Release Cast Net <sub>spell</sub>
+- Calling on Tears Technique <sub>spell</sub>
+- Linear Drive <sub>spell</sub>
+- Polearm Heart <sub>spell</sub>
+- Fire Release Everflame Seeds <sub>spell · nearest: Fire Release: Blue flame Seeds (0.69)</sub>
+- Blunt Force Trauma <sub>spell</sub>
+- Blade of Sin Greed <sub>spell · nearest: Blade of Sin: Pride (0.73)</sub>
+- Onibi <sub>spell</sub>
+- Chakra-Seeking Rounds <sub>spell</sub>
+- Four Yang Formation <sub>spell · nearest: Crane Wing Formation (0.61)</sub>
+- Water Release Trident <sub>spell</sub>
+- Fire Release Fire Dragon Bullet <sub>spell · nearest: Earth Release: Earth Dragon Bullet (0.76)</sub>
+- Water Release Water Formation Puddle <sub>spell · nearest: Water Release: Water Formation Technique (0.7)</sub>
+- Steel <sub>spell</sub>
+- Dance Performance Neutral Stance <sub>spell</sub>
+- Water Release Wild Bubble Wave <sub>spell</sub>
+- Wind Release Wind Friction Shatter <sub>spell</sub>
+- Monkey  King's Gift <sub>spell · nearest: Monkey Kings Fang (0.71)</sub>
+- Circular Movement <sub>spell</sub>
+- Medical Release Blood to Acid <sub>spell · nearest: Blood Drain (0.64)</sub>
+- Lightning Release Thor's Mark <sub>spell</sub>
+- Devil Hunter <sub>spell · nearest: Demon Hunter (0.73)</sub>
+- Phantasmal Killer <sub>spell</sub>
+- Water Release Water Cutting Sword <sub>spell</sub>
+- Spinning Steel Ball <sub>spell</sub>
+- Lightning Release Thunderclaw <sub>spell · nearest: Swift Release: Thunder Flash (0.75)</sub>
+- Chakra Sabre <sub>spell · nearest: Chakra Shatter (0.69)</sub>
+- Burst Ammo <sub>spell</sub>
+- Wind Release 1000 Blades of the Wind <sub>spell · nearest: Wind Release: Blades of the Wind (0.78)</sub>
+- Fire Release Great Fireball <sub>spell · nearest: Fire Release: Great Fire Cage (0.77)</sub>
+- Dance Performance Third Step <sub>spell</sub>
+- Wind Release Vacuum Barrier <sub>spell · nearest: Wind Release: Vacuum Blade (0.62)</sub>
+- Wind Release Wyverns Surge <sub>spell</sub>
+- Earth Release Moving Earth Core <sub>spell</sub>
+- Soaring Dragon <sub>spell · nearest: Falling Dragon (0.69)</sub>
+- Crescent Moon Shot <sub>spell · nearest: Crescent Moon Dance (0.71)</sub>
+- Lightning Release Keen Storm <sub>spell · nearest: Ice Release: Needle Storm (0.64)</sub>
+- Corruption Baleful Inceptions <sub>spell · nearest: Corruption: Alienation (0.65)</sub>
+- Earth Release Earth Prison Dome <sub>spell</sub>
+- Heavenly Uproar <sub>spell · nearest: Fire Release: Heavenly Prison (0.64)</sub>
+- Lightning Release Thunderclap Arrow <sub>spell</sub>
+- Biding Fury Horizontal Block <sub>spell</sub>
+- Yin-Yang Inversion <sub>spell</sub>
+- Wounding Slice <sub>spell</sub>
+- Reality Break <sub>spell · nearest: Earth Release: Gravity Break (0.75)</sub>
+- Shatter Shot <sub>spell · nearest: Shadowed Shot (0.67)</sub>
+- Demiplane <sub>spell</sub>
+- Dreadnaught Guard <sub>spell</sub>
+- Breath of Enoki Eradicate <sub>spell</sub>
+- Fire Release Dance of Fire <sub>spell</sub>
+- Lightning Release Lightning Bind <sub>spell · nearest: Lightning Release: Lightning Lily (0.77)</sub>
+- Psionics Meditate! <sub>spell · nearest: Psionics: Keen Meditation (0.67)</sub>
+- Frenzy Green <sub>spell · nearest: Frenzy: Red (0.73)</sub>
+
+</details>
+
+<details><summary>npc (28)</summary>
+
+- Puppet Swarm <sub>npc</sub>
+- Young Yamaskan <sub>npc</sub>
+- Broodling <sub>npc</sub>
+- Earth Grudge Thread Monster <sub>npc</sub>
+- Ink Lion <sub>npc</sub>
+- Ink Tiger <sub>npc</sub>
+- Data Angel/Demon <sub>npc</sub>
+- Veritable 10,000-Armed Kan'on <sub>npc</sub>
+- Young Inuit <sub>npc</sub>
+- Crimson Spider <sub>npc</sub>
+- Bound Minion <sub>npc</sub>
+- Scientific Ninja Beast <sub>npc</sub>
+- Kujaku Dragon <sub>npc</sub>
+- Shadowhand <sub>npc</sub>
+- Guardian of the Land <sub>npc</sub>
+- Ink Bear <sub>npc</sub>
+- Full-Body Malefic Avatar <sub>npc</sub>
+- Earth Grudge Threaded Chimera <sub>npc</sub>
+- Puppet Tool <sub>npc</sub>
+- Snake Summon Template <sub>npc</sub>
+- Naruto Uzumaki <sub>character</sub>
+- N5eB Ninjutsu Starter <sub>character</sub>
+- Wood Dragon <sub>npc · nearest: Blood Dragon (0.82)</sub>
+- Young Kugsha <sub>npc</sub>
+- Whelp <sub>npc</sub>
+- Bound Corpse <sub>npc</sub>
+- Brood Mother Arachnid <sub>npc</sub>
+- Titan <sub>npc</sub>
+
+</details>
+
+<details><summary>subclass (1046)</summary>
+
+- Assisted Expertise <sub>feat</sub>
+- Warrior Of Science <sub>feat</sub>
+- Azure Conclusion <sub>feat</sub>
+- Thunder Cannon <sub>feat</sub>
+- Ghost Of Konoha <sub>feat</sub>
+- License To Kill <sub>feat</sub>
+- Studied Strike <sub>feat · nearest: Muted Strike (0.69)</sub>
+- Harpoon Reel <sub>feat</sub>
+- Mastered Signature Jutsu <sub>feat</sub>
+- Elemental Power <sub>feat · nearest: Elemental Aura (Elemental Scout) (0.64)</sub>
+- G3o <sub>feat</sub>
+- Synapse Burnout <sub>feat · nearest: Crash: Burnout (11th) (0.64)</sub>
+- Macabre Techniques <sub>feat · nearest: Reapers Techniques (0.63)</sub>
+- Ninjutsu Absorption And Amplification <sub>feat</sub>
+- Guardian Summoner <sub>feat · nearest: Guardian Stance (0.63)</sub>
+- Leadwall <sub>feat</sub>
+- Amplification Matrix <sub>feat</sub>
+- Sapphire Theory <sub>feat</sub>
+- Alchemical Staff <sub>feat · nearest: Alchemical Fog (0.67)</sub>
+- Stonecold Stronghold <sub>feat</sub>
+- Grappling Hand <sub>feat</sub>
+- Phantoms Eclipse <sub>feat · nearest: Phantom’s Flame (Phantom Scout) (0.64)</sub>
+- Hulking Strength <sub>feat</sub>
+- Phantom Movement <sub>feat · nearest: Enhanced Movement (0.69)</sub>
+- Craftsman Of The Ninshou Creed <sub>feat</sub>
+- Armor Chassis <sub>feat</sub>
+- Amplified Critical <sub>feat</sub>
+- Obsidian Hammer Techniques <sub>feat</sub>
+- S.N.B Upgrades <sub>feat</sub>
+- Poltergeist <sub>feat · nearest: Poltergeist Visage (0.65)</sub>
+- Decepticon <sub>feat</sub>
+- In His Image <sub>feat</sub>
+- Show Cook <sub>subclass</sub>
+- Assisted Control <sub>feat</sub>
+- Info Wars <sub>feat</sub>
+- Impure Reanimation <sub>feat</sub>
+- Favored Plan <sub>feat</sub>
+- Vicious Mockery <sub>feat</sub>
+- Corrupt Psyche <sub>feat · nearest: Disruptive Psyche (Corrupt Thoughts) (0.63)</sub>
+- Swirling Technique <sub>feat · nearest: Swirling Seals (0.67)</sub>
+- Boost System <sub>feat</sub>
+- Illusionary Adept <sub>feat · nearest: Illusionary Fury (Illusionist) (0.69)</sub>
+- Bijuu Slayer <sub>feat</sub>
+- Puppet Theatre <sub>feat</sub>
+- Menacing Feint <sub>feat · nearest: Menacing Assault (0.6)</sub>
+- Sturdy Frame <sub>feat</sub>
+- Siren <sub>subclass</sub>
+- Thread Weapon <sub>feat</sub>
+- Cruel Angel's Thesis <sub>feat</sub>
+- Scientific Ninja Beast <sub>feat</sub>
+- Tactical Superiority <sub>feat · nearest: Tactical Overwrite (0.68)</sub>
+- Hidden Blades <sub>feat · nearest: Hidden hand (0.64)</sub>
+- Focused Technique <sub>feat</sub>
+- Inversion Serums <sub>feat</sub>
+- Rangers Aim <sub>feat</sub>
+- Primal Pulse <sub>feat · nearest: Primal Power (0.64)</sub>
+- Obsidian Hammer Styles <sub>feat</sub>
+- Critical Arsenal <sub>feat</sub>
+- Deceitful Dance <sub>feat</sub>
+- Razor E.I.P <sub>feat</sub>
+- Last Resort Trigger <sub>feat</sub>
+- Bow Rollers <sub>feat</sub>
+- Control the Flow <sub>feat</sub>
+- Additional Passenger <sub>feat</sub>
+- Precognitive <sub>subclass</sub>
+- Master Of The Primal <sub>feat · nearest: Master of the Mundane (0.67)</sub>
+- Biotic Dart <sub>feat</sub>
+- Chakra Blast <sub>feat</sub>
+- Scotopic Vision <sub>feat</sub>
+- Sapphire Insights <sub>feat</sub>
+- Words Of Repentance <sub>feat</sub>
+- Blinded By Violence <sub>feat</sub>
+- Black Technique ~ Puppeteer <sub>subclass</sub>
+- Bionic Reflexers <sub>feat</sub>
+- A Feast For The Eyes <sub>feat</sub>
+- Chakra String Augments <sub>feat</sub>
+- Tainted Hands <sub>feat</sub>
+- Static Shock Trigger <sub>feat</sub>
+- Venomous Sting <sub>feat</sub>
+- Fighting Spirit <sub>feat · nearest: Fighting Mirage (0.64)</sub>
+- Thousand Hands Manipulation Force <sub>feat</sub>
+- Ruin Technique <sub>feat</sub>
+- Disruptive Assault <sub>feat · nearest: Disruptive Psyche (Corrupt Thoughts) (0.65)</sub>
+- Dead-eye Stance <sub>feat · nearest: Blade Stance (0.69)</sub>
+- Twin Cast <sub>feat</sub>
+- Before All <sub>feat</sub>
+- Blue Technique ~ Warmaster <sub>subclass</sub>
+- Yin Seal: Charge <sub>feat · nearest: Yin Seal: Storage (0.71)</sub>
+- According To Plan <sub>feat</sub>
+- Fenrir's Claw <sub>feat</sub>
+- Electric Pulse Protocol <sub>feat</sub>
+- Blade Dance <sub>feat · nearest: Blade Stance (0.82)</sub>
+- Aqua Soul <sub>feat</sub>
+- Indignation <sub>feat</sub>
+- Venom Mine <sub>feat</sub>
+- Bob And Weave <sub>feat</sub>
+- Thermite Launcher <sub>feat</sub>
+- Adhesive Coating <sub>feat</sub>
+- Jet Propulsion Legs <sub>feat</sub>
+- Superior Precision <sub>feat · nearest: Superior Suppression (0.74)</sub>
+- Symbiotic Mind <sub>feat · nearest: Symbiotic Hive (0.77)</sub>
+- XO-16 Gatling <sub>feat</sub>
+- In Perfect Sync <sub>feat</sub>
+- Corpse Collector <sub>feat</sub>
+- Synchronous Sound Waves <sub>feat</sub>
+- Tank Treads <sub>feat</sub>
+- Expert Of All, Jack Of None <sub>feat</sub>
+- Shinobi Fortress <sub>feat · nearest: Psionics: Fortress (B-Rank) (0.67)</sub>
+- Phantom Blade Styles <sub>feat</sub>
+- Neutralizing Trap <sub>consumable</sub>
+- Breach Protocol <sub>feat</sub>
+- The Future Of Shinobi: Programs <sub>feat</sub>
+- Ghastly Strike <sub>feat · nearest: Ghastly Wail (0.62)</sub>
+- Electric B.I.M <sub>feat</sub>
+- Fuinjutsu Sennin <sub>feat</sub>
+- The Future Of Shinobi: Biology <sub>feat</sub>
+- Frenetic Draw <sub>feat</sub>
+- Corrupt Thoughts <sub>feat</sub>
+- Amplified Knock Back <sub>feat · nearest: Amplified Force (0.61)</sub>
+- Slayer Techniques <sub>feat · nearest: Reapers Techniques (0.8)</sub>
+- Poison Mist Hell <sub>feat</sub>
+- Angel E.I.P <sub>feat</sub>
+- Clone Endurance <sub>feat</sub>
+- Assistance Protocol <sub>feat</sub>
+- Preserve Life: Dampen Pain <sub>feat</sub>
+- Reveal Yourself <sub>feat · nearest: Betray Yourself (Beguiler) (0.71)</sub>
+- W.o.W (Weapons Of Wonder) <sub>feat</sub>
+- Three Jewels Suction Crushing <sub>feat</sub>
+- Double Down <sub>feat</sub>
+- Calculated Strategist <sub>subclass</sub>
+- Crowd Pleaser <sub>feat</sub>
+- Kill Command <sub>feat</sub>
+- Resizable Casting <sub>feat</sub>
+- Merciless Threads <sub>feat</sub>
+- Feedback Loop <sub>feat</sub>
+- Mech Crafter <sub>subclass</sub>
+- Augmented Power <sub>feat</sub>
+- Arsenal Builder <sub>feat</sub>
+- Summoning Apprentice <sub>feat · nearest: Summoning Expert (Summoner) (0.63)</sub>
+- Necrotic Touch <sub>feat · nearest: Hematoxic Touch (0.64)</sub>
+- Relentless Assault <sub>feat · nearest: Relentless Pain (0.65)</sub>
+- Armored Adventures <sub>feat</sub>
+- The Best Laid Trap <sub>feat</sub>
+- Heat Master <sub>subclass</sub>
+- Disastrous Strike <sub>feat</sub>
+- Internal Storage <sub>feat · nearest: Yin Seal: Storage (0.73)</sub>
+- Flashbang <sub>feat</sub>
+- Unstoppable Gale <sub>feat</sub>
+- Sleep Dart <sub>feat</sub>
+- Chakra Sensors <sub>feat · nearest: Chakra Sunder (0.75)</sub>
+- Swift Snacks <sub>feat</sub>
+- System Reset <sub>feat</sub>
+- Void Break Technique <sub>feat</sub>
+- Salamander <sub>feat</sub>
+- Toxic Proficiency <sub>feat · nearest: Void Proficiency (0.81)</sub>
+- Stone Regalia <sub>feat</sub>
+- Fury Of The Righteous <sub>feat</sub>
+- Ghost Walk <sub>feat · nearest: Geist Walk (0.78)</sub>
+- Anti-Chakra Wavelength <sub>feat</sub>
+- Resilient Strings <sub>feat</sub>
+- Biotic Rally <sub>feat</sub>
+- Sinister Skull <sub>feat</sub>
+- Sanguine Master <sub>subclass</sub>
+- Natural Healing <sub>feat</sub>
+- Primal Weapon Techniques <sub>feat · nearest: Reapers Techniques (0.62)</sub>
+- Flash Fire <sub>feat</sub>
+- Wildcard <sub>feat</sub>
+- Water Regalia <sub>feat</sub>
+- Time Slipper <sub>subclass</sub>
+- Armored Exterior <sub>feat</sub>
+- Slayer Styles <sub>feat</sub>
+- Spiritual Weapons <sub>feat</sub>
+- Direct Connection <sub>feat</sub>
+- Power Knuckles <sub>feat</sub>
+- Synchronous Technique <sub>feat · nearest: Synchronization Technique (Summoner) (0.6)</sub>
+- Hidden Blade <sub>feat · nearest: Hidden hand (0.64)</sub>
+- Bonus Tool Infusion <sub>feat · nearest: Mokuton Infusion (0.75)</sub>
+- Force Of Nature <sub>feat</sub>
+- Provoke <sub>feat</sub>
+- Assisted Power <sub>feat</sub>
+- Protector Of Nature <sub>feat</sub>
+- Revv Up Those Friers <sub>feat</sub>
+- Combat Alertness <sub>feat</sub>
+- Green Technique Proficiency <sub>feat</sub>
+- Combo Attack <sub>feat</sub>
+- Chakra Frenzy <sub>feat</sub>
+- Cooperative Strike <sub>feat · nearest: Authoritative Strike (0.63)</sub>
+- Sensory Overload <sub>feat</sub>
+- Power Fist <sub>feat</sub>
+- Trick: Twisting Arrow <sub>feat</sub>
+- Titanic Arsenal <sub>feat</sub>
+- Ghastly Execution <sub>feat · nearest: Shadow Execution (0.69)</sub>
+- Patissier Chef <sub>subclass</sub>
+- Debilitating Barrage <sub>feat</sub>
+- Ramp Up: Tarukaja <sub>feat</sub>
+- Sin's Proficiency <sub>feat · nearest: Void Proficiency (0.8)</sub>
+- The Perfect Crust <sub>feat</sub>
+- Thread Force <sub>feat</sub>
+- Blink <sub>feat</sub>
+- Supersonic Edge <sub>feat</sub>
+- Relentless <sub>feat · same name, another class or clan: Scout-Nin / Assault Scout</sub>
+- Primeval Bow <sub>feat</sub>
+- Sonic Strike <sub>feat</sub>
+- Elemental Reactor <sub>feat · nearest: Elemental Recharge (Nin-Tai) (0.71)</sub>
+- Anti-Shinobi Wavelength <sub>feat</sub>
+- Obsidian Hammer Form <sub>subclass</sub>
+- Talented Healer <sub>feat · nearest: Gifted Healer (Adept Medic) (0.64)</sub>
+- Reinforced Frame <sub>feat</sub>
+- Battle Ready Armor <sub>feat · nearest: Battle Ready Minds (0.69)</sub>
+- Covering Fire <sub>feat</sub>
+- Altered Strength <sub>feat</sub>
+- It Takes Two To Tango <sub>feat</sub>
+- Azure Hypothesis <sub>feat</sub>
+- Autobot <sub>feat</sub>
+- Sigurd's Heroism <sub>feat</sub>
+- Poisonous Trap <sub>consumable</sub>
+- Environmental Disruption <sub>feat · nearest: Elemental Disruption (0.74)</sub>
+- Tactical Strategist <sub>subclass</sub>
+- Day Ahead <sub>feat</sub>
+- Homing B.I.M <sub>feat</sub>
+- Wounding Carnage <sub>feat</sub>
+- Mend And Maim <sub>feat</sub>
+- Vitality Boost <sub>feat</sub>
+- Enhanced Arsenal <sub>feat · nearest: Reapers Arsenal (0.6)</sub>
+- Limitless Casting <sub>feat · nearest: Limitless Potential (0.61)</sub>
+- Armorer's Eye <sub>feat</sub>
+- Familiar Faces <sub>feat</sub>
+- King Puppet <sub>feat</sub>
+- Edge Runner <sub>feat</sub>
+- Precognition <sub>feat</sub>
+- Sweet Smell <sub>feat</sub>
+- Chakra Reboot <sub>feat · nearest: Chakra Recoil (0.75)</sub>
+- Symphony Of Destruction <sub>feat</sub>
+- Enhanced Motor <sub>feat · nearest: Enhanced Movement (0.63)</sub>
+- Synthweave Skin <sub>feat</sub>
+- Fang Of The Night <sub>feat</sub>
+- Greed's Shell <sub>feat</sub>
+- Unmend <sub>feat</sub>
+- Unmatched Efficiency <sub>feat · nearest: Unmatched Mobility (Pathfinder Scout) (0.63)</sub>
+- Illusory Space <sub>feat · nearest: Illusory Weapon (0.64)</sub>
+- Blinding B.I.M <sub>feat · nearest: Blinding Lights (0.69)</sub>
+- Chakra Blast <sub>feat</sub>
+- Stunning Blast <sub>feat</sub>
+- Bonus Tool Infusion: Syringe <sub>feat</sub>
+- Specialist Crafting <sub>feat</sub>
+- Elemental Spellstrike <sub>feat · nearest: Elemental Chakra-Strike (0.71)</sub>
+- Primal Cloak <sub>feat · nearest: Primal Storm (Elemental Scout) (0.64)</sub>
+- Primal Edge! <sub>feat · nearest: Primal Power (0.64)</sub>
+- Lightning Release Master <sub>feat</sub>
+- Wrath's Focus <sub>feat · nearest: Weapon Focus (0.6)</sub>
+- Mastermind Strategist <sub>subclass</sub>
+- Overflowing Chakra <sub>feat</sub>
+- Primal Penetration <sub>feat</sub>
+- Medicinal Blade <sub>feat</sub>
+- Realized Scroll <sub>feat</sub>
+- Trickster Scout <sub>subclass · nearest: Arbiter Scout (0.64)</sub>
+- Tactile Boost <sub>feat</sub>
+- Chakra Channeler <sub>feat · nearest: Chakra Stance (0.6)</sub>
+- Battle Shaman <sub>feat · nearest: Battle Ready Minds (0.6)</sub>
+- The Future Of Shinobi: Sky Keeper <sub>feat</sub>
+- Trick: Shark Fang <sub>feat</sub>
+- Exoskeleton <sub>feat</sub>
+- Eye Of The Storm <sub>feat · same name, another class or clan: Land of Lightning / Ranton / Features</sub>
+- S.E.N. Tags <sub>feat</sub>
+- Unlimited Blade Works <sub>feat · nearest: Unlimited Pleasure (0.61)</sub>
+- Give/Take <sub>feat</sub>
+- Debilitate: Rakunda <sub>feat · nearest: Debilitate: Focus (0.65)</sub>
+- Poisoned Snacks 2 <sub>feat</sub>
+- Ghastly Visage <sub>feat · nearest: Ghastly Mist (0.69)</sub>
+- Razord Shard B.I.M <sub>feat</sub>
+- Paroxysm E.I.P <sub>feat</sub>
+- Gungnir Piercer Form <sub>subclass</sub>
+- Preserve Life: Transmuted <sub>feat</sub>
+- Draconic Gauntlet <sub>feat</sub>
+- Battle Pressure <sub>feat</sub>
+- Unique Armor Properties <sub>feat</sub>
+- Electric E.I.P <sub>feat</sub>
+- Defiance <sub>feat</sub>
+- Speedware Emulator <sub>feat</sub>
+- Mechanical Light Shield Seal <sub>feat</sub>
+- Sensor Tag <sub>feat</sub>
+- Prosthetic Arm Senbon Cannon <sub>feat</sub>
+- Bonus Tool Infusion: Pipe <sub>feat · nearest: Mokuton Infusion (0.6)</sub>
+- Technobi <sub>subclass</sub>
+- Chakra Sealing Trap <sub>consumable</sub>
+- Arsenal's Proficiency <sub>feat · nearest: Brutal Proficiency (0.78)</sub>
+- Herbalist <sub>subclass</sub>
+- Trace Talent <sub>subclass</sub>
+- Expected Assault <sub>feat · nearest: Superior Assault (0.6)</sub>
+- Poisoned Mists <sub>feat</sub>
+- Puppet Weapon Types 1 <sub>feat</sub>
+- Iron Combat <sub>feat</sub>
+- Grandmaster Manipulation <sub>feat</sub>
+- Biotic Barrier <sub>feat</sub>
+- Item Controller <sub>feat</sub>
+- Red Technique ~ Performer <sub>subclass</sub>
+- Elemental Superiority <sub>feat</sub>
+- Bandolier E.I.P <sub>feat</sub>
+- Poisonous Slay <sub>feat · nearest: Poisonous Touch (Black Medicine) (0.62)</sub>
+- A Satisfying Display <sub>feat</sub>
+- Ghastly Leech <sub>feat</sub>
+- Artificial Sentience <sub>feat</sub>
+- Temporal Disassociation <sub>feat</sub>
+- Weapons Of Wonders (W.o.W) <sub>feat</sub>
+- Healing Core <sub>feat</sub>
+- Debilitate: Sukunda <sub>feat · nearest: Debilitate: Strength (0.67)</sub>
+- Space-Time Claws <sub>feat</sub>
+- Integrated Weapon <sub>feat</sub>
+- Righteous Fury Technique <sub>feat</sub>
+- Elemental Combat <sub>feat · nearest: Elemental Cloak (10th) (0.73)</sub>
+- Fade Away <sub>feat</sub>
+- Tracing Attack <sub>feat</sub>
+- Trap Setter <sub>feat</sub>
+- Overcharged Gauntlet <sub>feat</sub>
+- Dark Modification <sub>feat</sub>
+- Full Metal Jacket <sub>feat</sub>
+- Ghost In The Shell <sub>feat</sub>
+- Gigawatt Molding <sub>feat · nearest: Gigawatt Pulse (Lightning Breaker) (0.6)</sub>
+- First Step: A Single Drop <sub>feat</sub>
+- Advanced Software <sub>feat</sub>
+- Antagonistic Connection <sub>feat</sub>
+- Shaman's Hex <sub>feat</sub>
+- Kiss Of Death <sub>feat</sub>
+- Chain Hilt <sub>feat</sub>
+- Mimir's Wisdom <sub>feat</sub>
+- Sukunahikona <sub>feat</sub>
+- Ironclad Technique <sub>feat</sub>
+- Misread Clocks <sub>feat</sub>
+- Rest And Relaxation <sub>feat</sub>
+- Water Adept <sub>feat</sub>
+- Sanguine Master Technique <sub>feat · nearest: Summoning Master (Summoner) (0.6)</sub>
+- Samurai Styles <sub>feat</sub>
+- Seal Break <sub>feat</sub>
+- Temporal Technique <sub>feat</sub>
+- Talent & Focus <sub>subclass</sub>
+- Shaping Your World <sub>feat · nearest: Collapsing your world (0.74)</sub>
+- Sturdy <sub>feat</sub>
+- Bird's Opening <sub>feat</sub>
+- Medicinal Strings <sub>feat</sub>
+- Ion Sword <sub>feat</sub>
+- Wrath Of Nature <sub>feat</sub>
+- Tectonic Plate Technique <sub>feat · nearest: Tectonic Mantle (Stone Crusher) (0.71)</sub>
+- Spiked B.I.M <sub>feat</sub>
+- Primal Riposte <sub>feat · nearest: Primal Power (0.62)</sub>
+- Core Strategy <sub>feat</sub>
+- Too Hot To Handle <sub>feat</sub>
+- Shinobifall <sub>feat</sub>
+- B.I.M <sub>feat</sub>
+- Herbal Snacks <sub>feat</sub>
+- Momentum <sub>feat</sub>
+- The Future Of Shinobi: Aether <sub>feat</sub>
+- Destructive Ichor <sub>feat</sub>
+- Clone Technique <sub>feat · nearest: Cloned Technique (0.83)</sub>
+- Nano Boost <sub>feat</sub>
+- Regenerative Armor <sub>feat · nearest: Regenerative Surge (0.71)</sub>
+- Enhanced Sensory Seals <sub>feat</sub>
+- Enhanced Attack Protocol <sub>feat</sub>
+- Improved Architecture I (Green) <sub>feat</sub>
+- Scribe Master <sub>feat · nearest: Clone Master (Cloning Scout) (0.67)</sub>
+- Center of Attention <sub>feat · nearest: Unfettered Attention (0.68)</sub>
+- Tactical Technique <sub>feat · nearest: Technical Technique (0.67)</sub>
+- Understudy <sub>feat</sub>
+- Scroll Array <sub>feat</sub>
+- Unstable Core <sub>feat · nearest: Unstable (0.67)</sub>
+- Accelerated Movement <sub>feat</sub>
+- Grand Finale <sub>feat</sub>
+- Unmatched Botanist <sub>feat · nearest: Unmatched Mobility (Pathfinder Scout) (0.65)</sub>
+- Sour Taste <sub>subclass</sub>
+- Wing Road <sub>feat</sub>
+- Noxious Aura <sub>feat</sub>
+- Revival E.I.P <sub>feat</sub>
+- Directed Disruption <sub>feat · nearest: Deep Disruption (0.72)</sub>
+- Water And Oil, Do Mix <sub>feat</sub>
+- Elemental Innovationist <sub>subclass</sub>
+- Ribbon Dance <sub>feat</sub>
+- Master Of The Blue Technique <sub>feat · nearest: Master of the Mundane (0.67)</sub>
+- Dud B.I.M <sub>feat</sub>
+- Mastered Armament <sub>feat · nearest: Mastered Barrier (Barrier Scout) (0.63)</sub>
+- Siege Engine <sub>feat · nearest: Steam Engine (0.73)</sub>
+- Ghostly Blade Stance <sub>feat · nearest: Blade Stance (0.61)</sub>
+- Instinctive Genjutsu <sub>feat · nearest: Onijutsu: Infectious Genjutsu (0.6)</sub>
+- Untouchable <sub>feat</sub>
+- Leaders Will <sub>feat · nearest: Sheer Will (Passionate) (0.6)</sub>
+- Trick: Reversal Twist <sub>feat</sub>
+- Clashing Adept <sub>feat · nearest: Chaining Adept (0.77)</sub>
+- Full-Metal Shinobi <sub>feat</sub>
+- Sever The Connection <sub>feat</sub>
+- Chakra Cannon <sub>feat</sub>
+- Parrying Attack <sub>feat</sub>
+- Hijutsu Elitist <sub>subclass</sub>
+- Sugar Rush <sub>feat</sub>
+- Disaster Dance <sub>feat</sub>
+- Spirited Fighter <sub>feat</sub>
+- Bloody Evocation <sub>feat</sub>
+- Ranger Techniques <sub>feat · nearest: Reapers Techniques (0.8)</sub>
+- Hœnir's Silence <sub>feat</sub>
+- Sanguine Elite <sub>feat</sub>
+- Flaming Finishers <sub>feat</sub>
+- Righteous Fury <sub>subclass</sub>
+- Iatsu Draw <sub>feat</sub>
+- Hijutsu Specialization <sub>feat</sub>
+- Guardian Angels <sub>feat · nearest: Guardian Stance (0.71)</sub>
+- Explosive Trap <sub>consumable</sub>
+- Displacement Hologram <sub>feat</sub>
+- Passionate Flame <sub>subclass · nearest: Passionate (0.67)</sub>
+- Master Of The Purple Technique <sub>feat · nearest: Master of the Mundane (0.72)</sub>
+- Perfected Formula <sub>feat · nearest: Perfected Surge (0.63)</sub>
+- Creating Distance <sub>feat</sub>
+- Flourishing Chakra Reserves <sub>feat</sub>
+- Gem Regalia <sub>feat</sub>
+- Snaring Trap <sub>consumable</sub>
+- Chakra Infusion Technique <sub>feat · nearest: Chakra Disruption (0.69)</sub>
+- S.N.B Specialist <sub>subclass</sub>
+- Discord And Harmony <sub>feat</sub>
+- Assisted Defense <sub>feat</sub>
+- Elemental Armor <sub>feat · nearest: Elemental Aura (Elemental Scout) (0.71)</sub>
+- Summoning Adept <sub>feat · nearest: Summoning Expert (Summoner) (0.73)</sub>
+- Heat Of My Soul <sub>feat</sub>
+- Ranger Styles <sub>feat</sub>
+- Gastrochemist <sub>subclass</sub>
+- Doubled Thread <sub>feat</sub>
+- Triple Iron Maiden <sub>feat</sub>
+- Microscopic Scientific Ninja Tools <sub>feat</sub>
+- Master Of The Red Technique <sub>feat · nearest: Master of the Mundane (0.67)</sub>
+- Omniscient Clairvoyance <sub>feat</sub>
+- Blood Reader <sub>feat</sub>
+- Crippling Shot <sub>feat</sub>
+- Words Of Resonance <sub>feat · nearest: Resonance (Elemental Scout) (0.6)</sub>
+- Enhanced Flurry <sub>feat</sub>
+- Inspired Appearance <sub>feat</sub>
+- Blazing Gas Trigger <sub>feat</sub>
+- Mad Scientist <sub>subclass</sub>
+- Nature's Blend <sub>feat</sub>
+- Focused Strike <sub>feat · nearest: Muted Strike (0.69)</sub>
+- Memory Wipe <sub>feat</sub>
+- Shock Absorbers <sub>feat</sub>
+- Whirlwind Sweep <sub>feat · nearest: Whirlwind Strike (0.67)</sub>
+- Trick: Infinity Atmosphere <sub>feat</sub>
+- Situational Awareness <sub>feat · nearest: Illusionary Awareness (0.65)</sub>
+- Kiyo <sub>feat</sub>
+- Debilitate: Tarunda <sub>feat · nearest: Debilitate: Strength (0.67)</sub>
+- Biomonitor <sub>feat</sub>
+- Lightning Regalia <sub>feat · nearest: Lightning Breaker (Lightning Breaker) (0.69)</sub>
+- Leaders Authority <sub>feat</sub>
+- Elemental Adept <sub>feat · nearest: Elemental Aura (Elemental Scout) (0.71)</sub>
+- Mixed Martial Arts <sub>feat</sub>
+- The Perfect Poison <sub>feat</sub>
+- Fists Of Iron <sub>feat</sub>
+- Touch of Terror <sub>feat</sub>
+- Quick Draw <sub>feat</sub>
+- Shaman <sub>subclass</sub>
+- Prepared Clone <sub>feat</sub>
+- Soshikage <sub>feat</sub>
+- Chakra-Powered Grappling Hand <sub>feat</sub>
+- Ping <sub>feat</sub>
+- Watchful Eye <sub>feat</sub>
+- Ironclad <sub>feat</sub>
+- Net B.I.M <sub>feat</sub>
+- Enhanced Size <sub>feat</sub>
+- Adept Medicine <sub>feat · nearest: Twisted Medicine (Necrotic Hand) (0.6)</sub>
+- Bijuu Knuckles <sub>feat</sub>
+- Clone Frenzy <sub>feat · nearest: Clone Flank (0.64)</sub>
+- Shatter <sub>feat</sub>
+- Savage Dance <sub>feat</sub>
+- Piano Wire <sub>feat</sub>
+- Dead Zone <sub>feat</sub>
+- Perfect Tricks <sub>feat</sub>
+- Rider's Shadow <sub>feat</sub>
+- Symphony Of Puppetry <sub>feat</sub>
+- Superior Trickster <sub>feat · nearest: Superior Riposte (0.76)</sub>
+- Unleashed! <sub>feat</sub>
+- Overwhelming Might <sub>feat · nearest: Overwhelming Malice (0.72)</sub>
+- Healing Salve <sub>feat</sub>
+- Titan <sub>feat</sub>
+- Chakra Slash <sub>feat · nearest: Chakra Stance (0.67)</sub>
+- Commanding Presence <sub>feat · same name, another class or clan: Scout-Nin / Arbiter Scout</sub>
+- Integrated Flamethrower <sub>feat</sub>
+- Piercing Chakra <sub>feat</sub>
+- Healing Touch <sub>feat</sub>
+- Draining Hexes <sub>feat</sub>
+- Mechanical Light Shield block <sub>feat</sub>
+- Master Of Dining And Dicing <sub>feat</sub>
+- Aggressive Draw <sub>feat · nearest: Aggressive Attack (Blade Warden) (0.69)</sub>
+- Elemental Innovation <sub>feat · nearest: Elemental Disruption (0.68)</sub>
+- Illusionary Rage <sub>feat · nearest: Illusionary Brawler (0.78)</sub>
+- Fafnir's Fang <sub>feat</sub>
+- Cyberpsychosis <sub>feat</sub>
+- Fried Snacks <sub>feat</sub>
+- Regenerating Chakra Shield <sub>feat</sub>
+- Temporal Shift <sub>feat</sub>
+- Defensive Manipulation <sub>feat</sub>
+- Battle Ready Catalyst <sub>feat</sub>
+- Assisted Power <sub>feat</sub>
+- Adept Traps <sub>feat</sub>
+- Trick: Axle Drop <sub>feat</sub>
+- Vice Agent <sub>subclass</sub>
+- Unmatched Medical Release <sub>feat · nearest: Advanced Medical Research (0.61)</sub>
+- Heavy Plating <sub>feat</sub>
+- Nova Aura <sub>feat</sub>
+- Accuracy Enhancer <sub>feat</sub>
+- The Future Of Shinobi: Scrolls <sub>feat</sub>
+- Overcharged Fangs <sub>feat</sub>
+- Lock On <sub>feat</sub>
+- Arrogance's Influence <sub>feat</sub>
+- Quad Rocket <sub>feat</sub>
+- Shuriken Slinger <sub>feat</sub>
+- Halo Dance <sub>feat</sub>
+- Enhanced Strikes <sub>feat</sub>
+- Provocation <sub>feat</sub>
+- Combined Strength <sub>feat</sub>
+- Ramp Up: Rakukaja <sub>feat</sub>
+- Ranger Form <sub>subclass</sub>
+- Performance Of 10 Puppets <sub>feat</sub>
+- Showing Growth <sub>feat</sub>
+- Master Of The Green Technique <sub>feat · nearest: Master of the Mundane (0.67)</sub>
+- King's Road <sub>feat</sub>
+- Shadowhand <sub>subclass</sub>
+- Take Life: Hexing Smite <sub>feat</sub>
+- Conflict Book <sub>feat</sub>
+- Elemental Resistance <sub>feat · nearest: Mental Resistance (0.84)</sub>
+- Puppeteer Chassis 1 <sub>feat</sub>
+- Obsidian Body <sub>feat · nearest: Obsidian Ward (0.67)</sub>
+- Momentary Pause <sub>feat · nearest: Momentary Flaw (0.64)</sub>
+- Event Horizon Matrix <sub>feat · nearest: Event Horizon (0.67)</sub>
+- Unstoppable Fury <sub>feat</sub>
+- Elitist Technique <sub>feat</sub>
+- Focused Adaptation <sub>feat · nearest: Advanced Adaptation (0.67)</sub>
+- Speedy Aura <sub>feat</sub>
+- Purple Technique Proficiency <sub>feat</sub>
+- Shadow Actor <sub>feat · nearest: Shadow Arts (0.73)</sub>
+- Lightning Tamer <sub>feat · nearest: Lightning Breaker (Lightning Breaker) (0.75)</sub>
+- In Touch <sub>feat</sub>
+- Unlimited Blade Works <sub>feat · nearest: Unlimited Pleasure (0.61)</sub>
+- Phantom's Edge <sub>feat · nearest: Phantom’s Flame (Phantom Scout) (0.67)</sub>
+- Preserve Life: Mending Presence <sub>feat</sub>
+- Double-Tap E.I.P <sub>feat</sub>
+- The Future Of Shinobi: Mecha <sub>feat</sub>
+- If You Can't Handle The Heat... <sub>feat</sub>
+- Phase Suit <sub>feat</sub>
+- Menacing Retaliation <sub>feat · nearest: Wardens Retaliation (Blade Warden) (0.63)</sub>
+- Battle Focus <sub>feat · nearest: Battle Boast (0.64)</sub>
+- Awakened Scroll <sub>feat</sub>
+- S.E.N.Ts <sub>feat</sub>
+- Master Of The White Technique <sub>feat · nearest: Master of Reality (Layered Reality) (0.69)</sub>
+- Chakra Disruption Blade <sub>feat · nearest: Chakra Disruption (0.76)</sub>
+- Fortified Defenses <sub>feat</sub>
+- Advanced Traps <sub>feat</sub>
+- Perfect Mind <sub>feat</sub>
+- Phantom's Power <sub>feat</sub>
+- Generational Molding <sub>feat</sub>
+- Better Bonds <sub>feat</sub>
+- White Technique Proficiency <sub>feat</sub>
+- Natures Avatar <sub>feat</sub>
+- Change Of Heart <sub>feat</sub>
+- Viral Smog <sub>feat</sub>
+- Thor's Wrath <sub>feat</sub>
+- Take Life: Plague Doctor <sub>feat</sub>
+- Jougan <sub>feat</sub>
+- Elemental Strike <sub>feat · nearest: Elemental Chakra-Strike (0.71)</sub>
+- Strafing Maneuvers <sub>feat</sub>
+- Poisoned Snacks 1 <sub>feat</sub>
+- Generational Greatness <sub>feat</sub>
+- Phantom Blade Techniques <sub>feat</sub>
+- Smoke Trap <sub>consumable</sub>
+- Temporal Mastery <sub>feat · nearest: Toxic Mastery (Misty Distortionist) (0.6)</sub>
+- Weaponized Jutsu Casting <sub>feat</sub>
+- Annihilation <sub>feat</sub>
+- Battle Dancer Form <sub>subclass · nearest: Battle Dancer (0.75)</sub>
+- Battle Dancer Styles <sub>feat</sub>
+- Iron Fortress <sub>feat · nearest: Psionics: Fortress (B-Rank) (0.67)</sub>
+- Blunderbuss <sub>feat</sub>
+- Come On, Just Try It! <sub>feat</sub>
+- Hidden Mechanisms <sub>feat · nearest: Hidden hand (0.6)</sub>
+- Autonomous Action <sub>feat</sub>
+- Jutsu Memorization Chip <sub>feat</sub>
+- Wind Adept <sub>feat</sub>
+- Hidden Traps <sub>feat · nearest: Hidden hand (0.6)</sub>
+- Storm Rider <sub>subclass</sub>
+- Amplified Crippling <sub>feat</sub>
+- Fry Cooks <sub>subclass</sub>
+- Cooking Tool Infusion: Ladle <sub>feat</sub>
+- Ever Evolving <sub>feat</sub>
+- Trick: Trailbrazer <sub>feat</sub>
+- Implosion B.I.M <sub>feat</sub>
+- Warrior <sub>feat</sub>
+- Psyche Breaker <sub>feat · nearest: Psyche Drinker (0.77)</sub>
+- Primal Blade <sub>feat · nearest: Primal Glare (Nin-Tai) (0.82)</sub>
+- Thread Savant <sub>feat</sub>
+- Lethal Arsenal <sub>feat · nearest: Reapers Arsenal (0.62)</sub>
+- Many Colored Blend <sub>feat</sub>
+- Puppet Frameworks 1 <sub>feat</sub>
+- Catalytic Overdrive! <sub>feat</sub>
+- Marionette Manipulation <sub>feat</sub>
+- Paragon's Presence <sub>feat · nearest: Warden’s Presence (Blade Warden) (0.73)</sub>
+- Menacing Precision <sub>feat</sub>
+- Kunai/Shuriken Launcher <sub>feat</sub>
+- Primal Power <sub>feat · same name, another class or clan: Scout-Nin / Options / elemental-scout-maneuver</sub>
+- Forceful Suppression <sub>feat</sub>
+- Interrogationist <sub>subclass</sub>
+- Serrated Fangs <sub>feat</sub>
+- Deep-Learning Analysis <sub>feat</sub>
+- Danger Radar <sub>feat</sub>
+- Bypass Defenses <sub>feat</sub>
+- Unnatural Talent <sub>feat</sub>
+- Blinding Shot <sub>feat · nearest: Blinding Lights (0.69)</sub>
+- Supreme Clones <sub>feat · nearest: Superior Clones (Cloning Scout) (0.69)</sub>
+- Swift Resuscitation <sub>feat</sub>
+- Blazing Gas B.I.M <sub>feat</sub>
+- Trick: Moonride <sub>feat</sub>
+- The Professor <sub>subclass</sub>
+- Master Of Aggression <sub>feat · nearest: Master of Illusion (0.67)</sub>
+- Big Things Come In Small Packages <sub>feat</sub>
+- Flame Regalia <sub>feat</sub>
+- Ethereal Snap <sub>feat</sub>
+- Earth Release Master <sub>feat</sub>
+- Lifeforce Casting <sub>feat</sub>
+- Primal Weapon Form <sub>subclass · nearest: Primal Weapon (0.75)</sub>
+- Keen Eyed Stance <sub>feat</sub>
+- Preternatural Awareness <sub>feat</sub>
+- Studied Tracking <sub>feat</sub>
+- Incapacitating Blasts <sub>feat</sub>
+- Self-Declaration <sub>feat</sub>
+- Fragmentation B.I.M <sub>feat</sub>
+- Child of Venom <sub>feat</sub>
+- Glitch In The System <sub>feat</sub>
+- Heimdallr Vision <sub>feat</sub>
+- Ingrained Strength <sub>feat</sub>
+- Hijutsu Adept <sub>feat</sub>
+- Poisoned Snacks 3 <sub>feat</sub>
+- Trick: Air Piledriver <sub>feat</sub>
+- Calculated Tactics <sub>feat</sub>
+- Overheat <sub>feat · nearest: Crash: Overheat (10th) (0.62)</sub>
+- Improved Architecture II (Blue) <sub>feat</sub>
+- Reaping Stalker <sub>feat</sub>
+- Relentless Fury <sub>feat · nearest: Relentless (Assault Scout) (0.71)</sub>
+- Choking Gas B.I.M <sub>feat</sub>
+- Physical Imitations <sub>feat</sub>
+- Overcharge <sub>feat</sub>
+- Versatile Release <sub>feat</sub>
+- Fang Regalia <sub>feat</sub>
+- Clones Agility <sub>feat</sub>
+- Air Trecks <sub>feat</sub>
+- Shadowhand Evolution <sub>feat</sub>
+- Lethal Weapons <sub>feat · nearest: Lethal Precision (0.6)</sub>
+- Sticky B.I.M <sub>feat</sub>
+- Juggernaut Slayer <sub>feat</sub>
+- Phantom Haunting <sub>feat</sub>
+- Missile Racks <sub>feat</sub>
+- Giant Size <sub>feat</sub>
+- Spyware <sub>subclass</sub>
+- Anatomical Restructure <sub>feat · nearest: Anatomical Studies (Necrotic Hand) (0.67)</sub>
+- Cloaking Device <sub>feat</sub>
+- Net Deployment <sub>feat</sub>
+- Signature Maneuver <sub>feat</sub>
+- Dead Mans Atonement <sub>feat</sub>
+- Glorious Evolution <sub>feat · nearest: Biological Evolution (0.63)</sub>
+- Gravity Child <sub>feat</sub>
+- Puppet Manipulation Technique <sub>feat</sub>
+- Natural Talent <sub>feat · nearest: Natural Mutant (0.69)</sub>
+- Supercooled Fangs <sub>feat</sub>
+- New Parts <sub>feat</sub>
+- Caltrop Zone <sub>feat</sub>
+- Master Of The Black Technique <sub>feat · nearest: Master of the Mundane (0.67)</sub>
+- Void Specialization <sub>feat</sub>
+- Lick Of Venom <sub>feat</sub>
+- Critical Ejection <sub>feat</sub>
+- Monzaemon's Legacy <sub>feat</sub>
+- Studied Crippling <sub>feat</sub>
+- Fast And Furious <sub>feat</sub>
+- Heaven Attack <sub>feat</sub>
+- Venomous Assault <sub>feat · nearest: Menacing Assault (0.6)</sub>
+- Always Ready <sub>feat</sub>
+- War Or Peace <sub>feat</sub>
+- Split Weapon <sub>feat</sub>
+- Inferno Fury <sub>feat</sub>
+- Unmatched Tactics <sub>feat</sub>
+- Sting B.I.M <sub>feat</sub>
+- Self-Destruct Protocol <sub>feat</sub>
+- Poisonous Embrace <sub>feat · nearest: Poisonous Touch (Black Medicine) (0.6)</sub>
+- Bonus Tool Infusion: Hot Plate <sub>feat</sub>
+- Shinobi Gauntlet (Kote) <sub>feat</sub>
+- Twisted Casting <sub>feat · nearest: Twisted Medicine (Necrotic Hand) (0.6)</sub>
+- Primordial Strike <sub>feat · nearest: Primordial Flux (Elemental Scout) (0.63)</sub>
+- Biotic Orb <sub>feat</sub>
+- Infiltrator <sub>feat</sub>
+- Adaptive Movement <sub>feat · nearest: Adaptive Orders (Arbiter Scout) (0.63)</sub>
+- Mastered Signature Technique <sub>feat</sub>
+- Devour Prey <sub>feat</sub>
+- Pain Editor <sub>feat</sub>
+- Gilded Weapon <sub>feat · nearest: Doubled Weapon (0.62)</sub>
+- Trick: Stone Crown <sub>feat</sub>
+- Biotic Mastery <sub>feat · nearest: Toxic Mastery (Misty Distortionist) (0.77)</sub>
+- Illusionary Influence <sub>feat · nearest: Illusionary Fury (Illusionist) (0.65)</sub>
+- Water Release Master <sub>feat</sub>
+- Ragnarok <sub>feat</sub>
+- Chakra Sabre Weapon <sub>feat</sub>
+- Twisted Anatomy <sub>feat</sub>
+- Double Jeopardy <sub>feat</sub>
+- C-Drive <sub>feat</sub>
+- Assist <sub>feat</sub>
+- Clone Defense <sub>feat</sub>
+- Fire Release Master <sub>feat</sub>
+- Gaseous Haze <sub>feat</sub>
+- Virtuous Strings <sub>feat</sub>
+- Lethal Range <sub>feat</sub>
+- Talented Legacy <sub>feat</sub>
+- Integrated Weapon <sub>feat</sub>
+- Second Step: Overflowing Malice <sub>feat</sub>
+- Improved Servos <sub>feat</sub>
+- Visceral Language <sub>feat</sub>
+- Emboldened Elements <sub>feat</sub>
+- Chakra Enhanced Vision <sub>feat · nearest: Chakra Enhanced Combat (Combat Medic) (0.7)</sub>
+- Metal Gear <sub>feat</sub>
+- Black Medicine <sub>feat</sub>
+- Ninjaneer <sub>subclass</sub>
+- Blinding Array <sub>feat · nearest: Blinding Lights (0.62)</sub>
+- Quick Thinking <sub>feat</sub>
+- Epitome Of Sin <sub>feat</sub>
+- Timer B.I.M <sub>feat</sub>
+- Kinetic Overflow <sub>feat</sub>
+- Absolute Reflection <sub>feat</sub>
+- Judgement Chains <sub>feat</sub>
+- Sugary Aura <sub>feat</sub>
+- Elemental Knowledge <sub>feat · nearest: Elemental Malady (0.61)</sub>
+- Seal Consumption <sub>feat</sub>
+- Vibrosteel Edge <sub>feat</sub>
+- Slayer Form <sub>subclass</sub>
+- Kunai Trap <sub>consumable</sub>
+- Masterful Movement <sub>feat</sub>
+- Incendiary B.I.M <sub>feat</sub>
+- Force Of Rage <sub>feat</sub>
+- Waterproofing <sub>feat</sub>
+- Ordnance Training <sub>feat · nearest: Unreasonable Training (Passionate) (0.6)</sub>
+- Short Circuit <sub>feat · nearest: Storm Circuit (0.83)</sub>
+- Deadshot E.I.P <sub>feat</sub>
+- Trick: Rising Soul <sub>feat</sub>
+- Body Mass Increase <sub>feat</sub>
+- Dead Soul Technique <sub>feat</sub>
+- Green Technique ~ Marionettist <sub>subclass</sub>
+- Preemptive Tuning <sub>feat</sub>
+- Hemomantic Specialization <sub>feat</sub>
+- Obsidian Mind <sub>feat · nearest: Obsidian Ward (0.75)</sub>
+- Give Them A Show <sub>feat</sub>
+- Puppet Roles <sub>feat</sub>
+- Nearly Perfected Architecture <sub>feat</sub>
+- Stamina E.I.P <sub>feat</sub>
+- Grandiose Presentation <sub>feat</sub>
+- Combat Medic <sub>feat</sub>
+- Black Technique Proficiency <sub>feat</sub>
+- Iron Maiden <sub>feat</sub>
+- Wind Release Master <sub>feat</sub>
+- Secondary C.C.D <sub>feat</sub>
+- Jade Dragon <sub>feat</sub>
+- Sonic Shock <sub>feat</sub>
+- Tireless Command <sub>feat</sub>
+- Chakra Pathway <sub>feat</sub>
+- Eradication Trigger <sub>feat</sub>
+- Repeater Node <sub>feat</sub>
+- Tools Of The Trade <sub>feat</sub>
+- Improved Architecture II (Green) <sub>feat</sub>
+- I Expect You To Die <sub>feat</sub>
+- Unerring Eye <sub>feat</sub>
+- The Defender Of Tomorrow, Today <sub>feat</sub>
+- Fighting Aura <sub>feat · nearest: Fighting Mirage (0.71)</sub>
+- Malicious Intelligence <sub>feat</sub>
+- Spicy Snacks <sub>feat</sub>
+- Syphon Strike <sub>feat · nearest: Wind Release: Zephyr Strike (A-Rank) (0.67)</sub>
+- Competent Combatant <sub>feat · nearest: Expert Combatant (Combat Medic) (0.67)</sub>
+- Calculated Insight <sub>feat</sub>
+- Elevated Design <sub>feat</sub>
+- Crimson Molding <sub>feat · nearest: Crimson Kindling (Blaze Walker) (0.73)</sub>
+- Combat Programming <sub>feat</sub>
+- Time's Influence <sub>feat · nearest: Bad Influence (0.69)</sub>
+- Devastating Critical <sub>feat · nearest: Rending Critical (0.63)</sub>
+- Netrunner <sub>feat</sub>
+- Gungnir Piercer Styles <sub>feat</sub>
+- Forced Regression <sub>feat · nearest: Forced Separation (0.63)</sub>
+- Bonus Tool Infusion: Carving Knife <sub>feat</sub>
+- Endless Work <sub>feat</sub>
+- Brutish Durability <sub>feat</sub>
+- Combat Snacks <sub>feat</sub>
+- Phantasm's Grip <sub>feat · nearest: Phantasm’s Inferno (Phantom Scout) (0.6)</sub>
+- Pure Chakra <sub>feat · nearest: Swarm Chakra (0.64)</sub>
+- Cymbal Grenades <sub>feat</sub>
+- Bio Life Procedure <sub>feat</sub>
+- Poison Mist Hell: Continuous Firing <sub>feat</sub>
+- Puppeteer Chassis 2 <sub>feat</sub>
+- Gluttonous Ambition <sub>feat</sub>
+- Kinder Surprise <sub>feat</sub>
+- Remarkable Athlete <sub>feat · nearest: Remarkable Aggression (Assault Scout) (0.6)</sub>
+- Blue Technique Proficiency <sub>feat</sub>
+- Squad Awareness <sub>feat · nearest: Keen Awareness (0.64)</sub>
+- Kunai-Proof Armor <sub>feat</sub>
+- Remote B.I.M <sub>feat</sub>
+- Penetrating Point <sub>feat</sub>
+- Leaders Example <sub>feat · nearest: Leaders Charge (0.62)</sub>
+- Vitharr's Vengeance <sub>feat</sub>
+- Backup Protocol <sub>feat</sub>
+- Exploitive Dance <sub>feat</sub>
+- Curved Shot <sub>feat</sub>
+- Collaborative Genjutsu <sub>feat</sub>
+- Detonate Ninja Tool <sub>feat</sub>
+- Inevitable Feast <sub>feat</sub>
+- Strength In Numbers <sub>feat</sub>
+- Enhanced Inhalant <sub>feat · nearest: Enhanced Movement (0.63)</sub>
+- Phantom Claw <sub>feat · nearest: Phantom’s Flame (Phantom Scout) (0.75)</sub>
+- Explosive Tendences <sub>feat</sub>
+- Sensory Seals <sub>feat · nearest: Sensory Stance (0.69)</sub>
+- Psyche Out <sub>feat</sub>
+- Shocking B.I.M <sub>feat</sub>
+- Assisted Accuracy <sub>feat</sub>
+- Tricksters Soul Binding <sub>feat · nearest: Tricksters Blink (0.6)</sub>
+- Powered Puppeteering <sub>feat</sub>
+- Superior Chakra Weapon <sub>feat</sub>
+- Phantasm's Knowledge <sub>feat</sub>
+- Ravenous Vortex <sub>feat</sub>
+- Transformer <sub>feat</sub>
+- Azure Analyst <sub>subclass</sub>
+- Boltzmann Brain <sub>feat</sub>
+- Systematic Breakdown <sub>feat</sub>
+- Freya's Golden Tears <sub>feat</sub>
+- Void Adept <sub>feat · nearest: Void Step (0.67)</sub>
+- Battle Cook <sub>subclass</sub>
+- The Final Lesson <sub>feat</sub>
+- War Cry <sub>feat</sub>
+- Chakra Conduits <sub>feat · nearest: Chakra Sunder (0.62)</sub>
+- Arsenalist <sub>subclass</sub>
+- Barrier B.I.M <sub>feat</sub>
+- 4-D Chess <sub>feat</sub>
+- Specters Dance Stance <sub>feat</sub>
+- Wrathful Jolts <sub>feat</sub>
+- Hand Wraps of Passion <sub>feat</sub>
+- Desecrated And Venerate <sub>feat</sub>
+- The Future Of Shinobi: Shinobi-Ware <sub>feat</sub>
+- Ion Fist <sub>feat</sub>
+- Azure Research <sub>feat</sub>
+- Converging Timelines <sub>feat · nearest: Converging Vector (0.61)</sub>
+- Passive Regeneration <sub>feat · nearest: Quickened Regeneration (0.62)</sub>
+- Superheated Fangs <sub>feat</sub>
+- Puppet Frameworks 2 <sub>feat</sub>
+- Superior Maneuvers <sub>feat · nearest: Superior Offense (Blade Warden) (0.63)</sub>
+- Sunny Side Up <sub>feat</sub>
+- The Stancer <sub>feat · nearest: Stancer Technique (Stancer) (0.7)</sub>
+- Transmuter <sub>feat · nearest: Transmuted Self (Transmuter) (0.64)</sub>
+- Predator Cannon <sub>feat</sub>
+- Natural Medicine <sub>subclass</sub>
+- Speed E.I.P <sub>feat</sub>
+- Delayed Etherealness <sub>feat</sub>
+- Ray Gun <sub>feat</sub>
+- Adaptive Camouflage <sub>feat · nearest: Basilisk Art: Adaptive Camouflage (0.62)</sub>
+- Stones Tenacity <sub>feat</sub>
+- Ruin <sub>subclass</sub>
+- Gritty End <sub>feat</sub>
+- Reversing Wheels <sub>feat</sub>
+- Fragmentation Trigger <sub>feat</sub>
+- Combined Efforts <sub>feat</sub>
+- Dedication To Tradition <sub>feat</sub>
+- Frigid Deep <sub>feat</sub>
+- Crashing Wave <sub>feat</sub>
+- Enhanced Vision <sub>feat</sub>
+- Poison Expulsion System <sub>feat</sub>
+- Entremetier Chef <sub>subclass</sub>
+- Fire Adept <sub>feat</sub>
+- Grenadier <sub>subclass</sub>
+- Cripple Movement <sub>feat · nearest: Critical movement (0.69)</sub>
+- Senrigan <sub>feat</sub>
+- Evasive Dance <sub>feat</sub>
+- Successive Casting <sub>feat</sub>
+- Spatial Warping <sub>feat</sub>
+- Beyond The Veil <sub>feat · nearest: Between The Veil (Phantom Scout) (0.64)</sub>
+- Heavenly Flame <sub>feat · nearest: Heavenly Technique (0.62)</sub>
+- Biotic Grenade <sub>feat</sub>
+- Devotion To The Creed <sub>feat</sub>
+- Improved Architecture I (Blue) <sub>feat</sub>
+- Iron Fury <sub>feat · nearest: Iron Body (0.63)</sub>
+- Corrupt Psyche <sub>feat · nearest: Disruptive Psyche (Corrupt Thoughts) (0.63)</sub>
+- Weakness Abuse <sub>feat</sub>
+- Gungnir Piercer Techniques <sub>feat</sub>
+- Wonder E.I.P <sub>feat</sub>
+- Iron Heart <sub>feat</sub>
+- Elemental Infused Perks (E.I.Ps) <sub>feat · nearest: Elemental Defenses (Nin-Tai) (0.6)</sub>
+- Bescuit <sub>feat</sub>
+- Puppet Weapon Types 2 <sub>feat</sub>
+- Enhanced Frame <sub>feat · nearest: Enhanced Movement (0.63)</sub>
+- Disturbing Endurance <sub>feat</sub>
+- Grave Controller <sub>subclass · nearest: Grave stalker (0.6)</sub>
+- Battle Tower <sub>feat · nearest: Battle Boast (0.64)</sub>
+- Breath Of Life <sub>feat</sub>
+- Bonus Tool Infusion: Skewer <sub>feat</sub>
+- Storming Dance <sub>feat</sub>
+- Amplified Strikes <sub>feat · nearest: Amplified Force (0.73)</sub>
+- Brutal Shot <sub>feat</sub>
+- Improved Accuracy <sub>feat</sub>
+- Stalking Predator <sub>feat</sub>
+- Arctic Snap <sub>feat</sub>
+- Sturdy Craftsmanship <sub>feat</sub>
+- Artificial Intelligence <sub>feat</sub>
+- Camouflage Protocol <sub>feat</sub>
+- Aura Of Equivalent Exchange <sub>feat</sub>
+- Fuinjutsu Specialization <sub>feat</sub>
+- Talented Technique <sub>feat</sub>
+- The Sheep And The Shepherd <sub>feat</sub>
+- Leader's Presence <sub>feat · nearest: Leadership Presence (0.78)</sub>
+- Inescapable Chakra <sub>feat</sub>
+- Critical Ninjutsu <sub>feat · nearest: Careful Ninjutsu (0.63)</sub>
+- Spatial Displacement <sub>feat · nearest: Delayed Displacement (Reaver) (0.63)</sub>
+- Distorted Influence <sub>feat · nearest: Layered Influence (Layered Reality) (0.67)</sub>
+- Focused Talent <sub>feat · nearest: Focused Genius (0.62)</sub>
+- Obsidian Soul <sub>feat · nearest: Obsidian Ward (0.67)</sub>
+- Squad Tactics <sub>feat</sub>
+- Set The Table <sub>feat</sub>
+- Iron Flow <sub>feat</sub>
+- Oppressive Revenant <sub>feat</sub>
+- Shadowhand Manifestation <sub>feat · nearest: Plasma Release Manifestation (0.62)</sub>
+- Fuin-Field <sub>feat</sub>
+- Primal Weapon Styles <sub>feat · nearest: Primal Weapon mastery (Primal Weapon) (0.74)</sub>
+- First In Line <sub>feat</sub>
+- Empowered Summoning <sub>feat · nearest: Bonded Summoning (Summoner) (0.67)</sub>
+- For/Against <sub>feat</sub>
+- Electric Pulse <sub>feat</sub>
+- Take Life: Combat Prowess <sub>feat</sub>
+- Shinobi-Ware <sub>subclass</sub>
+- Primal Reverb <sub>feat · nearest: Primal Recovery (0.79)</sub>
+- Stone Adept <sub>feat</sub>
+- Red Technique Proficiency <sub>feat · nearest: Medical Proficiency (0.61)</sub>
+- Contagion <sub>feat</sub>
+- Unbreakable Catalyst <sub>feat · nearest: Unbreakable Will (0.63)</sub>
+- Paladin <sub>feat</sub>
+- Kinetic Overflow <sub>feat</sub>
+- Azure Lockout <sub>feat</sub>
+- Scribe Master <sub>subclass</sub>
+- Vorpal Casting <sub>feat · nearest: Vorpal Strike (Void Walker) (0.62)</sub>
+- Mobility Dance <sub>feat</sub>
+- Overture <sub>feat</sub>
+- Void Soul Awakening <sub>feat</sub>
+- Piston Legs <sub>feat</sub>
+- Juggernaut E.I.P <sub>feat</sub>
+- Sensory <sub>subclass</sub>
+- Brawny Engineering <sub>feat</sub>
+- Bonus Tool Infusion <sub>feat · nearest: Mokuton Infusion (0.75)</sub>
+- Primal Bully <sub>feat</sub>
+- Master Of Arbitration <sub>feat · nearest: Superior Arbitration (Arbiter Scout) (0.68)</sub>
+- Permeating Intoxicant <sub>feat</sub>
+- Sleeping Gas Trap <sub>consumable</sub>
+- Battle Techniques <sub>feat · nearest: Burst Techniques (0.67)</sub>
+- Terra Spikes <sub>feat</sub>
+- The Future Of Shinobi: S.N.B <sub>feat</sub>
+- Trick: Whirlwind <sub>feat</sub>
+- Master Of Hexes <sub>feat · nearest: Master of the Mundane (0.61)</sub>
+- Talent Voider <sub>feat</sub>
+- Undead Fortitude <sub>feat · nearest: Enduring Fortitude (0.65)</sub>
+- A Moment In Time <sub>feat</sub>
+- Shinobi's Karma: Body <sub>feat</sub>
+- Beyond Sight <sub>feat · nearest: Demon Sight (0.73)</sub>
+- Cloning Tactics <sub>feat · nearest: Clone Tactics (Cloning Scout) (0.77)</sub>
+- Spider's Web <sub>feat</sub>
+- Haunting Siphon <sub>feat</sub>
+- Vicious Technique <sub>feat</sub>
+- Stanced Combat <sub>feat · nearest: Nature enhanced Combat (0.6)</sub>
+- Mastery Of Self <sub>feat · same name, another class or clan: Taijutsu Specialist / Core features</sub>
+- Decisive Dance <sub>feat</sub>
+- Stun B.I.M <sub>feat</sub>
+- Ramp Up: Sukukaja <sub>feat</sub>
+- B.I.M Specialist <sub>feat</sub>
+- Fatal Surgeon <sub>feat</sub>
+- Chakra Fiber Barrier <sub>feat · nearest: Chakra Barrier (Barrier Scout) (0.72)</sub>
+- Alluring Words <sub>feat · nearest: Inspiring Words (0.62)</sub>
+- Master Of Focus <sub>feat · nearest: Master of Tactics (Tactical Scout) (0.64)</sub>
+- Heightened Senses <sub>feat · nearest: Heightened Battle Sense (0.71)</sub>
+- The Second Coming <sub>feat</sub>
+- Chakra Detection Radar <sub>feat</sub>
+- Scintillating Scotomas <sub>feat</sub>
+- Triple-Tap E.I.P <sub>feat</sub>
+- Brutish Assault <sub>feat · nearest: Blitz Assault (0.64)</sub>
+- Shinobi's Karma: Will <sub>feat</sub>
+- Supercharge <sub>feat</sub>
+- Morale Burst/Break <sub>feat</sub>
+- A Weapon To Surpass <sub>feat</sub>
+- Purple Technique ~ Juggernaut <sub>subclass</sub>
+- Shadow Wall <sub>feat · nearest: Shadow Arts (0.7)</sub>
+- Mule E.I.P <sub>feat</sub>
+- Sweet Miasma <sub>feat</sub>
+- Muscle Memory <sub>feat</sub>
+- Reboot Optics <sub>feat</sub>
+- Last Step: Phantasm Stance <sub>feat</sub>
+- Rebuilt Fortitude <sub>feat · nearest: Enduring Fortitude (0.65)</sub>
+- Ninjutsu Enhanced Ammunition <sub>feat</sub>
+- Entangling Threads <sub>feat</sub>
+- The Future Of Shinobi: Destruction <sub>feat</sub>
+- Sirens Influence <sub>feat · nearest: Layered Influence (Layered Reality) (0.69)</sub>
+- Inebriated Aura <sub>feat</sub>
+- Nothing Is A Surprise <sub>feat</sub>
+- Expert Combatant <sub>feat · same name, another class or clan: Medical-Nin / Combat Medic</sub>
+- Slingshot <sub>feat</sub>
+- Quarry <sub>feat</sub>
+- Wind Regalia <sub>feat</sub>
+- Cryptic Breakdown <sub>feat</sub>
+- Thorn Regalia <sub>feat</sub>
+- Gotta Do The Cooking By The Book <sub>feat</sub>
+- Life-Like Puppetry <sub>feat</sub>
+- Blade Draw <sub>feat · nearest: Blade Heart (0.6)</sub>
+- Samurai Form <sub>subclass</sub>
+- Summoners Will <sub>feat</sub>
+- Vibe Killer <sub>feat</sub>
+- Noxious Handiwork <sub>feat</sub>
+- The Future Of Shinobi: Weapons <sub>feat</sub>
+- Venomous Illusions <sub>feat</sub>
+- Warrior Of The Hex <sub>feat</sub>
+- Fluffy Snacks <sub>feat</sub>
+- Grappling Threads <sub>feat</sub>
+- Peerless Casting <sub>feat</sub>
+- Gravity Well B.I.M <sub>feat</sub>
+- Master Slayer <sub>feat · nearest: Master Silk Weaver (0.69)</sub>
+- Saving Grace <sub>feat</sub>
+- Phantom Blade Form <sub>subclass</sub>
+- Rapid Disorder <sub>feat</sub>
+- Flight Apparatus <sub>feat</sub>
+- Ironclad <sub>subclass</sub>
+- Environmental Adaptation <sub>feat · nearest: Environmental Affinity (B-Rank) (0.65)</sub>
+- Envious Theft <sub>feat</sub>
+- Black Iron <sub>feat</sub>
+- Vulture E.I.P <sub>feat</sub>
+- Frenzied Assault <sub>feat · nearest: Menacing Assault (0.6)</sub>
+- Controlled Chakra Flow <sub>feat</sub>
+- My Liege <sub>feat</sub>
+- Relay Station <sub>feat</sub>
+- Nothing Escapes Us <sub>feat</sub>
+- Perma Perk <sub>feat</sub>
+- Accelerated Movement <sub>feat</sub>
+- Reprisal <sub>feat</sub>
+- Deadly Tradition <sub>feat</sub>
+- Intelligent Design <sub>feat</sub>
+- Trick Paths <sub>feat</sub>
+- Raining Vortex <sub>feat</sub>
+- Defibrillator Paws <sub>feat</sub>
+- White Technique ~ Weaver <sub>subclass</sub>
+- Sealsmith Expert <sub>feat</sub>
+- Lightning Adept <sub>feat · nearest: Chaining Adept (0.64)</sub>
+- Combo Breaker <sub>feat · nearest: Bone Breaker (0.67)</sub>
+- Staggering Blow <sub>feat · nearest: Staggering Will (0.71)</sub>
+- Mechanical Arm <sub>feat</sub>
+- Integrated Poison Compartment <sub>feat</sub>
+- Destructive Dance <sub>feat</sub>
+- Mech Pilot <sub>feat</sub>
+- Bonus Tool Infusion <sub>feat · nearest: Mokuton Infusion (0.75)</sub>
+- Roar Regalia <sub>feat</sub>
+
+</details>
+
+<details><summary>summons (76)</summary>
+
+- Pack Master <sub>feat · nearest: Beast Master (0.64)</sub>
+- Tokage's Trickery: <sub>feat</sub>
+- Tokage's Clock-In <sub>feat</sub>
+- Deadly Gaze <sub>feat</sub>
+- Hiss <sub>feat</sub>
+- Concentrated Effort <sub>feat</sub>
+- Usagi Break <sub>feat · nearest: Data Break (0.6)</sub>
+- Summoning: Tracking Beast <sub>feat</sub>
+- Dog / Wolf <sub>feat</sub>
+- Venom Sacks <sub>feat</sub>
+- Predator <sub>feat · nearest: Apex Predator (11th) (0.67)</sub>
+- Bite <sub>weapon</sub>
+- Kugsha <sub>feat</sub>
+- Usagi Power <sub>feat · nearest: Aura of Power (in the aura) (0.64)</sub>
+- Usagi Swirl <sub>feat</sub>
+- Inu Assault <sub>feat · nearest: Blitz Assault (0.67)</sub>
+- Right Hand <sub>feat</sub>
+- Movement Speed <sub>feat · nearest: Sovereign of Speed (0.63)</sub>
+- Hunter <sub>feat · nearest: The Hunter (0.67)</sub>
+- Consume <sub>feat</sub>
+- Summoning: Digging Beast <sub>feat</sub>
+- Summoning: Messenger Beast <sub>feat</sub>
+- Serrated Fangs <sub>feat</sub>
+- Movement Speed <sub>feat · nearest: Sovereign of Speed (0.63)</sub>
+- Inu Growl <sub>feat</sub>
+- Usagi Casting <sub>feat</sub>
+- Usagi Duplicity <sub>feat</sub>
+- Kicks <sub>weapon</sub>
+- Young Kugsha <sub>feat</sub>
+- Usagi Flexibility <sub>feat</sub>
+- Usagi Prowl <sub>feat</sub>
+- Tail <sub>weapon</sub>
+- Dog / Wolf Senses <sub>feat</sub>
+- Inu Fangs <sub>feat</sub>
+- Tamaskan <sub>feat</sub>
+- Snake <sub>feat</sub>
+- Devils Glare <sub>feat</sub>
+- Iron Fangs <sub>feat</sub>
+- Bite <sub>weapon</sub>
+- Young Tamaskan <sub>feat</sub>
+- Inu Distraction <sub>feat · nearest: Distraction (0.79)</sub>
+- Controller <sub>feat</sub>
+- Defender <sub>feat</sub>
+- Vanishing Fang <sub>feat</sub>
+- Hebi Warfare <sub>feat · nearest: Warfare (0.64)</sub>
+- Unrelenting Fang <sub>feat</sub>
+- Usagi Scaling <sub>feat</sub>
+- Caster <sub>feat</sub>
+- Usagi Blitz <sub>feat</sub>
+- Inuit <sub>feat</sub>
+- Inu Howl <sub>feat</sub>
+- Young Inuit <sub>feat</sub>
+- Poison Sacks <sub>feat</sub>
+- Prey Maker <sub>feat</sub>
+- Snake Senses <sub>feat</sub>
+- Hare/Rabbit Senses <sub>feat</sub>
+- Usagi Union <sub>feat</sub>
+- Usagi Senses <sub>feat</sub>
+- Cobra Hood <sub>feat</sub>
+- Usagi Reactions <sub>feat</sub>
+- Apex <sub>feat</sub>
+- Inu Prowl <sub>feat</sub>
+- Usagi Hunter <sub>feat</sub>
+- Constrict <sub>feat</sub>
+- Usagi Skyfall <sub>feat</sub>
+- Supporter <sub>feat</sub>
+- Tokage's Venomous Flesh <sub>feat</sub>
+- Vipers Fang <sub>feat</sub>
+- Swift Fangs <sub>feat</sub>
+- Hare/Rabbit <sub>feat</sub>
+- Striker <sub>feat</sub>
+- Lurker <sub>feat</sub>
+- Inu Tactics <sub>feat · nearest: Tactics (0.67)</sub>
+- Usagi Tribalism <sub>feat</sub>
+- Alpha Predator <sub>feat · nearest: Apex Predator (11th) (0.77)</sub>
+- Lizard <sub>feat</sub>
+
+</details>
+
+<details><summary>t7-backgrounds (174)</summary>
+
+- Heart Of Darkness <sub>feat</sub>
+- Of The Land <sub>feat</sub>
+- Memento From A Supporter <sub>loot</sub>
+- Inheritance Work <sub>feat</sub>
+- ANBU Trained <sub>background</sub>
+- Almost The Chosen One <sub>background</sub>
+- Parents/Home Token <sub>loot</sub>
+- Reformed <sub>background</sub>
+- Names, Faces, And Places <sub>feat</sub>
+- Memento Of Fame <sub>loot</sub>
+- Smuggler <sub>background</sub>
+- Inheritance <sub>loot</sub>
+- Scent OF The Wild Lands <sub>feat · nearest: Step of the Wind (0.61)</sub>
+- Pirate <sub>background</sub>
+- Criminal <sub>background</sub>
+- Monster Book Or Story Book <sub>loot</sub>
+- Mysterious Letter <sub>loot</sub>
+- Gambler <sub>background</sub>
+- Hunter's Instinct <sub>feat</sub>
+- Cloak With Hood <sub>equipment</sub>
+- Clone <sub>background</sub>
+- Mercenary <sub>background</sub>
+- Passed Down Prized Clan Trophy <sub>loot</sub>
+- Innate Talent <sub>feat</sub>
+- Lonely Living <sub>feat</sub>
+- Let's Make It Interesting <sub>feat</sub>
+- Ceremonial Weapon <sub>loot</sub>
+- Belaying Pin <sub>loot</sub>
+- Chef <sub>background</sub>
+- Android/Robot <sub>background</sub>
+- Hunter Of Beasts <sub>background</sub>
+- Soldier <sub>background</sub>
+- Bounty Hunter <sub>background</sub>
+- Detective <sub>background</sub>
+- Treasure Hunter <sub>background</sub>
+- Shelter Of The Faithful <sub>feat</sub>
+- Assassin's Tools <sub>loot</sub>
+- Knowledge <sub>feat</sub>
+- Low Expectation <sub>feat</sub>
+- Time Traveler <sub>background · nearest: Traveler (0.67)</sub>
+- Infiltrator <sub>background</sub>
+- In The Order's Grace <sub>feat</sub>
+- Veteran Warrior <sub>background</sub>
+- Solidarity <sub>feat</sub>
+- Bolt Cutter <sub>loot</sub>
+- Shoulder Bag Full Of Oddities <sub>container</sub>
+- Like Minded Men <sub>feat</sub>
+- Created To Succeed <sub>feat</sub>
+- Trinke Representative Of The Future State Of The World <sub>loot</sub>
+- Well-Informed <sub>feat</sub>
+- Athlete <sub>background</sub>
+- Monastic Symbol <sub>loot</sub>
+- Safe Haven <sub>feat</sub>
+- Object From A Successful Robbery <sub>loot</sub>
+- Rustic Hospitality <sub>feat</sub>
+- Trinket From A Previous Bounty <sub>loot</sub>
+- (Un)Retired Ninja <sub>background</sub>
+- Blacksmith <sub>background</sub>
+- Criminal Contact <sub>feat</sub>
+- Sailor <sub>background</sub>
+- Incense <sub>loot</sub>
+- Careful Selection <sub>feat</sub>
+- Proof Of First Contract <sub>loot</sub>
+- Homeland Memento <sub>loot</sub>
+- Memento Of Unsuccessful Expedition <sub>loot</sub>
+- Bridges Not Yet Burned <sub>feat</sub>
+- Shiny Stone <sub>loot</sub>
+- Villager <sub>background</sub>
+- Keepsake From Your Old Home <sub>loot</sub>
+- Propechy Book About Your Brother <sub>loot</sub>
+- Infamy <sub>feat</sub>
+- Sketchbook <sub>loot</sub>
+- Small Stole Or Gifted Item By Former Master <sub>loot</sub>
+- Barbarian <sub>background</sub>
+- Magician <sub>background</sub>
+- Inventor <sub>background</sub>
+- Knife With A Symbol Of Godfather <sub>loot</sub>
+- Known Artisan <sub>feat</sub>
+- Lucky Charm <sub>loot</sub>
+- Book Of Recipes <sub>loot</sub>
+- Hammer <sub>loot</sub>
+- Military Rank <sub>feat</sub>
+- Alibi <sub>feat</sub>
+- Dark Cloak <sub>equipment</sub>
+- Charlatan <sub>background</sub>
+- Criminal Memento <sub>loot</sub>
+- First Hand Experience <sub>feat</sub>
+- Artisan <sub>background</sub>
+- Bad Reputation <sub>feat</sub>
+- Wooden Case With A Map To A Dungeon <sub>loot</sub>
+- Charlatan Con Tools <sub>loot</sub>
+- Small Knife <sub>loot</sub>
+- Bandit <sub>background</sub>
+- A Life Once Lived <sub>feat</sub>
+- Trinket Of Your Past <sub>loot</sub>
+- Courier <sub>background</sub>
+- Patch Of Fur <sub>loot</sub>
+- Parchment <sub>loot</sub>
+- Historian <sub>background</sub>
+- Elementary Knowledge <sub>feat</sub>
+- Shovel <sub>equipment</sub>
+- Teacher <sub>background</sub>
+- Trinket From Your Childhood <sub>loot</sub>
+- Flask <sub>loot</sub>
+- Sack With Trade Goods <sub>container</sub>
+- Mind For Machines <sub>feat</sub>
+- Token From a Former Student <sub>loot</sub>
+- Refine And Repair <sub>feat</sub>
+- Without Borders <sub>feat</sub>
+- Doctor <sub>background</sub>
+- Outsider's Perspective <sub>feat</sub>
+- False Identity <sub>feat · nearest: False Security (0.62)</sub>
+- Hired Blade <sub>feat</sub>
+- Wild Child <sub>background · nearest: War Child (0.67)</sub>
+- Failure <sub>background</sub>
+- Memento From Your Past <sub>loot</sub>
+- Amnesiac <sub>background</sub>
+- Insurgent <sub>background</sub>
+- Assassin <sub>background</sub>
+- Acolyte <sub>background</sub>
+- Monk <sub>background</sub>
+- Folk Hero <sub>background</sub>
+- Fancy Ring <sub>loot</sub>
+- Eye Of The Guardian <sub>feat</sub>
+- Inheritor <sub>background</sub>
+- Identification Papers <sub>loot</sub>
+- Favor Of An Admirer <sub>loot</sub>
+- The Feeling Is Mutual <sub>feat</sub>
+- Favorite Trinket <sub>loot</sub>
+- Athlete's Memories <sub>loot</sub>
+- Detective Badge <sub>loot</sub>
+- Test Subject <sub>background</sub>
+- Farmer <sub>background</sub>
+- Mistaken Identity <sub>feat</sub>
+- Assortment Of Tinkering Supplies <sub>loot</sub>
+- Friend Of The Family <sub>feat</sub>
+- Rogue-Nin <sub>background</sub>
+- Witch/Warlock <sub>background</sub>
+- Contact Network <sub>feat · nearest: Static Network (0.64)</sub>
+- Bodyguard <sub>background</sub>
+- Doctoral Notes <sub>loot</sub>
+- Gourmet Food <sub>feat</sub>
+- Samurai Born <sub>background</sub>
+- Black Sheep <sub>background</sub>
+- Slave <sub>background</sub>
+- Quick Finder <sub>feat</sub>
+- Prisoner <sub>background</sub>
+- Name Dropping <sub>feat</sub>
+- Back On The Right Side Of The Law <sub>feat</sub>
+- Small Memento From Your Village <sub>loot</sub>
+- Doctor Certification <sub>loot</sub>
+- Sibling Of The Chosen One <sub>feat</sub>
+- Tragic Past <sub>background</sub>
+- Threat Assessment <sub>feat</sub>
+- By Popular Demand <sub>feat · nearest: Back by popular Demand (0.79)</sub>
+- Relic <sub>loot</sub>
+- Famous Lineage <sub>background</sub>
+- Memento From Former Life <sub>loot</sub>
+- Samurai Soul <sub>feat</sub>
+- For The Amusement Of The Public <sub>feat</sub>
+- Scrounger <sub>feat</sub>
+- Notorious <sub>feat</sub>
+- Shinobi Scientist <sub>background</sub>
+- Researcher <sub>feat</sub>
+- Gangstar <sub>background</sub>
+- Butler/Maid <sub>background</sub>
+- Insignia Of Rank <sub>loot</sub>
+- Trophy From A Fallen Enemy <sub>loot</sub>
+- Hero's Reputation <sub>feat</sub>
+- Easily Concealed Bauble <sub>loot</sub>
+- Gladiator <sub>background</sub>
+- Ship's Passage <sub>feat</sub>
+- Echoes Of Victory <sub>feat</sub>
+- Exile <sub>background</sub>
+
+</details>
+
+<details><summary>t7-clan (1246)</summary>
+
+- Laser Vision <sub>spell</sub>
+- Latent Luminocity II <sub>feat</sub>
+- Quicken Recuperation <sub>feat</sub>
+- Latent Toxicity IV <sub>feat</sub>
+- Lyrical Screamsheet <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Covering Fire <sub>spell</sub>
+- Dragon Might <sub>feat</sub>
+- Combat Ready! <sub>feat</sub>
+- A Living Source <sub>feat</sub>
+- Thunder's Call <sub>feat</sub>
+- Latent Psychoawareness <sub>feat</sub>
+- Kido Technique Bakudo #61 Rikujokoro <sub>spell</sub>
+- Rapid Fire Handguns <sub>spell</sub>
+- Cellular Alteration <sub>spell</sub>
+- Evolved Eye Awakening <sub>feat</sub>
+- Chakra Cannon Buster <sub>spell</sub>
+- Latent Shikai II <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Infinite Space <sub>spell</sub>
+- Heat-seeking Missiles <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Children of the Sky IV <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- True Fire of Samadhi <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Yoru <sub>race</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Call of the Void Lesser Shade <sub>spell</sub>
+- Latent Polendina <sub>feat</sub>
+- Power Crusher <sub>spell · nearest: Bone Crusher (0.75)</sub>
+- Latent Sword Trance III <sub>feat</sub>
+- Latent Master of Fear III <sub>feat · nearest: Nara: Latent Master of Shadows II (0.65)</sub>
+- Latent Rockerboy Swag I <sub>feat</sub>
+- Latent Link to the Other Side I <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Myoboku Connections III <sub>feat</sub>
+- Call to the Void Deific Shade <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Boosters <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Magnified Sight <sub>feat</sub>
+- Soichi <sub>feat</sub>
+- Latent Adaptability II <sub>feat</sub>
+- Comet Rain <sub>spell</sub>
+- Cat Scratch Fever <sub>spell</sub>
+- Detain Stun <sub>spell</sub>
+- Tenro <sub>race</sub>
+- Latent Destruction Release II <sub>feat</sub>
+- Latent Intuitive Investigator II <sub>feat</sub>
+- Kyutaigan <sub>feat</sub>
+- Restorative Power IV <sub>feat</sub>
+- Latent Toxicity II <sub>feat</sub>
+- Total Destruction <sub>feat</sub>
+- Mechanical Nature <sub>feat</sub>
+- Bestial Art Caster <sub>feat · nearest: Bestial Art: Hunter (A-Rank) (0.81)</sub>
+- Spontaneous Recovery Fever <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Sacred Touch <sub>feat</sub>
+- Latent Big Iron III <sub>feat</sub>
+- Latent Naibugan III <sub>feat · nearest: Kuru: Latent Kurugan III (0.6)</sub>
+- Toxic Display <sub>feat</sub>
+- Immaterial Sight 2 <sub>feat</sub>
+- General Literacy <sub>feat</sub>
+- Chain of  Destruction <sub>feat</sub>
+- Eco Shift <sub>spell</sub>
+- Scrying <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Toton <sub>feat</sub>
+- Umbral Channeler <sub>feat</sub>
+- Witch Bolt <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Atlesian Blade Rush <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Hohou Technique Sky Step <sub>spell</sub>
+- Latent Calm Nimbus III <sub>feat</sub>
+- Latent Ninneko - Ninja Cat <sub>feat</sub>
+- Latent Bold Presence II <sub>feat</sub>
+- Locate <sub>spell</sub>
+- Uplifting Shadows <sub>feat</sub>
+- Caustic Breath <sub>feat</sub>
+- Kashimo <sub>race</sub>
+- Serpent Might <sub>feat</sub>
+- Drunken Might <sub>feat</sub>
+- Myoboku Connections <sub>feat</sub>
+- Reach of Shadows <sub>spell · nearest: Cloak of Shadows (0.62)</sub>
+- Dead Zone <sub>spell</sub>
+- Crimson Blaster <sub>spell · nearest: Fire Release: Crimson Spider (0.64)</sub>
+- Sankaku Style Dangerous Geometry <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Natural Magick II <sub>feat</sub>
+- Latent Wukong (Low-Class) <sub>feat</sub>
+- Absorption Seal <sub>spell</sub>
+- Efficient Transformer <sub>feat</sub>
+- Latent Chain of Destruction III <sub>feat</sub>
+- Disintegrating Jutsu <sub>feat</sub>
+- Fire Fist Stance <sub>feat · nearest: Frog Fist Stance (0.79)</sub>
+- Kido Technique Hado #90 Kurohitsugi <sub>spell</sub>
+- Silverhand <sub>race</sub>
+- Turn up the Volume! <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Mitotitc Regeneration II <sub>feat · nearest: Senju: Latent Mitotic Regeneration II (0.81)</sub>
+- Mecha-Mode Terrain <sub>spell</sub>
+- Fire Literacy <sub>feat</sub>
+- Latent Akushu Gear <sub>feat</sub>
+- Latent Link to the Other Side II <sub>feat</sub>
+- Latent Junsugan III <sub>feat · nearest: Kuru: Latent Kurugan III (0.65)</sub>
+- Hellfire Rebuke <sub>spell · nearest: Hellfire Jets (0.64)</sub>
+- Latent Echolocation I <sub>feat</sub>
+- Echolocation <sub>feat</sub>
+- Cerealian Clan Jutsu <sub>feat</sub>
+- Crane's Skill <sub>feat</sub>
+- Latent Bionic Enhancement I <sub>feat</sub>
+- Cloud Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.71)</sub>
+- Latent School of Academia I <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Master of Fear II <sub>feat · nearest: Nara: Latent Master of Shadows II (0.65)</sub>
+- Dimensional Rift <sub>spell</sub>
+- Soni <sub>feat</sub>
+- Sozo Art Dragonfly Cutter <sub>spell</sub>
+- Soul Possession <sub>feat</sub>
+- Shinobi's Sacrifice <sub>feat</sub>
+- Azure Flame <sub>feat</sub>
+- Latent Precise Fighter II <sub>feat</sub>
+- Combustion Combo <sub>spell</sub>
+- Dragon's Skill <sub>feat</sub>
+- Interior Vision III <sub>feat</sub>
+- Latent Accumulated Voltage I <sub>feat</sub>
+- Tortoise's Skill <sub>feat</sub>
+- Caustic Surge <sub>feat · nearest: Magnetic Surge (0.69)</sub>
+- Command Flames <sub>spell</sub>
+- Paranormal Vision <sub>feat</sub>
+- Advanced Tracking <sub>feat</sub>
+- Battle Instinct <sub>feat</sub>
+- Expanded Tenketsu Network <sub>feat</sub>
+- Legendary Set <sub>spell</sub>
+- Kirin's Skill <sub>feat</sub>
+- Destruction Release Chakra Infusion <sub>spell</sub>
+- Disaster <sub>spell</sub>
+- Clairvoyance <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Bionic Enhancement III <sub>feat</sub>
+- Limitless Barrier <sub>feat</sub>
+- Feral Combatant <sub>feat · nearest: Expert Combatant (Combat Medic) (0.67)</sub>
+- Cat Call <sub>spell</sub>
+- Staff Casting Focus <sub>feat</sub>
+- Bankai <sub>feat</sub>
+- Ochre Flame <sub>feat</sub>
+- Battle Junkie <sub>feat</sub>
+- Limitless Reserves <sub>feat</sub>
+- Fuinjutsu Literacy <sub>feat</sub>
+- Floating Array <sub>feat</sub>
+- Imbued Damage (3 Points) <sub>feat</sub>
+- Sound Release Vibrating Echo Tremor <sub>spell</sub>
+- Medical Haze Vol 2 <sub>spell</sub>
+- Azure Dragon Spirit <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Ryougi Fencing <sub>feat</sub>
+- Aspect of the Moonmaiden Third Eye <sub>spell</sub>
+- Gerotora <sub>feat</sub>
+- Enhanced Sight <sub>feat</sub>
+- Space-Time Literacy <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Hutetsuu <sub>race</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Dimensional Walker <sub>feat</sub>
+- Elemental Toads <sub>feat · nearest: Elemental Cloak (10th) (0.79)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Natural Magick <sub>feat</sub>
+- Latent Feel the Heat <sub>feat</sub>
+- Destruction Release Destructive Aura <sub>spell</sub>
+- Burn It Down <sub>feat</sub>
+- Smoldering Embers <sub>feat</sub>
+- Latent Analytic Eye II <sub>feat</sub>
+- Latent Mechanical Resilience II <sub>feat</sub>
+- Constant Release Shikai <sub>feat</sub>
+- Straight Blade Trance <sub>feat</sub>
+- Kurashi Clan Jutsu <sub>feat</sub>
+- Gatecrash <sub>spell</sub>
+- Latent Kyutaigan I <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Natural Selection <sub>feat · nearest: Natural Transposition (Pathfinder Scout) (0.6)</sub>
+- Bionic Savant <sub>feat</sub>
+- Psyche Cleanser <sub>spell</sub>
+- Sonic Tinkerer <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Cumulonimbus Clouds <sub>feat</sub>
+- Latent Truest Sight <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Forceful Will <sub>feat · nearest: Forceful Strike (0.64)</sub>
+- Bionic Technique <sub>feat</sub>
+- Latent Zanpakuto II <sub>feat</sub>
+- Cloud Release Flying Nimbus <sub>spell</sub>
+- Potent Killer <sub>feat</sub>
+- Latent Spectrum III <sub>feat</sub>
+- Latent Undetectable Chakra II <sub>feat</sub>
+- Akushu <sub>race</sub>
+- Tears of the Moon <sub>spell · nearest: Kiss of the Moon (0.69)</sub>
+- Toxicity Release <sub>feat · nearest: Medical Release (0.6)</sub>
+- Latent Battle Junkie III <sub>feat</sub>
+- Latent Soul Invocation III <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- For Who? <sub>feat</sub>
+- Tenro Techniques <sub>feat · nearest: Reapers Techniques (0.67)</sub>
+- Rusher's Finesse <sub>feat</sub>
+- Conditional Seals <sub>feat</sub>
+- Latent Body and Mind I <sub>feat · nearest: Hardened Body & Mind (0.68)</sub>
+- Gansuringa's Mantle <sub>spell</sub>
+- Critical (1 Point) <sub>feat · nearest: Critical Focus (0.67)</sub>
+- Aspect of the Moonmaiden Moongazing <sub>spell</sub>
+- Empty Void <sub>feat</sub>
+- Latent 100 Percent II <sub>feat</sub>
+- Latent Alternate Fates II <sub>feat</sub>
+- Latent Witch's Path <sub>feat</sub>
+- Toxic Release Murderous Breath <sub>spell</sub>
+- Latent Enhanced Sight III <sub>feat</sub>
+- Aura Training <sub>feat</sub>
+- Limitless Movement <sub>spell · nearest: Silent Movement (0.65)</sub>
+- Latent Kyutaigan III <sub>feat · nearest: Kuru: Latent Kurugan III (0.6)</sub>
+- Latent Cerealian <sub>feat</sub>
+- Kyutaigan Evolution <sub>feat</sub>
+- Latent Sonic Gadgets I <sub>feat</sub>
+- Sundering Stare <sub>spell · nearest: Sundering Strike (0.8)</sub>
+- Infernal Inferno <sub>feat</sub>
+- Slugger's Finesse <sub>feat</sub>
+- Shared Power <sub>feat · nearest: Shared Willpower (0.73)</sub>
+- Sankaku Style Wombo Combo <sub>spell</sub>
+- Refined Gas Rig <sub>feat</sub>
+- Analityc Eye <sub>feat</sub>
+- No Stole Left Unturned <sub>feat</sub>
+- Latent Fire Fist Stance III <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Crimson Glare <sub>feat · nearest: Crimson Pact (0.67)</sub>
+- Catlike Reflexes <sub>feat</sub>
+- Feline Senses <sub>feat</sub>
+- Otherworldly Sight <sub>feat</sub>
+- Latent Wicker Basket Technique <sub>feat</sub>
+- Far Sight 1 <sub>feat</sub>
+- Destruction Release Weapon of Destruction <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Constructed Form <sub>feat</sub>
+- Inner Awakening <sub>feat · nearest: Synthetic Awakening (0.61)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Kido Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.69)</sub>
+- Link to the Other Side <sub>feat</sub>
+- Latent Hutetsuu <sub>feat</sub>
+- Metal Soul of Rage and Fear <sub>spell</sub>
+- Dark Omen Heart of Newt <sub>spell</sub>
+- Zanpakuto <sub>feat</sub>
+- Shinigami <sub>race</sub>
+- Solar Flare <sub>spell</sub>
+- Enhanced Damage (1 Point) <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Danger Points <sub>feat</sub>
+- Latent Frog Stack I <sub>feat</sub>
+- Latent Self-Made Legend I <sub>feat</sub>
+- Kido Technique Bakudo #8 Seki <sub>spell</sub>
+- The Lone Sniper <sub>feat · nearest: The Zone: Spent (0.62)</sub>
+- Cremate The Self <sub>spell</sub>
+- Nature Sight <sub>feat</sub>
+- Greyscale <sub>feat</sub>
+- Latent Big Iron II <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Mecha Protocol III <sub>feat</sub>
+- Latent Danger Points <sub>feat</sub>
+- Latent Ouyoku <sub>feat</sub>
+- Rythmic Caster <sub>feat</sub>
+- Expel Soul <sub>spell</sub>
+- Otogi <sub>race</sub>
+- Sword Trance <sub>feat</sub>
+- Light Releas Radiant Shield <sub>spell</sub>
+- Fathomless Resistance <sub>feat</sub>
+- Latent Tenro <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Naibugan <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Transcendent Medicine <sub>feat · nearest: Twisted Medicine (Necrotic Hand) (0.6)</sub>
+- The Walkers <sub>feat</sub>
+- Synthetic Skill <sub>feat · nearest: Synthetic Awakening (0.61)</sub>
+- Rockerboy Swag <sub>feat</sub>
+- Latent Conditional Seals II <sub>feat</sub>
+- True Grit <sub>feat</sub>
+- Cat Food Clone <sub>spell · nearest: Wood Release: Wood Clone (0.67)</sub>
+- Reverse Four Symbols Sealing <sub>spell</sub>
+- Destruction Release Destructive Bolt <sub>spell</sub>
+- Bionic Enhancement <sub>feat · nearest: Defensive Enhancement (0.65)</sub>
+- Empowering <sub>feat</sub>
+- Atlesian Blade Binding <sub>spell</sub>
+- Latent Accumulated Voltage II <sub>feat</sub>
+- Cat Eye Trick <sub>spell</sub>
+- Toxic Release Toxic Bellow <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Seol <sub>race</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Echo-Precision <sub>feat · nearest: Lethal Precision (0.73)</sub>
+- Prelude to Destruction <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Pure Destruction <sub>feat</sub>
+- Crown of Rock <sub>spell</sub>
+- Latent Intuitive Investigator <sub>feat</sub>
+- Latent Cloud Release III <sub>feat · nearest: Senju: Latent Wood  Release III (0.68)</sub>
+- Latent Boosters I <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Fire Fist Stance I <sub>feat</sub>
+- Latent Kato <sub>feat</sub>
+- Highspeed Processor <sub>feat</sub>
+- Self Immolation <sub>feat · nearest: Immolation (0.71)</sub>
+- Latent Synthetic Origins <sub>feat</sub>
+- Sound Release Slicing Soundwaves <sub>spell</sub>
+- Efficient Embers <sub>feat · nearest: Efficient Chain (0.64)</sub>
+- Truest Sight <sub>feat</sub>
+- Latent Intelligent Attacks I <sub>feat</sub>
+- Epic Display <sub>feat</sub>
+- Revenant Wiring <sub>feat</sub>
+- Unwavering Hope <sub>feat</sub>
+- Latent Forcefull Will II <sub>feat · nearest: Fūshin: Latent Forceful Gale II (0.62)</sub>
+- Latent Paranormal Vision <sub>feat</sub>
+- Latent Mugen <sub>feat</sub>
+- Kido Defensive Body <sub>feat</sub>
+- Koi's Skill <sub>feat</sub>
+- Mind of the Machinist <sub>feat · nearest: Path of the Archivist (0.61)</sub>
+- Latent Floating Array III <sub>feat</sub>
+- Photographic Memory <sub>feat</sub>
+- Senju Life Force <sub>feat</sub>
+- Latent Otogi <sub>feat</sub>
+- Pillar of Suffering <sub>spell</sub>
+- Latent Manipulative Bloodline I <sub>feat</sub>
+- Latent Momochi <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Receive You <sub>feat</sub>
+- Medical Haze Vol 1 <sub>spell</sub>
+- Destruction Release Blast of Destruction <sub>spell</sub>
+- Primal Fist Expert <sub>feat</sub>
+- Spider Might <sub>feat</sub>
+- Ascended Soul <sub>feat</sub>
+- Kido Technique Hado #33 Sokatsui <sub>spell</sub>
+- Big Iron <sub>feat</sub>
+- School of Academia <sub>feat</sub>
+- Sogo <sub>feat</sub>
+- Latent Strong Bloodline I <sub>feat</sub>
+- Bodhisativa Spirit <sub>feat</sub>
+- Latent Floating Array I <sub>feat</sub>
+- Bright Sight <sub>feat</sub>
+- Latent Dimensional Pocket <sub>feat · nearest: Genwa: Latent Dimension Walker (0.62)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Mugen <sub>race</sub>
+- Aspect of the Moonmaiden Soar <sub>spell</sub>
+- Latent Forceful Will I <sub>feat · nearest: Fūshin: Latent Forceful Gale I (0.64)</sub>
+- Latent Feline Nature I <sub>feat</sub>
+- Latent Feline Senses II <sub>feat</sub>
+- Head in the Clouds <sub>feat</sub>
+- 100 Percent <sub>feat</sub>
+- Latent Bestial Tranformation IV <sub>feat</sub>
+- Multifold Exorcism <sub>spell</sub>
+- Open Eyes <sub>spell</sub>
+- Composite Chassis <sub>feat</sub>
+- Trickster's Might <sub>feat · nearest: Tricksters Blink (0.64)</sub>
+- Bold Display <sub>feat</sub>
+- Red Reversal <sub>spell</sub>
+- Cloud Release Vapor Trail Explosion <sub>spell</sub>
+- Latent Master of Seals I <sub>feat · nearest: Nara: Latent Master of Shadows I (0.68)</sub>
+- Life Stage First Chord <sub>spell</sub>
+- Unwavering Belief <sub>feat</sub>
+- Genju Kohsaku <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Frog Stack II <sub>feat</sub>
+- Latent Senju <sub>feat</sub>
+- Spectrum <sub>feat</sub>
+- Latent Naibugan IV <sub>feat</sub>
+- Caustic Saturation <sub>feat</sub>
+- Latent Battle Junkie II <sub>feat · nearest: Kaguya: Latent Battle Hungry II (0.62)</sub>
+- Lifeforce Chakra <sub>feat</sub>
+- Latent Kyutaigan IV <sub>feat</sub>
+- Latent Spirit Walk I <sub>feat</sub>
+- Toxic Release <sub>feat · nearest: Wood Release (0.67)</sub>
+- Unique Killer <sub>feat</sub>
+- Latent Preternatural Awareness II <sub>feat</sub>
+- Auditory Literacy <sub>feat</sub>
+- Suppress Disruption <sub>feat · nearest: Chakra Disruption (0.61)</sub>
+- Latent Calm Nimbus II <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Herculean Spirit <sub>feat</sub>
+- Venomous Breath <sub>spell · nearest: Medical Release: Venomous Reflux (0.62)</sub>
+- Latent Shikai I <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Deduce Path <sub>feat</sub>
+- Latent Alternate Fates I <sub>feat</sub>
+- Latent Echolocation II <sub>feat</sub>
+- Enhanced Attack (1 Point) <sub>feat · nearest: Pincer Attack (0.64)</sub>
+- A Witches Path <sub>feat</sub>
+- Toxic Release Fume Form <sub>spell</sub>
+- I Aim With My Eye <sub>feat</sub>
+- Latent Primal Fist Stance I <sub>feat</sub>
+- Visions <sub>feat</sub>
+- Hellfire Constitution <sub>feat</sub>
+- Inner Demon <sub>feat · nearest: Inner Self (0.6)</sub>
+- Latent Strong Bloodline II <sub>feat</sub>
+- Latent Mecha-nin <sub>feat</sub>
+- Toton <sub>race</sub>
+- Dual Life <sub>feat</sub>
+- Latent Shared Power II <sub>feat</sub>
+- Latent Spectrum II <sub>feat</sub>
+- Beats's Finesse <sub>feat</sub>
+- Earthbound Impermanence <sub>spell</sub>
+- Ravaging Combos <sub>feat</sub>
+- First Impressions <sub>feat</sub>
+- Ninneko Jutsu <sub>feat</sub>
+- Agresive Rift <sub>spell</sub>
+- Restorative Power III <sub>feat</sub>
+- Absolute Chain <sub>feat</sub>
+- Summoning Toad's Fire <sub>spell</sub>
+- Overload <sub>spell</sub>
+- Toxic Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.71)</sub>
+- Latent School of Academia IV <sub>feat</sub>
+- Monster in the Mist <sub>feat</sub>
+- Paw Swipe <sub>spell</sub>
+- Waxing Crescent Eclipse <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Atlesian Blade Dance <sub>spell</sub>
+- Hakaiton <sub>race</sub>
+- Latent Sword Trance IV <sub>feat</sub>
+- Latent Toxic Release I <sub>feat · nearest: Futton: Latent Boil Release I (0.63)</sub>
+- Improved Optics <sub>feat</sub>
+- Latent Chain of Destruction II <sub>feat</sub>
+- Polendina Hijutsu <sub>feat · nearest: Yoton: D-Rank Hijutsu (0.65)</sub>
+- Riftwalking <sub>feat</sub>
+- Cloud Release Razor Blade Rain <sub>spell</sub>
+- Feline Nature <sub>feat</sub>
+- Latent Self Immolation I <sub>feat</sub>
+- Hellfire Lance <sub>spell · nearest: Scorch Release: Hellfire Murder (0.64)</sub>
+- Forceful (1 Point) <sub>feat</sub>
+- Latent Cloud Release II <sub>feat · nearest: Senju: Latent Wood  Release II (0.67)</sub>
+- Latent Heated Fight I <sub>feat</sub>
+- Devil Circus <sub>spell · nearest: Devil Sight (0.6)</sub>
+- Gold Flame <sub>feat</sub>
+- Awaiting Penumbra <sub>spell</sub>
+- Latent Dual Mind III <sub>feat</sub>
+- Spirit Shot <sub>spell · nearest: Burst Shot (0.6)</sub>
+- Soul Specialties <sub>feat</sub>
+- Teleport <sub>spell</sub>
+- Latent Sankaku <sub>feat</sub>
+- Toad Spying Technique <sub>spell · nearest: Toad Song (0.7)</sub>
+- Variant Senju <sub>race</sub>
+- Jiraiya's Legacy <sub>feat</sub>
+- Bestial Transformation <sub>feat</sub>
+- Latent Blood of the Coven <sub>feat · nearest: Ryu: Latent Blood of The Dragon (0.68)</sub>
+- Explosive Specialization <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Mechanical Resilience III <sub>feat</sub>
+- Latent Dual Mind II <sub>feat</sub>
+- Latent Evolved Eye Awakening II <sub>feat</sub>
+- Master of Seals <sub>feat · nearest: Master of Reality (Layered Reality) (0.73)</sub>
+- Eardrum Rupturer <sub>feat</sub>
+- Latent Spectrum I <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Tobirama's Legacy <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- The Wall <sub>feat</sub>
+- Latent Wukong Agility II <sub>feat</sub>
+- Baptism by Fire <sub>feat</sub>
+- Shadow Weaver <sub>feat · nearest: Shadow stalker (0.69)</sub>
+- Latent Heated Fight II <sub>feat</sub>
+- Lever-Action Insight <sub>feat</sub>
+- Latent Akushu <sub>feat</sub>
+- Haunting Darkness <sub>spell</sub>
+- Cosmic Lilac <sub>feat</sub>
+- Sozo Algorithm <sub>feat</sub>
+- Kido Technique Hado #1 Sho <sub>spell</sub>
+- Latent Analytic Eye III <sub>feat</sub>
+- Latent Enhance Sight I <sub>feat</sub>
+- Quick Adaptability <sub>feat</sub>
+- Sound Release Reverberating Sphere <sub>spell</sub>
+- Latent Dazzling Brilliance II <sub>feat</sub>
+- Toxic Release Fever Dream <sub>spell</sub>
+- Mitotic Regeneration <sub>feat · nearest: Quickened Regeneration (0.62)</sub>
+- Latent Sonic Gadgets II <sub>feat</sub>
+- Blue Attracting Strike <sub>spell · nearest: Leaping Strike (0.6)</sub>
+- Latent Self-Made Legend II <sub>feat</sub>
+- Intuitive Investigator <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Destruction Release I <sub>feat</sub>
+- Fake Mind Eye <sub>feat</sub>
+- Boundless Crimson <sub>feat</sub>
+- Latent On Fire I <sub>feat</sub>
+- Holograph Emitter <sub>feat</sub>
+- Sound Release Extreme Slicing Soundwaves <sub>spell</sub>
+- Latent Primal Fist Stance IV <sub>feat</sub>
+- Toxic Release Cloudkill <sub>spell</sub>
+- Latent Sacred Touch I <sub>feat</sub>
+- Wolf Might <sub>feat</sub>
+- Latent Synthetic Aura I <sub>feat</sub>
+- Latent School of Academia III <sub>feat</sub>
+- Kido Technique Hado #4 Byakurai <sub>spell</sub>
+- Silent Might <sub>feat</sub>
+- Cat Chakra Claw <sub>spell</sub>
+- Final Perception <sub>feat · nearest: Shared Perception (0.63)</sub>
+- Latent Death's Chosen II <sub>feat</sub>
+- Interior Vision IV <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- For Every Life <sub>feat</sub>
+- Black Powder Sucker Punch <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Creature Vision <sub>feat</sub>
+- Sealing Art Elemental Sealing Method <sub>spell · nearest: Sealing Art: Displacement Sealing Trap (0.61)</sub>
+- Light Release Wall of Radiance <sub>spell</sub>
+- Latent Superiority II <sub>feat · nearest: Vesper: Latent Superior Being II (0.63)</sub>
+- Sosan <sub>feat</sub>
+- Strong Bloodline <sub>feat · nearest: The Strongest Bloodline (0.71)</sub>
+- Latent One with Lightning II <sub>feat · nearest: Hatake: Latent White Lightning II (0.68)</sub>
+- Poltergeist <sub>feat · nearest: Poltergeist Visage (0.65)</sub>
+- Thunderous Clouds <sub>feat</sub>
+- Shimura <sub>race</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Cloud Release <sub>feat · nearest: Wood Release (0.75)</sub>
+- Exploiting <sub>feat</sub>
+- Latent Floating Array II <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- School of Wisdom <sub>feat</sub>
+- Senju Versatility <sub>feat</sub>
+- Sankaku Style Hyperbeast <sub>spell</sub>
+- Kido Adaptation <sub>feat</sub>
+- Demon Mastered <sub>feat · nearest: Demon Hunter (0.62)</sub>
+- Primal Techniques Remnants <sub>feat</sub>
+- Latent Primal Fist Stance III <sub>feat</sub>
+- Luminosity <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Meteor Smackdown <sub>spell</sub>
+- Telekinetic Shove <sub>spell</sub>
+- Latent Maveric I <sub>feat</sub>
+- Thug's Finesse <sub>feat</sub>
+- Latent Myoboku Connections I <sub>feat</sub>
+- Atlesian Sensory Matrix <sub>spell</sub>
+- Unnatural Damage (2 Points) <sub>feat</sub>
+- Immaterial Sight 1 <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Heated Fight <sub>feat</sub>
+- Dasomia Clan Jutsu <sub>feat</sub>
+- Alternate Fates <sub>feat</sub>
+- Toxic Release Noxious Nightmare <sub>spell</sub>
+- Latent Feline Nature III <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Sound Simplicity <sub>feat</sub>
+- Far Sight 2 <sub>feat</sub>
+- Legend's Journey <sub>feat</sub>
+- Fire Literacy <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Seol <sub>feat</sub>
+- Deadeye, Dead Man <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Vices of the Life <sub>feat</sub>
+- Kurashi Armament Training <sub>feat</sub>
+- Latent Caustic Cells I <sub>feat</sub>
+- Bestial Art Predator Sense <sub>spell</sub>
+- Blue Crush <sub>spell · nearest: Blue Rose (0.67)</sub>
+- Blood of the Coven <sub>feat · nearest: Blood of the Fan (0.73)</sub>
+- Wicker Basket Technique <sub>feat</sub>
+- Phoenix Spirit <sub>feat</sub>
+- Latent Bestial Transformation II <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Psionic Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.63)</sub>
+- Cloud Release Fog Cloud <sub>spell</sub>
+- Blindside <sub>spell</sub>
+- Living Ghost <sub>feat</sub>
+- Blade & Soul <sub>feat</sub>
+- Gansuringa's Luck <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Dual Zanpakuto (2 Points) <sub>feat</sub>
+- Demon Spirit <sub>feat · nearest: Demon Sight (0.73)</sub>
+- Primal Rush <sub>spell</sub>
+- Latent Mecha Protocol IV <sub>feat</sub>
+- Toxic Release Creeping Death <sub>spell</sub>
+- Light Techniques <sub>feat · nearest: Burst Techniques (0.71)</sub>
+- Interpose Shot <sub>spell</sub>
+- Lightened Load <sub>feat</sub>
+- Toxic Release Infesting Wind <sub>spell</sub>
+- Dark Omen Toil and Trouble <sub>spell</sub>
+- Latent Bold Presence III <sub>feat</sub>
+- Latent Sacred Touch II <sub>feat</sub>
+- Jiraiya's Synthetic Human <sub>race</sub>
+- Cloud Release Swirling Discharge <sub>spell</sub>
+- Latent Kurashi <sub>feat</sub>
+- Exploding Earth's Core <sub>spell</sub>
+- Light Release Rekindle Soul <sub>spell</sub>
+- Ninneko - Ninja Cat <sub>race</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Natural Magicks <sub>feat · nearest: Natural Mutant (0.62)</sub>
+- Maveric <sub>feat</sub>
+- Polendina <sub>race</sub>
+- Latent Bukijutsu Conversion <sub>feat</sub>
+- Finger to the Man <sub>feat</sub>
+- Latent Analytic Eye I <sub>feat</sub>
+- Analyze Creature <sub>feat</sub>
+- Empowered Transformation <sub>feat</sub>
+- All as One <sub>feat</sub>
+- Kido Mixed Fighter <sub>feat</sub>
+- Latent Caustic Cells II <sub>feat</sub>
+- Unliimted Void <sub>spell</sub>
+- Sankaku <sub>race</sub>
+- Live Stage Chippin' In <sub>spell</sub>
+- Never Fade Away <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Fire With Fire <sub>feat</sub>
+- Latent Mechanical Resilience I <sub>feat</sub>
+- Sozo Art Hasshodo <sub>spell</sub>
+- School of Charisma <sub>feat</sub>
+- Red Blow Back <sub>spell</sub>
+- Soshi <sub>feat</sub>
+- Latent Shinigami <sub>feat</sub>
+- Caustic Melting <sub>feat</sub>
+- Latent Sword Trance I <sub>feat</sub>
+- Latent Casting Focus <sub>feat</sub>
+- Sozo Art God Sculpting Technique <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Catslumber <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent On Fire II <sub>feat</sub>
+- Kido Technique Bakudo #39 Enkosen <sub>spell</sub>
+- Wild Sense <sub>spell · nearest: Wild Dance (0.67)</sub>
+- Live Stage Audio Check Headbanger <sub>spell</sub>
+- Chakra Recharge <sub>spell · nearest: Caloric Recharge (0.67)</sub>
+- Sozo <sub>race</sub>
+- Primal Chakra Wave <sub>spell</sub>
+- Burnout Glare <sub>spell</sub>
+- Chakra Draining Seal <sub>spell</sub>
+- Realm King Binding <sub>spell</sub>
+- Paladin's Aid <sub>feat</sub>
+- Latent Silverhand <sub>feat</sub>
+- Latent Constructed Form II <sub>feat</sub>
+- Occipital Restoration <sub>spell</sub>
+- Synthetic Aura <sub>feat · nearest: Synthetic Battle Aura (0.68)</sub>
+- Hannya's Skill <sub>feat</sub>
+- Latent Recuperation <sub>feat · nearest: Hebi: Latent Regeneration I (0.65)</sub>
+- Latent Toxic Release II <sub>feat · nearest: Futton: Latent Boil Release II (0.64)</sub>
+- Manipulative Bloodline <sub>feat</sub>
+- Latent Luminocity I <sub>feat</sub>
+- Study Object/Area <sub>feat</sub>
+- Latent Sozo Algorithm I <sub>feat</sub>
+- Mecha-Mode Buzz Saw <sub>spell</sub>
+- Latent Conditional Seals I <sub>feat</sub>
+- Judgement <sub>feat · nearest: Reavers Judgement (Reaver) (0.6)</sub>
+- Latent Destruction Release IV <sub>feat</sub>
+- Latent Tojo <sub>feat</sub>
+- Detain King Breaker <sub>spell</sub>
+- Distant Vision <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Detain Chain <sub>spell</sub>
+- Prismatic Iris <sub>feat</sub>
+- Wisdom of the Moonmaiden Empathy <sub>feat</sub>
+- Oil Master <sub>feat · nearest: Clone Master (Cloning Scout) (0.64)</sub>
+- School of Intelligence <sub>feat</sub>
+- Destruction Release Destructive Fist <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Rockerboy Legend <sub>feat</sub>
+- Penetrating <sub>feat</sub>
+- True Seeing <sub>spell · nearest: True Strike (0.6)</sub>
+- Atlesian Artillery Cannon Mk. 5 <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Bestial Instincts <sub>feat · nearest: Feral Instincts (0.73)</sub>
+- Personable Brilliance <sub>feat</sub>
+- Dark Omen Full Blood Moon <sub>spell</sub>
+- Singularity <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- The Cerealian Dragon <sub>feat</sub>
+- Latent Accumulated Voltage III <sub>feat</sub>
+- Latent Precise Fighter I <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Rabbit Might <sub>feat</sub>
+- Latent Soul Possession <sub>feat</sub>
+- Zanjutsu Adept <sub>feat</sub>
+- Latent Junsugan V <sub>feat</sub>
+- Latent Wukong Agility I <sub>feat</sub>
+- Iron Might <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Cloud Release IV <sub>feat · nearest: Senju: Latent Wood  Release IV (0.67)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Senju Creativity <sub>feat</sub>
+- Assassinate Chakra Point Pierce <sub>spell</sub>
+- Latent Manipulative Bloodline II <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Focused Hearing-Aid <sub>feat</sub>
+- Latent Adaptability V <sub>feat</sub>
+- Shikai Growth <sub>feat</sub>
+- Sound Release Interference <sub>spell</sub>
+- An Eye for Mischief <sub>feat</sub>
+- Latent Junsugan II <sub>feat · nearest: Kuru: Latent Kurugan II (0.63)</sub>
+- Meta Lock-On <sub>spell</sub>
+- Latent Rockerboy Swag II <sub>feat</sub>
+- Latent Sound Release II <sub>feat · nearest: Senju: Latent Wood  Release II (0.67)</sub>
+- Equipment Integration <sub>feat</sub>
+- Latent Dual Mind I <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Hakaiton <sub>feat</sub>
+- Latent Enhanced Sight II <sub>feat</sub>
+- Pale Flame <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Bestial Art Static Hide <sub>spell</sub>
+- Latent Constructed Form I <sub>feat</sub>
+- Death's Chosen <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Dazzling Brilliance I <sub>feat</sub>
+- Unceasing <sub>feat</sub>
+- Infinite Color <sub>feat</sub>
+- Pure Destruction <sub>feat</sub>
+- Sozo Clan Jutsu <sub>feat</sub>
+- Primal Chakra Disc <sub>spell</sub>
+- Instrument of Choice <sub>feat</sub>
+- Destruction Release <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Nullifying (3 Points) <sub>feat</sub>
+- Awakened Mind <sub>feat · nearest: Chained Mind (0.67)</sub>
+- Assassinate Decaying Shot <sub>spell</sub>
+- Frightful Being <sub>feat</sub>
+- Adaptability Tracer <sub>feat</sub>
+- Latent Master of Fear I <sub>feat · nearest: Nara: Latent Master of Shadows I (0.64)</sub>
+- Shadowstorm <sub>feat</sub>
+- Shikai <sub>feat</sub>
+- Indra's Skill <sub>feat</sub>
+- Tortoise Spirit <sub>feat</sub>
+- Latent Yoru <sub>feat</sub>
+- Flea Shuriken <sub>spell · nearest: Earth Release: Rock Shuriken (0.67)</sub>
+- Self-Made Legend <sub>feat</sub>
+- I Shoot With My Mind <sub>feat</sub>
+- Spirit Tether <sub>spell</sub>
+- Dasomia Coven <sub>race</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Enthralling Light <sub>feat</sub>
+- Absolute Might <sub>feat</sub>
+- Sound Release Echo Chamber <sub>spell</sub>
+- Latent Feline Nature II <sub>feat</sub>
+- Toxicity <sub>feat</sub>
+- Lead Storm <sub>spell · nearest: Ice Release: Needle Storm (0.64)</sub>
+- Death Vision <sub>feat</sub>
+- Chimeric Adumbration <sub>spell</sub>
+- Self-Cursing Seal <sub>spell</sub>
+- Latent Sozo <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Swordsmen's Tenacity <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Big Iron I <sub>feat</sub>
+- Latent Jiraiya's Synthetic Human <sub>feat</sub>
+- Cornered Savagery <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Undetectable Chakra III <sub>feat</sub>
+- Atlesian Evasion <sub>spell</sub>
+- Violence <sub>feat</sub>
+- Revelation <sub>feat</sub>
+- Cloud Release Floating Clouds <sub>spell</sub>
+- Black Powder Revolver <sub>feat</sub>
+- Infinite Speed <sub>feat</sub>
+- Latent Self Immolation IV <sub>feat</sub>
+- Toad Oil Bullet/Spray <sub>spell</sub>
+- Permanent Evolution <sub>feat</sub>
+- Latent Kyutaigan II <sub>feat</sub>
+- Latent Final Perception <sub>feat</sub>
+- Kindle the Mind <sub>spell</sub>
+- Melody <sub>feat</sub>
+- Latent Children of the Sky I <sub>feat</sub>
+- Latent One with Lightning IV <sub>feat · nearest: Hatake: Latent White Lightning II (0.64)</sub>
+- Destruction Release Destructive Tendrils <sub>spell</sub>
+- Bum's Skill <sub>feat</sub>
+- Charge Bomb <sub>spell · nearest: Water Release: Shark Bomb (0.7)</sub>
+- Fearmonger <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Undetectable Chakra I <sub>feat</sub>
+- Latent Fire Fist Stance II <sub>feat</sub>
+- Golden Dragon Spirit <sub>feat</sub>
+- I Kill With My Heart <sub>feat</sub>
+- Ouyoku <sub>race</sub>
+- Infinite Steps <sub>spell</sub>
+- Sensitive <sub>feat</sub>
+- Latent Floating Array IV <sub>feat</sub>
+- Latent Bestial Transformation I <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Frog Conversion Technique <sub>spell</sub>
+- Mecha-Mode Flight <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Light Release Aura of Radiance <sub>spell</sub>
+- Shimura Tactical Seals <sub>feat</sub>
+- Lucky Lives <sub>feat</sub>
+- Manifested Power <sub>feat · nearest: Unchecked Power (Nin-Tai) (0.6)</sub>
+- Latent Unwavering Belief <sub>feat</sub>
+- Kido Technique Bakudo #99 Bankin <sub>spell</sub>
+- Latent 100 Percent I <sub>feat</sub>
+- Waxing Crescent Blood Moon <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Kageyama <sub>race</sub>
+- Static Disruption <sub>feat · nearest: Chakra Disruption (0.69)</sub>
+- Incinerating Frenzy <sub>feat</sub>
+- Latent Revelation <sub>feat · nearest: Hebi: Latent Regeneration I (0.61)</sub>
+- Restorative Power V <sub>feat</sub>
+- Latent Children of  the Sky III <sub>feat</sub>
+- Kato <sub>race</sub>
+- Gansuringa Clan Jutsu <sub>feat</sub>
+- Devil Rings <sub>spell · nearest: Devil Sight (0.6)</sub>
+- Latent Adaptability IV <sub>feat</sub>
+- Ignite the Soul <sub>spell</sub>
+- Noise Canceller <sub>feat</sub>
+- Latent Synthetic Aura III <sub>feat</sub>
+- Off The Record <sub>spell</sub>
+- Latent Zenkai Boost <sub>feat</sub>
+- Dimensional Pocket <sub>feat</sub>
+- Perfected Immaterial Sight <sub>feat</sub>
+- Dazzling Brilliance <sub>feat · nearest: Dazzling Dances (0.67)</sub>
+- Latent Evolved Eye Awakening I <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Dual Prismatic Flame <sub>feat</sub>
+- Amphibian Literacy <sub>feat</sub>
+- Latent Lever-Action Insight <sub>feat</sub>
+- Light Release Swords of Light <sub>spell</sub>
+- Stage Presence <sub>feat · nearest: Warden’s Presence (Blade Warden) (0.64)</sub>
+- Unstoppable Red <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Sankaku Hijutsu <sub>feat</sub>
+- Last Rites <sub>spell</sub>
+- Latent Chain of Destruction I <sub>feat</sub>
+- Alternate Form (1 Point) <sub>feat</sub>
+- Latent Ryougi <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Master of Fear <sub>feat · nearest: Master of Reality (Layered Reality) (0.67)</sub>
+- Latent Teachings <sub>feat</sub>
+- Light Release Star Burst <sub>spell · nearest: Fire Release: Sunburst (0.67)</sub>
+- Calm Nimbus <sub>feat</sub>
+- Infinity <sub>feat</sub>
+- Sound Breaker <sub>feat · nearest: Bone Breaker (0.75)</sub>
+- Controlled Fate <sub>spell</sub>
+- X-Ray Technique <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent True Heart's Betrayal <sub>feat</sub>
+- Genjutsu Ignite Anger! <sub>spell</sub>
+- Wukong (Low-Class) <sub>race</sub>
+- Latent Demon in the Mist <sub>feat</sub>
+- Live Stage Legendary Performance <sub>spell</sub>
+- Blue Lapse <sub>spell · nearest: Blue Rose (0.67)</sub>
+- Latent Gerotora <sub>feat</sub>
+- Momochi <sub>race</sub>
+- Dagger Casting Focus <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Cerealian <sub>race</sub>
+- Undetectable Chakra <sub>feat</sub>
+- Caustinc Cells Expansion <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Venomous Fists <sub>spell · nearest: Medical Release: Venomous Reflux (0.62)</sub>
+- Performance of a Lifetime <sub>feat</sub>
+- Mecha-Mode Unite <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Fire With Fire I <sub>feat</sub>
+- Latent Natural Magick III <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Zenith <sub>feat</sub>
+- Drag Wire <sub>spell</sub>
+- Latent Manipulative Bloodline III <sub>feat</sub>
+- Mold Shadow (Shadow Weaver Feat) <sub>feat</sub>
+- Zanjutsu Agility <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Self-defense Protocol <sub>feat</sub>
+- Hutetsuu Techniques <sub>feat · nearest: Burst Techniques (0.65)</sub>
+- Latent Primal Fist Stance II <sub>feat</sub>
+- Hashirama's Legacy <sub>feat</sub>
+- Steel Claws <sub>feat</sub>
+- Beast Tongue <sub>spell · nearest: Beast Senses (0.64)</sub>
+- Sound Release <sub>feat · nearest: Wind Release (Storm Terror) (0.75)</sub>
+- Infrasonic Compressor <sub>feat</sub>
+- Echo Seal Modification <sub>feat</sub>
+- Latent Visions <sub>feat</sub>
+- Battle Instincts <sub>feat · nearest: Feral Instincts (0.64)</sub>
+- Spirit Walk <sub>feat · nearest: Geist Walk (0.6)</sub>
+- Liason to the Lost <sub>feat</sub>
+- Invisible Killer <sub>feat</sub>
+- Tsunade's Legacy <sub>feat</sub>
+- Nine Lives <sub>feat</sub>
+- Latent Grit I <sub>feat</sub>
+- Latent Living Source I <sub>feat</sub>
+- Children of the Sky <sub>feat</sub>
+- Atlesian Cable Binding <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Caustic Cells <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Brawler's  Finesse <sub>feat</sub>
+- Beyond Two Souls <sub>feat</sub>
+- Master Body and Mind <sub>feat · nearest: Hardened Body & Mind (0.68)</sub>
+- Wisdom of the Moondmaiden Enlightement <sub>feat</sub>
+- Latent Children of the Sky V <sub>feat</sub>
+- Spiritual Arrest <sub>spell</sub>
+- Moonmaiden's Teachings <sub>feat</sub>
+- Wisdom of the Moonmaided Resolve <sub>feat</sub>
+- Path of the Blue Moon <sub>feat · nearest: Path of The Hero (0.65)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Fathomless Resistance <sub>feat</sub>
+- Memento Mori <sub>spell</sub>
+- Latent Sound Release III <sub>feat · nearest: Senju: Latent Wood  Release III (0.68)</sub>
+- Red Repelling Coat <sub>spell</sub>
+- Latent Toxicity III <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Vermillion <sub>race</sub>
+- Latent Bold Presence I <sub>feat</sub>
+- Combination Literacy <sub>feat</sub>
+- Sentry Mode <sub>feat</sub>
+- Sound Release Resonating Blast <sub>spell</sub>
+- Repetition <sub>spell</sub>
+- Timestamp <sub>spell</sub>
+- Destruction Techniques <sub>feat</sub>
+- Latent Fire With Fire II <sub>feat</sub>
+- Latent Battle Junkie I <sub>feat · nearest: Kaguya: Latent Battle Hungry I (0.6)</sub>
+- Attractive Blue <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Blood of the Covenant <sub>spell</sub>
+- Senju Endurance <sub>feat</sub>
+- Latent Sword Trance II <sub>feat</sub>
+- Latent Vermillion <sub>feat</sub>
+- Cloud Release Cloud Whip <sub>spell</sub>
+- Devil Claw <sub>spell</sub>
+- Latent bionic Enhancement II <sub>feat</sub>
+- Soul Knowledge <sub>feat · nearest: Historical Knowledge (0.63)</sub>
+- Forceful Red <sub>feat · nearest: Forceful Strike (0.64)</sub>
+- Speed Vision <sub>feat</sub>
+- Crimson Pressure <sub>spell · nearest: Crimson Skies (0.6)</sub>
+- ??? Percent <sub>feat</sub>
+- Gansuringa <sub>race</sub>
+- Atlesian Laser Volley <sub>spell</sub>
+- Sound Release Sonic Burst <sub>spell</sub>
+- Vibrosonic Modulator <sub>feat</sub>
+- Light Release Armor of Light <sub>spell</sub>
+- Light Release Blinding Strikes <sub>spell · nearest: Medical Release: Ensnaring Strike (0.67)</sub>
+- Latent Adaptability I <sub>feat</sub>
+- Latent Kashimo <sub>feat</sub>
+- Latent Intelligent Attacks III <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Realm King Fist <sub>spell</sub>
+- Sonic Gadgets <sub>feat</sub>
+- Bold Presence <sub>feat · nearest: Warden’s Presence (Blade Warden) (0.64)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Pyro's Finish <sub>spell</sub>
+- Mecha Protocol Expansion <sub>feat</sub>
+- Latent Beyond Two Souls II <sub>feat</sub>
+- Latent First Impressions III <sub>feat</sub>
+- Spirit Transformation Technique <sub>feat</sub>
+- Kido Technique Hado #58 Tenran <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Accumulated Voltage <sub>feat</sub>
+- Power Sledgehammer <sub>spell</sub>
+- Fuel for the Fire <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Spiritual Independence <sub>feat</sub>
+- Kido Technique Hado #73 Soren Sokatsui <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Grit II <sub>feat</sub>
+- Shadow Dragon <sub>spell · nearest: Phantom Dragon (0.69)</sub>
+- 52 Track Set <sub>feat</sub>
+- Latent Black Powder Ammunition <sub>feat</sub>
+- Advanced Nature Transformation <sub>feat · nearest: Advanced Transformations (0.79)</sub>
+- Casualty Palm Technique <sub>spell · nearest: Medical Release: Casualty Puppet (0.64)</sub>
+- Latent First Impressions II <sub>feat</sub>
+- Latent Sankaku Style <sub>feat</sub>
+- Abyss of Null <sub>feat</sub>
+- Latent Spirit Walk II <sub>feat</sub>
+- Kuzo <sub>race</sub>
+- Sound Release Hypnotic Chime <sub>spell</sub>
+- Prelude to Destruction <sub>feat</sub>
+- Latent Zoomies II <sub>feat</sub>
+- Fuinjutsu Trap <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Rockerboy's Battle Cry <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Junsugan I <sub>feat · nearest: Kuru: Latent Kurugan I (0.61)</sub>
+- Rift Mark <sub>spell</sub>
+- Mechanincal  Resilience <sub>feat</sub>
+- Sysatem Diagnostic <sub>feat</sub>
+- Gansuringa's Challenge <sub>spell</sub>
+- Latent Intrsument of Choice <sub>feat</sub>
+- Latent Spirit Transformation Technique I <sub>feat</sub>
+- Invisible Blue <sub>feat</sub>
+- Asura's Legacy <sub>feat</sub>
+- Sound Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.71)</sub>
+- Primal Fist Stance <sub>feat · nearest: Titan Fist Stance (0.75)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- One With Lightning <sub>feat</sub>
+- Ballistic Specialization <sub>feat</sub>
+- Atlesian Laser Targeting <sub>spell</sub>
+- Redirect <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Light Release Searing Light <sub>spell · nearest: Fire Release: Searing Rush (0.67)</sub>
+- Latent Riftwalking <sub>feat</sub>
+- Guiding Eye <sub>spell · nearest: Lightning Release: Guiding Bolt (0.64)</sub>
+- Shimura Seals <sub>feat</sub>
+- Smolder The Body <sub>spell</sub>
+- Destruction Cannon <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Sound I <sub>feat</sub>
+- Senju Superiority <sub>feat</sub>
+- Latent Living Source II <sub>feat</sub>
+- Endless Sky <sub>feat</sub>
+- Healing Light <sub>feat</sub>
+- Damaging (3 Points) <sub>feat</sub>
+- Latent Myoboku Connections II <sub>feat</sub>
+- Telekinetic Helix Hands <sub>spell</sub>
+- Inteligent Attacks <sub>feat</sub>
+- Freezing Winds <sub>feat</sub>
+- Alternate Rule Timestamp <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Shared Power I <sub>feat</sub>
+- Light Release Light's Undoing <sub>spell</sub>
+- White Tiger Spirit <sub>feat</sub>
+- Feel The Heat <sub>feat</sub>
+- Dragon Soul <sub>feat</sub>
+- Ego Death <sub>spell</sub>
+- Atlesian Defense Matrix <sub>spell</sub>
+- Meteor Dragon Strike <sub>spell · nearest: Dragon-Strike (0.67)</sub>
+- Dual Soul <sub>feat</sub>
+- Cerealian Effigy <sub>spell</sub>
+- Dual Mind <sub>feat · nearest: Dulled Mind (0.7)</sub>
+- Blaze Blitz <sub>spell · nearest: Mirage Blitz (0.64)</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Numerical Sight <sub>feat</sub>
+- Latent Sentry Mode <sub>feat</sub>
+- Latent First Impressions I <sub>feat</sub>
+- Latent Casting Focus II <sub>feat</sub>
+- Latent Cloud Release I <sub>feat · nearest: Senju: Latent Wood  Release I (0.65)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Tiger's Skill <sub>feat</sub>
+- Retractable Fists <sub>spell</sub>
+- Cloud Release Cloud Forged Dragon <sub>spell</sub>
+- Cloud Release Cloud  Shredder <sub>spell</sub>
+- Latent Manifested Power I <sub>feat</sub>
+- Healing (2 Points) <sub>feat</sub>
+- Fate Master <sub>feat · nearest: Clone Master (Cloning Scout) (0.64)</sub>
+- Demon in the Mist <sub>feat</sub>
+- Frog Stack <sub>feat</sub>
+- Latent Feline Senses I <sub>feat</sub>
+- Akushu Gear <sub>feat</sub>
+- Latent Mitotic Regeneration I <sub>feat · nearest: Senju: Latent Mitotic Regeneration I (0.84)</sub>
+- Psionic Barrier <sub>spell</sub>
+- Latent Intelligent Attacks II <sub>feat</sub>
+- Toxic Release Sickening Slumber <sub>spell</sub>
+- Latent Inner Demon <sub>feat</sub>
+- Latent Black Powder Revolver <sub>feat</sub>
+- Latent Spirit Transformation Technique II <sub>feat</sub>
+- Latent Maveric II <sub>feat</sub>
+- Latent Mecha Protocol II <sub>feat</sub>
+- Mecha-nin <sub>race</sub>
+- Sealing Art Frog Suppresion <sub>spell</sub>
+- Infinite Skill <sub>feat</sub>
+- Latent One with Lightning I <sub>feat · nearest: Hatake: Latent White Lightning I (0.67)</sub>
+- Controlling Seals <sub>feat · nearest: Swirling Seals (0.6)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Zanpakuto <sub>feat</sub>
+- Phoenix's Skill <sub>feat</sub>
+- A Fine Speech <sub>feat</sub>
+- Resonating Drill <sub>feat</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Mind Like a Steel Trap <sub>feat</sub>
+- Latent Bestial Transformation III <sub>feat</sub>
+- Latent Myoboku Connections <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Flame Vent <sub>spell · nearest: Fire Release: Flame Coat (0.67)</sub>
+- Crimson Comet Crash <sub>spell</sub>
+- Shadow Leap <sub>spell · nearest: Shadow Clone Technique (0.64)</sub>
+- Laten Calm Nimbus I <sub>feat</sub>
+- Cloud Release Airbag <sub>spell</sub>
+- Casting Focus <sub>feat</sub>
+- Hellfire Core Blast <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Latent Junsugan IV <sub>feat</sub>
+- Crimson Flame <sub>feat · nearest: Crimson Pact (0.67)</sub>
+- Latent Preternatural Awareness I <sub>feat</sub>
+- Latent Gansuringa <sub>feat</sub>
+- Latent Soul Invocation II <sub>feat</sub>
+- Barborous Kicks <sub>spell</sub>
+- Destruction Release Disintegrate <sub>spell</sub>
+- Hardwired Chakra Core <sub>feat</sub>
+- Latent Chain of Destruction IV <sub>feat</sub>
+- Latent Superiority <sub>feat</sub>
+- Latent Death's Chosen I <sub>feat</sub>
+- Latent Naibugan II <sub>feat</sub>
+- Tojo <sub>race</sub>
+- Gansuringa's Initiative <sub>spell</sub>
+- Sannin <sub>feat</sub>
+- Latent Casting Focus III <sub>feat</sub>
+- Updraft Seal <sub>spell</sub>
+- Latent Self Immolation II <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Omega Haul <sub>spell</sub>
+- It's High Noon <sub>spell</sub>
+- Latent Stage Presence II <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Savage Slash <sub>spell</sub>
+- Latent Naibugan I <sub>feat</sub>
+- Endless Potential <sub>feat · nearest: Limitless Potential (0.72)</sub>
+- Latent Sonic Gadgets III <sub>feat</sub>
+- Spectre Aegis <sub>spell</sub>
+- Latent 52 Track Set <sub>feat</sub>
+- Hakuda Technique Shunko <sub>spell</sub>
+- Frog Might <sub>feat</sub>
+- Black Powder Ammunition Dice <sub>feat</sub>
+- Piercing Blades of Binding Moonlight <sub>spell</sub>
+- Latent Otherworldly Sight <sub>feat</sub>
+- Fan the Flames <sub>spell</sub>
+- Toad Smoke Technique <sub>spell · nearest: Toad Song (0.67)</sub>
+- Cinder Lord Strike <sub>spell · nearest: Sundering Strike (0.63)</sub>
+- Umbral Stike <sub>spell</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Path of the Blood Moon <sub>feat · nearest: Path of The Predator (0.61)</sub>
+- Latent Manifested Power II <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Latent Soul Invocation I <sub>feat</sub>
+- Chakra Wave (3 Points) <sub>feat · nearest: Chakra Valves (0.82)</sub>
+- Kurashi <sub>race</sub>
+- Latent Stage Presence I <sub>feat</sub>
+- Shimmering Mirage Seal <sub>spell</sub>
+- B-Rank Hijutsu <sub>feat · nearest: Ryu: B-Rank Hijutsu (0.8)</sub>
+- Soul Invocation <sub>feat</sub>
+- Latent Umbral Channeler <sub>feat</sub>
+- Latent Mecha Protocol I <sub>feat</sub>
+- Bestial Art Massacre <sub>spell · nearest: Bestial Art: Hunter (0.61)</sub>
+- Flight of Focus <sub>spell</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- That's Rad <sub>feat</sub>
+- Ryougi <sub>race</sub>
+- Latent Infinity I <sub>feat</sub>
+- Latent Dasomia <sub>feat</sub>
+- Feline Stature <sub>feat</sub>
+- Latent Difference <sub>feat</sub>
+- Latent Burn It Down I <sub>feat</sub>
+- Senju Determination <sub>feat · nearest: Infectious Determination (0.68)</sub>
+- Latent Zoomies III <sub>feat</sub>
+- Force Whips <sub>spell</sub>
+- Bukijutsu Conversion <sub>feat</sub>
+- Psychowareness <sub>feat</sub>
+- Bestail Art Beast-Blood Regeneration <sub>spell</sub>
+- Preternatural Awareness <sub>feat</sub>
+- Black Powder Grenade <sub>spell</sub>
+- Bionic Techniques <sub>feat · nearest: Burst Techniques (0.67)</sub>
+- Zoomies <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Destruction Release Destructive Reflection <sub>spell</sub>
+- Latent School of Academia II <sub>feat</sub>
+- Perfected Far Sight <sub>feat · nearest: Perfected Surge (0.65)</sub>
+- Breaker's Finesse <sub>feat</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Double-Sided (2 Points) <sub>feat</sub>
+- Columbo Method <sub>feat</sub>
+- Toxic Release Caustic Blades <sub>spell</sub>
+- Powerful Paw <sub>spell</sub>
+- Unblockable <sub>feat</sub>
+- Dan's Dream <sub>feat</sub>
+- Latent Toxicity I <sub>feat</sub>
+- Wukong Agility <sub>feat</sub>
+- Latent Master of Seals II <sub>feat · nearest: Nara: Latent Master of Shadows II (0.69)</sub>
+- Syphon Chakra <sub>spell</sub>
+- Mugen Clan Jutsu <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Summoning Toad Bomb <sub>spell · nearest: Summoning: Rashomon (0.65)</sub>
+- Fakeout <sub>spell</sub>
+- Fuinjutsu Simplicity <sub>feat</sub>
+- Sound Release Whisper/Bang <sub>spell</sub>
+- Blazing Armaments <sub>feat</sub>
+- Latent Sozo Algorithm II <sub>feat</sub>
+- Latent Ravaging Combos <sub>feat</sub>
+- Grit <sub>feat</sub>
+- Live Stage A Thing of Beauty <sub>spell</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Junsugan Advancement <sub>feat</sub>
+- Deep Sleep Protocol <sub>feat</sub>
+- Destruction Release Tower of Destruction <sub>spell</sub>
+- Innate Superiority <sub>feat</sub>
+- Latent Alternate Fates III <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Zoomies I <sub>feat</sub>
+- Latent Enthralling Light <sub>feat</sub>
+- Rough Hide <sub>feat</sub>
+- Sankaku Penetrator <sub>spell</sub>
+- Mystic Eye <sub>spell</sub>
+- Latent Body and Mind II <sub>feat · nearest: Hardened Body & Mind (0.63)</sub>
+- Pathological Deceiver <sub>feat</sub>
+- Latent Adaptability III <sub>feat</sub>
+- Fear Literacy <sub>feat</sub>
+- Latent Spirit Transformation III <sub>feat</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+- Latent Zenkai Boost <sub>feat</sub>
+- Dimensional Lock <sub>spell</sub>
+- Latent Shimura <sub>feat</sub>
+- Fearful Strikes <sub>feat</sub>
+- Latent Frog Stack III <sub>feat</sub>
+- Lion Might <sub>feat</sub>
+- True Heart's Betrayal <sub>feat</sub>
+- D-Rank Hijutsu <sub>feat · nearest: Ryu: D-Rank Hijutsu (0.8)</sub>
+- Flash-Bang Seal <sub>spell</sub>
+- Visual Techniques <sub>feat · nearest: Burst Techniques (0.6)</sub>
+- Myoboku Oil Technique <sub>spell</sub>
+- A-Rank Hijutsu <sub>feat · nearest: Ryu: A-Rank Hijutsu (0.8)</sub>
+- Latent Beyond Two Souls I <sub>feat</sub>
+- Mark of Fate <sub>spell · nearest: Lightning Release: Mark of Jolts (0.6)</sub>
+- Latent One with Lightning III <sub>feat · nearest: Hatake: Latent White Lightning II (0.64)</sub>
+- Piece of Me <sub>feat · nearest: Piece of Mind (0.73)</sub>
+- Infernal Surge <sub>feat</sub>
+- C-Rank Hijutsu <sub>feat · nearest: Ryu: C-Rank Hijutsu (0.8)</sub>
+- Latent Destruction Release III <sub>feat</sub>
+- Fragmentation Shot <sub>spell</sub>
+- Boozer Spirit <sub>feat</sub>
+- Latent Kuzo <sub>feat</sub>
+- Overclock <sub>spell</sub>
+- Witch Blade <sub>spell · nearest: Black Blade (0.6)</sub>
+- Latent Boosters II <sub>feat</sub>
+- Advanced Explosive Seal <sub>spell</sub>
+- Seal-Treained Toads <sub>feat</sub>
+- Wind Literacy <sub>feat</sub>
+- Latent Infinity II <sub>feat</sub>
+- Asura Spirit <sub>feat</sub>
+- Zanjutsu Spirit <sub>feat</sub>
+- Properties (2 Points) <sub>feat</sub>
+- Cleaving <sub>feat</sub>
+- Medical Simplicity <sub>feat</sub>
+- Forced Spirit Fission <sub>spell</sub>
+- Purrrgatory <sub>spell</sub>
+- Latent Superiority I <sub>feat · nearest: Vesper: Latent Superior Being I (0.62)</sub>
+- Dual Logic <sub>feat</sub>
+- Ryougi Fencing Style <sub>feat</sub>
+- Split Vision <sub>feat</sub>
+- Latent Children of the Sky II <sub>feat</sub>
+- Latent Sacred Touch III <sub>feat</sub>
+- Junsugan <sub>feat</sub>
+- Latent Kageyama <sub>feat</sub>
+- Aspect of the Moonmaiden Prophecy <sub>spell</sub>
+- Vices of the Life <sub>feat</sub>
+- Latent Self Immolation III <sub>feat</sub>
+- Precise Fighter <sub>feat · nearest: Precise Ninjutsu (0.6)</sub>
+- On Fire! <sub>feat</sub>
+- Dark Omen Only Woe <sub>spell</sub>
+- Latent Self-Made Legend III <sub>feat</sub>
+- Latent Synthetic Aura II <sub>feat</sub>
+- Disintegrating Aura <sub>feat</sub>
+- Latent Feline Legacy <sub>feat</sub>
+- Mecha Protocol <sub>feat · nearest: Ghost Protocol (0.62)</sub>
+- Clan Feats <sub>feat · nearest: Ryu: Clan Feats (0.73)</sub>
+
+</details>
+
+<details><summary>t7-class (108)</summary>
+
+- Pragmatic Trick <sub>feat</sub>
+- Major Binding Vow: True Life's Work <sub>feat</sub>
+- Reverse Curse Technique: Purify <sub>feat</sub>
+- Scourge <sub>feat</sub>
+- Wrath Of The Moon <sub>feat · nearest: Wrath of the Dragon (0.75)</sub>
+- Seeing Without Eyes <sub>feat</sub>
+- Driving Trick <sub>feat</sub>
+- Eyes On The Inside <sub>feat</sub>
+- Cursed Sight <sub>feat</sub>
+- Always Bet On Jujutsu <sub>feat</sub>
+- Lunar Slayer <sub>class</sub>
+- Arcane Lake <sub>feat</sub>
+- Slayer's Cannon Trick <sub>feat</sub>
+- Slayer's Shielding Trick <sub>feat</sub>
+- Integrated Trick  2.0 <sub>feat</sub>
+- Great Lake <sub>feat</sub>
+- Cursed Dash <sub>feat</sub>
+- Exorcism Of The Wicked <sub>feat</sub>
+- Reverse Curse Technique: Heal <sub>feat</sub>
+- Jujutsu Sorcerer <sub>class</sub>
+- Curse-Tinged Spirit <sub>feat</sub>
+- Cursed Mark <sub>feat</sub>
+- Caryll Runes <sub>feat</sub>
+- Slayer's Oath <sub>feat</sub>
+- Eye <sub>feat</sub>
+- Slayer's Stance <sub>feat · nearest: Blade Stance (0.75)</sub>
+- Quickstep <sub>feat</sub>
+- Pseudo-Skilled <sub>feat</sub>
+- Reverse Curse Technique: Cleanse <sub>feat</sub>
+- Loud And Proud <sub>feat</sub>
+- Formless <sub>feat</sub>
+- Writhe <sub>feat</sub>
+- Cursed Defense <sub>feat · nearest: Superior Defense (Barrier Scout) (0.6)</sub>
+- Sorcery Magnification <sub>feat</sub>
+- Second Coming <sub>feat</sub>
+- Cursed Physique: Sturdy <sub>feat</sub>
+- Restriction Of The Stars <sub>feat</sub>
+- Cursed Physique: Nonstandard <sub>feat</sub>
+- Clear Deep Sea <sub>feat</sub>
+- Out Of Control <sub>feat</sub>
+- Efficiency Trick <sub>feat</sub>
+- Slayer's Fuming Trick <sub>feat</sub>
+- Soul First, Body Second <sub>feat</sub>
+- Dissipating Lake <sub>feat</sub>
+- Winding Trick <sub>feat</sub>
+- Stunning Deep Sea <sub>feat</sub>
+- Cursed Physique <sub>feat · nearest: Perfect Physique (Talented Genius) (0.67)</sub>
+- Cursed Blast <sub>feat</sub>
+- Cursed Charge <sub>feat</sub>
+- Celestial Trick <sub>feat · nearest: Celestial Body (0.64)</sub>
+- Communion <sub>feat</sub>
+- Divine Imitation: Six Eyes <sub>feat</sub>
+- Great Deep Sea <sub>feat</sub>
+- Unarmed Trick <sub>feat</sub>
+- Ever Vigilant <sub>feat</sub>
+- 7:3 Obsession <sub>feat</sub>
+- Cursed Technique <sub>feat</sub>
+- Stand Proud, You're Strong <sub>feat</sub>
+- Trick Weaponry <sub>feat · nearest: Crimson Weaponry (0.67)</sub>
+- Cursed Energy <sub>feat</sub>
+- Elemental Trick <sub>feat · nearest: Elemental Being (0.71)</sub>
+- Cursed Physique: Standard <sub>feat</sub>
+- Slayer's Hookshot Trick <sub>feat</sub>
+- Heavenly Restriction <sub>feat</sub>
+- Anti-Clockwise Metamorphosis <sub>feat</sub>
+- Slayer's Repeating Trick <sub>feat</sub>
+- Heir <sub>feat</sub>
+- Blood Brothers <sub>feat</sub>
+- Cursed Physique: Rough <sub>feat</sub>
+- Clap It Up <sub>feat</sub>
+- Overtime <sub>feat</sub>
+- Cursed Jutsu <sub>feat</sub>
+- Cursed Strike <sub>feat · nearest: Muted Strike (0.75)</sub>
+- Slayer's Rifle <sub>feat</sub>
+- Reverse Curse Technique: Overflow <sub>feat</sub>
+- Gemstone Infusion <sub>feat · nearest: Mokuton Infusion (0.69)</sub>
+- Gear Trick <sub>feat</sub>
+- Splitting Trick <sub>feat</sub>
+- Statistical Anomaly <sub>feat</sub>
+- Boom Trick <sub>feat</sub>
+- Venomous Trick <sub>feat</sub>
+- Slayer's Gatling Trick <sub>feat</sub>
+- Eye For An Eye <sub>feat</sub>
+- Positive & Negative <sub>feat</sub>
+- Till Death DO Us Part <sub>feat</sub>
+- Lake <sub>feat</sub>
+- Blood Rapture <sub>feat</sub>
+- Guidance <sub>feat</sub>
+- Slayer's Iron Trick <sub>feat</sub>
+- Hunter Of The Profane <sub>feat · nearest: Master of the Mundane (0.61)</sub>
+- Slayer's Parrying Trick <sub>feat</sub>
+- Insightful Strikes <sub>feat</sub>
+- Deep Sea <sub>feat · nearest: Deep Sleep (0.67)</sub>
+- Fading Lake <sub>feat</sub>
+- Clawmark <sub>feat</sub>
+- Elemental Binding <sub>feat · nearest: Elemental Being (0.81)</sub>
+- Restriction Of The Moon <sub>feat</sub>
+- Jujutsu Technique <sub>feat</sub>
+- Hellish Restriction <sub>feat</sub>
+- Clockwise Metamorphosis <sub>feat</sub>
+- Flora's Dream <sub>feat</sub>
+- My Technique <sub>feat</sub>
+- Binding Vow <sub>feat</sub>
+- Restriction Of The Sun <sub>feat</sub>
+- The 11th Shikigami <sub>feat</sub>
+- Rally <sub>feat</sub>
+- Cursed Vitality <sub>feat</sub>
+- Moon <sub>feat</sub>
+
+</details>
+
+<details><summary>t7-feats (67)</summary>
+
+- Fear Monger <sub>feat</sub>
+- Genjutsu Sniper <sub>feat</sub>
+- Genjutsu Preventionist <sub>feat · nearest: Genjutsu Inception (0.62)</sub>
+- Jujutsu Specialist <sub>feat</sub>
+- Long Lasting <sub>feat</sub>
+- Nonelemental Adept <sub>feat</sub>
+- Slayer Enthusiast <sub>feat</sub>
+- Silver Tongued <sub>feat</sub>
+- Quicksilver Saint <sub>feat</sub>
+- Summoner's Bond <sub>feat</sub>
+- Slayer Specialist <sub>feat</sub>
+- Mind Tricks <sub>feat</sub>
+- Ryukuy Fist Stance <sub>feat · nearest: Drunken Fist Stance (0.71)</sub>
+- Jujutsu Expert <sub>feat</sub>
+- Pale-Blood Sky <sub>feat</sub>
+- Fuinjutsu Adept <sub>feat</sub>
+- Slayer Expert <sub>feat</sub>
+- Ever More Vigilant <sub>feat</sub>
+- Passive chakra Armor <sub>feat · nearest: Lightning Release: Lightning Chakra Armor (A-Rank) (0.6)</sub>
+- Profound Cursed Energy <sub>feat</sub>
+- Water Release Archivist <sub>feat</sub>
+- Illusion Fist Expert <sub>feat</sub>
+- Death Fist Stance <sub>feat · nearest: Frog Fist Stance (0.67)</sub>
+- Death Fist Expert <sub>feat</sub>
+- Sense Specialization <sub>feat</sub>
+- Naturalist <sub>feat</sub>
+- Survivalist <sub>feat</sub>
+- Dungeon Delver <sub>feat</sub>
+- Earth Release Archivist <sub>feat</sub>
+- Snappy Interjection <sub>feat</sub>
+- Hunter's Mark <sub>feat</sub>
+- Horse Fist Expert <sub>feat</sub>
+- Kikounkenjutsu <sub>feat</sub>
+- Medical Archivist <sub>feat · nearest: Medical Fist (0.63)</sub>
+- Agent of Terror <sub>feat</sub>
+- Taijutsu Adept <sub>feat · nearest: Taijutsu Style (0.62)</sub>
+- Expanded Arsenal <sub>feat · nearest: Expanded Talent (Talented Genius) (0.67)</sub>
+- Jujutsu Training <sub>feat</sub>
+- Body Flicker Mastery <sub>feat</sub>
+- Wind Release Archivist <sub>feat</sub>
+- Chakra Blade Stance <sub>feat · nearest: Chakra Stance (0.71)</sub>
+- Chakra Blade Expert <sub>feat</sub>
+- Slayer Training <sub>feat</sub>
+- Summoner's Study <sub>feat</sub>
+- Bear Fist Expert <sub>feat</sub>
+- Genjutsu Adept <sub>feat · nearest: Genjutsu Inception (0.65)</sub>
+- Fuinjutsu Archivist <sub>feat</sub>
+- Skulker <sub>feat</sub>
+- Bear Fist Stance <sub>feat · nearest: Titan Fist Stance (0.73)</sub>
+- Weapon Specialization <sub>feat</sub>
+- Monster of Shadows <sub>feat</sub>
+- Bukijutsu Adept <sub>feat</sub>
+- Adept Jujutsu Stancer <sub>feat</sub>
+- Tattoo Sealing <sub>feat</sub>
+- Nonelemental Archivist <sub>feat</sub>
+- Illusion Fist Stance <sub>feat · nearest: Lion Fist Stance (0.78)</sub>
+- Medical Adept <sub>feat · nearest: Medical Fist (0.67)</sub>
+- Horse Fist Stance <sub>feat · nearest: Frog Fist Stance (0.73)</sub>
+- Lightning Release Archivist <sub>feat</sub>
+- Master of Kikounkenjutsu <sub>feat</sub>
+- Teleporting Terror <sub>feat</sub>
+- Performer <sub>feat</sub>
+- Ninjutsu Sniper <sub>feat · nearest: Ninjutsu Master (0.71)</sub>
+- Investigator <sub>feat</sub>
+- Jujutsu Enthusiast <sub>feat</sub>
+- Fire Release Archivist <sub>feat</sub>
+- Ryukyu Fist Expert <sub>feat</sub>
+
+</details>
+
+<details><summary>t7-items (257)</summary>
+
+- Apollyon Sword <sub>weapon</sub>
+- Dust Of Sneezing And Choking <sub>consumable</sub>
+- Akatsuki Ring Right Ring Finger Vermillion/Scarlet <sub>equipment</sub>
+- Scroll <sub>loot</sub>
+- Pouch <sub>container</sub>
+- Armor Seal Of Mass Manipulation <sub>consumable</sub>
+- Sword Of The Thunder God <sub>equipment</sub>
+- Destruction Seal (Greater) <sub>consumable</sub>
+- Non-Elemental Head Band <sub>equipment</sub>
+- Antitoxin <sub>consumable</sub>
+- Explosive Seal (Greater) <sub>consumable</sub>
+- Candle <sub>loot</sub>
+- Armor Seal Of Momentary Invincibility <sub>consumable</sub>
+- Destruction Seal (Minor) <sub>consumable</sub>
+- Akatsuki Ring Right Middle Finger White <sub>equipment</sub>
+- Candle <sub>loot</sub>
+- Crowbar <sub>loot</sub>
+- Moonlight Greatsword <sub>weapon</sub>
+- Cland Head Ring <sub>equipment</sub>
+- Basic Poison <sub>consumable</sub>
+- Pill Of Speed <sub>consumable</sub>
+- Dancing Sword <sub>equipment</sub>
+- Holy Water <sub>consumable</sub>
+- Pill Of Climbing <sub>consumable</sub>
+- Deck Of Cards <sub>loot</sub>
+- Recording Scroll <sub>loot</sub>
+- Bit And Bridle <sub>loot</sub>
+- Curry Of Life <sub>consumable</sub>
+- Elite Hijutsu Head Band <sub>equipment</sub>
+- Bullseye Lantern <sub>loot</sub>
+- Scroll Of The Body <sub>consumable</sub>
+- Scepter Of The Pious <sub>weapon</sub>
+- Iron Pot <sub>container</sub>
+- Swift Seal (Greater) <sub>consumable</sub>
+- Elite Sealed Clothing <sub>equipment</sub>
+- Candle <sub>loot</sub>
+- Poison Kit <sub>tool</sub>
+- Elite Fire Head Band <sub>equipment</sub>
+- Notebook <sub>loot</sub>
+- Kusanagi "Dancing" Blade <sub>equipment</sub>
+- Writing Utensils <sub>loot</sub>
+- Jug/Pitcher <sub>container</sub>
+- Gloves Of Chakra Draining <sub>consumable</sub>
+- Automatic Kunai Shooter <sub>consumable</sub>
+- Field ration <sub>consumable</sub>
+- Writing Utensils <sub>loot</sub>
+- Mantle Of Ashura <sub>equipment</sub>
+- Gaming Set <sub>loot</sub>
+- Field ration <sub>consumable</sub>
+- Devil Claw <sub>weapon</sub>
+- Hijutsu Head Band <sub>equipment</sub>
+- Peerless Blade <sub>equipment</sub>
+- Training Weights <sub>consumable</sub>
+- Raijin Spear <sub>equipment</sub>
+- Healing Potion <sub>consumable</sub>
+- Ring Of The Ram <sub>equipment</sub>
+- Akatsuki Ring Left Thumb Jewel/Ball <sub>equipment</sub>
+- Storm Seal (Mastercraft) <sub>consumable</sub>
+- Sailor's Pack <sub>container</sub>
+- Matches <sub>loot</sub>
+- Silver Bass Guitar <sub>weapon</sub>
+- Manacles <sub>equipment</sub>
+- Kabutowari "Helmet Splitter" <sub>weapon</sub>
+- Lantern Of Chakra Negation <sub>consumable</sub>
+- Storm Seal (Minor) <sub>consumable</sub>
+- Backpack <sub>container</sub>
+- Chakra Propulsion Arm <sub>weapon</sub>
+- Scroll Of The Mind <sub>consumable</sub>
+- Hooded Lantern <sub>loot</sub>
+- Radio Link <sub>loot</sub>
+- Map <sub>loot</sub>
+- Magnifying Glass <sub>loot</sub>
+- Injection Shot Sniper <sub>equipment</sub>
+- Empty Book <sub>loot</sub>
+- Acid <sub>consumable</sub>
+- Storm Seal (Greater) <sub>consumable</sub>
+- Blade Of The Mystic <sub>weapon</sub>
+- Lamp <sub>loot</sub>
+- Friendship Rings <sub>equipment</sub>
+- Summon Introduction Seal <sub>consumable</sub>
+- Spyglass <sub>loot</sub>
+- Sword Of Diamond <sub>weapon</sub>
+- Disguise Kit <sub>tool</sub>
+- Chest <sub>container</sub>
+- Doomslayer <sub>equipment</sub>
+- Martial Artist's Pack <sub>container</sub>
+- Gunbai Uchiwa <sub>equipment</sub>
+- Basket <sub>container</sub>
+- Explosive Seal (Minor) <sub>consumable</sub>
+- Pill Of Clairvoyance <sub>consumable</sub>
+- Block And Tackle <sub>loot</sub>
+- Elite Non-Elemental Head Band <sub>equipment</sub>
+- Shinobi Leg Pouch <sub>container</sub>
+- Field ration <sub>consumable</sub>
+- Matches <sub>loot</sub>
+- Tinderbox <sub>container</sub>
+- Akatsuki Ring Left Middle Finger North <sub>equipment</sub>
+- Silver Electric Guitar <sub>weapon</sub>
+- Hunting Trap <sub>consumable</sub>
+- Swift Seal (Minor) <sub>consumable</sub>
+- Vial <sub>container</sub>
+- White Lightning Sabre <sub>equipment</sub>
+- Portable Ram <sub>loot</sub>
+- Kubikiribōchō "Executioner's Blade" <sub>weapon</sub>
+- Slayer Rifle <sub>weapon</sub>
+- Axe Of The Conqueror <sub>weapon</sub>
+- Clan/Village Symbol <sub>loot</sub>
+- Wind Breaker Blade <sub>equipment</sub>
+- Frayed Blade <sub>weapon</sub>
+- Bingo Book <sub>loot</sub>
+- Bucket <sub>container</sub>
+- Chakra Induction Paper <sub>consumable</sub>
+- Hackers Kit <sub>tool</sub>
+- Set Of Dice <sub>loot</sub>
+- Pill Of Heroism <sub>consumable</sub>
+- Pill Of Growth <sub>consumable</sub>
+- Mjolnir <sub>weapon</sub>
+- Musical Instrument <sub>loot</sub>
+- Enten <sub>weapon</sub>
+- Lightning Head Band <sub>equipment</sub>
+- Alchemist's Fire <sub>consumable</sub>
+- Bashōsen <sub>consumable</sub>
+- Flask/Tankard <sub>container</sub>
+- Teleporter's Kunai <sub>weapon</sub>
+- Sealed Clothing <sub>equipment</sub>
+- Swift Seal (Mastercraft) <sub>consumable</sub>
+- Ammunition Case <sub>container</sub>
+- Akatsuki Ring Right Little Finger Sign Of The Boar <sub>equipment</sub>
+- Jutsu Focusing Tool <sub>loot</sub>
+- Scroll Of The Muscle <sub>consumable</sub>
+- Hammer <sub>weapon</sub>
+- Rope (50 ft.) <sub>consumable</sub>
+- Akatsuki Rings (All) <sub>equipment</sub>
+- Pill Diminution <sub>consumable</sub>
+- Investigator's Pack <sub>container</sub>
+- Akatsuki Ring Right Thumb Zero <sub>equipment</sub>
+- Chakra Fruit <sub>consumable</sub>
+- Scroll Of Chakra Detection <sub>consumable</sub>
+- Sack <sub>container</sub>
+- Cloak Of The Akatsuki <sub>equipment</sub>
+- Gloves Of Soul Draining <sub>consumable</sub>
+- Armor Seal Of Blessed Healing <sub>consumable</sub>
+- Pill Of Invulnerability <sub>consumable</sub>
+- Military Ration Pill <sub>consumable</sub>
+- Legendary Uchiha Battle Armor <sub>equipment</sub>
+- Fishing Kit <sub>tool</sub>
+- Sword Of Kusanagi <sub>equipment</sub>
+- Thermos <sub>container</sub>
+- Saddle <sub>loot</sub>
+- Black Airforces <sub>weapon</sub>
+- Entertainer's Pack <sub>container</sub>
+- Elite Earth Head Band <sub>equipment</sub>
+- Scroll Of The Legs <sub>consumable</sub>
+- Elite Medical Head Band <sub>equipment</sub>
+- Set Of Dice <sub>loot</sub>
+- Ball Bearings <sub>consumable</sub>
+- Yamato <sub>equipment</sub>
+- Silver Drums and Gold Drumsticks <sub>weapon</sub>
+- Samehada "Shark Skin" <sub>weapon</sub>
+- Cloak Of Displacement <sub>equipment</sub>
+- Earth Head Band <sub>equipment</sub>
+- Silver Tambourine and Bronze Triangle <sub>weapon</sub>
+- Mace Of The Fierce <sub>weapon</sub>
+- Scientist's Pack <sub>container</sub>
+- Scroll Of The Tongue <sub>consumable</sub>
+- Kunai Launcher <sub>weapon</sub>
+- Caltrops <sub>consumable</sub>
+- Barrell <sub>container</sub>
+- Skateboard <sub>weapon</sub>
+- Field ration <sub>consumable</sub>
+- Ring Of Protection <sub>equipment</sub>
+- Spyglass <sub>loot</sub>
+- Field ration <sub>consumable</sub>
+- Scholar's Pack <sub>container</sub>
+- Scroll Of The Eyes <sub>consumable</sub>
+- Trident Of The Oracle <sub>weapon</sub>
+- Blades Of Retribution <sub>weapon</sub>
+- Senju Crystal Necklace <sub>consumable</sub>
+- Oil <sub>consumable</sub>
+- Shield Of The Just <sub>equipment</sub>
+- Ring Of Invisibility <sub>equipment</sub>
+- Map <sub>loot</sub>
+- Devil Claw (Self Immolation) <sub>weapon</sub>
+- Armor Seal Of Instinctual Evasion <sub>consumable</sub>
+- Bottle <sub>container</sub>
+- Wind Head Band <sub>equipment</sub>
+- Pyromaniac's Glove <sub>equipment</sub>
+- Forensics Kit <sub>tool</sub>
+- Notebook <sub>loot</sub>
+- Forensics Kit <sub>tool</sub>
+- Space-Time Shackles <sub>consumable</sub>
+- Water Head Band <sub>equipment</sub>
+- Empty Book <sub>loot</sub>
+- Akatsuki Ring Left Little Finger Sky/Void <sub>equipment</sub>
+- Feline Claws <sub>weapon</sub>
+- Goggles Of Night <sub>equipment</sub>
+- Chain <sub>equipment</sub>
+- Commoner Clothes <sub>equipment</sub>
+- Hero Water <sub>consumable</sub>
+- Gamer's Pack <sub>container</sub>
+- Star Of The Rogue <sub>weapon</sub>
+- Elite Water Head Band <sub>equipment</sub>
+- Writing Utensils <sub>loot</sub>
+- Traveler's Clothes <sub>equipment</sub>
+- Quiver <sub>container</sub>
+- Scroll Of Enemy Detection <sub>consumable</sub>
+- Silver Microphone <sub>weapon</sub>
+- Kote <sub>consumable</sub>
+- Shibuki "Splash" <sub>weapon</sub>
+- Thermos <sub>container</sub>
+- Rope (30 ft.) <sub>consumable</sub>
+- Kiba "Fangs" <sub>weapon</sub>
+- Tailed Beast Drug <sub>consumable</sub>
+- Document Case <sub>container</sub>
+- Compass <sub>tool</sub>
+- Book <sub>loot</sub>
+- Merchant Scale <sub>loot</sub>
+- Scroll Of The Encrypted Path <sub>consumable</sub>
+- Nuibari "Sewing Needle" <sub>weapon</sub>
+- Saddlebag <sub>loot</sub>
+- Bow Of The Clever <sub>weapon</sub>
+- Sword Of The Father <sub>weapon</sub>
+- Elite Lightning Head Band <sub>equipment</sub>
+- Elemental Cloak <sub>equipment</sub>
+- Akatsuki Ring Left Index Finger Three <sub>equipment</sub>
+- Pill Of Death <sub>consumable</sub>
+- Kuregumo <sub>weapon</sub>
+- Hiramekarei "Flat Fish" <sub>weapon</sub>
+- Waterskin <sub>container</sub>
+- Deck Of Cards <sub>loot</sub>
+- Fire Head Band <sub>equipment</sub>
+- Torch <sub>consumable</sub>
+- Medical Head Band <sub>equipment</sub>
+- Field ration <sub>consumable</sub>
+- Armor Seal Of Chakra Preservation <sub>consumable</sub>
+- Kunai Of The Cobra <sub>weapon</sub>
+- Barding <sub>equipment</sub>
+- Chakra Metal Weapon <sub>consumable</sub>
+- Climber's Kit <sub>tool</sub>
+- Sword Of The Tall <sub>weapon</sub>
+- Two-Person Tent <sub>loot</sub>
+- Bingo Book <sub>loot</sub>
+- Empty Book <sub>loot</sub>
+- Explosive Seal (Mastercraft) <sub>consumable</sub>
+- Bedroll <sub>loot</sub>
+- Commoner Clothes <sub>equipment</sub>
+- Destruction Seal (Mastercraft) <sub>consumable</sub>
+- Armor Seal Of Godly Speed <sub>consumable</sub>
+- Mess Kit <sub>loot</sub>
+- Elite Wind Head Band <sub>equipment</sub>
+- Magnifying Glass <sub>loot</sub>
+- Bedroll <sub>loot</sub>
+- Sword Of The Wise <sub>weapon</sub>
+- Candle <sub>loot</sub>
+- Akatsuki Ring Right Index Finger Blue/Green <sub>equipment</sub>
+- Flamer's Sword <sub>equipment</sub>
+- Pouch <sub>container</sub>
+
+</details>
+
+<details><summary>t7-jutsus (325)</summary>
+
+- Refract <sub>spell</sub>
+- Ripple of Fire Blazing Lariat <sub>spell</sub>
+- Lightning Release Booming Strike <sub>spell · nearest: Coiling Strike (0.77)</sub>
+- Mirror Wall <sub>spell · nearest: Swift Release: Mirror Image Technique (0.64)</sub>
+- Airforce <sub>spell</sub>
+- Ripple of Fire Bolero Whip <sub>spell</sub>
+- Fire Release Phoenix Screech <sub>spell · nearest: Fire Release: Phoenix Fire (0.64)</sub>
+- Wind Release Beast Claw <sub>spell</sub>
+- Water Release Heaven's Tears <sub>spell · nearest: Earth Release: Headhunter Technique (0.6)</sub>
+- Water Release Aquatic Obliteration <sub>spell</sub>
+- Advanced Hair Binding Technique <sub>spell</sub>
+- Comet Azur <sub>spell</sub>
+- Lightning Release Flashy Finale <sub>spell</sub>
+- Wind Release Inverted Gale Palm <sub>spell</sub>
+- Ripple of Fire Falcon Kick <sub>spell</sub>
+- Water Release Double Tsunami <sub>spell</sub>
+- Needle Senbon <sub>spell</sub>
+- Sealing Art Release <sub>spell · nearest: Sealing Art: Reject (0.76)</sub>
+- Water Release Rising Water Slicer <sub>spell</sub>
+- Wind Release Gale Explosion <sub>spell · nearest: Wind Release: Tornado Explosion (0.63)</sub>
+- Beast Imitating Art Fish <sub>spell · nearest: Beast Imitating Art: Rats (0.81)</sub>
+- Dimensional Sling <sub>spell</sub>
+- Torii Seal <sub>spell</sub>
+- Fire Release Crimson Serpent <sub>spell · nearest: Fire Release: Crimson Spider (0.64)</sub>
+- Mark of Calamity <sub>spell</sub>
+- Fire Release Fusillade Butterflies <sub>spell</sub>
+- Mental Flashbang <sub>spell</sub>
+- Water Release Misty Step <sub>spell</sub>
+- Demonic Culling Koketsu Arrow <sub>spell · nearest: Demonic Culling: Eye Basket (0.62)</sub>
+- Wind Release Air Claw <sub>spell</sub>
+- Earth Release Graviton Meteorite <sub>spell</sub>
+- Earth Release Quartz Bullet <sub>spell</sub>
+- Ripple of Wind Great Disaster <sub>spell</sub>
+- Fire Release Fire Seeking Chains <sub>spell</sub>
+- Fire Release Baelfire <sub>spell</sub>
+- Dimensional Oppression <sub>spell</sub>
+- Cherry Blossom Finale <sub>spell · nearest: Cherry Blossom Impact (0.74)</sub>
+- Ripple of Wind Wind Sheer <sub>spell</sub>
+- Wind Release Heavy Blow <sub>spell</sub>
+- Insufferable Pain <sub>spell</sub>
+- Earth Release Concrete Rings <sub>spell</sub>
+- Chorus of Screams <sub>spell</sub>
+- Grizzly Charge <sub>spell</sub>
+- Medical Release Withering <sub>spell</sub>
+- Earth Release Compressed Earth <sub>spell</sub>
+- Ripple of Water Rain Squall <sub>spell</sub>
+- Fire Release Fire Beads <sub>spell · nearest: Fire Release: Fireball (0.63)</sub>
+- Ultra-Big Ball Rasengan <sub>spell</sub>
+- Fire Release Flame Control Hedgehog <sub>spell</sub>
+- Wind Release Deflective Gust <sub>spell</sub>
+- Water Release Blood Bending <sub>spell</sub>
+- Wind Release Soul Echo Gale <sub>spell</sub>
+- Thought Bomb <sub>spell · nearest: Thought Film (0.64)</sub>
+- Super Compression Rasengan <sub>spell</sub>
+- Lightning Release Lightning Rain <sub>spell · nearest: Lightning Release: Lightning Dragon (0.8)</sub>
+- Wind Release Pulse <sub>spell</sub>
+- Ripple of Water Loch Substitution <sub>spell</sub>
+- Fire Release Flash Fire <sub>spell</sub>
+- Triple Tiger Sashay <sub>spell</sub>
+- Ripple of Water Resivour Shuriken <sub>spell</sub>
+- Ripple of Lightning Sendo Overdrive <sub>spell</sub>
+- Red Rush <sub>spell</sub>
+- Water Release Water Formation Lake <sub>spell · nearest: Water Release: Water Formation Technique (0.78)</sub>
+- Summoning Triple Rashomon <sub>spell · nearest: Summoning: Rashomon (0.74)</sub>
+- Eldritch Winds <sub>spell</sub>
+- Wind Release Galewind Constitution <sub>spell</sub>
+- Bestial Art Alpha <sub>spell · nearest: Bestial Art: Hunter (0.63)</sub>
+- Fire Release Flame Whirl <sub>spell · nearest: Fire Release: Flame Whip (0.8)</sub>
+- Ripple of Earth Tectonic Shift <sub>spell</sub>
+- Wind Release Sky Drop <sub>spell</sub>
+- Ripple of Lightning Hamon Overdrive <sub>spell</sub>
+- Water Release Surging Strikes <sub>spell · nearest: Medical Release: Ensnaring Strike (0.67)</sub>
+- Sudden Doubts <sub>spell</sub>
+- Wind Release Dusty Whirlwind <sub>spell · nearest: Ostrich Whirlwind (0.63)</sub>
+- Howling Hair Technique <sub>spell</sub>
+- Ripple of Water Torrential Fist <sub>spell</sub>
+- Wind Release Dark Moon <sub>spell · nearest: Earth Release: Dark Rock (0.63)</sub>
+- Earth Release Earth Palm <sub>spell</sub>
+- Earth Release Third Eye <sub>spell</sub>
+- Water Release Blinding Bubbles <sub>spell · nearest: Water Release: Drowning Bubble (0.64)</sub>
+- Wind Releae Severing Wind <sub>spell</sub>
+- Hair Trap Technique <sub>spell · nearest: Wire Trap (0.63)</sub>
+- Impact Rush <sub>spell</sub>
+- Fire Release Ghostflame <sub>spell</sub>
+- Fire Release Soul Echo Ember <sub>spell</sub>
+- Lightning Release Discharge <sub>spell</sub>
+- Fire Release Plague-Bearing Fireball <sub>spell</sub>
+- Medical Release Bile Blast <sub>spell</sub>
+- Ligtning Release Electric Body <sub>spell</sub>
+- Water Release Bubble Transport System <sub>spell</sub>
+- Disorder <sub>spell</sub>
+- Protest <sub>spell</sub>
+- Chain Blast <sub>spell</sub>
+- Colossal Impact <sub>spell</sub>
+- Water Release Torrential Flow <sub>spell</sub>
+- Earth Release Graviton Sling <sub>spell</sub>
+- Projection <sub>spell</sub>
+- Cherry Blossom Clash <sub>spell · nearest: Cherry Blossom Impact (0.74)</sub>
+- Medical Release Sapping Strike <sub>spell · nearest: Leaping Strike (0.77)</sub>
+- Ripple of Wind Sonic Boom <sub>spell</sub>
+- Lightning Release Lightning Bolt <sub>spell · nearest: Lightning Release: Lightning Ball (0.85)</sub>
+- Lightning Release Thunderwave <sub>spell · nearest: Swift Release: Thunder Flash (0.67)</sub>
+- Water Release Colar Palm <sub>spell</sub>
+- Hunter's Instinct <sub>spell</sub>
+- Water Release Soul Echo Tide <sub>spell</sub>
+- Medical Release Scarlet Aeonia <sub>spell</sub>
+- Numbness <sub>spell</sub>
+- Demonic Culling Sleep Inducement <sub>spell</sub>
+- Medical Release Defensive Cloak <sub>spell</sub>
+- Psionics Guard Swap <sub>spell</sub>
+- Wind Release Erupting Gale <sub>spell · nearest: Fire Release: Erupting Flame (0.77)</sub>
+- Fire Release Haunting Flame <sub>spell · nearest: Fire Release: Erupting Flame (0.77)</sub>
+- Wind Release Howling Gale <sub>spell · nearest: Howling Knuckle (0.64)</sub>
+- Fire Release Black Orb <sub>spell</sub>
+- Ripple of Earth <sub>spell</sub>
+- Water Release Eight Headed Water Hydra <sub>spell</sub>
+- Headache <sub>spell</sub>
+- Crazy Hair Technique <sub>spell</sub>
+- Water Release Heavenly Weeping <sub>spell · nearest: Heavenly Worded Song (0.67)</sub>
+- Final Blow <sub>spell · nearest: Fatal Blow (0.78)</sub>
+- Wind Release Vortex <sub>spell · nearest: Wind Release: Palm Vortex (0.6)</sub>
+- Meteoroid Blast <sub>spell</sub>
+- Wind Release Galeful Strikes <sub>spell</sub>
+- Earth Release Stalactite Spear <sub>spell</sub>
+- Medical Release Blood Mist Plume <sub>spell · nearest: Blood Missiles (0.71)</sub>
+- Fire Release Warm Body Technique <sub>spell</sub>
+- Ripple of Earth Terraforming Force <sub>spell</sub>
+- Iron Throw <sub>spell</sub>
+- Fire Release Hiding in Fire Technique <sub>spell · nearest: Water Release: Hiding in Mist (0.75)</sub>
+- Earth Release Particle Assimilation Cone <sub>spell · nearest: Earth Release: Partial Assimilation (0.75)</sub>
+- Water Release Aqua Cutter <sub>spell</sub>
+- Suspicious Calm <sub>spell</sub>
+- Fire Release Chaos Bed Vestiges <sub>spell</sub>
+- Aurora <sub>spell</sub>
+- Blooming Cherry Blossom <sub>spell · nearest: Hanami Style: Blooming Cherry Blossom (0.66)</sub>
+- Water Release Hydrosnipe <sub>spell</sub>
+- Rewire <sub>spell</sub>
+- Ripple of Fire Knee of Justice <sub>spell</sub>
+- Collapse <sub>spell</sub>
+- Earth Release Graviton Shower <sub>spell</sub>
+- Water Release Dehydration <sub>spell</sub>
+- Fire Release Inferno Dance <sub>spell</sub>
+- Lightning Release Electric Boogaloo <sub>spell</sub>
+- Medical Release Malice <sub>spell</sub>
+- Earth Release Soul Echo Crystalize <sub>spell</sub>
+- Infinite Abyss <sub>spell</sub>
+- Yaco's Oasis <sub>spell</sub>
+- Lightning Release Rejuvenating Spark <sub>spell</sub>
+- Psychic Scream <sub>spell</sub>
+- Grind <sub>spell</sub>
+- Earth Release Iron Maiden <sub>spell</sub>
+- Lightning Release Shocking Step <sub>spell</sub>
+- Ripple of Fire Hell Port <sub>spell</sub>
+- Water Release Torrential Blades <sub>spell</sub>
+- Fire Release Comet Dash <sub>spell</sub>
+- Crimson Bands <sub>spell · nearest: Crimson Skies (0.64)</sub>
+- Vanish <sub>spell</sub>
+- One Thousand Meter Punch <sub>spell</sub>
+- Body Elimination Technique <sub>spell · nearest: Body Oxidation Technique (0.67)</sub>
+- Water Release Bubble Handcuffs <sub>spell</sub>
+- Cherry Blossom Bomb <sub>spell · nearest: Cherry Blossom Impact (0.68)</sub>
+- Ripple of Earth Seismic Smash <sub>spell</sub>
+- Fire Release Rocket Palm <sub>spell · nearest: Earth Release: Rock Tank (0.6)</sub>
+- Water Release Hail Storm <sub>spell · nearest: Earth Release: Sandstorm (0.67)</sub>
+- Fire Release Quasar <sub>spell</sub>
+- Earth Release Graviton Well <sub>spell</sub>
+- Earth Release Tectonic Movement <sub>spell · nearest: Earth Release: Tectonic Stone Spears (0.61)</sub>
+- Fall <sub>spell</sub>
+- Mind Phase <sub>spell · nearest: Mind Prison (0.6)</sub>
+- Charming Pose <sub>spell</sub>
+- Earth Release Compressed Rock <sub>spell</sub>
+- Earth Release Muddy The Water <sub>spell</sub>
+- Leaf Spinning Kick <sub>spell</sub>
+- Lightning Release Zapple <sub>spell</sub>
+- Fire Release Queso <sub>spell</sub>
+- Demonic Illusion Tree Binding Death Explosion <sub>spell</sub>
+- Heaven's Judgement <sub>spell</sub>
+- Ripple of Lightning Sunlight Overdrive <sub>spell</sub>
+- Fearful Fist <sub>spell</sub>
+- Wind Reelase Sonic Snap <sub>spell</sub>
+- Shattering Star Burst <sub>spell</sub>
+- Compass Needle <sub>spell</sub>
+- Ripple of Water River Kunai <sub>spell</sub>
+- Hair Camouflage <sub>spell · nearest: Body Camouflage (0.71)</sub>
+- Ripple of Earth Mole Claws <sub>spell</sub>
+- Transmutation <sub>spell</sub>
+- Earth Release Earthquake <sub>spell · nearest: Earth Breaker (0.67)</sub>
+- Lightning Release Lightning Floor <sub>spell · nearest: Lightning Release: Lightning Clone (0.79)</sub>
+- Heaven Shaking Supreme Fang <sub>spell</sub>
+- Soul Echo Blessed Weapon <sub>spell</sub>
+- Dimensional Tendrils <sub>spell</sub>
+- Earth Release Earth Fortress <sub>spell</sub>
+- Overbearing Crush <sub>spell</sub>
+- Wind Release Vacuum Grenade <sub>spell · nearest: Wind Release: Vacuum Blade (0.69)</sub>
+- Medical Release Medical Fist <sub>spell · nearest: Medical Release: Medical Aura (0.64)</sub>
+- Ripple of the Stars <sub>spell</sub>
+- Ripple of Lightning Volt Tackle <sub>spell</sub>
+- Water Style Exploding Water Shuriken <sub>spell</sub>
+- "Rasen-Shuriken" <sub>spell · nearest: Earth Release: Rock Shuriken (0.69)</sub>
+- Fire Release Thruster Jets <sub>spell</sub>
+- Water Release Self-Hydrating Technique <sub>spell</sub>
+- Fire Release Cooperation  Technique Garuda <sub>spell</sub>
+- Might Throw <sub>spell</sub>
+- Ripple of Wind Spiraling Storm <sub>spell</sub>
+- Stardust Fall <sub>spell</sub>
+- Wave Dash <sub>spell</sub>
+- Finger Breaker <sub>spell · nearest: Knee Breaker (0.69)</sub>
+- Earth Release Gaia's Grasp <sub>spell</sub>
+- Fire Release Black Serpent <sub>spell</sub>
+- Beast Imitating Art Wolf Pack <sub>spell · nearest: Beast Imitating Art: Oni Twins (0.72)</sub>
+- Water Release Roaring Waves <sub>spell · nearest: Medical Release: Healing Wave (0.73)</sub>
+- Dragon Lightning <sub>spell · nearest: Storm Release: Black Lightning (0.67)</sub>
+- Lightning Release Weaved Defense <sub>spell · nearest: Enhanced Defense (0.67)</sub>
+- Adamantine Drill <sub>spell · nearest: Adamantine Acala (0.73)</sub>
+- Wind Release Skyscraping Burst <sub>spell</sub>
+- Lightning Release Nerve Boost <sub>spell · nearest: Feral Boost (0.7)</sub>
+- Ripple of Fire Raptor Boost <sub>spell</sub>
+- Greyoll's Roar <sub>spell</sub>
+- Dual Rasengan <sub>spell · nearest: Rasengan (0.67)</sub>
+- Shattering Star Bash <sub>spell</sub>
+- Fabricate Clothing <sub>spell</sub>
+- Ripple of Lightning Tornado Overdrive <sub>spell</sub>
+- Deflect Missiles <sub>spell</sub>
+- Fire Release Immolation Pulse <sub>spell</sub>
+- Fire Release Bloodflame <sub>spell</sub>
+- Fire Release Demon Lantern Swarm <sub>spell · nearest: Fire Release: Demons Lantern (0.71)</sub>
+- Needle Spear <sub>spell · nearest: Ice Release: Needle Storm (0.64)</sub>
+- Probe Barrier <sub>spell</sub>
+- Fire Release Pyre Fist <sub>spell · nearest: Wind Release: Gale Fists (0.63)</sub>
+- Fire Release Fire Lightning <sub>spell · nearest: Lightning Release: Chained Lightning (0.69)</sub>
+- Water Release Water Formation Ocean <sub>spell · nearest: Water Release: Water Formation Technique (0.74)</sub>
+- Lightning Release Lightning Charged <sub>spell · nearest: Lightning Release: Lightning Clone (0.69)</sub>
+- Ripple of Wind Gale Barrier <sub>spell</sub>
+- Medical Release Healing Cloak <sub>spell · nearest: Medical Release: Healing Elixir (0.62)</sub>
+- Chakrta Gun Assault <sub>spell</sub>
+- Wind Release Liger Fang <sub>spell · nearest: Water Release: Water Fang (0.67)</sub>
+- Ripple of Earth Richter Scale <sub>spell</sub>
+- Sound Barrier <sub>spell</sub>
+- Earth Release gravition Extinction <sub>spell</sub>
+- Water Style Distortion Technique <sub>spell</sub>
+- Sovreign Battle Roar <sub>spell</sub>
+- Water Release Origin Pulse <sub>spell</sub>
+- Earth Release Graviton Collapse <sub>spell</sub>
+- Medical Release Divine Tree Heal <sub>spell</sub>
+- Refraction Array <sub>spell</sub>
+- Earth Release Desert Suspensiuon <sub>spell</sub>
+- Beast Imitating Art Giant Crab <sub>spell · nearest: Beast Imitating Art: Bat/Snake (0.73)</sub>
+- Earth Release Pillar Spring <sub>spell</sub>
+- Ripple of Lightning Flash Punch <sub>spell</sub>
+- Youth Style Stance <sub>spell</sub>
+- Wind Release Air Ball <sub>spell · nearest: Fire Release: Fireball (0.75)</sub>
+- Amnesia <sub>spell</sub>
+- Earth Release Earth Spear <sub>spell · nearest: Earth Breaker (0.67)</sub>
+- Ripple of Earth Gravity Suplex <sub>spell</sub>
+- Wind Release Wind Scythe <sub>spell</sub>
+- Medical Release Heydays Delight <sub>spell</sub>
+- Flying Thunder God Downpour of Thunder <sub>spell</sub>
+- Ripple of Lightning Wave Kick <sub>spell</sub>
+- Bearic Maul <sub>spell</sub>
+- Butan's Calm <sub>spell</sub>
+- Water Release Water Ball <sub>spell · nearest: Water Balloon (0.75)</sub>
+- Straight <sub>spell</sub>
+- Earth Release Limestone Pillar <sub>spell</sub>
+- Wind Release Rasenshuriken <sub>spell · nearest: Earth Release: Rock Shuriken (0.69)</sub>
+- Ripple of Water Aqua Crossguard <sub>spell</sub>
+- Lightning Release Energy Detection <sub>spell · nearest: Non-detection (0.67)</sub>
+- Fire Release Sacred Flame <sub>spell</sub>
+- Ripple of Earth Concrete Run <sub>spell</sub>
+- Fire Release Merciful Agony <sub>spell</sub>
+- Lightning Release Soul Echo Thunder <sub>spell</sub>
+- Ripple of Wind Zephyr Tunnel <sub>spell</sub>
+- Suigetsu's Aggressive Minor Illusion <sub>spell</sub>
+- Water Release Aqua Mallet <sub>spell · nearest: Water Release: Tsunami Mallet (0.62)</sub>
+- Lightning Release Rolling Thunder <sub>spell</sub>
+- Lightning Release Raikiri <sub>spell</sub>
+- Fire Release Black Flame <sub>spell · nearest: Black Blade (0.8)</sub>
+- Rasendan <sub>spell</sub>
+- Earth Release Buckshot <sub>spell</sub>
+- Ripple of Water Tidal Palm <sub>spell</sub>
+- Shattered Earth <sub>spell</sub>
+- Ripple of Water Water Drake <sub>spell</sub>
+- Ripple of Lightning Hamon Beat <sub>spell</sub>
+- Medical Release Grim Harvest <sub>spell</sub>
+- Psychic Torment <sub>spell · nearest: Psionics: Torment! (0.79)</sub>
+- Earthy Style Dung Pie Projectile <sub>spell</sub>
+- Wind Release Vacuum Prison <sub>spell · nearest: Wind Release: Vacuum Rain (0.67)</sub>
+- Beast Imitating Art Dragon <sub>spell · nearest: Beast Imitating Art: Pidgeon (0.83)</sub>
+- Earth Release Earth Golem <sub>spell · nearest: Earth Release: Earth Clone (0.6)</sub>
+- Fire Release Wild Ballet <sub>spell · nearest: Wild Dance (0.6)</sub>
+- Lightning Release Lightning Ripple <sub>spell · nearest: Lightning Release: Lightning Repel (0.8)</sub>
+- Ripple of Wind Air Whip <sub>spell</sub>
+- Medical Release Poison Mist Dragon <sub>spell · nearest: Medical Release: Poison Mist (0.63)</sub>
+- Bestial Art Apex <sub>spell · nearest: Bestial Art: Hunter (0.69)</sub>
+- Ripple of Fire Incinerating Revenge <sub>spell</sub>
+- Chakra Signal Flare <sub>spell</sub>
+- Long Lasting Shadow Clone <sub>spell</sub>
+- Lightning Release Vanishing Rasengan <sub>spell</sub>
+- Ripple of Wind Sweeping Gale <sub>spell</sub>
+- Disaster <sub>spell</sub>
+- Compression Rasengan <sub>spell</sub>
+- Earth Release Cascade <sub>spell</sub>
+- The Farthest Star <sub>spell</sub>
+- Earth Style Earth Launch <sub>spell</sub>
+- Chakra Gun Transformation <sub>spell · nearest: Advanced Transformation (0.65)</sub>
+- Earth Release Air Sand Protective Ceilling <sub>spell</sub>
+- Fire Release Heavenly Prison Fire Sword <sub>spell · nearest: Fire Release: Heavenly Prison (0.61)</sub>
+- Galactic Impact <sub>spell</sub>
+- Beast Imitating Art Jellyfish <sub>spell · nearest: Beast Imitating Art: Reptile (0.73)</sub>
+- Earth Release Multi-Layered Earth-Style Wall <sub>spell</sub>
+- Magical Telescope <sub>spell</sub>
+- Wind Release Erosion Stream <sub>spell</sub>
+- Shattering Star Break <sub>spell</sub>
+- Fire Release Crimson Despair <sub>spell · nearest: Fire Release: Crimson Spider (0.64)</sub>
+- Water Release Salmon Run <sub>spell</sub>
+- Medical Release Acidic Eruption <sub>spell · nearest: Water Release: Acid Permeation (0.64)</sub>
+- Wind Releae Bladestorm <sub>spell</sub>
+- Leaf Rising Wind <sub>spell</sub>
+- Water Release Scrub <sub>spell</sub>
+- Apollyon Sword <sub>spell</sub>
+- Earth Release Terrashards <sub>spell · nearest: Earth Release: Terrashield (0.73)</sub>
+- Ripple of Fire Falcon Punch <sub>spell</sub>
+- Fire Release Amon's Beheading Sword <sub>spell</sub>
+- Particle Style Particle Assimilation Sphere <sub>spell</sub>
+- Squid Game <sub>spell</sub>
+- Water Release Painful Gasp <sub>spell</sub>
+
+</details>
+
+<details><summary>t7-npc (30)</summary>
+
+- Elephant <sub>npc</sub>
+- Flame Serpent <sub>npc</sub>
+- Falling Star Beast <sub>npc</sub>
+- Earth Golem <sub>npc</sub>
+- Spirit Steed <sub>npc</sub>
+- Chariot <sub>npc</sub>
+- Shadow Cat <sub>npc</sub>
+- Mule <sub>npc</sub>
+- Ink Jellyfish <sub>npc · nearest: Medical Jellyfish (0.63)</sub>
+- Spiritual Golem <sub>npc</sub>
+- Riding Horse <sub>npc</sub>
+- Pony <sub>npc</sub>
+- Lesser Shade <sub>npc</sub>
+- Cursed Puppet <sub>npc</sub>
+- Carriage <sub>npc</sub>
+- Ink Wolf <sub>npc</sub>
+- Ink Giant Crab <sub>npc</sub>
+- Moon Presence <sub>npc</sub>
+- Cart <sub>npc</sub>
+- Ink Dragon <sub>npc · nearest: Stone Dragon (0.64)</sub>
+- Sled <sub>npc</sub>
+- Draft Horse <sub>npc</sub>
+- Diamond Heart <sub>npc</sub>
+- Camel <sub>npc</sub>
+- Metal Soul <sub>npc</sub>
+- Spirit Companion <sub>npc</sub>
+- Mastiff <sub>npc</sub>
+- Old Friend <sub>npc</sub>
+- Wagon <sub>npc</sub>
+- Warhorse <sub>npc</sub>
+
+</details>
+
+<details><summary>t7-subclass (832)</summary>
+
+- Superior Physician <sub>feat</sub>
+- Total Concentration Breathing: Eternal <sub>feat</sub>
+- Grey Technique <sub>subclass</sub>
+- Deflecting Slash <sub>feat</sub>
+- Distant Soul <sub>subclass</sub>
+- Return to Zero <sub>feat</sub>
+- Clap Back <sub>feat</sub>
+- Perfected Synergy <sub>feat · nearest: Perfected Surge (0.75)</sub>
+- Wail of the Damned <sub>feat</sub>
+- Mimic Styles <sub>feat</sub>
+- Dragon Soul <sub>feat</sub>
+- Wingman <sub>feat</sub>
+- Art Master <sub>feat · nearest: Beast Master (0.73)</sub>
+- Darkness Illusion <sub>feat</sub>
+- Cursed Speech Conversion <sub>feat</sub>
+- Summoner's Caution <sub>feat</sub>
+- Body Repel <sub>feat</sub>
+- Marked Card <sub>feat</sub>
+- Skateboard Scout <sub>subclass</sub>
+- Ichorous Talent <sub>feat</sub>
+- Vengeance <sub>subclass</sub>
+- Metashift <sub>feat</sub>
+- Money Release <sub>feat · nearest: Wind Release (Storm Terror) (0.67)</sub>
+- Halt <sub>feat</sub>
+- Champion's Grace <sub>feat</sub>
+- Second Wind <sub>feat</sub>
+- Champion's Light <sub>feat</sub>
+- Skateboard Modification <sub>feat</sub>
+- Rising Star <sub>feat</sub>
+- Dedication to Justice <sub>feat</sub>
+- Placebo <sub>feat</sub>
+- Taijutsu Incorporation <sub>feat</sub>
+- Deadly Strike <sub>feat · nearest: Drowsy Strike (0.67)</sub>
+- Survivor Styles <sub>feat · nearest: Survivor (0.62)</sub>
+- Speed Demon <sub>feat</sub>
+- Consumption <sub>feat</sub>
+- Ratio: Sever <sub>feat</sub>
+- Hurricane <sub>feat · nearest: Hurricane Strikes (0.6)</sub>
+- Grip of Fear <sub>feat</sub>
+- Cursed Assassination <sub>feat · nearest: Shadow Assassination (Grave stalker) (0.68)</sub>
+- Fear of the Night <sub>feat · nearest: Heir of the Mist (0.64)</sub>
+- Champion Form <sub>subclass</sub>
+- Tornado <sub>feat</sub>
+- Vissage Of Innocence <sub>feat</sub>
+- Battle Tendency <sub>feat · nearest: Battle Medic (0.64)</sub>
+- Armor Piercer <sub>feat</sub>
+- Swift Demise <sub>feat · nearest: Swift Response (0.62)</sub>
+- Champion's Protection <sub>feat · nearest: Ramp up: Protection (0.72)</sub>
+- Lyric: Chance <sub>feat</sub>
+- Oath Of Impurity <sub>subclass</sub>
+- Rhyme: Thanatophobia <sub>feat</sub>
+- Maximum Technique: Die! <sub>feat</sub>
+- Armiger <sub>feat</sub>
+- Psionic Scrivener <sub>feat</sub>
+- Avenger <sub>subclass</sub>
+- Cleansing Breath <sub>feat · nearest: Wind Release: Neverending Breath (0.65)</sub>
+- Heavenly Strikes <sub>feat</sub>
+- Kickoff <sub>feat</sub>
+- Cross Guard <sub>feat · nearest: Off-Guard (0.6)</sub>
+- Onslaught <sub>feat</sub>
+- Lyric: Expurgation <sub>feat</sub>
+- Physician Scout <sub>subclass</sub>
+- Luck of The Draw <sub>feat</sub>
+- Multi-Tasker <sub>feat</sub>
+- Beast Mode <sub>feat · nearest: Beast Master (0.64)</sub>
+- Trick Combo <sub>feat</sub>
+- Luminous Defense <sub>feat · nearest: Superior Defense (Barrier Scout) (0.6)</sub>
+- Grade Of My Own <sub>feat</sub>
+- True Freedom <sub>feat</sub>
+- Bankruptcy Technique <sub>feat</sub>
+- Printer Jam <sub>feat</sub>
+- Cogito <sub>feat</sub>
+- Smoking' Sexy Style <sub>feat · nearest: Smoke Style (0.63)</sub>
+- Psychic Inscription <sub>feat</sub>
+- Soul Manifestation <sub>feat · nearest: Lava Release Manifestation (0.76)</sub>
+- Cacophony Combatant <sub>subclass</sub>
+- Judgement Slash <sub>feat</sub>
+- Natural Proficiency <sub>feat · nearest: Brutal Proficiency (0.78)</sub>
+- Copy and Paste <sub>feat</sub>
+- Chakra Distortion <sub>feat · nearest: Chakra Disruption (0.81)</sub>
+- Pushing Slash <sub>feat</sub>
+- Passion for Fashion <sub>feat</sub>
+- Thread The Needle <sub>feat</sub>
+- Grey Technique Proficiency <sub>feat</sub>
+- Executioner Infusion <sub>feat · nearest: Mokuton Infusion (0.63)</sub>
+- Dissidia Styles <sub>feat</sub>
+- Foresight <sub>feat</sub>
+- Brutal Jutstice <sub>feat</sub>
+- Maximum Technique: Neon Genesis <sub>feat</sub>
+- Tri-Weapon <sub>feat</sub>
+- Undying Will <sub>feat</sub>
+- Tempest <sub>subclass</sub>
+- Cacophony Weapon <sub>feat</sub>
+- The League <sub>feat</sub>
+- Total Concentration Breathing: Shukuchi <sub>feat</sub>
+- Void Slash <sub>feat · nearest: Void Sense (Void Walker) (0.67)</sub>
+- Verse: Release <sub>feat · nearest: Fire Release (Blaze Walker) (0.75)</sub>
+- Shields of Seraphim <sub>feat</sub>
+- Ruthless Hunter <sub>feat · nearest: The Hunter (0.64)</sub>
+- Old Friend, Stage 1 (Haunting) <sub>feat</sub>
+- Cacophony Proficiencies <sub>feat</sub>
+- Lets Try That Again! <sub>feat</sub>
+- Ink Painter <sub>subclass</sub>
+- The Prophecy <sub>feat · nearest: Eye of Prophecy (0.69)</sub>
+- Blood Dregs <sub>feat</sub>
+- Godai Predator <sub>subclass</sub>
+- Prep Time <sub>feat</sub>
+- Rapper Scout <sub>subclass · nearest: Arbiter Scout (0.67)</sub>
+- Transfigured Humans <sub>feat · nearest: Transfigured Technique (0.71)</sub>
+- Mist's Domain <sub>feat · nearest: Magma Domain (0.64)</sub>
+- Second Chance <sub>feat</sub>
+- Elemental Conversion <sub>feat · nearest: Elemental Disruption (0.63)</sub>
+- Steel Will <sub>feat · nearest: Sheer Will (Passionate) (0.78)</sub>
+- Mortal Strength <sub>feat</sub>
+- Oath Of Corruption <sub>subclass</sub>
+- Kingdom Keeper Scout <sub>subclass</sub>
+- Neverending Style <sub>feat · nearest: Wind Release: Neverending Breath (0.65)</sub>
+- Demon Slayer Styles <sub>feat</sub>
+- Drive Forms <sub>feat · nearest: Myriad Forms (0.6)</sub>
+- Storm Swords <sub>feat</sub>
+- Limitless <sub>subclass</sub>
+- Brave Dash <sub>feat</sub>
+- Champion Of The Sage's Domain <sub>feat</sub>
+- Distant Influence <sub>feat · nearest: Corrupt Influence (Corrupt Thoughts) (0.63)</sub>
+- Unnerving Presence <sub>feat · nearest: Inspiring Presence (0.71)</sub>
+- Expanded Armory <sub>feat</sub>
+- Seal Away <sub>feat</sub>
+- Unseen Influence <sub>feat · nearest: Layered Influence (Layered Reality) (0.69)</sub>
+- Frozen In Terror <sub>feat</sub>
+- Flamboyant Finale <sub>feat</sub>
+- Friendship Link Defense <sub>feat</sub>
+- Survey Scout <sub>subclass</sub>
+- Subjugator <sub>subclass</sub>
+- Mist Weapon <sub>feat</sub>
+- Spread <sub>feat</sub>
+- Improvised Healing <sub>feat</sub>
+- Diamondheart Materialization <sub>feat</sub>
+- Aspect of the Putrid <sub>feat</sub>
+- The Dark Knight <sub>feat</sub>
+- Ratio <sub>feat</sub>
+- Blending Breathing <sub>feat</sub>
+- All-Around Accuracy <sub>feat</sub>
+- Break 'em Down <sub>feat</sub>
+- Horrific Connection <sub>feat</sub>
+- Total Concentration Breathing: Nichirin Lungs <sub>feat</sub>
+- Sensory Overload <sub>feat</sub>
+- Ink Affinity <sub>feat</sub>
+- Maximum Technique: Shallow Violet <sub>feat</sub>
+- Instant Slash <sub>feat</sub>
+- Radiant Fervor <sub>feat</sub>
+- Doppelganger <sub>feat</sub>
+- Brain Worm <sub>feat</sub>
+- Casper Slide <sub>feat</sub>
+- Shared Hate <sub>feat · nearest: Shared Flux (0.6)</sub>
+- Martial Combat Technique <sub>feat · nearest: Martial Competency (0.65)</sub>
+- Exaggerated Swagger <sub>feat</sub>
+- Atavistic Control <sub>feat</sub>
+- Blue: Convergence <sub>feat · nearest: Convergence (0.73)</sub>
+- Grey Puppet Master Upgrades <sub>feat</sub>
+- Rhyme: Retro <sub>feat</sub>
+- Conditional Mind <sub>feat</sub>
+- Divine Pillar <sub>feat</sub>
+- Take Life: Elemental Power <sub>feat</sub>
+- Radiant Slayer's Tools <sub>feat</sub>
+- Blood Type <sub>feat</sub>
+- Contingency Plan <sub>feat</sub>
+- Acclimation Of The Body <sub>feat</sub>
+- Drip Release <sub>subclass</sub>
+- Elemental Medic <sub>subclass · nearest: Elemental Scout (0.64)</sub>
+- Hostility Detection <sub>feat</sub>
+- Expert Athletics <sub>feat · nearest: Expert of The Fist (0.6)</sub>
+- Rejuvenating Molding <sub>feat · nearest: Rejuvenating Rest (0.63)</sub>
+- Neverending Spirit <sub>feat · nearest: Wind Release: Neverending Breath (0.65)</sub>
+- Monopolize <sub>feat</sub>
+- Realized Soul <sub>subclass</sub>
+- Turbulence <sub>feat</sub>
+- Superior Tricks <sub>feat · nearest: Superior Tactics (Tactical Scout) (0.71)</sub>
+- Shattering Blast <sub>feat</sub>
+- Biological Knowledge <sub>feat · nearest: Historical Knowledge (0.79)</sub>
+- Blood Enhancement <sub>feat · nearest: Primal Enhancement (0.65)</sub>
+- Champion Techniques <sub>feat · nearest: Reapers Techniques (0.65)</sub>
+- Shuffle <sub>feat</sub>
+- Cheater <sub>feat</sub>
+- Time Style: The World <sub>feat</sub>
+- Dark Abyss <sub>feat · nearest: Crash: Abyss (11th) (0.6)</sub>
+- Elemancy <sub>feat</sub>
+- Oath Of Radiance <sub>subclass</sub>
+- Mystic Urn <sub>feat</sub>
+- Aiding Typhoon <sub>feat</sub>
+- Mental Fortitude <sub>feat</sub>
+- Acrobatic Kickflip <sub>feat</sub>
+- Hard Droplet <sub>feat</sub>
+- Expertly Prepared <sub>feat</sub>
+- Duality <sub>feat · nearest: Flow Duality (15th) (0.64)</sub>
+- Mix and Match <sub>feat</sub>
+- Natural Assault <sub>feat · nearest: Natural Mutant (0.64)</sub>
+- Winged Droplet <sub>feat</sub>
+- Stacked Deck <sub>feat</sub>
+- Mark Of Mastery <sub>feat</sub>
+- Spiritualist Binding <sub>feat</sub>
+- Black Airforce One <sub>subclass</sub>
+- Clashing Expert <sub>feat · nearest: Summoning Expert (Summoner) (0.6)</sub>
+- Cloak of Levitation <sub>feat</sub>
+- Domain Expansion: Self-Embodiment Of Perfection <sub>feat</sub>
+- Master Manipulator <sub>feat</sub>
+- Chakra Database <sub>feat · nearest: Chakra Stance (0.64)</sub>
+- Queen's Gambit <sub>feat</sub>
+- League's Retaliation <sub>feat · nearest: Wardens Retaliation (Blade Warden) (0.71)</sub>
+- Incandescent Brilliance <sub>feat</sub>
+- Blood Money <sub>feat</sub>
+- Greenburst Droplet <sub>feat</sub>
+- The Assistant And Personal Trainer <sub>feat</sub>
+- Up You Go <sub>feat</sub>
+- Divergent Pummeling <sub>feat</sub>
+- Breath of Life <sub>feat</sub>
+- Beasthide <sub>feat</sub>
+- Take Life: Chakra Sever <sub>feat</sub>
+- Assisted Coping <sub>feat</sub>
+- Momentum Transfer <sub>feat</sub>
+- Shadow Chain <sub>feat · nearest: Shadow Drain (0.82)</sub>
+- Everlasting Heart <sub>feat</sub>
+- Visceral Attack <sub>feat · nearest: Pincer Attack (0.71)</sub>
+- Mimicry Techniques <sub>feat · nearest: Reapers Techniques (0.63)</sub>
+- Keyblade Manifestation <sub>feat · nearest: Superego Manifestation (Void heart Scout) (0.62)</sub>
+- Charged Blade Technique <sub>feat</sub>
+- Piercing Blood <sub>feat · nearest: Serpents Blood (0.62)</sub>
+- Dissidia Techniques <sub>feat · nearest: Divergent Techniques (0.61)</sub>
+- Keeper's Influence <sub>feat · nearest: Layered Influence (Layered Reality) (0.69)</sub>
+- Ninjutsu Imbuement <sub>feat</sub>
+- Martial Combat <sub>subclass</sub>
+- Chakra Point Degradation <sub>feat</sub>
+- Umbra Cleaver <sub>subclass</sub>
+- Elemental Beginning <sub>feat · nearest: Elemental Being (0.78)</sub>
+- Blade Beam <sub>feat · nearest: Blade Heart (0.7)</sub>
+- Healing Surge <sub>feat</sub>
+- Fancy Footwork <sub>feat</sub>
+- Unbreakable Spirit and Body <sub>feat</sub>
+- Flowmotion: Attack <sub>feat</sub>
+- Focused Slash <sub>feat</sub>
+- Friendship Link Attack <sub>feat</sub>
+- Finishing Touch <sub>feat</sub>
+- Nature's Wrath <sub>feat</sub>
+- Well-Oiled machine <sub>feat</sub>
+- Alpha Omega Form <sub>subclass</sub>
+- Helm Breaker <sub>feat · nearest: Rule Breaker (Summoner) (0.73)</sub>
+- Two Bodies, One Spirit <sub>feat</sub>
+- Grappler <sub>subclass</sub>
+- Domain Expansion: Coffin Of The Iron Mountain <sub>feat</sub>
+- Heart of the Cards <sub>feat · nearest: Secrets of the Wind (0.6)</sub>
+- Unending Fury <sub>feat</sub>
+- Alpha Techniques <sub>feat · nearest: Reapers Techniques (0.67)</sub>
+- Broadened Horizons <sub>feat</sub>
+- Forceful Movement <sub>feat · nearest: Forceful Gale Wind (0.63)</sub>
+- Substituting Reality <sub>feat</sub>
+- Cursed Speech <sub>subclass</sub>
+- Debridement <sub>feat</sub>
+- Crimson/Cerual Flasks <sub>feat</sub>
+- Diverging Dash <sub>feat</sub>
+- Great One's Wisdom <sub>feat</sub>
+- Concentrate <sub>feat · nearest: Power up: Concentrate (0.61)</sub>
+- Superior Limits <sub>feat · nearest: Superior Elements (Elemental Scout) (0.73)</sub>
+- Bukijutsu Incorporation <sub>feat</sub>
+- Domain Expansion: Unlimited Void <sub>feat</sub>
+- Clone Wars <sub>feat · nearest: Clone Swarm (0.8)</sub>
+- Leading by Example <sub>feat</sub>
+- Heavenly Pact <sub>feat · nearest: Heavenly Technique (0.67)</sub>
+- Talisman of Defilement <sub>feat</sub>
+- Master's Polish <sub>feat</sub>
+- Psyche Healer <sub>feat · nearest: Psyche Drinker (0.62)</sub>
+- Ridiculous Strength <sub>feat</sub>
+- Volcanic Sprout <sub>feat</sub>
+- Crow's Agility <sub>feat</sub>
+- Elemental Traces <sub>feat · nearest: Elemental Aura (Elemental Scout) (0.71)</sub>
+- Beast Slayer's Tools <sub>feat</sub>
+- Tarnished Slayer's Tools <sub>feat</sub>
+- Stylish Style <sub>feat</sub>
+- Judgement Cut: End <sub>feat</sub>
+- Brawl Master <sub>subclass</sub>
+- Milkweed Slayer's Tools <sub>feat</sub>
+- Limit Break <sub>feat · nearest: Limit Breaker (0.83)</sub>
+- Medical Training <sub>feat · nearest: Medical Proficiency (0.61)</sub>
+- Hou Yi's Hand <sub>feat</sub>
+- Rougher Than The Rest <sub>feat · nearest: Better than the Best (Tactical Scout) (0.67)</sub>
+- Flamboyant Link <sub>feat</sub>
+- Maximum Technique: Hairpin <sub>feat</sub>
+- Acupuncture <sub>feat</sub>
+- Strike Raid <sub>feat</sub>
+- Heavenly Spirit <sub>feat</sub>
+- Aspect of Decay <sub>feat</sub>
+- Red: Divergence <sub>feat</sub>
+- Vigilante Proficiency <sub>feat · nearest: Medical Proficiency (0.65)</sub>
+- Armed Combat <sub>feat</sub>
+- Cloning Proficiency <sub>feat · nearest: Void Proficiency (0.72)</sub>
+- Split and Peel <sub>feat</sub>
+- Tools of the Trade <sub>feat</sub>
+- Exuding Awesomeness <sub>feat</sub>
+- Out Of Sight <sub>feat · nearest: Demon Sight (0.6)</sub>
+- Forceful Techniques <sub>feat · nearest: Wolf Techniques (Wolves Legacy) (0.65)</sub>
+- Distraction <sub>feat · same name, another class or clan: Hunter-Nin / Hunters Exploits / Skilled Exploits</sub>
+- Champion's Stasis <sub>feat</sub>
+- Elemental Switch <sub>feat · nearest: Elemental Being (0.67)</sub>
+- Shadow Sacrifice <sub>feat</sub>
+- Preserve Life: Constructive Healing <sub>feat</sub>
+- Bloody Vengeance <sub>feat</sub>
+- Superior Surveillance <sub>feat · nearest: Superior Shielding (Barrier Scout) (0.6)</sub>
+- Supportive Explosives <sub>feat</sub>
+- Preserve Life: Mindful Insight <sub>feat</sub>
+- Hollow Purple <sub>feat</sub>
+- The Hunt On A Moonlit Sky <sub>feat</sub>
+- Oppressive Soul <sub>feat</sub>
+- Crowfeather Infusion <sub>feat</sub>
+- Symbiote Proficiency <sub>feat · nearest: Brutal Proficiency (0.63)</sub>
+- Rapid Style <sub>feat · nearest: Gale Style (0.6)</sub>
+- Words Of Power <sub>feat · nearest: Aura of Power (in the aura) (0.73)</sub>
+- Peek A Boo <sub>feat</sub>
+- Hammer Time <sub>feat</sub>
+- Superior Vocals <sub>feat · nearest: Superior Assault (0.67)</sub>
+- 3:7 Critical <sub>feat</sub>
+- Sensory Mode <sub>feat · nearest: Sensory Stance (0.62)</sub>
+- Bane of Humanity <sub>feat</sub>
+- Raging Torrent <sub>feat · nearest: Raging Tempests (0.69)</sub>
+- Climhazzard <sub>feat</sub>
+- Dedication To The League <sub>feat</sub>
+- Lyric: Fleetway <sub>feat</sub>
+- Hunter's Eye <sub>feat</sub>
+- Imagine Shape <sub>feat</sub>
+- Combat Versatility <sub>feat</sub>
+- Domain Expansion: Cupid Shuffle <sub>feat</sub>
+- Maximum Technique: Maximum Meteor <sub>feat</sub>
+- Sensor's Influence <sub>feat · nearest: Bad Influence (0.6)</sub>
+- Oath Of The Tarnished <sub>subclass</sub>
+- Started From The Bottom, Now We're Here <sub>feat</sub>
+- Dressed for Success <sub>feat</sub>
+- Mastercraft <sub>feat</sub>
+- The Storm That Is Approaching <sub>feat</sub>
+- Limit Breaking Combat <sub>feat</sub>
+- Subliminal Messaging <sub>feat</sub>
+- Rapid Push-Off <sub>feat</sub>
+- Symbiotic Pursuer <sub>subclass</sub>
+- Refined Art <sub>feat · nearest: Refined Focus (0.64)</sub>
+- Cursed Vessel <sub>subclass</sub>
+- Malignant Blessing <sub>feat</sub>
+- Mist Techniques <sub>feat · nearest: Burst Techniques (0.79)</sub>
+- Source Code <sub>feat</sub>
+- Double Tap <sub>feat</sub>
+- Solar Interflow Technique <sub>feat</sub>
+- Demon Slayer Techniques <sub>feat · nearest: Reapers Techniques (0.65)</sub>
+- King Me <sub>feat</sub>
+- Soul Plague <sub>feat</sub>
+- Cursed Tool: Grade 3 <sub>feat</sub>
+- Beef It <sub>feat</sub>
+- Heavy Rain Swords <sub>feat</sub>
+- Mist's Destruction <sub>feat</sub>
+- Flowmotion: Distance <sub>feat · nearest: Close the Distance (Disturbance) (0.61)</sub>
+- Heavenly Breath Style <sub>feat</sub>
+- Ratio Technique <sub>subclass</sub>
+- Serene Soul <sub>feat</sub>
+- Phoenix Down <sub>feat</sub>
+- Lord's Aura <sub>feat</sub>
+- Skateboarder <sub>feat</sub>
+- Bubble Droplet <sub>feat</sub>
+- Howl of Fear <sub>feat</sub>
+- Old Friend, Stage 3 (Acceptance) <sub>feat</sub>
+- Mori <sub>feat</sub>
+- Natural Causes <sub>feat</sub>
+- Lethargy of the Damned <sub>feat</sub>
+- Bold Counter <sub>feat</sub>
+- Purifying Droplet <sub>feat</sub>
+- Drip Incarnate <sub>feat · nearest: Storm Incarnate (0.64)</sub>
+- Creeping Thoughts <sub>feat · nearest: Rending Thoughts (0.8)</sub>
+- Demon's Bane <sub>feat</sub>
+- Imperceptible <sub>feat</sub>
+- Peerless Preperation <sub>feat</sub>
+- Lucid Dreamer <sub>feat · nearest: Lucid Dreams (0.83)</sub>
+- The Old Blood <sub>feat</sub>
+- Quick Assemble <sub>feat</sub>
+- Expert Scout <sub>subclass</sub>
+- Soul Shatter <sub>feat</sub>
+- Chase Down <sub>feat</sub>
+- Natural Ascension <sub>feat · nearest: Crystal Ascension (0.69)</sub>
+- Ritualistic Exsanguination <sub>feat</sub>
+- Preserve Life: Elemental Regrowth <sub>feat</sub>
+- Champion's Gale <sub>feat</sub>
+- League Infusion <sub>feat</sub>
+- True Expert <sub>feat</sub>
+- Gainer <sub>feat</sub>
+- Champion's Fury <sub>feat</sub>
+- Sensory Expertise <sub>feat</sub>
+- Superior Summon <sub>feat · nearest: Superior Elements (Elemental Scout) (0.67)</sub>
+- Caught 'Em Lacking <sub>feat</sub>
+- Stomping Proficiency <sub>feat · nearest: Stalkers Proficiency (0.68)</sub>
+- King's Blood Proficiency <sub>feat · nearest: Void Proficiency (0.65)</sub>
+- Statistician's Dogma <sub>feat</sub>
+- Drip Ascendant <sub>feat</sub>
+- Caring Touch <sub>feat</sub>
+- Archery Techniques <sub>feat · nearest: Reapers Techniques (0.69)</sub>
+- Azure Rose <sub>feat</sub>
+- Dripping with Swagger <sub>feat</sub>
+- Master Thesis <sub>feat</sub>
+- The Power of Money <sub>feat</sub>
+- Ember Insects <sub>feat</sub>
+- Crest Of Psychosis <sub>feat · nearest: Armor of Psychosis (0.73)</sub>
+- Unrivaled Combo <sub>feat</sub>
+- Magnum Opus Technique <sub>feat · same name, another class or clan: Genjutsu Specialist / Malleable Mirages</sub>
+- Byrgenwerth Infusion <sub>feat</sub>
+- Fight back Ninja! Fight Back! <sub>feat</sub>
+- Ferocious Crush <sub>feat</sub>
+- Double Edge Styles <sub>feat</sub>
+- Heavenly Breath Techniques <sub>feat</sub>
+- Resident Knowledge <sub>feat</sub>
+- Unbreakable <sub>feat · nearest: Unbreakable Will (0.73)</sub>
+- Battlefield Triage <sub>feat · nearest: Battlefield Judication (Arbiter Scout) (0.62)</sub>
+- Bullet Time <sub>feat</sub>
+- Swarmer <sub>feat</sub>
+- Endless Stamina <sub>feat</sub>
+- King's Knowledge <sub>feat</sub>
+- Cursed Puppet Manipulation <sub>subclass</sub>
+- Aspect of Death <sub>feat</sub>
+- Cyclone <sub>feat</sub>
+- The Chosen One <sub>feat</sub>
+- Six Sense <sub>feat · nearest: Void Sense (Void Walker) (0.67)</sub>
+- Rapid Breathing <sub>feat</sub>
+- Combat Scalpel <sub>feat</sub>
+- Neo <sub>feat</sub>
+- Archer Form <sub>subclass</sub>
+- Gambler <sub>subclass</sub>
+- Corrupted Slayer's Tools <sub>feat</sub>
+- Total Concentration Breathing <sub>feat</sub>
+- Cutting-Edge Armory <sub>feat</sub>
+- Braver <sub>feat</sub>
+- Mist's Malice <sub>feat</sub>
+- Hunk of Iron <sub>feat</sub>
+- Machination <sub>feat</sub>
+- March of Death <sub>feat · nearest: Marked for Death (Grave stalker) (0.64)</sub>
+- Surgical Precision <sub>feat · nearest: Lethal Precision (0.65)</sub>
+- Ex-Finishing Touch <sub>feat</sub>
+- Promotion <sub>feat</sub>
+- Hollow Phantasm Shell <sub>feat</sub>
+- Beasthood <sub>feat</sub>
+- Shadow Summoning Technique <sub>subclass</sub>
+- Summoning Adept <sub>feat · nearest: Summoning Expert (Summoner) (0.73)</sub>
+- Aspect of Dread <sub>feat</sub>
+- Reactive Healing <sub>feat</sub>
+- Cursed Link <sub>feat</sub>
+- Tactical Molding <sub>feat · nearest: Tactical Strike (0.6)</sub>
+- League's Protection <sub>feat · nearest: Ramp up: Protection (0.69)</sub>
+- The Ultimate Battle <sub>feat</sub>
+- Mist's Tide <sub>feat</sub>
+- Spite <sub>feat</sub>
+- Elemental Adapt <sub>feat · nearest: Elemental Malady (0.73)</sub>
+- Double Edge Techniques <sub>feat</sub>
+- Matrix <sub>subclass</sub>
+- Soul Heart <sub>feat</sub>
+- Slasher's Delight <sub>feat</sub>
+- Goosebumps and other Coincidences <sub>feat</sub>
+- Umbral Influence <sub>feat · nearest: Bad Influence (0.73)</sub>
+- Expert Demoralization <sub>feat</sub>
+- Master-At-Arms <sub>feat</sub>
+- Shadow Storage <sub>feat · nearest: Shadow Drain (0.62)</sub>
+- Windy Droplet <sub>feat</sub>
+- Impurity Slayer's Tools <sub>feat</sub>
+- Guardian Sage <sub>feat · nearest: Guardian Stance (0.79)</sub>
+- Night Terror <sub>feat</sub>
+- Dual-Body Hunter <sub>subclass</sub>
+- Fortifying Scripture <sub>feat</sub>
+- Red Queen <sub>feat</sub>
+- Trick Shot <sub>feat</sub>
+- Ars Arcanum <sub>feat</sub>
+- Iron Grip <sub>feat</sub>
+- Silent Rage <sub>feat</sub>
+- Iconic Determination <sub>feat · nearest: Infectious Determination (0.68)</sub>
+- Mist's Strike <sub>feat · nearest: Blitz Strike (0.64)</sub>
+- Lyric: Casanova <sub>feat</sub>
+- Life's a Gamble <sub>feat</sub>
+- Lobotomize <sub>feat</sub>
+- Typhoon <sub>feat</sub>
+- Straw Doll Technique <sub>feat</sub>
+- Mental Master <sub>feat</sub>
+- Dexterous Strength <sub>feat</sub>
+- Nature's Camouflage <sub>feat</sub>
+- Lethal Discordance <sub>feat</sub>
+- Fear Of The Unknown <sub>feat</sub>
+- Elemental Expert <sub>feat · nearest: Elemental Aura (Elemental Scout) (0.67)</sub>
+- Gyakkyou Deck <sub>feat</sub>
+- League's Stability <sub>feat</sub>
+- Total Concentration Breathing <sub>feat</sub>
+- Concentrated Efforts <sub>feat</sub>
+- Echoes of Life <sub>feat</sub>
+- Kill Chain <sub>feat</sub>
+- Verse: Monochrome <sub>feat</sub>
+- Flatline <sub>feat</sub>
+- Blacksby Orb <sub>feat</sub>
+- Domain Expansion: Malevolent Kitchen <sub>feat</sub>
+- Therapeutic Medicine <sub>feat · nearest: Tenets of Medicine (0.63)</sub>
+- Echolocation <sub>feat</sub>
+- Press the Attack <sub>feat · nearest: Aggressive Attack (Blade Warden) (0.69)</sub>
+- Knot Droplet <sub>feat</sub>
+- Nature's Aegis <sub>feat</sub>
+- Inside Your Head <sub>feat</sub>
+- The God of Grappling <sub>feat</sub>
+- Duodecim <sub>feat</sub>
+- Explosive Variation <sub>feat · nearest: Explosive Art! (0.67)</sub>
+- Arrow Volley <sub>feat</sub>
+- Kami no Ryōiki <sub>feat</sub>
+- Spirit Steed Whistle <sub>feat</sub>
+- Self Imposed Swap <sub>feat</sub>
+- Consolation <sub>feat</sub>
+- Forged In Fire <sub>feat</sub>
+- Flaunt Your Wealth <sub>feat</sub>
+- Opaline Droplet <sub>feat</sub>
+- Forceful Defense <sub>feat · nearest: Forceful Strike (0.6)</sub>
+- Altered Enchantment <sub>feat</sub>
+- Spirit Calling Bell <sub>feat</sub>
+- Omni-Directional Mobility Gear <sub>feat</sub>
+- Influential Presence <sub>feat</sub>
+- Chain Grab <sub>feat</sub>
+- Domain Expansion: Chimera Shadow Garden <sub>feat</sub>
+- Natural End <sub>feat · nearest: Natural Mutant (0.62)</sub>
+- Crimson Glove <sub>feat</sub>
+- Counselor-Nin <sub>subclass</sub>
+- Submissions <sub>feat</sub>
+- Slayer's Quarry <sub>feat · nearest: Reavers Quarry (0.75)</sub>
+- Idle Transfiguration <sub>subclass</sub>
+- Elemental Infusion <sub>feat · nearest: Elemental Disruption (0.74)</sub>
+- The Grandmaster <sub>subclass</sub>
+- Chakra Scalpel Specialist <sub>subclass</sub>
+- Lord Of The Lands Between <sub>feat</sub>
+- Font of Destruction <sub>feat</sub>
+- Blood Manipulation <sub>subclass</sub>
+- Evangelion <sub>feat</sub>
+- Fashionably Late <sub>feat</sub>
+- The Toad And The Hare <sub>feat</sub>
+- Timeline Proficiency <sub>feat · nearest: Medical Proficiency (0.68)</sub>
+- Heavenly Resolve <sub>subclass</sub>
+- Somniphobia <sub>feat</sub>
+- Blinded By Fear <sub>feat</sub>
+- Divergent Path <sub>feat</sub>
+- Tiny Tonitrus <sub>feat</sub>
+- Quartermaster <sub>subclass</sub>
+- Armorer Tactics <sub>feat · nearest: Clone Tactics (Cloning Scout) (0.62)</sub>
+- Color Shot <sub>feat</sub>
+- Terrifying Blow <sub>feat</sub>
+- The Transparent World <sub>feat</sub>
+- Bypass <sub>feat</sub>
+- Ashes Of War <sub>feat</sub>
+- Demon Slayer Form <sub>subclass</sub>
+- Back-To-Back <sub>feat</sub>
+- Stonebarb Droplet <sub>feat</sub>
+- Hurricane <sub>feat · nearest: Hurricane Strikes (0.6)</sub>
+- This Ninja Crazy <sub>feat</sub>
+- Versatile Expert <sub>feat · nearest: Venom Strike Expert (Misty Distortionist) (0.65)</sub>
+- Mist Form <sub>subclass</sub>
+- Born to Lead <sub>feat</sub>
+- Arrow Splitter <sub>feat</sub>
+- Diamond Heart <sub>subclass</sub>
+- Martyr's Blade <sub>feat</sub>
+- Permeating Seals <sub>feat</sub>
+- Superior Healing <sub>feat · nearest: Superior Shielding (Barrier Scout) (0.76)</sub>
+- Therapeutic Training <sub>feat</sub>
+- Pursuit Towards A Common Goal <sub>feat</sub>
+- Dead End <sub>feat</sub>
+- Flamboyant Kit <sub>feat</sub>
+- Memento <sub>feat</sub>
+- Intelligent Swordplay <sub>feat</sub>
+- Imbuement Master Technique <sub>feat · nearest: Beast Master (0.6)</sub>
+- Vengeance <sub>feat</sub>
+- Cursed Tool: Grade 1 <sub>feat</sub>
+- Ground Fighting <sub>feat</sub>
+- League's Advancement <sub>feat</sub>
+- Combo Trigger Break <sub>feat</sub>
+- Ectomy <sub>feat</sub>
+- Prodigy <sub>feat</sub>
+- On The Fly <sub>feat</sub>
+- Blast Away! <sub>feat</sub>
+- Cursed Tool: Grade 2 <sub>feat</sub>
+- Impervious Judgement <sub>feat · nearest: Reavers Judgement (Reaver) (0.61)</sub>
+- Unfettered Sight <sub>feat</sub>
+- Mimic Form <sub>subclass</sub>
+- Mist Styles <sub>feat</sub>
+- Disarming Slash <sub>feat</sub>
+- 8-Mile <sub>feat</sub>
+- Falcon Drop <sub>feat</sub>
+- Precise Detail <sub>feat</sub>
+- Master And Student Bond <sub>feat</sub>
+- Advent Children <sub>feat</sub>
+- Cross-Slash <sub>feat · nearest: Cross-Style (0.6)</sub>
+- Survivor Form <sub>subclass</sub>
+- Relentless Pursuit <sub>feat · nearest: Relentless Pain (0.71)</sub>
+- 7 Nation Army <sub>feat</sub>
+- Force Talent <sub>feat</sub>
+- Moon Slayer's Tools <sub>feat</sub>
+- Archery Styles <sub>feat</sub>
+- Mist's Favor <sub>feat</sub>
+- Scan <sub>feat</sub>
+- That which can not be Understood <sub>feat</sub>
+- Made In Heaven <sub>feat</sub>
+- Heavenly Breath Form <sub>subclass</sub>
+- Smoking That Pack <sub>feat</sub>
+- Death Glare <sub>feat</sub>
+- Master of Combat <sub>feat · nearest: Master of Reality (Layered Reality) (0.6)</sub>
+- Ultimate Battle <sub>subclass</sub>
+- SSStylish Scout <sub>subclass</sub>
+- Shift <sub>feat</sub>
+- Champion Styles <sub>feat</sub>
+- Agonizing Pyre <sub>feat</sub>
+- Death Glare <sub>feat</sub>
+- Omega Styles <sub>feat</sub>
+- Boosted Attack <sub>feat</sub>
+- Infinite Spectrum <sub>feat</sub>
+- Combo Attack <sub>feat</sub>
+- Oppressive Gaze <sub>feat</sub>
+- Ratio: Brutalize <sub>feat</sub>
+- Improved Architecture II (Grey) <sub>feat</sub>
+- Remote Trigger <sub>feat</sub>
+- Double Dose <sub>feat</sub>
+- League's Reinforcement <sub>feat · nearest: Alomancy: Steel Reinforcement (0.62)</sub>
+- Thunder Spears <sub>feat</sub>
+- Hatred's Proficiency <sub>feat · nearest: Warden’s Proficiency (0.76)</sub>
+- Blistering Swords <sub>feat</sub>
+- Living Curse <sub>feat</sub>
+- Beast Claw <sub>feat</sub>
+- Transcending Time <sub>feat</sub>
+- Risk It All <sub>feat</sub>
+- Total Concentration Breathing: Devastate <sub>feat</sub>
+- Deconstruction of Reality <sub>feat · nearest: Alteration of Reality (0.61)</sub>
+- Thorny Droplet <sub>feat</sub>
+- Clone Reconfiguration <sub>feat</sub>
+- League's Assault <sub>feat · nearest: Savage Assault (0.69)</sub>
+- Silver Bell <sub>feat</sub>
+- Slo-Mo Cam <sub>feat</sub>
+- Titan Slayer <sub>feat</sub>
+- Unbreakable Focus <sub>feat · nearest: Unbreakable Will (0.73)</sub>
+- Flash the Cash <sub>feat</sub>
+- King's Shield <sub>feat</sub>
+- Chakra Sabre <sub>feat · nearest: Chakra Stance (0.75)</sub>
+- Key Guard <sub>feat · nearest: Team Guard (0.67)</sub>
+- Blade And Retribution <sub>feat</sub>
+- Intuitive Insight <sub>feat</sub>
+- Queen Killer <sub>feat</sub>
+- Trigger! <sub>feat</sub>
+- Oath Of The Moon <sub>subclass</sub>
+- Unseen Dream <sub>subclass</sub>
+- Revenant Protocol <sub>feat</sub>
+- Mystic Arts <sub>feat</sub>
+- Boogie Woogie <sub>subclass</sub>
+- Cursed Tool: Special Grade <sub>feat</sub>
+- Vicar Of Beasts <sub>feat</sub>
+- Fool's Gambit <sub>feat</sub>
+- Bullseye <sub>feat</sub>
+- League Assistance <sub>feat</sub>
+- Flashy Support <sub>feat · nearest: Clones Support (0.62)</sub>
+- Forceful Offense <sub>feat · nearest: Forceful Strike (0.6)</sub>
+- Marvelous Partnership <sub>feat</sub>
+- Battle Plan <sub>feat · nearest: Battle Trance (10th) (0.67)</sub>
+- Double Edge Form <sub>subclass</sub>
+- Vileblood Infusion <sub>feat</sub>
+- Bootleg Medic <sub>feat · nearest: Battle Medic (0.75)</sub>
+- Abyssal Recovery <sub>feat · nearest: Primal Recovery (0.67)</sub>
+- Up the Ante <sub>feat</sub>
+- Aspect of the Unknowable <sub>feat</sub>
+- Superior Summoning <sub>feat · nearest: Superior Shielding (Barrier Scout) (0.71)</sub>
+- Slide Under <sub>feat</sub>
+- Phantasmic Augur <sub>feat · nearest: Phantasmic Double (Illusionist) (0.69)</sub>
+- Chronal Assassin <sub>subclass</sub>
+- Enhancement Master <sub>feat</sub>
+- Total Concentration Breathing: Flow Control <sub>feat</sub>
+- Infinite Space <sub>feat</sub>
+- Pledge of Allegiance <sub>feat</sub>
+- Freedom from the Machine <sub>feat</sub>
+- Flaming Curse <sub>feat</sub>
+- Mist's Manipulation <sub>feat</sub>
+- Adaptive Techniques <sub>feat · nearest: Reapers Techniques (0.65)</sub>
+- Apparition <sub>feat</sub>
+- Mystic Awakening <sub>feat · nearest: Synthetic Awakening (0.72)</sub>
+- Ink Adept <sub>feat · nearest: Yin Release Adept (0.63)</sub>
+- Speckled Droplet <sub>feat</sub>
+- Survivor Techniques <sub>feat · nearest: Burst Techniques (0.65)</sub>
+- Expanded Arsenal <sub>feat · nearest: Expanded Talent (Talented Genius) (0.67)</sub>
+- Shinobi Trigger <sub>feat</sub>
+- Revelations, Reloaded <sub>feat</sub>
+- Instinctual Defiance <sub>feat</sub>
+- Wrathful Spirit <sub>feat</sub>
+- Ruptured Droplet <sub>feat</sub>
+- Sick Skills <sub>feat</sub>
+- Medicinal Litany <sub>feat</sub>
+- Soul Storage <sub>feat · nearest: Yin Seal: Storage (0.64)</sub>
+- Old Friend, Stage 2 (Manifestation) <sub>feat</sub>
+- Tornado Dash <sub>feat</sub>
+- Heavenly Body <sub>feat · nearest: Heavenly Technique (0.67)</sub>
+- King's Blood <sub>subclass</sub>
+- Spiritual Scribe <sub>subclass</sub>
+- Conjourer of Life <sub>feat</sub>
+- Everybody Clap Yo Hands <sub>feat</sub>
+- Flowing Blood Scale <sub>feat</sub>
+- Genjutsu Insignia <sub>feat · nearest: Genjutsu Inception (0.65)</sub>
+- Complementary Ambidexterity <sub>feat</sub>
+- Verse: Lo-Fight <sub>feat</sub>
+- Natural Tenacity <sub>feat · nearest: Natural Mutant (0.6)</sub>
+- Now I'm Feeling Motivated <sub>feat</sub>
+- Malicious Will <sub>feat</sub>
+- Field Surgery <sub>feat</sub>
+- Ain't About That Life <sub>feat</sub>
+- Resonance <sub>feat · same name, another class or clan: Scout-Nin / Elemental Scout</sub>
+- Preemptive Scouting <sub>feat</sub>
+- Improved Architecture (Grey) <sub>feat</sub>
+- Superior Expert <sub>feat · nearest: Superior Elements (Elemental Scout) (0.73)</sub>
+- Duplex Fury <sub>feat</sub>
+- Nightmare Whistle <sub>feat</sub>
+- Beast Infusion <sub>feat · nearest: Mokuton Infusion (0.6)</sub>
+- Summoned Sword Step <sub>feat</sub>
+- Wings Of Freedom <sub>feat</sub>
+- Total Metamorphosis <sub>feat</sub>
+- Wonderous Physick Flask <sub>feat</sub>
+- Partial Summoning <sub>feat</sub>
+- Chronal Climax <sub>feat</sub>
+- Ryo Master <sub>subclass</sub>
+- Oath Of The Milkweed <sub>subclass</sub>
+- Requisition <sub>feat</sub>
+- Your Battle Is My Battle <sub>feat</sub>
+- Summoning Scout <sub>subclass · nearest: Cloning Scout (0.71)</sub>
+- Old Slayer Charm <sub>feat</sub>
+- Brain over Brawn <sub>feat</sub>
+- Crimsonburst Droplet <sub>feat</sub>
+- Eagle's Eye <sub>feat</sub>
+- Amalgamation <sub>feat</sub>
+- Two Minds, One Spirit <sub>feat</sub>
+- Turn Up The Jam <sub>feat</sub>
+- Path To Stardom <sub>feat</sub>
+- Set The Bone <sub>feat · nearest: The Zone (0.6)</sub>
+- Cursed Critical <sub>feat</sub>
+- Cursed Puppets <sub>feat</sub>
+- Martial Focus <sub>feat · nearest: Critical Focus (0.67)</sub>
+- Awareness <sub>feat · nearest: Keen Awareness (0.69)</sub>
+- Instigation <sub>feat</sub>
+- Cura <sub>feat</sub>
+- Critical Assistance <sub>feat</sub>
+- Snake 'em <sub>feat</sub>
+- Splitting Attack <sub>feat</sub>
+- A Call Beyond <sub>feat</sub>
+- Natural Evolution <sub>feat · nearest: Natural Transposition (Pathfinder Scout) (0.6)</sub>
+- Mist Monarch <sub>feat · nearest: Umbral Monarch (0.62)</sub>
+- Zephyr Blow <sub>feat</sub>
+- League's Replenishment <sub>feat</sub>
+- Odysseus' Legacy <sub>feat</sub>
+- The Force Unleashed <sub>feat</sub>
+- Synchronized Knowledge <sub>feat</sub>
+- Autonomous Ultra Instinct <sub>feat</sub>
+- Queen's Protector <sub>feat</sub>
+- Fist of Iron <sub>feat</sub>
+- Realized Techniques <sub>feat · nearest: Reapers Techniques (0.76)</sub>
+- Executioner's Gauntlet <sub>feat</sub>
+- Out Of Mind <sub>feat</sub>
+- Lightsaber Styles <sub>feat</sub>
+- Rhyme: Stress <sub>feat</sub>
+- Champion's Finesse <sub>feat</sub>
+- Painter's Technique <sub>feat</sub>
+- One With The Night <sub>feat</sub>
+- Demoralize <sub>feat</sub>
+- Surge <sub>feat</sub>
+- Pure Terror <sub>feat · nearest: Storm Terror (Storm Terror) (0.64)</sub>
+- Shrouding Droplet <sub>feat</sub>
+- Improved Chakra Scalpel Techniques <sub>feat</sub>
+- Ceruleanburst Droplet <sub>feat</sub>
+- Maximum Technique: The Perfect Ratio <sub>feat</sub>
+- Stone Will <sub>feat · nearest: Iron will (0.67)</sub>
+- Chosen Path <sub>feat · same name, another class or clan: Minor Land / Non-Clan / Features</sub>
+- Cyclone <sub>feat</sub>
+- Cursed Resonance <sub>subclass</sub>
+- Skill Issue <sub>feat</sub>
+- Surgical Precision <sub>feat · nearest: Lethal Precision (0.65)</sub>
+- Sensory Type <sub>subclass</sub>
+- Take Life: Disruption <sub>feat · nearest: Chakra Disruption (0.61)</sub>
+- Imbuement Master <sub>subclass</sub>
+- Spiral Swords <sub>feat · nearest: Spiral Power0 (0.67)</sub>
+- Mirror Dimension <sub>feat</sub>
+- Overdrive Molding <sub>feat</sub>
+- Crimson Sky, Azure Blood <sub>feat</sub>
+- Superior Style <sub>feat · nearest: Superior Clones (Cloning Scout) (0.69)</sub>
+- Tempest Fury <sub>feat · nearest: Tempest Pressure (Storm Terror) (0.6)</sub>
+- Single Entity <sub>feat</sub>
+- Copy Technique <sub>subclass</sub>
+- Overwhelming Fear <sub>feat · nearest: Overwhelming Malice (0.67)</sub>
+- King's Commandment <sub>feat</sub>
+- Altruistic Aid <sub>feat</sub>
+- Now It's Time To Get Funky <sub>feat</sub>
+- Self-Sustaining Armory <sub>feat</sub>
+- Martial Expert <sub>feat · nearest: Martial Adept (0.69)</sub>
+- Righteous Passage <sub>feat</sub>
+- Seance for the Lost <sub>feat</sub>
+- Contact Burns <sub>feat</sub>
+- Flaunting Flamboyance <sub>feat</sub>
+- Pure Skill <sub>feat</sub>
+- Whats Yours Is Mine <sub>feat</sub>
+- Survival Molding <sub>feat</sub>
+- Nightmare Keeper <sub>subclass</sub>
+- Fusion of the Body and Soul <sub>feat</sub>
+- Efficient Copycat <sub>feat · nearest: Efficient Chain (0.63)</sub>
+- Apollo's Arrow <sub>feat</sub>
+- Metamorphosis <sub>feat</sub>
+- Ace Operative <sub>subclass</sub>
+- Mystic Blessings <sub>feat</sub>
+- Mark of Demon Annihilation <sub>feat</sub>
+- New Zipline <sub>feat</sub>
+- Glorious Art <sub>feat</sub>
+- Oath Of Beasthood <sub>subclass</sub>
+- Misery Loves Company <sub>feat</sub>
+- Disaster Flames <sub>subclass</sub>
+- Rap God <sub>feat</sub>
+- Dissidia Form <sub>subclass</sub>
+- Listen! <sub>feat</sub>
+- Critical Destruction <sub>feat</sub>
+- Breath of the Wild <sub>feat · nearest: Path of the Swift (0.6)</sub>
+- Cha Cha Real Smooth <sub>feat</sub>
+- Adept Voyager <sub>feat</sub>
+- Sanguine Royalty <sub>feat</sub>
+- Suspended Heaven <sub>feat</sub>
+- Phantom Pain <sub>feat · nearest: Phantom’s Flame (Phantom Scout) (0.67)</sub>
+- Requiem <sub>feat</sub>
+- Dash And Slash <sub>feat</sub>
+- Parasitic Host <sub>feat</sub>
+- Shadow Summon <sub>feat · nearest: Shadow Execution (0.6)</sub>
+- Second Nature <sub>feat</sub>
+- Beast's Embrace <sub>feat</sub>
+- Blood Rupture <sub>feat</sub>
+- Elemental Master <sub>feat · nearest: Elemental Malady (0.73)</sub>
+- Gale <sub>feat</sub>
+- Quasar Form <sub>subclass</sub>
+- Mysticism <sub>subclass</sub>
+- Universal Restoration <sub>feat</sub>
+- Evasive Manuevers <sub>feat</sub>
+- Cursed Copy <sub>feat</sub>
+- Expert Feint <sub>feat · nearest: Expert of The Fist (0.67)</sub>
+
+</details>
+
+<details><summary>traits-quirks (201)</summary>
+
+- Living Database <sub>feat</sub>
+- Bijuu Touched <sub>feat</sub>
+- Animal Lover <sub>feat</sub>
+- Nerd <sub>feat</sub>
+- Hero Complex <sub>feat</sub>
+- Fortune Teller <sub>feat</sub>
+- Man Behind The Mask <sub>feat</sub>
+- Perceptive <sub>feat</sub>
+- Multilingo <sub>feat</sub>
+- Small Frame <sub>feat</sub>
+- Night Owl <sub>feat</sub>
+- Ten Steps Ahead <sub>feat</sub>
+- Full Of Hatred <sub>feat</sub>
+- Borrowed Time <sub>feat</sub>
+- Egomaniac <sub>feat</sub>
+- Influencer <sub>feat</sub>
+- High Expectations <sub>feat · nearest: Meeting Expectations (0.67)</sub>
+- Born Lucky <sub>feat</sub>
+- Natural Talent <sub>feat · nearest: Natural Mutant (0.69)</sub>
+- For a Price <sub>feat</sub>
+- Dark Side Leaning <sub>feat</sub>
+- Underdeveloped Chakra <sub>feat</sub>
+- Radio Voice <sub>feat</sub>
+- Conspiracist <sub>feat</sub>
+- Firm Supporter <sub>feat</sub>
+- Musician <sub>feat</sub>
+- Martial Focus <sub>feat · nearest: Critical Focus (0.67)</sub>
+- Team Player <sub>feat</sub>
+- Simpleton <sub>feat</sub>
+- Animalistic Behavior <sub>feat</sub>
+- Spirit Medium <sub>feat</sub>
+- Clan Progenitor <sub>feat</sub>
+- Masochist <sub>feat</sub>
+- The Blind Bandit <sub>feat</sub>
+- Reckless Fighter <sub>feat</sub>
+- Background Fighter <sub>feat</sub>
+- Stand User <sub>feat</sub>
+- Tragic Backstory <sub>feat</sub>
+- Best Offense <sub>feat</sub>
+- Filled With Honor <sub>feat</sub>
+- Out With The Old, In With The New <sub>feat</sub>
+- Fused Fighter <sub>feat</sub>
+- Clan Training <sub>feat</sub>
+- Theatre Kid <sub>feat</sub>
+- Always Prepared <sub>feat</sub>
+- Just Plain Stupid <sub>feat</sub>
+- False Persona <sub>feat</sub>
+- Clan Prodigy <sub>feat</sub>
+- Invisible Hand <sub>feat</sub>
+- Waste Of Chakra <sub>feat · nearest: White Chakra (0.69)</sub>
+- Emotionless <sub>feat</sub>
+- Unfinished Business <sub>feat</sub>
+- Know It All <sub>feat</sub>
+- Soul Dualism <sub>feat</sub>
+- Upper Management <sub>feat</sub>
+- Easy To Anger <sub>feat</sub>
+- Warrior Fate <sub>feat</sub>
+- Ancient One <sub>feat · nearest: Ancient Scrolls (Stancer) (0.62)</sub>
+- Stolen Dojutsu <sub>feat</sub>
+- Alien Anatomy <sub>feat</sub>
+- Traditionalist <sub>feat</sub>
+- True Patriot <sub>feat</sub>
+- Weapon Specialist <sub>feat</sub>
+- Poor <sub>feat</sub>
+- Laugh Through The Pain <sub>feat</sub>
+- Heavy Eater <sub>feat · nearest: Heavy Metal (0.6)</sub>
+- Teleporting Connoisseur <sub>feat</sub>
+- On The Fly Thinker <sub>feat</sub>
+- CEO Mentality <sub>feat</sub>
+- For My Friends <sub>feat</sub>
+- Rebel Soul <sub>feat</sub>
+- Time Traveler <sub>feat</sub>
+- Greedy <sub>feat</sub>
+- Bloodline Disease <sub>feat</sub>
+- Perfectionist <sub>feat</sub>
+- Debbie Downer <sub>feat</sub>
+- Killer Instinct <sub>feat</sub>
+- Country Bumpkin <sub>feat</sub>
+- Zillionaire <sub>feat</sub>
+- Natural Chakra Sensor <sub>feat</sub>
+- Plot Armor <sub>feat · nearest: Fire Release: Flame Armor (A-Rank) (0.6)</sub>
+- Hopeful <sub>feat</sub>
+- Sacrificial Tendencies <sub>feat</sub>
+- Outside Training <sub>feat</sub>
+- Coward <sub>feat</sub>
+- Grim Determination <sub>feat · nearest: Infectious Determination (0.64)</sub>
+- Absent Father <sub>feat</sub>
+- Thrill Chaser <sub>feat</sub>
+- Don't For Her <sub>feat</sub>
+- Theory Over Practice <sub>feat</sub>
+- Last Of Your Kind <sub>feat</sub>
+- Designated Existence <sub>feat</sub>
+- Deformed Features <sub>feat</sub>
+- Multitasker <sub>feat</sub>
+- Prodigy <sub>feat</sub>
+- Death Standing <sub>feat</sub>
+- Waste Of Resources <sub>feat</sub>
+- Here To Serve <sub>feat</sub>
+- Starting Quirks Explanation <sub>feat</sub>
+- Medics Oath <sub>feat</sub>
+- Standard Shinobi <sub>feat</sub>
+- Everyone's Friend <sub>feat</sub>
+- Firm Intolerance <sub>feat</sub>
+- Pyromaniac <sub>feat</sub>
+- Loud And Brash <sub>feat</sub>
+- Blind Master <sub>feat · nearest: Clone Master (Cloning Scout) (0.73)</sub>
+- What a Drag <sub>feat</sub>
+- Honor Before All <sub>feat</sub>
+- Legacy Of Legends <sub>feat</sub>
+- Strange Lifestyle <sub>feat · nearest: Desperate Lifestyle (0.67)</sub>
+- Magical One <sub>feat</sub>
+- Desert Born <sub>feat</sub>
+- Student <sub>feat</sub>
+- Former God <sub>feat</sub>
+- Facts And Logic <sub>feat</sub>
+- Gambler <sub>feat</sub>
+- Elderly <sub>feat</sub>
+- Bloodthirsty <sub>feat</sub>
+- Cat Person <sub>feat</sub>
+- Dirty Fighter <sub>feat</sub>
+- Cat-Like Reflexes <sub>feat</sub>
+- Artistic <sub>feat</sub>
+- Shell Of Oneself <sub>feat</sub>
+- Swift As a Coursing River <sub>feat</sub>
+- Find Out <sub>feat</sub>
+- Revenge <sub>feat</sub>
+- Androgynous Appearance <sub>feat</sub>
+- Reincarnate <sub>feat</sub>
+- Easy On The Eyes <sub>feat</sub>
+- Adopted <sub>feat</sub>
+- Those Who Can't, Teach <sub>feat</sub>
+- Jack Of One Trade <sub>feat</sub>
+- Inventive <sub>feat</sub>
+- Retro Vision <sub>feat</sub>
+- Shameless <sub>feat</sub>
+- Amnesiac <sub>feat</sub>
+- Divorced From Death <sub>feat</sub>
+- The "Real" Shinobi <sub>feat · nearest: Eyes of a Shinobi (Wolves Legacy) (0.64)</sub>
+- Unhealthy Rivalry <sub>feat</sub>
+- Drunkard <sub>feat</sub>
+- War Hawk <sub>feat</sub>
+- Heavy Handed <sub>feat</sub>
+- Untethered <sub>feat</sub>
+- Grand Schemer <sub>feat</sub>
+- Helicopter Teammate <sub>feat</sub>
+- 4th Wall Breaker <sub>feat</sub>
+- Quiet <sub>feat</sub>
+- Bad Luck Wellspring <sub>feat</sub>
+- Idiot Savant <sub>feat</sub>
+- Blue Blooded <sub>feat</sub>
+- High Seas Sailor <sub>feat</sub>
+- Clan Failure <sub>feat</sub>
+- Chakra Control Expert <sub>feat</sub>
+- Hidden Potential <sub>feat · nearest: Limitless Potential (0.61)</sub>
+- Indubitably Uninteresting Individual <sub>feat</sub>
+- Dirty Work <sub>feat</sub>
+- Psychopath <sub>feat</sub>
+- Artificial Being <sub>feat</sub>
+- One With Nature <sub>feat · nearest: One Who Endures (0.62)</sub>
+- Unwavering Spirit <sub>feat</sub>
+- Too Nice For Your Own Good <sub>feat</sub>
+- Greater Good <sub>feat</sub>
+- Old Master <sub>feat · nearest: Clone Master (Cloning Scout) (0.64)</sub>
+- Thrill Of The Fight <sub>feat</sub>
+- Delusional <sub>feat</sub>
+- Rough Rider <sub>feat</sub>
+- Tactical Mind <sub>feat · nearest: Tactical Skill (0.69)</sub>
+- Chakra Reserves <sub>feat · nearest: Chakra Surge (0.69)</sub>
+- Empty Canvas <sub>feat</sub>
+- Best Defense <sub>feat</sub>
+- One Armed Adaptation <sub>feat · nearest: Advanced Adaptation (0.72)</sub>
+- Slippery <sub>feat</sub>
+- Class Clown <sub>feat</sub>
+- Insomniac <sub>feat</sub>
+- Lucky To Be Born <sub>feat</sub>
+- Golden Spirit <sub>feat</sub>
+- Visual Learner <sub>feat</sub>
+- Held Back <sub>feat</sub>
+- Smoker <sub>feat</sub>
+- Bully <sub>feat</sub>
+- Deeply Religious <sub>feat</sub>
+- Cool Headed <sub>feat</sub>
+- Try Hard <sub>feat</sub>
+- Prosthetic Body <sub>feat</sub>
+- New To This <sub>feat</sub>
+- Cool Shades <sub>feat</sub>
+- Not From Around Here <sub>feat</sub>
+- Do What You're Good At <sub>feat</sub>
+- Mad Scientist <sub>feat</sub>
+- Four Eyes <sub>feat</sub>
+- Innocent Naivete <sub>feat</sub>
+- Master Predictor <sub>feat</sub>
+- Genjutsu Gaslighter <sub>feat</sub>
+- One Winged Angel <sub>feat</sub>
+- Separate Work And Home Life <sub>feat</sub>
+- Stolen Valor (Danzo Clan) <sub>feat</sub>
+- Seeker Of Power <sub>feat · nearest: Seeker of the End (Seeker) (0.64)</sub>
+- Only The Strong <sub>feat</sub>
+- Young Blood <sub>feat</sub>
+- Strong Life Force <sub>feat</sub>
+- Needlessly Cruel <sub>feat</sub>
+
+</details>

@@ -229,6 +229,12 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `runner.mjs` | 285 | World migration runner. | `SETTING`, `MIGRATIONS`, `migrateNpcProfile`, `LATEST`, `registerMigrationSetting`, `checkMigrations` |
 | `v31.mjs` | 538 | V3.1 (n5e 0.6.x, dnd5e-derived data) -> N5e 4.0 data mapping. | `isV31Item`, `isV31Actor`, `guessRank`, `migrateV31Item`, `migrateV31Actor` |
 
+## module/migration/n5eb
+
+| File | Lines | Purpose | Exports |
+| --- | ---: | --- | --- |
+| `names.mjs` | 104 | MIG1 (N5eB → N5e 4.0 conversion, docs/migration/MIG1_PLAN.md): name rules shared by the offline match tool (tools/migration/n5eb-match.mjs) and the in-Foundr... | `normName`, `NAME_ALIASES`, `nameVariants`, `matchKeys`, `compactKey`, `editDistance`, `coreKey`, `TYPE_TARGETS`, `targetTypes`, `similarity`, `pathWords` |
+
 ## module/rules
 
 | File | Lines | Purpose | Exports |
