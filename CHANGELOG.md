@@ -1,8 +1,7 @@
-## 0.123.0-alpha.1 — Reaction prompts, part 2: the Yes list and one-card record (COMBO1a: REACT1b, REACT1c)
+## 0.124.0-alpha.1 — More triggers and rule elements (COMBO1b: TRIG2, RULE2)
 
-For worlds with **N5e Rules → Reaction mode: target reaction prompts**.
-- **Yes list:** answering Yes opens a window with every feature and jutsu the creature has, as the sheet's pills, by section, then rank, then name. It shows whether the creature's reaction is still free. Click one to read it; double-click (or Enter, or **Use**) to use it: a jutsu opens its cast window, a feature posts its use. The use is recorded on the action card and its action is marked used (No action spends nothing). **Done** returns to the attack or save; **Nothing fits** counts as No. A **Reactions** button on the card re-opens the list.
-- **Automated reactions** (Deflection, Uncanny Dodge and other features with a reaction recipe) used from the list still apply: their reduction and cost are applied when the card's damage is applied to that creature.
-- **Resolve:** the attack is read against the target's AC as it is after its reactions (a Barrier or an AC boost counts). Answering No, Nothing fits or Done opens the target's save for the player who answered (the GM for NPCs), with the roll window's extra-modifier rows.
-- **One card:** each target's row shows its answer, what it reacted with, then the attack or save, the damage and the effects.
+- **New trigger events** for rule elements (`on:`), also in the effect editor's "When" list: before you roll a d20 (`beforeRoll`), before you take damage (`beforeDamageTaken`), when you gain or lose a condition or state (`conditionApplied`, `conditionEnded`; limit it to one with `onCondition: "bruised"`), when an effect starts or ends on you, Amps included (`effectCreated`, `effectEnded`), at the end of each round (`roundEnd`) and when combat ends (`combatEnd`), for every combatant. They use the existing outcomes: resource, note, inflict, damage, heal, resave.
+- **adjustModifier**: changes another source's modifier on matching rolls: `{key: "adjustModifier", selector: "save", source: "Weakened", mode: "suppress"}`. Modes: add, upgrade (at least), downgrade (at most), override, suppress. The roll breakdown shows the old value struck through and what changed it.
+- **itemAlteration**: changes other items while its source is active: `{key: "itemAlteration", keyword: "fireRelease", property: "cost", mode: "add", value: -2}`. Pick items by `itemType`, `keyword` or `itemName`; change `cost`, `range`, `areaSize`, `damageDice` (add 1 turns 2d6 into 3d6), `uses` or `activation` (override, such as "bonus"). Nothing is written to the items.
+- The two new elements are written in the effect editor's Advanced (JSON) rule row.
 

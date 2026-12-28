@@ -65,7 +65,7 @@ test("RULE2 itemAlteration: changes prepared data only, the same each prepare, a
     activities: [{ damage: { parts: [{ formula: "4d6", type: "fire" }] } }] } };
   const other = { id: "j2", type: "jutsu", name: "Water Wall", system: { keywords: new Set(["waterRelease"]), cost: { mode: "chakra", value: 8 } } };
   const alts = [
-    { element: { keyword: "fireRelease", property: "cost", mode: "add", value: -2 }, label: "Ember", sourceId: "s" },
+    { element: { key: "itemAlteration", keyword: "fireRelease", property: "cost", mode: "add", value: -2 }, label: "Ember", sourceId: "s" },
     { element: { itemName: "fireball", property: "damageDice", mode: "add", value: 1 }, label: "Ember", sourceId: "s" },
     { element: { itemType: "jutsu", keyword: "fireRelease", property: "activation", mode: "override", value: "bonus" }, label: "Quick", sourceId: "s" },
     { element: { itemType: "jutsu", property: "range", mode: "override", value: 90 }, label: "Reach", sourceId: "j2" }];

@@ -56,3 +56,4 @@ effectCreated, effectEnded, roundEnd, combatEnd (every combatant). Existing outc
   limit). Attempt 1: the test expected "-2" where the breakdown prints a minus sign "−2", and read `.length` of a list
   that is never made on an unaltered item. Attempt 2: `alterationsFor(actor)` returned 0 because the test's element
   has no `key: "itemAlteration"` (test data). Waiting for King's direction. Branch wip/combo1b.
+- 2026-12-28 King approved a third attempt. Test data fixed (the element's key); other tests run locally; CI is attempt 3. Released as 0.124.0-alpha.1 if it passes. Note: adjustModifier and itemAlteration are written in the effect editor's Advanced (JSON) row, not the point-and-click builder.
