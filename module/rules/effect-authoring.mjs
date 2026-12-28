@@ -79,7 +79,9 @@ function validatePredicate(value, depth = 0) {
  */
 const NUMERIC = new Set(["modifier", "degreeShift", "critRange", "maximizeDice", "minimumDie", "addRanks", "costReduction", "rerollBelow", "critAbilityMod", "maximizeAfter"]);
 const FIELDS = {
-  common: ["key", "selector", "label", "predicate", "direction", "scope", "uses", "targets", "on", "endsOnUse", "oncePerTurn"],
+  common: ["key", "selector", "label", "predicate", "direction", "scope", "uses", "targets", "on", "endsOnUse", "oncePerTurn", "onCondition"],
+  // RULE2 (COMBO1b).
+  adjustModifier: ["source", "mode", "value"], itemAlteration: ["itemType", "keyword", "itemName", "property", "mode", "value"],
   attacks: ["value", "implementsOnly", "text"], initiativeOptions: ["skills", "text"],
   modifier: ["value"], degreeShift: ["value"], critRange: ["value"], maximizeDice: ["value"], minimumDie: ["value"], addRanks: ["value"], rerollBelow: ["value"], critAbilityMod: ["value"], maximizeAfter: ["value"],
   advantage: [], disadvantage: [], autoFail: [], autoSucceed: [], noAdvantage: [], costReduction: ["value"],
@@ -109,7 +111,7 @@ export function validateConditionalRules(rules) {
       if ( r.value === null || typeof r.value === "boolean" || String(r.value ?? "").trim() === "" || !Number.isFinite(Number(r.value)) ) throw new Error(`${r.key} needs a numeric value.`);
       if ( r.key !== "modifier" && !Number.isInteger(Number(r.value)) ) throw new Error(`${r.key} needs a whole number.`);
     }
-    const noSelector = ["note", "inflict", "effect", "resource", "attacks", "initiativeOptions", "heal", "resave", "areaSize", "ignoreComponent"].includes(r.key) || (r.key === "damage" && r.on);
+    const noSelector = ["note", "inflict", "effect", "resource", "attacks", "initiativeOptions", "heal", "resave", "areaSize", "ignoreComponent", "itemAlteration"].includes(r.key) || (r.key === "damage" && r.on);
     const selectors = r.selector === undefined && noSelector ? [] : (Array.isArray(r.selector) ? r.selector : [r.selector]);
     if ( (!noSelector && !selectors.length) || selectors.some(s => typeof s !== "string" || !/^[\w:-]{1,100}$/.test(s)) ) throw new Error("Use named roll selectors, such as attack, damage, damage:fire, healing, save or skill:ste.");
     if ( r.predicate !== undefined ) validatePredicate(r.predicate);
@@ -129,6 +131,20 @@ export function validateConditionalRules(rules) {
     if ( r.key === "inflict" && r.who !== undefined && !["self", "target"].includes(r.who) ) throw new Error("inflict who is self or target.");
     if ( r.label !== undefined && (typeof r.label !== "string" || r.label.length > 120) ) throw new Error("label is text of at most 120 characters.");
     if ( r.optional !== undefined && (r.key !== "damage" || typeof r.optional !== "boolean") ) throw new Error("optional (true or false) is for damage elements: an unticked row in the damage window.");
+    // TRIG2: a condition event can name one condition or state.
+    if ( r.onCondition !== undefined && (!["conditionApplied", "conditionEnded"].includes(r.on) || typeof r.onCondition !== "string" || !/^[\w-]{1,60}$/.test(r.onCondition)) ) throw new Error("onCondition names a condition or state key, with on: conditionApplied or conditionEnded.");
+    // RULE2.
+    if ( r.key === "adjustModifier" ) {
+      if ( typeof r.source !== "string" || !r.source.trim() || r.source.length > 120 ) throw new Error("adjustModifier names the modifier's source (its label, such as Bless).");
+      if ( !["add", "upgrade", "downgrade", "override", "suppress"].includes(r.mode) ) throw new Error("adjustModifier mode is add, upgrade, downgrade, override or suppress.");
+      if ( r.mode !== "suppress" && !Number.isFinite(Number(r.value)) ) throw new Error("adjustModifier needs a numeric value.");
+    }
+    if ( r.key === "itemAlteration" ) {
+      if ( ![r.itemType, r.keyword, r.itemName].some(v => typeof v === "string" && v.trim()) ) throw new Error("itemAlteration picks items by itemType, keyword or itemName.");
+      if ( !["cost", "range", "areaSize", "damageDice", "uses", "activation"].includes(r.property) ) throw new Error("itemAlteration property is cost, range, areaSize, damageDice, uses or activation.");
+      if ( !["add", "override"].includes(r.mode) ) throw new Error("itemAlteration mode is add or override.");
+      if ( r.property === "activation" ? (r.mode !== "override" || typeof r.value !== "string" || !/^[a-zA-Z]{1,20}$/.test(r.value)) : !Number.isFinite(Number(r.value)) ) throw new Error(r.property === "activation" ? "An activation is set (override) to a type such as bonus or reaction." : "itemAlteration needs a numeric value.");
+    }
   }
   return rules;
 }

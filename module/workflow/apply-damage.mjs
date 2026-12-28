@@ -125,6 +125,8 @@ export async function applyToSelected(data, mode, { coordinated = false, beforeP
       rows.push(`<div><b>${esc(actor.name)}</b>: skipped by a module or macro.</div>`);
       return;
     }
+    // TRIG2: beforeDamageTaken triggers (notes, resources) on the creature about to take it.
+    if ( plan.total > 0 ) void import("./triggers.mjs").then(m => m.fireTriggers(actor, "beforeDamageTaken", { spec: { damage: plan.total } })).catch(error => console.warn("n5e | triggers", error));
     const update = { ...plan.update, ...reaction.update };
     if ( reaction.validate ) await reaction.validate();
     // ENG1c: a protecting creature's reaction is paid by that creature.

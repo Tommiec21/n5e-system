@@ -61,7 +61,9 @@ export function composeD20(parts, { off = [], added = [], on = [] } = {}, label 
     if ( isUsed ) bonus += p.value;
     if ( isUsed && p.dice ) dice.push(p.dice);
     shown.push({ label: p.dice ? `${p.label} (${p.dice})` : p.label, value: p.value, base: p.base, ...(p.dice ? { dice: p.dice } : {}),
-      ...(isUsed ? {} : { removed: true }), ...(p.situational ? { added: true } : {}) });
+      ...(isUsed ? {} : { removed: true }), ...(p.situational ? { added: true } : {}),
+      // RULE2: a modifier another source changed keeps its old value for the breakdown.
+      ...(p.was !== undefined ? { was: p.was, adjustedBy: p.adjustedBy } : {}) });
   }
   for ( const a of added ) {
     const parsed = parseAdded(a.value);

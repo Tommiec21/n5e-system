@@ -3,7 +3,8 @@
  * happens to its owner instead of changing a roll. Pure: which elements fire, and what they ask for.
  *
  * Events: initiative, turnStart, turnEnd, hit, miss, failedSave, succeededSave, damageDealt,
- * damageTaken, zeroHP. Outcomes (the element's key):
+ * damageTaken, zeroHP; TRIG2: beforeRoll, beforeDamageTaken, conditionApplied, conditionEnded (with an
+ * optional `onCondition` key), effectCreated, effectEnded, roundEnd, combatEnd. Outcomes (the element's key):
  *   resource  {pool, amount}           change a pool ("fury" is the Fury tracker)
  *   note      {text}                   a reminder to the owner
  *   inflict   {condition, ranks, who}  apply a condition to "self" or "target"
@@ -25,6 +26,8 @@ export function triggersFor(actor, event, { spec = {}, target = null, firedThisT
     if ( source.flags?.n5e?.ruleToggle?.enabled === false ) continue;
     elementsOf(source).forEach((e, i) => {
       if ( e.on !== event ) return;
+      // TRIG2: a condition event can be limited to one condition or state.
+      if ( e.onCondition && e.onCondition !== spec.condition ) return;
       if ( e.selector !== undefined && ![].concat(e.selector).some(s => names.includes(s)) ) return;
       if ( !testPredicate(e.predicate, options) ) return;
       const key = `${source.id ?? source._id ?? source.name}#${i}`;

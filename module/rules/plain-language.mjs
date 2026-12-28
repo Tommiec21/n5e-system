@@ -101,7 +101,11 @@ export const RULE_WHO = { self: "Your own rolls", imposed: "Rolls made against y
 export const RULE_TRIGGERS = { "": "Whenever it applies", initiative: "When you roll initiative", turnStart: "At the start of your turn",
   turnEnd: "At the end of your turn", hit: "When you hit", miss: "When you miss", criticalHit: "When you score a critical hit",
   failedSave: "When a target fails its save", succeededSave: "When a target succeeds on its save", damageDealt: "When you deal damage",
-  damageTaken: "When you take damage", zeroHP: "When you drop to 0 HP" };
+  damageTaken: "When you take damage", zeroHP: "When you drop to 0 HP",
+  // TRIG2 (COMBO1b).
+  beforeRoll: "Before you roll a d20", beforeDamageTaken: "Before you take damage", conditionApplied: "When you gain a condition or state",
+  conditionEnded: "When a condition or state ends on you", effectCreated: "When an effect starts on you", effectEnded: "When an effect ends on you",
+  roundEnd: "At the end of each round", combatEnd: "When combat ends" };
 
 /* -------------------------------------------- */
 /*  Describe                                    */

@@ -22,6 +22,11 @@
  *   heal / resave (ENG1a, triggers only) heal {formula, pool, who}; resave {ability, dc}: roll the save,
  *              and on a success the effect carrying it ends. damage with `on` posts a damage card
  *              {formula, damageType, who, unreducible}.
+ *   adjustModifier (RULE2) {selector, source, mode: add|upgrade|downgrade|override|suppress, value}: changes
+ *              another source's modifier on matching rolls (rules/adjust-modifier.mjs)
+ *   itemAlteration (RULE2) {itemType?, keyword?, itemName?, property: cost|range|areaSize|damageDice|uses|activation,
+ *              mode: add|override, value}: changes matching items' prepared data (rules/item-alteration.mjs)
+ *   onCondition (TRIG2) with on: conditionApplied / conditionEnded, only that condition or state key
  * No engine line names content: every source is read from data.
  */
 const list = value => value ? Array.from(value) : [];
@@ -37,11 +42,15 @@ export const ELEMENT_KEYS = ["modifier", "degreeShift", "advantage", "disadvanta
   // ENG1a: trigger outcomes that heal, or end the effect on a successful save.
   "heal", "resave",
   // ENG1b: action effects that change the jutsu as cast (area size, components).
-  "areaSize", "ignoreComponent"];
+  "areaSize", "ignoreComponent",
+  // RULE2 (COMBO1b): change another source's modifier; change another item's data.
+  "adjustModifier", "itemAlteration"];
 export const ELEMENT_DIRECTIONS = ["self", "imposed", "against"];
 export const ELEMENT_SCOPES = ["always", "action", "turn", "round"];
 export const ELEMENT_TARGETS = ["all", "one", "chosen"];
-export const ELEMENT_EVENTS = ["initiative", "turnStart", "turnEnd", "hit", "miss", "failedSave", "succeededSave", "damageDealt", "damageTaken", "zeroHP", "criticalHit"];
+export const ELEMENT_EVENTS = ["initiative", "turnStart", "turnEnd", "hit", "miss", "failedSave", "succeededSave", "damageDealt", "damageTaken", "zeroHP", "criticalHit",
+  // TRIG2 (COMBO1b): before a roll or damage, conditions and effects coming and going, end of round and of combat.
+  "beforeRoll", "beforeDamageTaken", "conditionApplied", "conditionEnded", "effectCreated", "effectEnded", "roundEnd", "combatEnd"];
 
 /** Does this element act from its owner's own sheet? (Not one bound to an action, not a trigger.) */
 export const actsFromActor = e => (e.direction ?? "self") === "self" && (e.scope ?? "always") !== "action" && !e.on;

@@ -11,6 +11,7 @@ import { createN5eRoll } from "./n5e-roll.mjs";
  */
 import { MODES, critThreshold, rollSpec, readD20, willOfFireAward } from "./d20.mjs";
 import { d20Parts, situationalParts, composeD20, groupParts } from "../rules/roll-math.mjs";
+import { adjustmentsFor, applyAdjustments } from "../rules/adjust-modifier.mjs";
 import { dialogs, wantsDialog } from "./roll-dialog.mjs";
 import { esc, signed, breakdownTooltip } from "../view-models/common.mjs";
 import { degreeOfSuccess } from "../rules/degree.mjs";
@@ -164,7 +165,8 @@ export async function rollWithSpec(actor, spec, { event, mode: forced, dc = null
   if ( sourceNote ) spec = { ...spec, note: [spec.note, sourceNote].filter(Boolean).join(" · ") };
   // The roll dialog (ROLL1): every part with a tick, added modifiers, the mode. A group shares one
   // choice made before (prepared); "own" keeps each creature's worked-out mode.
-  const parts = [...d20Parts(spec), ...situationalParts(situational ?? spec.situational ?? [])];
+  // RULE2 adjustModifier: other sources' modifiers changed before the dialog shows them.
+  const parts = applyAdjustments([...d20Parts(spec), ...situationalParts(situational ?? spec.situational ?? [])], adjustmentsFor(actor, spec, target));
   let choice = prepared ? { ...prepared, off: prepared.off ?? parts.filter(p => (prepared.offLabels ?? []).includes(p.label)).map(p => p.id), on: [] } : null;
   // PRESTD1 (rule secretChecks): Stealth, Insight and identify checks start ticked as secret.
   const secretOffer = rule("secretChecks") && spec.kind !== "attack" ? { checked: secretByDefault(spec) } : null;
@@ -219,6 +221,8 @@ export async function rollWithSpec(actor, spec, { event, mode: forced, dc = null
   const ChatMessageCls = CONFIG.ChatMessage.documentClass;
   // HOOK1 / FX1: listeners may set the dice's look (Dice So Nice) before the roll posts.
   callHook("n5e.preRollMessage", roll, spec, actor);
+  // TRIG2: beforeRoll triggers (notes, resources) on the roller's own d20 rolls.
+  void import("../workflow/triggers.mjs").then(m => m.fireTriggers(actor, "beforeRoll", { spec, target })).catch(error => console.warn("n5e | triggers", error));
   const message = await roll.toMessage({
     speaker: ChatMessageCls.getSpeaker({ actor }),
     ...(secret ? { whisper: (globalThis.game?.users ?? []).filter(u => u.isGM).map(u => u.id), blind: true } : {}),

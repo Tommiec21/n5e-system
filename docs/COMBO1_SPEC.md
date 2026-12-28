@@ -26,7 +26,7 @@ COMBO1c EFFP1 + NPC HUD · COMBO1d A11Y1.
 - The card row records the answer, the reactions used (by name), then the attack or save, damage and effects.
 
 ## TRIG2: more trigger events (rule elements `on:`)
-beforeRoll, beforeDamageTaken, conditionApplied, conditionEnded (`condition` limits it to one key),
+beforeRoll, beforeDamageTaken, conditionApplied, conditionEnded (`onCondition` limits it to one key),
 effectCreated, effectEnded, roundEnd, combatEnd (every combatant). Existing outcomes and oncePerTurn.
 
 ## RULE2: elements that change other sources
@@ -52,3 +52,7 @@ effectCreated, effectEnded, roundEnd, combatEnd (every combatant). Existing outc
 ## Progress log
 - 2026-12-28 King approved COMBO1 (1–0 keys, NPC HUD yes). Claude building COMBO1a.
 - 2026-12-28 Claude: COMBO1a (REACT1b+c) built, 0.123.0-alpha.1. Tests: combo1a + react1 focused run 1 passed; CI is attempt 2.
+- 2026-12-28 COMBO1b (TRIG2 + RULE2) built, NOT released: tests/combo1b.test.mjs failed twice and work stopped (AGENTS.md
+  limit). Attempt 1: the test expected "-2" where the breakdown prints a minus sign "−2", and read `.length` of a list
+  that is never made on an unaltered item. Attempt 2: `alterationsFor(actor)` returned 0 because the test's element
+  has no `key: "itemAlteration"` (test data). Waiting for King's direction. Branch wip/combo1b.

@@ -29,6 +29,7 @@
  *   2. an ADD to system.bonuses.* (AC, speed, saves, checks, attack/saveDC per discipline),
  *   3. a core change on a stored field (e.g. Forceful Bull UPGRADEs abilities.str.value to 18).
  */
+import { alterationsFor, applyAlterations } from "../../rules/item-alteration.mjs";
 import { coverFrom } from "../../rules/positioning.mjs";
 import * as S from "../fields/shared.mjs";
 import { abilities, skills, toolkits, castingDisciplines, disciplines, dcTables } from "../../config/core.mjs";
@@ -436,6 +437,8 @@ export default class CreatureData extends foundry.abstract.TypeDataModel {
 
     // Step 10: item-side derived numbers. Jutsu work out their live cost, attack, DC and upcast range
     // against this actor (JutsuData.prepareActorDerived); other item types can add the same hook.
+    // RULE2 itemAlteration: other items' prepared data first (cost, range, area, dice, uses, activation).
+    try { applyAlterations(items, alterationsFor(actor)); } catch (error) { console.warn("n5e | item alterations", error); }
     for ( const item of items ) item.system.prepareActorDerived?.(actor);
   }
 

@@ -30,7 +30,10 @@ export function breakdownTooltip(bd, { signedTotal = true } = {}) {
     // ROLL1: parts unticked in the roll dialog are struck; modifiers the roller added are marked.
     const cls = [p.value < 0 ? "neg" : "", p.removed ? "removed" : "", p.added ? "added" : ""].filter(Boolean).join(" ");
     const label = p.removed ? `<s>${esc(p.label)}</s>` : esc(p.label);
-    return `<li${cls ? ` class="${cls}"` : ""}><span>${label}${p.added ? " <em>(added)</em>" : ""}</span><b>${p.removed ? `<s>${v}</s>` : v}</b></li>`;
+    // RULE2: a modifier another source changed shows its old value struck through.
+    const was = p.was !== undefined && !p.removed ? `<s>${p.base ? String(p.was) : signed(p.was)}</s> ` : "";
+    const by = p.adjustedBy ? ` <em>(${esc(p.adjustedBy)})</em>` : "";
+    return `<li${cls ? ` class="${cls}"` : ""}><span>${label}${p.added ? " <em>(added)</em>" : ""}${by}</span><b>${was}${p.removed ? `<s>${v}</s>` : v}</b></li>`;
   }).join("");
   const total = signedTotal ? signed(json.total) : String(json.total);
   return `<div class="n5e-breakdown"><h4>${esc(json.label)}</h4><ul>${rows}</ul>`
