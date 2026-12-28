@@ -5,6 +5,7 @@
  * a GitHub Action then writes it to docs/reports/. Opens from the character sheet header, the token
  * HUD band and the Game Settings sidebar.
  */
+import { t } from "../i18n.mjs";
 import { REPORT_RELAY, REPORT_TYPES, REPORT_SEVERITIES, buildReport, reportProblem, contextRows } from "../rules/report.mjs";
 import { rules } from "../config/rules.mjs";
 import { rule } from "../rules/settings.mjs";
@@ -17,7 +18,7 @@ export default class ReportForm extends HandlebarsApplicationMixin(ApplicationV2
     id: "n5e-report-form",
     tag: "form",
     classes: ["n5e", "n5e-report-window"],
-    window: { title: "Report a bug or request", icon: "fa-solid fa-bug", resizable: true },
+    window: { title: "N5E.Apps.Report.WindowTitle", icon: "fa-solid fa-bug", resizable: true },
     position: { width: 520, height: "auto" },
     form: { handler: ReportForm.#onSubmit, submitOnChange: false, closeOnSubmit: false },
     actions: { reportCopy: ReportForm.#onCopy, reportType: ReportForm.#onType }
@@ -68,10 +69,11 @@ export default class ReportForm extends HandlebarsApplicationMixin(ApplicationV2
   async _prepareContext() {
     const ctx = this.context();
     const v = this.values;
-    const opt = (map, sel) => Object.entries(map).map(([key, label]) => ({ key, label, selected: key === sel }));
+    // I18N1: the form's labels from lang/en.json; the report itself is sent in English for the developers.
+    const opt = (map, sel, area) => Object.entries(map).map(([key, label]) => ({ key, label: t(`N5E.Report.${area}.${key}`, null, label), selected: key === sel }));
     return {
       v, sent: this.sent, sending: this.sending, bug: v.type === "bug",
-      types: opt(REPORT_TYPES, v.type), severities: opt(REPORT_SEVERITIES, v.severity),
+      types: opt(REPORT_TYPES, v.type, "Types"), severities: opt(REPORT_SEVERITIES, v.severity, "Severities"),
       details: contextRows(ctx).map(([k, v]) => ({ k, v })),
       errorCount: ctx.errors.length
     };
@@ -93,7 +95,7 @@ export default class ReportForm extends HandlebarsApplicationMixin(ApplicationV2
   static async #onCopy() {
     const report = buildReport(this.#read(), this.context());
     await globalThis.game.clipboard.copyPlainText(`# ${report.title}\n\n${report.body}`);
-    ui.notifications.info("Report copied. You can paste it anywhere, such as a GitHub issue or Discord.");
+    ui.notifications.info(t("N5E.Apps.Report.Copied"));
   }
 
   static async #onSubmit() {
@@ -112,10 +114,10 @@ export default class ReportForm extends HandlebarsApplicationMixin(ApplicationV2
       const data = await res.json().catch(() => ({}));
       if ( !res.ok || !data.ok ) throw new Error(data.error ?? `The report service answered ${res.status}.`);
       this.sent = { number: data.number, url: data.url };
-      ui.notifications.info(`Report #${data.number} sent. Thank you!`);
+      ui.notifications.info(t("N5E.Apps.Report.Sent", { number: data.number }));
     } catch (error) {
       console.warn("n5e | report not sent", error);
-      ui.notifications.error(`The report wasn't sent: ${error.message} Use Copy report to keep it.`);
+      ui.notifications.error(t("N5E.Apps.Report.NotSent", { error: error.message }));
     } finally {
       this.sending = false;
       await this.render();

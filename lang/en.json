@@ -63,6 +63,612 @@
     "SheetDesignDossier": "N5e Character: Shinobi Dossier",
     "SheetLoot": "N5e Loot Sheet",
     "SheetHazard": "N5e Hazard Sheet",
-    "SheetVehicle": "N5e Vehicle Sheet"
+    "SheetVehicle": "N5e Vehicle Sheet",
+    "Apps": {
+      "Rules": {
+        "EveryRuleBelowIsPart": "Every rule below is part of N5e 4.0 or an optional rule from the books. Turn off anything your table doesn't use.",
+        "OnlyTheGMCanChange": "Only the GM can change these.",
+        "Changed": "changed",
+        "BookDefaults": "Book defaults",
+        "Save": "Save",
+        "WindowTitle": "N5e Rules",
+        "GMOnly": "Only the GM can change the N5e Rules.",
+        "Saved": "N5e Rules saved."
+      },
+      "Welcome": {
+        "Version": "Version {version}",
+        "WhatSIncluded": "What's included",
+        "RecentUpdates": "Recent updates",
+        "WhatSNewSinceYou": "What's new since you last looked",
+        "DonTShowThisAgain": "Don't show this again until the next update",
+        "OpenTheFullGuide": "Open the full guide",
+        "ReportABugOrRequest": "Report a bug or request",
+        "Close": "Close",
+        "GuideMissing": "The N5e guide couldn't be found.",
+        "WindowTitle": "N5e 4.0: What's Included",
+        "GuideButton": "N5e Guide"
+      },
+      "Report": {
+        "ViewItOnGitHub": "View it on GitHub",
+        "ReportType": "Report type",
+        "Title": "Title",
+        "WhatHappened": "What happened",
+        "WhatYouDLike": "What you'd like",
+        "WhatYouExpected": "What you expected",
+        "StepsToReproduce": "Steps to reproduce",
+        "1Open2Click3": "1. Open… 2. Click… 3. …",
+        "WhyItWouldHelp": "Why it would help",
+        "Severity": "Severity",
+        "IncludeRecentConsoleErrors": "Include recent console errors ({errorCount})",
+        "DetailsSentWithTheReport": "Details sent with the report",
+        "ReportsArePublicOnGitHub": "Reports are public on GitHub. Don't include personal information.",
+        "CopyReport": "Copy report",
+        "Sending": "Sending…",
+        "SendReport": "Send report",
+        "Sent": "Report #{number} sent. Thank you!",
+        "EGRasenganDoesnT": "e.g. Rasengan doesn't spend chakra",
+        "EGShowAmpsOn": "e.g. Show amps on the token",
+        "WindowTitle": "Report a bug or request",
+        "Copied": "Report copied. You can paste it anywhere, such as a GitHub issue or Discord.",
+        "NotSent": "The report wasn't sent: {error} Use Copy report to keep it."
+      }
+    },
+    "Settings": {
+      "rollWithoutDialog": {
+        "Name": "Roll without the dialog",
+        "Hint": "Rolls happen at once with the numbers the system worked out. Off: every roll shows its math first, where you can untick parts, add modifiers and pick advantage."
+      },
+      "glassAccent": {
+        "Name": "Glass sheet: accent color",
+        "Hint": "The highlight color of the Glass character sheet design (buttons, bars, the glow)."
+      },
+      "glassBlur": {
+        "Name": "Glass sheet: frosted blur",
+        "Hint": "Off: plain translucent panels with no blur or glow (lighter on older computers)."
+      },
+      "automationRecovery": {
+        "Name": "N5e Automation Recovery",
+        "Label": "Review automation requests",
+        "Hint": "Inspect interrupted actions, reconcile targets, and export/archive request history."
+      },
+      "rulesConfig": {
+        "Name": "N5e Rules",
+        "Label": "Open N5e Rules",
+        "Hint": "Turn N5e rules and automations on or off, and set rest limits and the Ration Pool. Everyone can view; the GM can change."
+      },
+      "tokenHudLayout": {
+        "Name": "Token action HUD layout",
+        "Hint": "Where the N5e action HUD sits. Its colours follow the character's sheet design."
+      },
+      "tokenHudInCombat": {
+        "Name": "Open the action HUD in combat",
+        "Hint": "In a started combat, the HUD opens for the token you control. Outside combat, open it from the N5e button on the token's right-click menu."
+      },
+      "showAuraRings": {
+        "Name": "Show aura rings",
+        "Hint": "Draw a ring around a token for each active aura or zone (green affects allies, red enemies, blue everyone)."
+      },
+      "diceSoNiceDisciplines": {
+        "Name": "Discipline dice colours (Dice So Nice)",
+        "Hint": "With Dice So Nice: Ninjutsu dice are blue, Genjutsu purple, Taijutsu red and Bukijutsu gold."
+      },
+      "sequencerJutsu": {
+        "Name": "Jutsu animations (Sequencer)",
+        "Hint": "With Sequencer: play the animation a jutsu names (item sheet, Description tab) when it is cast."
+      },
+      "limitsConfig": {
+        "Name": "N5e Class & Clan Limits",
+        "Label": "Open Class & Clan Limits",
+        "Hint": "When each class, subclass and clan limit comes back: Short Rest, Long Rest, half on a Short Rest and all on a Long Rest, Full Rest, 10 minutes, Initiative and more. Everyone can view; the GM can change."
+      },
+      "abilityGenerationMenu": {
+        "Name": "N5e Starting Ability Scores",
+        "Label": "Starting Ability Scores",
+        "Hint": "Which methods players get when they make a character: Point Buy (and its points), Standard Arrays, Roll."
+      },
+      "chatAppearanceConfig": {
+        "Name": "N5e Chat Card Appearance",
+        "Label": "Open Chat Card Appearance",
+        "Hint": "Font sizes for each part of N5e chat messages, and the heading and body fonts. The GM sets everyone's; anyone can use their own."
+      }
+    },
+    "Keybindings": {
+      "toggleHud": "Show or hide the action HUD",
+      "quickReference": "Open Quick Reference",
+      "effectsPanel": "Show or hide the effects panel",
+      "endTurn": "End your turn",
+      "nextTab": "Next action HUD tab",
+      "previousTab": "Previous action HUD tab",
+      "HotbarSlot0": "Action HUD hotbar slot 0",
+      "HotbarSlot1": "Action HUD hotbar slot 1",
+      "HotbarSlot2": "Action HUD hotbar slot 2",
+      "HotbarSlot3": "Action HUD hotbar slot 3",
+      "HotbarSlot4": "Action HUD hotbar slot 4",
+      "HotbarSlot5": "Action HUD hotbar slot 5",
+      "HotbarSlot6": "Action HUD hotbar slot 6",
+      "HotbarSlot7": "Action HUD hotbar slot 7",
+      "HotbarSlot8": "Action HUD hotbar slot 8",
+      "HotbarSlot9": "Action HUD hotbar slot 9",
+      "HotbarSlotHint": "Uses that slot while the N5e action HUD hotbar is showing; otherwise Foundry's macro bar gets the key."
+    },
+    "RuleGroups": {
+      "rolls": "Rolls and Will of Fire",
+      "casting": "Casting and combat",
+      "damage": "Damage, 0 HP and death",
+      "conditions": "Conditions",
+      "resting": "Resting",
+      "rations": "Rations (Resource Based Rests)",
+      "character": "Character options",
+      "map": "Map: areas, senses and movement",
+      "optional": "Optional rules (PF2e variants)",
+      "privacy": "What players see",
+      "rollinfo": "Roll information",
+      "crafting": "Crafting (PF2e, for now)"
+    },
+    "Rules": {
+      "critDamage": {
+        "Label": "Critical damage",
+        "Hint": "How a critical hit's damage is worked out.",
+        "Choices": {
+          "dice": "Double the dice and the ability modifier (the book)",
+          "total": "Double the total",
+          "maximize": "Roll the dice and add their maximum"
+        }
+      },
+      "applyResistances": {
+        "Label": "Apply resistances automatically",
+        "Hint": "Off: Apply ignores resistance, immunity and vulnerability, and the card names the ones it skipped for the GM."
+      },
+      "removeExpiredEffects": {
+        "Label": "Remove expired effects automatically",
+        "Hint": "Off: effects that run out stay on the creature, marked expired, for the GM to remove."
+      },
+      "npcRollBreakdowns": {
+        "Label": "Players see NPC roll breakdowns",
+        "Hint": "Off: players see an NPC's roll total and result, not the parts that made it."
+      },
+      "hideNpcDamage": {
+        "Label": "Hide damage NPCs take",
+        "Hint": "Damage and healing applied to NPCs no player owns is whispered to the GM."
+      },
+      "hideNpcConditions": {
+        "Label": "Hide NPC condition messages",
+        "Hint": "Condition damage, condition endings and removal results for NPCs no player owns are whispered to the GM."
+      },
+      "conditionCardDetails": {
+        "Label": "Players see class and clan condition rules",
+        "Hint": "On: players see a class or clan condition's rules on creatures they don't own. Off: only its name (CCOND1, King Q-CC7)."
+      },
+      "hideNpcNames": {
+        "Label": "Hide NPC names",
+        "Hint": "When an NPC token's name isn't shown to everyone, players see \"Unknown creature\" in chat and the combat tracker."
+      },
+      "sharedVision": {
+        "Label": "Shared party vision",
+        "Hint": "Players see through every player character's token that has vision. Reload the scene after changing."
+      },
+      "partyStatsVisible": {
+        "Label": "Players can open the party overview",
+        "Hint": "The Party Overview button is shown to players too: the player characters only, without the GM's quick controls."
+      },
+      "scaleTokens": {
+        "Label": "Scale tokens by creature size",
+        "Hint": "A token's width and height follow its creature's size (Tiny ½, Small and Medium 1, Large 2, Huge 3, Gargantuan 4) when placed and when the size changes."
+      },
+      "defeatedMarker": {
+        "Label": "Mark defeated creatures",
+        "Hint": "A dead creature, or an NPC at 0 HP, is marked defeated in the combat tracker."
+      },
+      "encumbranceStatus": {
+        "Label": "Apply Encumbered automatically",
+        "Hint": "Over Inventory Slots or under a Heavyweight armour's Strength: the Encumbered state is put on (and taken off) for you. Speed halving already applies either way."
+      },
+      "freeFeatLevels": {
+        "Label": "Free feat track: levels",
+        "Hint": "Extra feats at these character levels (comma-separated). Empty: off. The sheet shows how many have been earned.",
+        "Placeholder": "2, 6, 10, 14, 18"
+      },
+      "freeFeatGroup": {
+        "Label": "Free feat track: feat group",
+        "Hint": "Which feats the free track takes (for example a feat category), shown with the count.",
+        "Placeholder": "General"
+      },
+      "gradualAbility": {
+        "Label": "Gradual ability increases",
+        "Hint": "The +1 to an ability comes at levels 2, 6, 10, 14 and 18; the feat and its Mastery rank stay at 4, 8, 12, 16 and 19 (King Q-P12, Q-P14). Off: all three come together at 4, 8, 12, 16 and 19."
+      },
+      "flatProficiency": {
+        "Label": "Proficiency bonus",
+        "Hint": "Characters' proficiency bonus, and everything built on it. Bingo Book adversaries keep their own tables.",
+        "Choices": {
+          "book": "By level (the book: +3 to +9)",
+          "fixed": "Fixed (the number below)",
+          "slow": "Slower curve (+2 at 1, +3 at 5, +4 at 11, +5 at 17)"
+        }
+      },
+      "flatProficiencyValue": {
+        "Label": "Fixed proficiency bonus",
+        "Hint": "Used when Proficiency bonus is Fixed."
+      },
+      "critTable": {
+        "Label": "Critical hit table",
+        "Hint": "A natural 20 on an attack adds a button that draws from this roll table. Empty: off.",
+        "Placeholder": "Roll table name"
+      },
+      "fumbleTable": {
+        "Label": "Fumble table",
+        "Hint": "A natural 1 on an attack adds a button that draws from this roll table. Empty: off.",
+        "Placeholder": "Roll table name"
+      },
+      "homebrewKeywords": {
+        "Label": "Homebrew jutsu keywords",
+        "Hint": "Added to the keyword lists (comma-separated). Reload after changing.",
+        "Placeholder": "Storm Release, Lava Release"
+      },
+      "homebrewWeaponGroups": {
+        "Label": "Homebrew weapon groups",
+        "Hint": "Added to the weapon groups (comma-separated). Reload after changing.",
+        "Placeholder": "Whip"
+      },
+      "homebrewDamageTypes": {
+        "Label": "Homebrew damage types",
+        "Hint": "Added to the damage types (comma-separated). Reload after changing.",
+        "Placeholder": "Sound"
+      },
+      "homebrewLanguages": {
+        "Label": "Homebrew languages",
+        "Hint": "Added to the languages (comma-separated). Reload after changing.",
+        "Placeholder": "Rain dialect"
+      },
+      "worldClock": {
+        "Label": "World clock",
+        "Hint": "A World Clock button on the token controls: the world's day and time for everyone, with buttons for the GM to move it on (which runs breath, effect expiry and the like)."
+      },
+      "craftDCD": {
+        "Label": "Crafting DC: D-Rank items"
+      },
+      "craftDCC": {
+        "Label": "Crafting DC: C-Rank items"
+      },
+      "craftDCB": {
+        "Label": "Crafting DC: B-Rank items"
+      },
+      "craftDCA": {
+        "Label": "Crafting DC: A-Rank items"
+      },
+      "craftDCS": {
+        "Label": "Crafting DC: S-Rank items"
+      },
+      "craftDaysD": {
+        "Label": "Crafting days: D-Rank items"
+      },
+      "craftDaysC": {
+        "Label": "Crafting days: C-Rank items"
+      },
+      "craftDaysB": {
+        "Label": "Crafting days: B-Rank items"
+      },
+      "craftDaysA": {
+        "Label": "Crafting days: A-Rank items"
+      },
+      "craftDaysS": {
+        "Label": "Crafting days: S-Rank items"
+      },
+      "craftMaterials": {
+        "Label": "Crafting materials (share of the price)",
+        "Hint": "Materials cost this share of the item's price; a critical failure loses half of them."
+      },
+      "flanking": {
+        "Label": "Flanking",
+        "Hint": "A creature is flanked when an attacker and an ally are on opposite sides of it, both within melee reach (King Q-P6: the GM chooses the effect).",
+        "Choices": {
+          "off": "Off",
+          "ac": "Flanked: −2 AC against the flankers (PF2e)",
+          "advantage": "Flankers have advantage on melee attacks (5e)"
+        }
+      },
+      "secretChecks": {
+        "Label": "Secret checks",
+        "Hint": "The roll dialog gets a Secret box (ticked for Stealth, Insight and identify checks); a secret roll goes to the GM only."
+      },
+      "effectMacros": {
+        "Label": "Effect world Macro execution",
+        "Hint": "Execute only saved bindings explicitly approved by the active GM. Trusted world Macros run with GM privileges; foreign scripts remain inert."
+      },
+      "effectAppearanceProviders": {
+        "Label": "Effect token appearance providers",
+        "Hint": "Reversible client-side effect visuals. Built-in filter and optional registered providers; no token data is overwritten."
+      },
+      "actionCard": {
+        "Label": "Single action card",
+        "Hint": "One card per attack, jutsu or feature: rolls made from it fill in its sections, with per-target results and Apply/Undo. Off: the older separate cards (existing messages keep their look)."
+      },
+      "attackRollVisibility": {
+        "Label": "Attack results shown to players",
+        "Hint": "Per-target results on attack cards, as dnd5e's Attack Roll Visibility. The GM always sees them.",
+        "Choices": {
+          "all": "Hit/miss and target AC",
+          "hideAC": "Hit/miss only",
+          "none": "Nothing (GM only)"
+        }
+      },
+      "rollEditsVisibility": {
+        "Label": "Roll edits shown to",
+        "Hint": "Parts unticked and modifiers added in the roll dialog are listed on the chat card. GM only: players see the total and the result.",
+        "Choices": {
+          "all": "Everyone who can see the roll",
+          "gm": "GM only"
+        }
+      },
+      "challengeVisibility": {
+        "Label": "DCs and pass/fail shown to players",
+        "Hint": "Check and save DCs and outcomes, as dnd5e's Challenge Visibility.",
+        "Choices": {
+          "all": "Everyone",
+          "player": "Player-owned rolls only",
+          "none": "GM only"
+        }
+      },
+      "bloodiedVisibility": {
+        "Label": "Bloodied marker on tokens",
+        "Hint": "A red drop on a token at half its hit points or less, as dnd5e's Bloodied Visibility. The GM sees it on every creature unless it is off.",
+        "Choices": {
+          "all": "Every creature",
+          "player": "Player characters only",
+          "none": "Off"
+        }
+      },
+      "concealItemDescriptions": {
+        "Label": "Conceal NPC item descriptions",
+        "Hint": "Players don't see descriptions of NPC items in chat, as dnd5e's Conceal Item Descriptions."
+      },
+      "alliedSummoning": {
+        "Label": "Players may summon Allied NPCs",
+        "Hint": "Summons, clones and companions from jutsu or class features are placed for the summoning player, who owns and controls them (the dnd5e Allow Summoning equivalent)."
+      },
+      "coordinatedDamage": {
+        "Label": "Coordinated GM damage and reactions (pilot)",
+        "Hint": "Active GM applies each damage-card/target once. Requires Reaction mode: hit and damage windows. Base Deflection, visibility-checked Uncanny Dodge and configured damage reactions; unsupported geometry remains manual."
+      },
+      "reactionMode": {
+        "Label": "Reaction mode",
+        "Hint": "Hit and damage windows: the reacting creature's owner is asked about eligible successful-hit or damage reactions, applied automatically. Target reaction prompts: every target of an attack or forced save is asked Yes/No first, and its answer is recorded on the action card (needs the action card).",
+        "Choices": {
+          "windows": "Hit and damage windows (pilot)",
+          "prompts": "Target reaction prompts (REACT1)",
+          "off": "Off"
+        }
+      },
+      "reactionTimeoutSeconds": {
+        "Label": "Reaction player timeout (seconds)",
+        "Hint": "After this many seconds the GM resolves unanswered prompts. Set 0 to disable the timer. Existing windows keep their original deadline."
+      },
+      "decisiveMark": {
+        "Label": "Decisive modifier mark",
+        "Hint": "When one modifier changed a roll's outcome (a hit to a miss, a pass to a fail, a degree), the card says \"Decided by …\" with a ⚑ mark. Shown only to those who can see the DC or AC."
+      },
+      "willOfFireAward": {
+        "Label": "Will of Fire from a natural 1 or 20",
+        "Hint": "The first natural 1 or 20 a creature rolls in an encounter grants a Will of Fire (max 3)."
+      },
+      "willOfFireVariants": {
+        "Label": "Will of Fire variants (Kage Guide)",
+        "Hint": "Earth, Wind, Lightning, Water and Revenge variants; carry only one at a time."
+      },
+      "skillActionPenalties": {
+        "Label": "Skill action tier penalties",
+        "Hint": "−3 on Proficient actions without proficiency; −5 on Mastery actions without Mastery (never stacking)."
+      },
+      "critRangeCap": {
+        "Label": "Crit range cap",
+        "Hint": "How far crit range bonuses can lower the threshold (3 = crits on 17-20)."
+      },
+      "actionEconomy": {
+        "Label": "Track the action economy",
+        "Hint": "Mark Action / Bonus / Reaction / Special / Object as used and warn when casting with a spent slot."
+      },
+      "concentrationUpkeep": {
+        "Label": "Concentration upkeep at turn start",
+        "Hint": "At the start of each turn the owner chooses which concentration jutsu to maintain for half their casting cost; unchosen or unanswered jutsu end, and all end when none can be paid."
+      },
+      "npcUpkeep": {
+        "Label": "NPC concentration upkeep",
+        "Hint": "Players are always asked at the start of their turn (King 2026-11-13). Allied NPCs are asked like players.",
+        "Choices": {
+          "auto": "Automatic (maintain while chakra allows)",
+          "prompt": "Ask the GM each turn",
+          "manual": "Manual tracking"
+        }
+      },
+      "freeOutOfCombatUpkeep": {
+        "Label": "No upkeep outside combat",
+        "Hint": "Out of combat, charge only the initial cost of concentration jutsu."
+      },
+      "chainReset": {
+        "Label": "Chain resets automatically",
+        "Hint": "Chain drops to 0 at your turn start unless a Chain jutsu raised or maintained it."
+      },
+      "comboClear": {
+        "Label": "Combo window closes at turn start",
+        "Hint": "An armed Combo clears at the start of your next turn."
+      },
+      "moldingLimit": {
+        "Label": "Warn on more than one Molding",
+        "Hint": "More than one Molding per cast needs the Crash state."
+      },
+      "ampLimit": {
+        "Label": "Amp limit",
+        "Hint": "Optional limits on active Amps. Singleton asks the creature which Amp of a type applies; Rule of 3's asks which stay on.",
+        "Choices": {
+          "none": "No limit",
+          "ruleOfThree": "Rule of 3's (3 active)",
+          "singleton": "Singleton (1 per type)"
+        }
+      },
+      "ampEnding": {
+        "Label": "Amps that end on a condition",
+        "Hint": "Amps whose text ends them on Staggered, Blinded, Unconscious, 0 chakra or leaving a stance (King Q-A5).",
+        "Choices": {
+          "auto": "End automatically",
+          "table": "Remind at the table"
+        }
+      },
+      "concentrationOnDamage": {
+        "Label": "Concentration check on damage",
+        "Hint": "Con (Chakra Control) vs max(15 + concentrated ranks, half the damage); Stable jutsu are safe."
+      },
+      "deathSaves": {
+        "Label": "Death saves",
+        "Hint": "Characters at 0 HP are Dying and roll death saves. Off: they fall Unconscious with no saves."
+      },
+      "instantDeath": {
+        "Label": "Instant death",
+        "Hint": "Damage left over after 0 HP that's at least max HP kills outright."
+      },
+      "npcDieAtZero": {
+        "Label": "NPCs die at 0 HP",
+        "Hint": "NPCs marked to die at 0 HP are marked Dead (named foes can roll death saves instead)."
+      },
+      "envenomedBlocksHealing": {
+        "Label": "Envenomed blocks healing",
+        "Hint": "Envenomed creatures can't regain HP and get no benefit from rests."
+      },
+      "exhaustionDeath": {
+        "Label": "Exhaustion past 10 kills",
+        "Hint": "Gaining the 11th rank of Exhaustion kills."
+      },
+      "conditionTurnDamage": {
+        "Label": "Turn-start condition damage",
+        "Hint": "Burned (1d8 fire per rank) and Bleed (1d6 necrotic per rank) post a damage card at the start of the turn."
+      },
+      "conditionDecay": {
+        "Label": "Conditions wear off at turn end",
+        "Hint": "Shocked, Shaken and Demoralized lose a rank; Staggered, Dazed, Berserk, Confused and Slowed end at the end of the next turn."
+      },
+      "conditionDurations": {
+        "Label": "Default 1-minute duration",
+        "Hint": "Conditions without a listed duration end after 1 minute (10 rounds); [Persists] conditions last until removed."
+      },
+      "conditionResistance": {
+        "Label": "Condition resistance and immunity",
+        "Hint": "Resistance = advantage on saves against it; immunity = it can't be applied."
+      },
+      "restLimit": {
+        "Label": "Rest limits",
+        "Hint": "How often rests can be taken (ignored while Rations are on).",
+        "Choices": {
+          "free": "Free (no limits)",
+          "count": "Counts (Short Rests per Long Rest, Long Rests per Full Rest)",
+          "time": "Time (Long Rest once per 24 h, Full Rest once per 96 h)"
+        }
+      },
+      "shortRestsPerLong": {
+        "Label": "Short Rests per Long Rest",
+        "Hint": "With Counts limits: how many Short Rests between Long Rests (0 = unlimited)."
+      },
+      "longRestsPerFull": {
+        "Label": "Long Rests per Full Rest",
+        "Hint": "With Counts limits: how many Long Rests between Full Rests (0 = unlimited)."
+      },
+      "restNeedsHP": {
+        "Label": "Long and Full Rests need 1 HP",
+        "Hint": "A creature at 0 HP can't benefit from a Long or Full Rest."
+      },
+      "exhaustionLongRest": {
+        "Label": "Long Rest removes 2 Exhaustion",
+        "Hint": "With food and drink."
+      },
+      "stamina": {
+        "Label": "Stamina pool for limited-use feats",
+        "Hint": "One pool (= proficiency bonus) for all limited-use feat abilities; full on a Long Rest, half on a Short Rest."
+      },
+      "rations": {
+        "Label": "Use the Ration Pool",
+        "Hint": "The party shares a Ration Pool; rests cost rations; unpaid rests pass time with no benefit."
+      },
+      "rationMax": {
+        "Label": "Ration Pool maximum"
+      },
+      "rationShortCost": {
+        "Label": "Short Rest cost"
+      },
+      "rationLongCost": {
+        "Label": "Long Rest cost"
+      },
+      "rationFullOnMissions": {
+        "Label": "Allow Full Rests on missions"
+      },
+      "rationPool": {
+        "Label": "Rations in the pool now"
+      },
+      "leveling": {
+        "Label": "Leveling",
+        "Hint": "How characters earn levels. Award XP and Grant level are in the Party Overview.",
+        "Choices": {
+          "xp": "XP (the book's table)",
+          "milestone": "Milestone (the GM grants levels)",
+          "both": "Both (XP, or a level the GM grants)"
+        }
+      },
+      "levelUpGate": {
+        "Label": "Level Up needs XP or a granted level",
+        "Hint": "On (standard): Level Up works once the character has the required XP (or a level the GM granted); applying the level spends that XP, and the leftover carries. Off: players can level up at any time. GMs can always level a character."
+      },
+      "multiclassing": {
+        "Label": "Legacy multiclassing",
+        "Hint": "Allow more than one class (removed from balance)."
+      },
+      "hijutsuFlexibilityPick": {
+        "Label": "Players pick their Hijutsu Flexibility ability",
+        "Hint": "Default is the higher of the two abilities."
+      },
+      "areaPrompt": {
+        "Label": "Offer to place the area when casting",
+        "Hint": "Casting a jutsu with an area starts placing its shape on the map (the card keeps a Place area button either way)."
+      },
+      "areaAutoTarget": {
+        "Label": "Target the tokens in a placed area",
+        "Hint": "Placing an area targets every token inside it (the caster is left out of Self areas), so save buttons roll for all of them."
+      },
+      "areaCleanup": {
+        "Label": "Remove areas when they end",
+        "Hint": "Instantaneous areas go at the end of the caster's turn, timed ones when their rounds run out, concentration ones when concentration ends."
+      },
+      "areaTurnStart": {
+        "Label": "Lasting area reminders",
+        "Hint": "When a creature starts its turn inside a lasting area, the GM gets a card with that jutsu's buttons."
+      },
+      "syncSenses": {
+        "Label": "Senses give tokens vision",
+        "Hint": "Darkvision, Blindsight, Tremor Sense, True Sight, Chakra Sight and Chakra Sensing on the sheet become token vision and detection modes."
+      },
+      "movementCosts": {
+        "Label": "Climb, swim and crawl cost extra",
+        "Hint": "+1 ft per ft without a climb or swim speed, and while crawling (KB 03, 06)."
+      },
+      "adversaryPartySize": {
+        "Label": "Party size for Solo adversaries",
+        "Hint": "A Solo's Hit and Chakra Points are multiplied by 1.5 + 0.5 per player (Bingo Book). Automatic counts the characters assigned to players.",
+        "Choices": {
+          "auto": "Count the players' characters",
+          "manual": "Typed on each adversary"
+        }
+      },
+      "rulerSpeed": {
+        "Label": "Color the ruler by speed",
+        "Hint": "Movement within your speed shows normally, up to double (Dash) in yellow, beyond in red."
+      }
+    },
+    "Report": {
+      "Types": {
+        "bug": "Bug",
+        "request": "Request"
+      },
+      "Severities": {
+        "minor": "Minor",
+        "annoying": "Annoying",
+        "blocking": "Blocks play"
+      }
+    }
   }
 }

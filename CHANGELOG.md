@@ -1,3 +1,13 @@
+## 0.130.0-alpha.1 — Translation-ready, part 1: foundations and settings (I18N1a)
+
+- Nothing changes in English. The text below now comes from `lang/en.json`, so a translator can add another language file:
+  - **N5e Rules** panel: every group, rule, hint and choice (about 240 strings).
+  - **Configure Settings**: the N5e settings' names and hints, and the menus (Journal Desk stays with Codex).
+  - **Configure Controls**: every N5e keybinding.
+  - The **welcome splash**, the **N5e Guide** button and the **report form** (the report itself is still sent in English).
+- For developers: `t("N5E.…", {data})` in code (`module/i18n.mjs`) and `{{localize}}` in templates; `tools/i18n/convert-template.mjs` moves a template's text into the language file; `tools/i18n/sync-registries.mjs` keeps registry labels in step; `tools/i18n/converted.json` lists converted files, and a test fails when one gets new hard-coded text.
+- Next: I18N1b (character, NPC and item sheets, effect editor).
+
 ## 0.129.0-alpha.1 — Roll inspector (ROLLINFO1b)
 
 - **Roll inspector**: a magnifier on every N5e roll and damage card, and on each action card row, opens a window with everything behind the roll.

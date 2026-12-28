@@ -24,6 +24,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | --- | ---: | --- | --- |
 | `api.mjs` | 176 | Optional integration check, loaded lazily so normal system startup does not load test UI. | `runSmokeTests`, `registerCondition`, `registerKeyword`, `registerSkillAction`, `registerDamageType`, `registerWeaponProperty`, `registerClanData`, `fall`, `automationAudit`, `socialEncounter`, `missionPlanner`, `indirectExposure`, `makeScroll`, `applyConditionCard`, `applyAmp`, `endAmp`, `journalDesk` |
 | `hooks.mjs` | 35 | HOOK1 (SMALL1, King 2026-12-28): the N5e hooks macro and module authors can listen to. | `N5E_HOOKS`, `callHook`, `callPreHook` |
+| `i18n.mjs` | 15 | I18N1 (King 2026-12-28): interface text from lang/en.json (or the user's language). | `t` |
 | `rules-settings.mjs` | 15 | System adapter for optional rules (SHARED1). | `rule` |
 | `settings.mjs` | 139 | World settings. | `registerSettings` |
 
@@ -57,13 +58,13 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `level-up.mjs` | 655 | Level-up dialog: one page listing what the new level grants, with a card for every choice (dnd5e's advancement flow, flattened). | `LevelUpDialog` |
 | `quick-ref.mjs` | 80 | QREF1 quick reference window (King 2026-12-24, docs/QREF1_SPEC.md). | `QuickReference` |
 | `reaction-list.mjs` | 111 | REACT1b Yes list (COMBO1a; docs/REACT1_SPEC.md R2, King Q-R2). | `ReactionList` |
-| `report-form.mjs` | 140 | BUG1 Report window (King 2026-12-24, docs/BUG1_SPEC.md). | `ReportForm`, `registerReportButton` |
+| `report-form.mjs` | 142 | BUG1 Report window (King 2026-12-24, docs/BUG1_SPEC.md). | `ReportForm`, `registerReportButton` |
 | `roll-inspector-app.mjs` | 34 | ROLLINFO1 R1: the roll inspector window (loaded on first use; content from roll-inspector.mjs). | `RollInspector` |
 | `roll-inspector.mjs` | 70 | ROLLINFO1 R1 roll inspector (King 2026-12-28). | `viewFor`, `sectionFor`, `inspectButton`, `addInspectButton`, `registerRollInspector` |
 | `schema-form.mjs` | 76 | Builds simple form rows from a data model schema, so the Phase 1 placeholder sheets show and edit every stored field without hand-written templates. | `buildRows`, `collapseDuplicates`, `coerceListInputs` |
 | `sheets.mjs` | 207 | Phase 1 placeholder sheets (ApplicationV2). | `TEMPLATE_PATHS`, `N5eActorSheet`, `N5eItemSheet` |
 | `token-hud.mjs` | 273 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `hudEligible`, `autoShows`, `runPill`, `tokenActionHud`, `registerTokenHud` |
-| `welcome.mjs` | 132 | WELCOME1 (King 2026-12-28): the "What's included" splash. | `guideEntry`, `openGuide`, `syncWorldGuide`, `WelcomeSplash`, `registerWelcome` |
+| `welcome.mjs` | 133 | WELCOME1 (King 2026-12-28): the "What's included" splash. | `guideEntry`, `openGuide`, `syncWorldGuide`, `WelcomeSplash`, `registerWelcome` |
 
 ## module/applications/effect
 
@@ -118,7 +119,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `ability-generation.mjs` | 79 | CREATE1 C1 (King 2026-11-25, Q-C1): the GM's Starting Ability Scores setup. | `AbilityGenerationConfig` |
 | `chat-appearance.mjs` | 108 | CHATUI1 (King 2026-11-16): the Chat Card Appearance window. | `ChatAppearanceConfig` |
 | `limits-config.mjs` | 112 | Class & Clan limits (King 2026-11-21): every class, subclass and clan feature limit that comes back on a rest (resource pools and Amp uses), with a choice of... | `LimitsConfig`, `gatherLimits` |
-| `rules-config.mjs` | 63 | N5e Rules panel: every optional rule grouped, as toggles, numbers and choices. | `RulesConfig` |
+| `rules-config.mjs` | 66 | N5e Rules panel: every optional rule grouped, as toggles, numbers and choices. | `RulesConfig` |
 
 ## module/automation
 

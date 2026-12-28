@@ -1,8 +1,8 @@
 {{!-- N5e Rules panel (applications/settings/rules-config.mjs). Groups and rules come from config/rules.mjs; input names are the setting keys. --}}
 <section class="rules-panel">
 <div class="rules-head">
-  <p>Every rule below is part of N5e 4.0 or an optional rule from the books. Turn off anything your table doesn't use.
-  {{#unless gm}}<b>Only the GM can change these.</b>{{/unless}}</p>
+  <p>{{localize "N5E.Apps.Rules.EveryRuleBelowIsPart"}}
+  {{#unless gm}}<b>{{localize "N5E.Apps.Rules.OnlyTheGMCanChange"}}</b>{{/unless}}</p>
 </div>
 <div class="rule-groups">
   {{#each groups}}
@@ -10,7 +10,7 @@
       <legend>{{label}}</legend>
       {{#each rules}}
         <div class="rule {{#if changed}}changed{{/if}}">
-          <label class="rule-label" for="n5e-rule-{{key}}">{{label}}{{#if changed}} <span class="tag">changed</span>{{/if}}</label>
+          <label class="rule-label" for="n5e-rule-{{key}}">{{label}}{{#if changed}} <span class="tag">{{localize "N5E.Apps.Rules.Changed"}}</span>{{/if}}</label>
           <span class="rule-input">
             {{#if isBool}}<input id="n5e-rule-{{key}}" type="checkbox" name="{{key}}" {{#if value}}checked{{/if}} {{#unless @root.gm}}disabled{{/unless}}>{{/if}}
             {{#if isNumber}}<input id="n5e-rule-{{key}}" type="number" name="{{key}}" value="{{value}}" min="{{min}}" max="{{max}}" {{#unless @root.gm}}disabled{{/unless}}>{{/if}}
@@ -25,8 +25,8 @@
 </div>
 {{#if gm}}
   <footer class="rules-foot">
-    <button type="button" data-action="reset"><i class="fa-solid fa-rotate-left"></i> Book defaults</button>
-    <button type="submit" class="primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+    <button type="button" data-action="reset"><i class="fa-solid fa-rotate-left"></i> {{localize "N5E.Apps.Rules.BookDefaults"}}</button>
+    <button type="submit" class="primary"><i class="fa-solid fa-floppy-disk"></i> {{localize "N5E.Apps.Rules.Save"}}</button>
   </footer>
 {{/if}}
 </section>

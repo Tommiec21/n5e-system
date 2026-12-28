@@ -1,4 +1,4 @@
-# I18N1: interface text in the language file (spec, waiting for King)
+# I18N1: interface text in the language file (approved)
 
 Plan line: "Interface text moved into `lang/en.json` so it can be translated." Size L (four or more releases).
 
@@ -31,6 +31,8 @@ Plan line: "Interface text moved into `lang/en.json` so it can be translated." S
 - The player guide pages (`docs/guide`).
 - Codex's files (Journal Desk and GM workspace): Codex converts those.
 
-## Open questions
-- Q-I1: is a second language wanted now (a translator or language in mind), or English only with the system ready?
-- Q-I2: compendium content translation: leave it out as above?
+## King's answers (2026-12-28)
+- Approved. Q-I1: English only, system ready for translators. Q-I2: compendium content left out.
+
+## Progress log
+- 2026-12-28 Claude: I18N1a built (0.130.0-alpha.1): tools/i18n (lib, convert-template, sync-registries, converted.json), module/i18n.mjs t(), Rules panel, settings, keybindings, splash, report form. i18n1a tests: attempt 1 failed (the test lacked Foundry's "checked" helper), attempt 2 passed.

@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import Handlebars from "handlebars";
 import { rules, ruleGroups } from "../module/config/rules.mjs";
+import { registerLocalize } from "./helpers/i18n.mjs";
 
 // Only the application shell is stubbed; use the panel's real context builder and real template.
 globalThis.foundry = { applications: { api: { ApplicationV2: class {}, HandlebarsApplicationMixin: Base => Base } } };
 const { default: RulesConfig } = await import("../module/applications/settings/rules-config.mjs");
+registerLocalize(Handlebars); // I18N1: Foundry's localize helper, from lang/en.json
 const template = Handlebars.compile(fs.readFileSync(new URL("../templates/apps/rules-config.hbs", import.meta.url), "utf8"));
 
 for ( const gm of [true, false] ) {

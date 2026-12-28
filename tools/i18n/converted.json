@@ -1,0 +1,16 @@
+{
+  "_comment": "I18N1: files whose interface text lives in lang/en.json. tests/i18n1a.test.mjs fails when one of them gets new hard-coded text. ignore: strings another owner converts (Codex's Journal Desk).",
+  "templates": [
+    "templates/apps/rules-config.hbs",
+    "templates/apps/welcome.hbs",
+    "templates/apps/report-form.hbs"
+  ],
+  "code": [
+    { "file": "module/settings.mjs", "ignore": ["N5e Journal Desk", "Open Journal Desk", "Write and organize campaigns, missions, characters and ideas."] },
+    { "file": "module/applications/keybindings.mjs" },
+    { "file": "module/rules/a11y.mjs" },
+    { "file": "module/applications/welcome.mjs" },
+    { "file": "module/applications/report-form.mjs" },
+    { "file": "module/applications/settings/rules-config.mjs" }
+  ]
+}

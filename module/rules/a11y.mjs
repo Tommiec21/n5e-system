@@ -3,14 +3,14 @@
  * N5e), the hotbar slot a digit key means, and the next HUD tab.
  */
 
-/** [action, name, default keys]. Every default can be changed or cleared in Configure Controls. */
+/** [action, name key (lang/en.json), default keys]. Every default can be changed or cleared in Configure Controls. */
 export const KEYBINDINGS = [
-  ["toggleHud", "Show or hide the action HUD", [{ key: "KeyH", modifiers: ["Shift"] }]],
-  ["quickReference", "Open Quick Reference", [{ key: "KeyQ", modifiers: ["Shift"] }]],
-  ["effectsPanel", "Show or hide the effects panel", [{ key: "KeyE", modifiers: ["Shift"] }]],
-  ["endTurn", "End your turn", [{ key: "KeyN", modifiers: ["Shift"] }]],
-  ["nextTab", "Next action HUD tab", [{ key: "BracketRight" }]],
-  ["previousTab", "Previous action HUD tab", [{ key: "BracketLeft" }]]
+  ["toggleHud", "N5E.Keybindings.toggleHud", [{ key: "KeyH", modifiers: ["Shift"] }]],
+  ["quickReference", "N5E.Keybindings.quickReference", [{ key: "KeyQ", modifiers: ["Shift"] }]],
+  ["effectsPanel", "N5E.Keybindings.effectsPanel", [{ key: "KeyE", modifiers: ["Shift"] }]],
+  ["endTurn", "N5E.Keybindings.endTurn", [{ key: "KeyN", modifiers: ["Shift"] }]],
+  ["nextTab", "N5E.Keybindings.nextTab", [{ key: "BracketRight" }]],
+  ["previousTab", "N5E.Keybindings.previousTab", [{ key: "BracketLeft" }]]
 ];
 
 /** Hotbar slot keys: Digit1..Digit9, then Digit0 for slot 10. */

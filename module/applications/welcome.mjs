@@ -4,6 +4,7 @@
  * the system's "N5e 4.0 Guide" compendium; the active GM also keeps a world copy, refreshed on each update,
  * that every player can see. Also opened from the Game Settings sidebar ("N5e Guide").
  */
+import { t } from "../i18n.mjs";
 import { guidePage } from "../guide/markdown.mjs";
 import { changesSince, splashDue } from "../guide/whats-new.mjs";
 
@@ -24,7 +25,7 @@ export async function guideEntry() {
 /** Open the guide journal, at a page when given. */
 export async function openGuide(pageId = null) {
   const entry = await guideEntry();
-  if ( !entry ) return globalThis.ui?.notifications?.warn("The N5e guide couldn't be found.");
+  if ( !entry ) return globalThis.ui?.notifications?.warn(t("N5E.Apps.Welcome.GuideMissing"));
   return entry.sheet.render(true, pageId ? { pageId } : {});
 }
 
@@ -51,7 +52,7 @@ export default class WelcomeSplash extends HandlebarsApplicationMixin(Applicatio
   static DEFAULT_OPTIONS = {
     id: "n5e-welcome",
     classes: ["n5e", "n5e-welcome"],
-    window: { title: "N5e 4.0: What's Included", icon: "fa-solid fa-scroll", resizable: true },
+    window: { title: "N5E.Apps.Welcome.WindowTitle", icon: "fa-solid fa-scroll", resizable: true },
     position: { width: 560, height: 680 },
     actions: { openGuide: WelcomeSplash.#onOpen, openPage: WelcomeSplash.#onPage, report: WelcomeSplash.#onReport, dismiss: WelcomeSplash.#onDismiss }
   };
@@ -118,7 +119,7 @@ export function registerWelcome() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "n5e-guide-open";
-    button.innerHTML = `<i class="fa-solid fa-scroll" aria-hidden="true"></i> N5e Guide`;
+    button.innerHTML = `<i class="fa-solid fa-scroll" aria-hidden="true"></i> ${t("N5E.Apps.Welcome.GuideButton")}`;
     button.addEventListener("click", () => WelcomeSplash.show());
     const place = root.querySelector("section.documentation, #settings-documentation, section") ?? root;
     place.append(button);

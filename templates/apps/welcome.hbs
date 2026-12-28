@@ -2,27 +2,27 @@
 <div class="welcome-body">
   <header class="welcome-head">
     <h2>N5e 4.0</h2>
-    <span class="welcome-version">Version {{version}}</span>
+    <span class="welcome-version">{{localize "N5E.Apps.Welcome.Version" version=version}}</span>
   </header>
   {{#if intro}}<p class="welcome-intro">{{{intro}}}</p>{{/if}}
 
-  <h3>What's included</h3>
+  <h3>{{localize "N5E.Apps.Welcome.WhatSIncluded"}}</h3>
   <ol class="welcome-pages">
     {{#each pages}}<li><button type="button" class="link" data-action="openPage" data-page-id="{{id}}">{{name}}</button></li>{{/each}}
   </ol>
 
   {{#if changes.length}}
   <details class="welcome-changes" {{#unless firstTime}}open{{/unless}}>
-    <summary>{{#if firstTime}}Recent updates{{else}}What's new since you last looked{{/if}} ({{changes.length}})</summary>
+    <summary>{{#if firstTime}}{{localize "N5E.Apps.Welcome.RecentUpdates"}}{{else}}{{localize "N5E.Apps.Welcome.WhatSNewSinceYou"}}{{/if}} ({{changes.length}})</summary>
     {{#each changes}}<section><h4>{{version}}{{#if title}}: {{title}}{{/if}}</h4>{{{html}}}</section>{{/each}}
   </details>
   {{/if}}
 </div>
 <footer class="welcome-foot">
-  <label><input type="checkbox" name="hideUntilNext" {{checked hideUntilNext}}> Don't show this again until the next update</label>
+  <label><input type="checkbox" name="hideUntilNext" {{checked hideUntilNext}}> {{localize "N5E.Apps.Welcome.DonTShowThisAgain"}}</label>
   <div class="welcome-buttons">
-    <button type="button" data-action="openGuide"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Open the full guide</button>
-    <button type="button" data-action="report"><i class="fa-solid fa-bug" aria-hidden="true"></i> Report a bug or request</button>
-    <button type="button" data-action="dismiss">Close</button>
+    <button type="button" data-action="openGuide"><i class="fa-solid fa-book-open" aria-hidden="true"></i> {{localize "N5E.Apps.Welcome.OpenTheFullGuide"}}</button>
+    <button type="button" data-action="report"><i class="fa-solid fa-bug" aria-hidden="true"></i> {{localize "N5E.Apps.Welcome.ReportABugOrRequest"}}</button>
+    <button type="button" data-action="dismiss">{{localize "N5E.Apps.Welcome.Close"}}</button>
   </div>
 </footer>

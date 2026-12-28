@@ -45,8 +45,8 @@ export function registerKeybindings() {
   }
   SLOT_KEYS.forEach((key, index) => {
     kb.register("n5e", `hotbarSlot${(index + 1) % 10}`, {
-      name: `Action HUD hotbar slot ${(index + 1) % 10}`,
-      hint: "Uses that slot while the N5e action HUD hotbar is showing; otherwise Foundry's macro bar gets the key.",
+      name: `N5E.Keybindings.HotbarSlot${(index + 1) % 10}`,
+      hint: "N5E.Keybindings.HotbarSlotHint",
       editable: [{ key }],
       precedence: globalThis.CONST?.KEYBINDING_PRECEDENCE?.PRIORITY ?? 0,
       onDown: () => slotDown(index)
