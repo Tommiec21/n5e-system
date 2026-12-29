@@ -279,7 +279,18 @@ function sync() {
   if ( hud.element ) hud.hide();
 }
 
+/** The macro bar setting as a body class (styles/token-hud.css). */
+export function applyMacroBar() {
+  const body = globalThis.document?.body;
+  if ( !body?.classList ) return;
+  const choice = setting("macroBar", "above");
+  for ( const key of ["over", "hidden"] ) body.classList.toggle(`n5e-macrobar-${key}`, choice === key);
+}
+
 export function registerTokenHud() {
+  applyMacroBar();
+  Hooks.once("ready", applyMacroBar);
+  Hooks.on("n5e.macroBarSetting", applyMacroBar);
   Hooks.on("renderTokenHUD", addTokenHudButton);
   Hooks.on("renderTokenHUD", addEffectsPanelButton);
   Hooks.on("controlToken", () => sync());

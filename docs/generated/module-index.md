@@ -26,7 +26,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `hooks.mjs` | 35 | HOOK1 (SMALL1, King 2026-12-28): the N5e hooks macro and module authors can listen to. | `N5E_HOOKS`, `callHook`, `callPreHook` |
 | `i18n.mjs` | 15 | I18N1 (King 2026-12-28): interface text from lang/en.json (or the user's language). | `t` |
 | `rules-settings.mjs` | 15 | System adapter for optional rules (SHARED1). | `rule` |
-| `settings.mjs` | 139 | World settings. | `registerSettings` |
+| `settings.mjs` | 144 | World settings. | `registerSettings` |
 
 ## module/applications/actor
 
@@ -63,7 +63,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `roll-inspector.mjs` | 70 | ROLLINFO1 R1 roll inspector (King 2026-12-28). | `viewFor`, `sectionFor`, `inspectButton`, `addInspectButton`, `registerRollInspector` |
 | `schema-form.mjs` | 76 | Builds simple form rows from a data model schema, so the Phase 1 placeholder sheets show and edit every stored field without hand-written templates. | `buildRows`, `collapseDuplicates`, `coerceListInputs` |
 | `sheets.mjs` | 207 | Phase 1 placeholder sheets (ApplicationV2). | `TEMPLATE_PATHS`, `N5eActorSheet`, `N5eItemSheet` |
-| `token-hud.mjs` | 302 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `hudEligible`, `autoShows`, `runPill`, `tokenActionHud`, `registerTokenHud` |
+| `token-hud.mjs` | 313 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `hudEligible`, `autoShows`, `runPill`, `tokenActionHud`, `applyMacroBar`, `registerTokenHud` |
 | `welcome.mjs` | 133 | WELCOME1 (King 2026-12-28): the "What's included" splash. | `guideEntry`, `openGuide`, `syncWorldGuide`, `WelcomeSplash`, `registerWelcome` |
 
 ## module/applications/effect

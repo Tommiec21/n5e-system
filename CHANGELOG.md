@@ -1,3 +1,7 @@
+## 0.133.5 — Macro bar option
+
+- New per-player setting **Foundry macro bar**: show it with the bottom HUDs above it (as before), show it with them over it, or hide it. In the last two, the command bar, smart hotbar and scroll fan sit at the bottom of the screen.
+
 ## 0.133.4 — Side dock HUD removed
 
 - **Action HUD**: the Side dock layout is gone (most screen space, least to offer). Anyone who had it selected now gets the default Hand-sign radial.

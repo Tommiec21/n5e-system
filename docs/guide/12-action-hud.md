@@ -7,6 +7,7 @@
 - **Hand-sign radial** (default): around your token.
 - **Command bar** (bottom), **Smart hotbar** (bottom, numbered slots), **Scroll fan** (bottom, cards) and **Dossier strip** (top).
 - It takes your sheet design's look.
+- **Foundry macro bar** (client setting): HUD above it, HUD over it, or hide it.
 
 ## What it shows
 - HP, chakra, AC, DR, speed, Will of Fire, class and clan resources, stance, conditions, concentration and Amps with rounds left.

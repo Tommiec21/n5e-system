@@ -322,3 +322,8 @@ button.n5e-inspect { float: right; width: auto; min-width: 0; padding: 0 5px; li
 .n5e-roll-inspector .ri-total { display: flex; justify-content: space-between; font-weight: 700; margin: 4px 0; }
 .n5e-roll-inspector .ri-against p { margin: 2px 0; }
 .n5e-roll-inspector .ri-tiers { margin: 0 0 4px; padding-left: 18px; }
+
+/* HUDFIX: the macro bar setting. Bottom layouts drop into its space; "hidden" removes it. */
+body.n5e-macrobar-hidden #hotbar { display: none !important; }
+body.n5e-macrobar-hidden .n5e-token-hud.layout-bar, body.n5e-macrobar-hidden .n5e-token-hud.layout-hotbar, body.n5e-macrobar-hidden .n5e-token-hud.layout-fan,
+body.n5e-macrobar-over .n5e-token-hud.layout-bar, body.n5e-macrobar-over .n5e-token-hud.layout-hotbar, body.n5e-macrobar-over .n5e-token-hud.layout-fan { bottom: 12px; }

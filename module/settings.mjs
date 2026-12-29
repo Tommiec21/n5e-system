@@ -85,6 +85,11 @@ export function registerSettings() {
   game.settings.register("n5e", "tokenHudInCombat", { name: "N5E.Settings.tokenHudInCombat.Name", scope: "client", config: true, type: Boolean, default: true,
     hint: "N5E.Settings.tokenHudInCombat.Hint",
     onChange: () => Hooks.callAll("n5e.tokenHudSetting") });
+  // HUDFIX (King 2026-12-29): Foundry's macro bar, so the HUD can use the bottom of the screen.
+  game.settings.register("n5e", "macroBar", { name: "N5E.Settings.macroBar.Name", scope: "client", config: true, type: String, default: "above",
+    hint: "N5E.Settings.macroBar.Hint",
+    choices: { above: "Show it (bottom HUDs sit above it)", over: "Show it (bottom HUDs sit over it)", hidden: "Hide it" },
+    onChange: () => Hooks.callAll("n5e.macroBarSetting") });
   // COMBO1c EFFP1: where the effects panel was left.
   game.settings.register("n5e", "effectsPanelPosition", { scope: "client", config: false, type: Object, default: {} });
   // SMALL1 AURA2 and FX1: client display options.
