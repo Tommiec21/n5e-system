@@ -410,7 +410,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `npc.mjs` | 284 | NPC view models (NPC1b): the stat block in the Bingo Book's layout, and the Build tab. | `statBlockVM`, `npcHeaderVM`, `npcBuildVM`, `npcSimpleVM`, `npcDefensesVM`, `KNOWABLE_STATS`, `knowledgeEntryView`, `npcKnowledgeVM`, `learnedVM`, `attackLine` |
 | `party.mjs` | 37 | GM Party Overview rows (pure): HP, CP, conditions, concentration, Fury, open Gate, Amps. | `partyRowVM` |
 | `quick-ref.mjs` | 81 | QREF1 quick reference window (King 2026-12-24, docs/QREF1_SPEC.md): every feature, jutsu, strike and usable item the character has, each as its name and one ... | `QREF_TABS`, `effectLabel`, `itemRow`, `quickRefVM` |
-| `token-hud.mjs` | 236 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `HUD_LAYOUTS`, `ROUND_SECONDS`, `roundsLeft`, `ringPositions`, `radialPanelLayout`, `fanSpread`, `COST_ROWS`, `designOf`, `themeClasses`, `featureTab`, `TAB_ORDER`, `hudGroups`, `hotbarPages`, `slotTag`, `hudVM` |
+| `token-hud.mjs` | 235 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `HUD_LAYOUTS`, `ROUND_SECONDS`, `roundsLeft`, `ringPositions`, `radialPanelLayout`, `fanSpread`, `COST_ROWS`, `designOf`, `themeClasses`, `featureTab`, `TAB_ORDER`, `hudGroups`, `hotbarPages`, `slotTag`, `hudVM` |
 
 ## module/workflow
 

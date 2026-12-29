@@ -1,3 +1,7 @@
+## 0.133.4 — Side dock HUD removed
+
+- **Action HUD**: the Side dock layout is gone (most screen space, least to offer). Anyone who had it selected now gets the default Hand-sign radial.
+
 ## 0.133.3 — Command bar HUD fixes (player feedback)
 
 - **Group tabs show again** (command bar, side dock and scroll fan): Ninjutsu, Genjutsu, Taijutsu, Bukijutsu, Skills and the rest each get a tab, with the Action / Bonus action / Reaction / Free & special toggles under them. Foundry's own styles had been hiding every tab but the active one, so only "All" showed.

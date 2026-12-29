@@ -47,14 +47,15 @@ test("HUD1: hotbar pages of ten, keys 1–9 then 0", () => {
 test("HUD1: the theme is the sheet design's own scope", () => {
   assert.deepEqual(themeClasses("default"), ["n5e-v2"]);
   assert.deepEqual(themeClasses("glass"), ["n5e-v2", "n5e-design-glass", "n5e-design"]);
-  assert.deepEqual(Object.keys(HUD_LAYOUTS), ["bar", "radial", "dock", "hotbar", "fan", "strip"]);
+  assert.deepEqual(Object.keys(HUD_LAYOUTS), ["bar", "radial", "hotbar", "fan", "strip"]);
 });
 
 test("HUD1: hudVM for a character, and every layout renders", () => {
   const actor = make();
-  const vm = hudVM(actor, { layout: "dock" });
-  assert.equal(vm.layout, "dock");
-  assert.ok(vm.is.dock);
+  const vm = hudVM(actor, { layout: "bar" });
+  assert.equal(vm.layout, "bar");
+  assert.ok(vm.is.bar);
+  assert.equal(hudVM(actor, { layout: "dock" }).layout, "radial", "a saved side dock choice falls back to radial");
   assert.equal(vm.name, "Himari");
   assert.ok(vm.groups.some(g => g.key === "strikes"));
   assert.ok(vm.groups.some(g => g.key === "nin" && g.jutsu));

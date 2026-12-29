@@ -9,7 +9,7 @@
  *                   the cast dialog, weapons attack, features pay their cost, core actions post their
  *                   card. Turn economy toggles, End turn (on your own turn), open sheet, close.
  *   Theme           The character's sheet design (Default, Dossier, Classic, Glass, Ink, Scroll, One UI).
- *   Layout          Each user's own (client setting "tokenHudLayout"): bar, radial (on the token), dock,
+ *   Layout          Each user's own (client setting "tokenHudLayout"): bar, radial (on the token),
  *                   hotbar, fan, strip. Every layout uses the Shinobi Dossier sheet's formatting.
  */
 import { stepKey, activates } from "../rules/a11y.mjs";

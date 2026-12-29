@@ -5,7 +5,7 @@
 
 ## Layouts (client setting)
 - **Hand-sign radial** (default): around your token.
-- **Command bar** (bottom), **Side dock** (right, by action cost), **Smart hotbar** (bottom, numbered slots), **Scroll fan** (bottom, cards) and **Dossier strip** (top).
+- **Command bar** (bottom), **Smart hotbar** (bottom, numbered slots), **Scroll fan** (bottom, cards) and **Dossier strip** (top).
 - It takes your sheet design's look.
 
 ## What it shows

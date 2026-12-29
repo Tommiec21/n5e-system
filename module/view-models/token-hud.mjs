@@ -17,7 +17,6 @@ import { railVM } from "./character.mjs";
 export const HUD_LAYOUTS = Object.freeze({
   bar: "Command bar (bottom)",
   radial: "Hand-sign radial (around the token)",
-  dock: "Side dock (right, by action cost)",
   hotbar: "Smart hotbar (bottom, numbered slots)",
   fan: "Scroll fan (bottom, cards)",
   strip: "Dossier strip (top)"

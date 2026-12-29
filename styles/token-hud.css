@@ -3,7 +3,7 @@
  * Formatting: the Shinobi Dossier sheet's (King 2026-12-24): green band with the leaf and level,
  * bordered stat boxes, bordered meters, brush section heads, squared corners. Colours and fonts come
  * from the sheet tokens (--n5e-*), which the root inherits from its sheet-design classes, so each HUD
- * matches its character's sheet. Sections: root and panels, Dossier pieces, layouts (bar, radial, dock,
+ * matches its character's sheet. Sections: root and panels, Dossier pieces, layouts (bar, radial,
  * hotbar, fan, strip), token button.
  */
 
@@ -98,11 +98,7 @@
 .n5e-token-hud.layout-radial .hud-radial-vitals .hud-economy { margin-top: 8px; }
 .n5e-token-hud.layout-radial .hud-radial-list { position: absolute; left: 250px; top: -120px; width: 320px; max-height: 320px; overflow-y: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 
-/* C · Side dock, by action cost */
-.n5e-token-hud.layout-dock { right: calc(var(--sidebar-width, 300px) + 16px); top: 70px; bottom: 90px; width: 340px; }
-.n5e-token-hud.layout-dock .hud-panel { height: 100%; display: flex; flex-direction: column; gap: 8px; }
 .n5e-token-hud .hud-filters { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-.n5e-token-hud.layout-dock .hud-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 
 /* D · Smart hotbar (mockup D): a slim meter row, ten equal tiles, a chip row; above Foundry's macro bar */
 .n5e-token-hud.layout-hotbar { left: 50%; transform: translateX(-50%); bottom: 76px; width: min(980px, calc(100vw - var(--sidebar-width, 300px) - 160px)); display: flex; flex-direction: column; gap: 6px; }
