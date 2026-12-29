@@ -61,11 +61,11 @@
 .n5e-token-hud .eco { padding: 3px 8px; border-radius: 3px; border: 1px solid var(--n5e-accent); background: var(--n5e-accent-soft); font-size: 12px; font-weight: 600; }
 .n5e-token-hud .eco.used { border-style: dashed; border-color: var(--n5e-line); background: none; color: var(--n5e-faint); text-decoration: line-through; }
 .n5e-token-hud .hud-end { padding: 4px 12px; border-radius: 3px; border: none; background: var(--n5e-accent); color: #fff8e8; font-weight: 700; }
-.n5e-token-hud .tab, .n5e-token-hud .hud-pages button { padding: 4px 10px; font-size: 12px; font-family: var(--n5e-head); font-weight: 700;
+.n5e-token-hud .hud-tab, .n5e-token-hud .hud-pages button { padding: 4px 10px; font-size: 12px; font-family: var(--n5e-head); font-weight: 700;
   border: 1px solid var(--n5e-line); border-bottom: 3px solid transparent; border-radius: 4px 4px 0 0; background: var(--n5e-card); }
-.n5e-token-hud .tab.active, .n5e-token-hud .hud-pages button.active { background: var(--n5e-paper); border-bottom-color: var(--n5e-accent); }
+.n5e-token-hud .hud-tab.active, .n5e-token-hud .hud-pages button.active { background: var(--n5e-paper); border-bottom-color: var(--n5e-accent); }
 .n5e-token-hud .hud-tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--n5e-line); pointer-events: auto; }
-.n5e-token-hud .tab .n, .n5e-token-hud .type-btn .n { font-family: var(--n5e-body); font-weight: 400; font-size: 10px; color: var(--n5e-muted); }
+.n5e-token-hud .hud-tab .n, .n5e-token-hud .type-btn .n { font-family: var(--n5e-body); font-weight: 400; font-size: 10px; color: var(--n5e-muted); }
 .n5e-token-hud .hud-costs { display: flex; flex-wrap: wrap; gap: 4px; pointer-events: auto; }
 .n5e-token-hud .type-btn { padding: 2px 8px; border-radius: 3px; border: 1px solid var(--n5e-line); background: var(--n5e-card); font-size: 11px; }
 .n5e-token-hud .type-btn.active { border-color: var(--n5e-accent); background: var(--n5e-accent-soft); font-weight: 700; }
@@ -77,6 +77,11 @@
 .n5e-token-hud.layout-bar .hud-left { width: 270px; flex-shrink: 0; }
 .n5e-token-hud.layout-bar .hud-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; max-height: 320px; padding-top: 10px; }
 .n5e-token-hud.layout-bar .hud-pills { overflow-y: auto; }
+.n5e-token-hud.layout-bar .hud-mid-head { display: flex; align-items: flex-end; gap: 8px; }
+.n5e-token-hud.layout-bar .hud-mid-head .hud-tabs { flex: 1; min-width: 0; }
+.n5e-token-hud.layout-bar .hud-mid-head .hud-band-buttons { margin: 0 0 4px auto; flex: none; }
+.n5e-token-hud.layout-bar .hud-mid-head .hud-icon { background: var(--hud-band); }
+.n5e-token-hud.layout-bar .hud-left .hud-status { margin-top: 8px; }
 .n5e-token-hud.layout-bar .hud-right { width: 190px; flex-shrink: 0; padding-top: 10px; }
 
 /* B · Hand-sign radial: the root sits on the token's centre (token-hud.mjs places it) */

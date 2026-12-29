@@ -2,15 +2,19 @@
   Dossier sheet's formatting (King 2026-12-24): the green band with the leaf and level, bordered stat
   boxes, bordered meters, brush section heads. The root carries the character's sheet-design classes, so
   that design's colours and fonts apply. Pills use parts/action-pill.hbs, the Combat tab's own pills. --}}
-{{#*inline "band"}}
-<div class="hud-band"><img src="systems/n5e/assets/journal/leaf.svg" alt=""><b>{{name}}</b><span>Level {{level}}</span>
-  <span class="hud-band-buttons">
+{{#*inline "bandButtons"}}
+<span class="hud-band-buttons">
     <button type="button" class="hud-icon" data-action="hudQuickRef" aria-label="Open the Quick Reference" data-tooltip="Quick Reference: every feature and jutsu in one plain line"><i class="fa-solid fa-book-open"></i></button>
     <button type="button" class="hud-icon" data-action="hudEffects" aria-label="Open the effects panel" data-tooltip="Effects panel"><i class="fa-solid fa-wand-sparkles"></i></button>
     <button type="button" class="hud-icon" data-action="hudReport" aria-label="Report a bug or request" data-tooltip="Report an N5e bug or request"><i class="fa-solid fa-bug"></i></button>
     <button type="button" class="hud-icon" data-action="hudSheet" aria-label="Open the character sheet" data-tooltip="Open sheet"><i class="fa-solid fa-id-card"></i></button>
     <button type="button" class="hud-icon" data-action="hudClose" aria-label="Close the HUD" data-tooltip="Close"><i class="fa-solid fa-xmark"></i></button>
   </span>
+{{/inline}}
+{{#*inline "band"}}
+{{!-- noLevel / noButtons: the command bar leaves them off its band (King 2026-12-29: its buttons sit on the action panel). --}}
+<div class="hud-band"><img src="systems/n5e/assets/journal/leaf.svg" alt=""><b>{{name}}</b>{{#unless noLevel}}<span>Level {{level}}</span>{{/unless}}
+  {{#unless noButtons}}{{> bandButtons}}{{/unless}}
 </div>
 {{/inline}}
 {{#*inline "meters"}}
@@ -30,7 +34,7 @@
 {{#*inline "pools"}}
 {{#if pools.length}}<div class="hud-pools">{{#each pools}}<div class="hud-meter pool" data-tooltip="{{label}}{{#if note}} · recovers on {{note}}{{/if}}"><span class="lbl">{{label}}</span><span class="val">{{value}} / {{max}}</span><span class="track"><i style="width: {{pct}}%"></i></span></div>{{/each}}</div>{{/if}}
 {{/inline}}
-{{#*inline "vitals"}}{{> band}}<div class="hud-body">{{> meters}}{{> stats}}{{> pools}}</div>{{/inline}}
+{{#*inline "vitals"}}{{> band noLevel=noLevel noButtons=noButtons}}<div class="hud-body">{{> meters}}{{> stats}}{{> pools}}</div>{{/inline}}
 {{#*inline "status"}}
 <div class="hud-status">
   {{#if stance}}<span class="chip">Stance: {{stance}}</span>{{/if}}
@@ -46,10 +50,13 @@
   <button type="button" class="hud-end" data-action="hudEndTurn" {{#unless canEndTurn}}disabled{{/unless}} data-tooltip="{{endTurnTip}}">End turn</button>
 </div>
 {{/inline}}
-{{#*inline "filters"}}
-<div class="hud-tabs" role="tablist" aria-label="Groups">{{#each tabs}}<button type="button" role="tab" class="tab {{key}} {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="hudTab" data-tab="{{key}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
+{{#*inline "tabRow"}}
+<div class="hud-tabs" role="tablist" aria-label="Groups">{{#each tabs}}<button type="button" role="tab" class="hud-tab {{key}} {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="hudTab" data-group="{{key}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
+{{/inline}}
+{{#*inline "costRow"}}
 <div class="hud-costs" role="group" aria-label="Action types">{{#each costs}}<button type="button" class="type-btn {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
 {{/inline}}
+{{#*inline "filters"}}{{> tabRow}}{{> costRow}}{{/inline}}
 {{#*inline "pillList"}}
 {{#if pills.length}}<div class="hud-pills pills">{{#each pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div>
 {{else}}<p class="muted hud-none">Nothing of this kind to use.</p>{{/if}}
@@ -67,8 +74,9 @@
 
 <section class="n5e-token-hud {{theme}} layout-{{layout}}" aria-label="{{name}} action HUD">
 {{#if is.bar}}
-  <div class="hud-panel hud-left">{{> vitals}}</div>
-  <div class="hud-panel hud-mid">{{> filters}}{{> pillList}}{{> status}}</div>
+  {{!-- King 2026-12-29: no level on the band; its buttons sit on the action panel; Amp and condition chips under the stats. --}}
+  <div class="hud-panel hud-left">{{> vitals noLevel=true noButtons=true}}{{> status}}</div>
+  <div class="hud-panel hud-mid"><div class="hud-mid-head">{{> tabRow}}{{> bandButtons}}</div>{{> costRow}}{{> pillList}}</div>
   <div class="hud-panel hud-right"><h3 class="hud-brush">This turn</h3>{{> economy}}</div>
 {{else if is.radial}}
   <div class="hud-ring" aria-hidden="true"></div>
@@ -83,7 +91,7 @@
     {{> vitals}}
     {{> status}}
     {{> economy}}
-    <div class="hud-tabs" role="tablist" aria-label="Groups">{{#each tabs}}<button type="button" role="tab" class="tab {{key}} {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="hudTab" data-tab="{{key}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
+    <div class="hud-tabs" role="tablist" aria-label="Groups">{{#each tabs}}<button type="button" role="tab" class="hud-tab {{key}} {{#if active}}active{{/if}}" aria-selected="{{active}}" data-action="hudTab" data-group="{{key}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
     <div class="hud-scroll">
       {{#each byCost}}<div class="hud-cost {{key}}"><h3 class="hud-brush">{{label}}</h3><div class="pills">{{#each pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div></div>
       {{else}}<p class="muted hud-none">Nothing of this kind to use.</p>{{/each}}

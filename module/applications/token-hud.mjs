@@ -93,7 +93,7 @@ class TokenActionHud {
   /** A11Y1: move to the next (1) or previous (-1) tab. */
   stepTab(dir = 1) {
     if ( !this.element ) return;
-    const keys = [...this.element.querySelectorAll('[data-action="hudTab"]')].map(b => b.dataset.tab);
+    const keys = [...this.element.querySelectorAll('[data-action="hudTab"]')].map(b => b.dataset.group ?? b.dataset.tab);
     const unique = [...new Set(keys)];
     const next = stepKey(unique, this.ui.tab, dir);
     if ( next == null ) return;
@@ -201,7 +201,7 @@ class TokenActionHud {
           const used = !!actor.getFlag("n5e", "economy")?.[target.dataset.key];
           return await actor.update({ [`flags.n5e.economy.${target.dataset.key}`]: !used });
         }
-        case "hudTab": this.ui.tab = target.dataset.tab; this.ui.page = 0; return this.render();
+        case "hudTab": this.ui.tab = target.dataset.group ?? target.dataset.tab; this.ui.page = 0; return this.render();
         case "hudCost": this.ui.cost = target.dataset.cost; this.ui.page = 0; return this.render();
         case "hudPage": this.ui.page = Number(target.dataset.page) || 0; return this.render();
         case "hudSheet": return actor.sheet.render(true);

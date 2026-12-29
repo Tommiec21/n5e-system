@@ -1,3 +1,9 @@
+## 0.133.3 — Command bar HUD fixes (player feedback)
+
+- **Group tabs show again** (command bar, side dock and scroll fan): Ninjutsu, Genjutsu, Taijutsu, Bukijutsu, Skills and the rest each get a tab, with the Action / Bonus action / Reaction / Free & special toggles under them. Foundry's own styles had been hiding every tab but the active one, so only "All" showed.
+- **Command bar, stats panel**: no character level on the band; the Amp, condition, stance and concentration chips now sit under the stats.
+- **Command bar, action panel**: the Quick Reference, effects panel, bug report, sheet and close buttons sit at the right end of the tab row.
+
 ## 0.133.2 — Post Attack Bonus button
 
 - **Action cards**: the attack tile's bonus-after-the-roll button is now a flat strip under the total that reads "Post Attack Bonus" (was a small "+" beside the heading). The "+" on each creature's save row is unchanged.

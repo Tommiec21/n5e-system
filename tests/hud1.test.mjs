@@ -75,7 +75,19 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
     assert.match(html, /data-action="hudEndTurn"/, `${layout} has End turn`);
     assert.match(html, /data-action="hudTab"/, `${layout} has the tabs`);
     assert.doesNotMatch(html, /toggleConcentration/, "the HUD has no edit controls");
+    // King 2026-12-29: group tabs aren't Foundry ".tab[data-tab]" elements (Foundry hides the inactive ones).
+    assert.doesNotMatch(html, /class="tab /, `${layout} tabs avoid Foundry's tab class`);
   }
+  // King 2026-12-29 command bar: every group tab, no level, buttons on the action panel, chips under the stats.
+  const bar = tpl({ ...hudVM(actor, { layout: "bar" }), editable: false, canEndTurn: true });
+  assert.match(bar, /class="hud-tab nin[^"]*"[^>]*data-group="nin"/);
+  assert.doesNotMatch(bar, /Level \d/);
+  const left = bar.slice(bar.indexOf("hud-left"), bar.indexOf("hud-mid"));
+  const mid = bar.slice(bar.indexOf("hud-mid"), bar.indexOf("hud-right"));
+  assert.match(left, /class="hud-status"/);
+  assert.doesNotMatch(left, /data-action="hudQuickRef"/);
+  assert.match(mid, /data-action="hudQuickRef"[\s\S]*data-action="hudClose"/);
+  assert.doesNotMatch(mid, /class="hud-status"/);
 });
 
 test("HUD1: settings, registration, styles", () => {
