@@ -1,3 +1,7 @@
+## 0.133.11 — Scroll fan: only the filter panel is centered
+
+- The cards are back where 0.133.9 had them. Only the filter panel sits in the middle of the screen.
+
 ## 0.133.10 — Scroll fan: filters and cards back to center
 
 - The filter panel and cards sit in the middle of the screen again. The stats panel stays above the far left.

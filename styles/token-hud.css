@@ -135,12 +135,11 @@
 .n5e-token-hud.layout-hotbar .hud-status .chip { background: var(--n5e-paper); }
 
 /* E · Scroll fan: one deck of cards at a time, wrapping into rows; the stats panel sits above, movable and resizable. */
-.n5e-token-hud.layout-fan { left: 110px; right: 110px; bottom: 76px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
-body:has(#sidebar-content.expanded) .n5e-token-hud.layout-fan { left: calc(var(--sidebar-width, 300px) + 24px); right: calc(var(--sidebar-width, 300px) + 24px); }
-.n5e-token-hud.layout-fan .hud-fan-vitals { align-self: flex-start; width: 280px; resize: both; overflow: auto; min-width: 250px; min-height: 90px; max-width: 90vw; }
+.n5e-token-hud.layout-fan { left: 110px; right: calc(var(--sidebar-width, 300px) + 24px); bottom: 76px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.n5e-token-hud.layout-fan .hud-fan-vitals { width: 280px; resize: both; overflow: auto; min-width: 250px; min-height: 90px; max-width: 90vw; }
 .n5e-token-hud.layout-fan .hud-fan-vitals .hud-band[data-drag] { cursor: move; touch-action: none; }
-.n5e-token-hud.layout-fan .hud-fan-filters { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
-.n5e-token-hud.layout-fan .hud-fan { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 8px; padding: 10px 4px 0; max-width: 100%; pointer-events: auto; }
+.n5e-token-hud.layout-fan .hud-fan-filters { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; width: max-content; max-width: calc(100vw - 220px); margin-left: calc(50vw - 110px); transform: translateX(-50%); }
+.n5e-token-hud.layout-fan .hud-fan { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; padding: 10px 4px 0; max-width: 100%; pointer-events: auto; }
 .n5e-token-hud .hud-card { flex: 0 0 auto; width: 128px; height: 178px; box-sizing: border-box; border-radius: 6px;
   border: 1px solid var(--n5e-line); background: var(--card-bg, var(--n5e-card)); color: #1d1b17; box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
   transform: rotate(calc(var(--rot) * .2)); transform-origin: bottom center; transition: transform .15s ease; }
