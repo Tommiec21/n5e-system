@@ -1,3 +1,7 @@
+## 0.133.10 — Scroll fan: filters and cards back to center
+
+- The filter panel and cards sit in the middle of the screen again. The stats panel stays above the far left.
+
 ## 0.133.9 — Scroll fan HUD fixes (player feedback)
 
 - One deck of cards at a time (Actions, Strikes, Class, Clan and so on; no "All"). Cards wrap into rows, so every card is fully visible with no scrolling.
