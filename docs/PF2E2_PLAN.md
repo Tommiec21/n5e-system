@@ -1,4 +1,4 @@
-# PF2E2: closing the remaining PF2e gaps (plan, waiting for King)
+# PF2E2: closing the remaining PF2e gaps (approved)
 
 King 2026-12-28: from the remaining gaps in docs/PF2E_PARITY_REVIEW.md, "The rolls, Damage and Effects/Items are good
 ideas. Build a development plan for this." Left out: attacks as data, vision automation, stacking by bonus type.
@@ -84,11 +84,11 @@ S is one release, M two or three, L four or more.
 - Choices about what you keep (jutsu, items, HP) are set per form. Built in stages: stats, then attacks, then the
   token and sheet display.
 
-## Open questions
-- Q-P1: what a one-use element removes when spent: only that element, or the whole effect it is on?
-- Q-P2: who may reroll damage: anyone (as in PF2e), or only when a feature grants it?
-- Q-P3: item HP, broken items and afflictions have no N5e rules yet: emulate PF2e for now and finalize later
-  (as with wands, flanking, hazards, vehicles and crafting)?
+## King's answers (2026-12-28)
+- Plan and build order approved; start with ROLL2.
+- Q-P1: a spent one-use element turns off only that element; the rest of the effect stays.
+- Q-P2: whoever rolled the damage (and the GM) may reroll it from the damage card; no `rerollDamage` element needed.
+- Q-P3: ITEMHP1 and AFFL1 wait for King's N5e rules; not built until then.
 
 ## Progress log
 - 2026-12-28 Claude: plan written; nothing built.
