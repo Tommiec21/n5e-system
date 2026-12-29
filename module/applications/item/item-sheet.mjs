@@ -131,6 +131,8 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       if ( path in flat ) flat[path] = String(flat[path] ?? "").split(",").map(s => s.trim()).filter(Boolean);
     }
     const out = foundry.utils.expandObject(flat);
+    // The name box shows the short jutsu name; leaving it as is must not overwrite the stored one.
+    if ( out.name === this.document.name && this.document.name !== this.document._source.name ) delete out.name;
     // NT1: picking where a Bonus Jutsu came from names it; Class clears the source.
     const learned = out.system?.learned;
     if ( learned && this.document.type === "jutsu" ) {

@@ -4,6 +4,7 @@
  * class it was learned at (so Remove level takes it back), and is never blocked: a rule it breaks, or no
  * open slot, is an alert to the player and the GM (King Q3, Q4).
  */
+import { fullName } from "../rules/jutsu-names.mjs";
 import { assignSlot, jutsuSlots, learnProblems, learnBlock, replacementFor } from "../rules/jutsu-slots.mjs";
 
 /** Warn the user here and whisper the GMs and the actor's owners. */
@@ -70,7 +71,7 @@ export async function learnJutsu(actor, doc, options = {}) {
 export async function grantFeatureJutsu(actor, granted, { level = null, onlyLevel = null } = {}) {
   const create = [];
   const jutsu = actor.items.filter(i => i.type === "jutsu");
-  const known = new Set(jutsu.flatMap(i => [i.system.identifier || i.name, i._stats?.compendiumSource ?? i.flags?.core?.sourceId]).filter(Boolean));
+  const known = new Set(jutsu.flatMap(i => [i.system.identifier || fullName(i), i._stats?.compendiumSource ?? i.flags?.core?.sourceId]).filter(Boolean));
   const lv = level ?? actor.system?.level ?? 20;
   const cls = actor.items.find(i => i.type === "class");
   for ( const item of granted ?? [] ) {
@@ -93,12 +94,12 @@ export async function grantFeatureJutsu(actor, granted, { level = null, onlyLeve
         continue;
       }
       // LVL1 L1 (KB 04): already known: learn another that meets the feature's conditions instead.
-      if ( known.has(uuid) || known.has(doc.system.identifier || doc.name) ) {
+      if ( known.has(uuid) || known.has(doc.system.identifier || fullName(doc)) ) {
         const had = new Set((item.flags?.n5e?.replacementSlots ?? []).map(r => r.jutsu));
         if ( !had.has(uuid) ) replacements.push({ ...replacementFor(doc), jutsu: uuid });
         continue;
       }
-      known.add(uuid); known.add(doc.system.identifier || doc.name);
+      known.add(uuid); known.add(doc.system.identifier || fullName(doc));
       const { data, block } = learningData(actor, doc, { slot: { mode: "bonus", source, grantedBy: item.name, filter: null }, stamp });
       // A feature's grant is given even below the ability requirement (it can't be cast until then).
       if ( block ) await alertLearning(actor, doc.name, [`${block} Granted by ${item.name}; it can't be cast until then.`]);

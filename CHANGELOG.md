@@ -1,3 +1,9 @@
+## 0.134.0 — Short jutsu names
+
+- Jutsu on a character or NPC show without "X Release:" (sheets, HUDs, new chat messages and roll windows).
+- The compendium, the Items sidebar and search there keep the full name.
+- Stored names don't change.
+
 ## 0.133.11 — Scroll fan: only the filter panel is centered
 
 - The cards are back where 0.133.9 had them. Only the filter panel sits in the middle of the screen.

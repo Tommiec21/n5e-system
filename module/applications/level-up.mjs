@@ -11,6 +11,7 @@
  * A new kind of choice: add a step type in steps.mjs (and its validation), a card for it in
  * templates/apps/level-up.hbs (classes are prefixed "lu-"), and its application in manager.mjs.
  */
+import { fullName } from "../rules/jutsu-names.mjs";
 import {
   stepsForLevel, subclassSteps, eligibleFeats, masteryTargets, validate, featureChoiceSteps, masteryLabel
 } from "../advancement/steps.mjs";
@@ -186,7 +187,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
       for ( const j of [...(doc.system.grants?.jutsu ?? []), ...atLevel] ) {
         // LVL1 L1: already known: a replacement Bonus Jutsu slot (same discipline and section, up to its rank).
         const jd = await this.#doc(j);
-        const known = jd && this.actor.items.some(i => i.type === "jutsu" && ((i.system.identifier || i.name) === (jd.system.identifier || jd.name) || (i._stats?.compendiumSource ?? i.flags?.core?.sourceId) === j));
+        const known = jd && this.actor.items.some(i => i.type === "jutsu" && ((i.system.identifier || fullName(i)) === (jd.system.identifier || fullName(jd)) || (i._stats?.compendiumSource ?? i.flags?.core?.sourceId) === j));
         granted.push({ jutsu: j, from: doc.name, known: !!known });
         if ( known ) {
           const r = replacementFor(jd);
@@ -214,7 +215,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
     for ( const item of this.actor.items.filter(i => i.type === "feat") ) {
       for ( const g of item.system.grants?.jutsuByLevel ?? [] ) if ( g.level === this.level ) {
         const jd = await this.#doc(g.uuid);
-        granted.push({ jutsu: g.uuid, from: item.name, known: !!jd && this.actor.items.some(i => i.type === "jutsu" && (i.system.identifier || i.name) === (jd.system.identifier || jd.name)) });
+        granted.push({ jutsu: g.uuid, from: item.name, known: !!jd && this.actor.items.some(i => i.type === "jutsu" && (i.system.identifier || fullName(i)) === (jd.system.identifier || fullName(jd))) });
       }
     }
     const probe = { name: this.actor.name, items: this.actor.items, system: { ...this.actor.system, level: this.level, prof: newProf } };
@@ -277,7 +278,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
     try { data = JSON.parse(event.dataTransfer.getData("text/plain")); } catch { return; }
     const doc = data?.uuid ? await fromUuid(data.uuid) : null;
     if ( doc?.type !== "jutsu" ) return;
-    const known = this.actor.items.some(i => i.type === "jutsu" && (i.system.identifier || i.name) === (doc.system.identifier || doc.name));
+    const known = this.actor.items.some(i => i.type === "jutsu" && (i.system.identifier || fullName(i)) === (doc.system.identifier || fullName(doc)));
     if ( known ) return ui.notifications.warn(`${this.actor.name} already knows ${doc.name}.`);
     // LVL1 L1 (King): below the ability requirement it can't be learned (this level's ASI counts).
     const block = learnBlock(this.#probe(), doc);
@@ -376,7 +377,7 @@ export default class LevelUpDialog extends HandlebarsApplicationMixin(Applicatio
     const steps = await this.#steps();
     this._steps = steps;
     const actor = this.actor;
-    const ownedNames = new Set([...this.#ownedView().items].map(i => i.name.toLowerCase()));
+    const ownedNames = new Set([...this.#ownedView().items].map(i => fullName(i).toLowerCase()));
     const poolSizes = {};
     // Affinities after this level (grant steps add theirs).
     const affinities = new Set(actor.system.grants?.affinities ?? []);

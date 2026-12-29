@@ -1,3 +1,4 @@
+import { fullName } from "../rules/jutsu-names.mjs";
 import { isFeatItem } from "../rules/keywords.mjs";
 /**
  * Level-up steps (pure). Given a class (and its subclass, if chosen) and the level being gained,
@@ -234,7 +235,7 @@ export function learnableJutsu(jutsu, { maxRank, affinities, known, keywords, cl
   return jutsu.filter(j => {
     const s = j.system;
     if ( RANKS.indexOf(s.rank) > max ) return false;
-    if ( known.has(j.name.toLowerCase()) ) return false;
+    if ( known.has(fullName(j).toLowerCase()) ) return false;
     if ( !disciplineAllowed(j, allowedDisciplines) ) return false;
     const hijutsu = !!s.hijutsu?.clan || list(s.keywords).includes("hijutsu");
     if ( hijutsu && (!clan || s.hijutsu?.clan !== clan || (s.hijutsu.branch && s.hijutsu.branch !== branch)) ) return false;

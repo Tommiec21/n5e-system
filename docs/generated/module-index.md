@@ -14,9 +14,9 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
 | `clan.mjs` | 95 | Pure clan setup choices and grant planning. | `clanSetupFields`, `clanSetupPlan` |
-| `eligibility.mjs` | 54 | Structured class-option requirements. | `itemChoiceAllowed`, `advancementAvailable`, `validateItemChoices` |
+| `eligibility.mjs` | 55 | Structured class-option requirements. | `itemChoiceAllowed`, `advancementAvailable`, `validateItemChoices` |
 | `manager.mjs` | 419 | Applies and reverts one class level (Foundry side). | `applyLevel`, `revertLevel`, `removeClass`, `freshClassData`, `EDITABLE_STEPS`, `levelSelections`, `editLevel` |
-| `steps.mjs` | 299 | Level-up steps (pure). | `traitOptions`, `masteryLabel`, `featureChoiceSteps`, `advancementSteps`, `stepsForLevel`, `otherProficiencies`, `subclassSteps`, `learnableJutsu`, `eligibleFeats`, `masteryTargets`, `validate`, `castingDisciplines` |
+| `steps.mjs` | 300 | Level-up steps (pure). | `traitOptions`, `masteryLabel`, `featureChoiceSteps`, `advancementSteps`, `stepsForLevel`, `otherProficiencies`, `subclassSteps`, `learnableJutsu`, `eligibleFeats`, `masteryTargets`, `validate`, `castingDisciplines` |
 
 ## module
 
@@ -33,7 +33,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
 | `character-designs.mjs` | 75 | Optional character sheet designs (SHEETS1; docs/SHEETS1_SPEC.md). | `designSheet`, `SHEET_DESIGNS`, `DESIGN_PARTS`, `DESIGN_TEMPLATE_PATHS` |
-| `character-sheet.mjs` | 995 | N5e character sheet (Phase 2). | `CHARACTER_TEMPLATE_PATHS`, `CharacterSheet` |
+| `character-sheet.mjs` | 996 | N5e character sheet (Phase 2). | `CHARACTER_TEMPLATE_PATHS`, `CharacterSheet` |
 | `hazard-sheet.mjs` | 104 | Hazard and vehicle sheets (PRESTD1 Part D-ii): the NPC sheet with one more tab. | `HazardSheet`, `VehicleSheet` |
 | `loot-sheet.mjs` | 86 | Loot actor sheet (PRESTD1 Part C): a pile, a merchant or the party stash. | `LootSheet` |
 | `npc-sheet.mjs` | 400 | NPC sheet (NPCUI1; King 2026-11-15, design canvas "N5e NPC Sheet Redesign"). | `NPC_TEMPLATE_PATHS`, `NPCSheet` |
@@ -55,7 +55,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `helpers.mjs` | 17 | Handlebars helpers used by N5e templates (registered by the system so templates don't depend on which helpers core happens to ship). | `HELPERS`, `registerHelpers` |
 | `keybindings.mjs` | 67 | A11Y1 keybindings (COMBO1d), registered at init. | `registerKeybindings`, `stepKey` |
 | `level-history.mjs` | 68 | LVL1 L5 (King 2026-11-24): Level History. | `levelHistory`, `LevelHistory` |
-| `level-up.mjs` | 655 | Level-up dialog: one page listing what the new level grants, with a card for every choice (dnd5e's advancement flow, flattened). | `LevelUpDialog` |
+| `level-up.mjs` | 656 | Level-up dialog: one page listing what the new level grants, with a card for every choice (dnd5e's advancement flow, flattened). | `LevelUpDialog` |
 | `quick-ref.mjs` | 80 | QREF1 quick reference window (King 2026-12-24, docs/QREF1_SPEC.md). | `QuickReference` |
 | `reaction-list.mjs` | 111 | REACT1b Yes list (COMBO1a; docs/REACT1_SPEC.md R2, King Q-R2). | `ReactionList` |
 | `report-form.mjs` | 142 | BUG1 Report window (King 2026-12-24, docs/BUG1_SPEC.md). | `ReportForm`, `registerReportButton` |
@@ -94,7 +94,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `item-sheet.mjs` | 275 | N5e item sheet (all 13 item types). | `ITEM_TEMPLATE_PATHS`, `ItemSheet` |
+| `item-sheet.mjs` | 277 | N5e item sheet (all 13 item types). | `ITEM_TEMPLATE_PATHS`, `ItemSheet` |
 | `reaction-editor.mjs` | 37 |  | `editReaction` |
 
 ## module/applications/migration
@@ -107,7 +107,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `adversary-builder.mjs` | 294 | The Adversary Builder (NPC2; King 2026-11-14): the Bingo Book's build steps in one window, with a step list (any step can be opened at any time), a live stat... | `AdversaryBuilder`, `promptBuilder`, `addBuilderButton` |
+| `adversary-builder.mjs` | 295 | The Adversary Builder (NPC2; King 2026-11-14): the Bingo Book's build steps in one window, with a step list (any step can be opened at any time), a live stat... | `AdversaryBuilder`, `promptBuilder`, `addBuilderButton` |
 | `freeform-jutsu.mjs` | 16 | The Freeform Jutsu window (NPC3d D1): the book's steps in order with the effective level and damage live. | `FreeformJutsuWindow` |
 | `freeform-strike.mjs` | 16 | The Freeform Strike window (NPC3d D2): the book's five decisions with the table's damage live. | `FreeformStrikeWindow` |
 | `freeform-window.mjs` | 91 | The shared window behind the Freeform Strike and Freeform Jutsu windows (NPC3d; King 2026-11-14): a small form whose every change updates the choices and re-... | `FreeformWindow` |
@@ -232,7 +232,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `active-effect.mjs` | 101 | N5e ActiveEffect document. | `N5eActiveEffect` |
 | `actor.mjs` | 234 | N5e Actor document. | `N5eActor` |
 | `combat.mjs` | 73 | N5e Combat (TURN1). | `N5eCombat` |
-| `item.mjs` | 67 | N5e Item document. | `N5eItem` |
+| `item.mjs` | 74 | N5e Item document. | `N5eItem` |
 | `token.mjs` | 27 | Token document: senses from the actor become vision and detection modes every prepare (nothing saved; the rule is module/rules/senses.mjs). | `N5eTokenDocument` |
 
 ## module/guide
@@ -298,7 +298,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `card-layout.mjs` | 69 | CARD2 (docs/CARD2_SPEC.md; King 2026-11-16: combat cards laid out like his SW5e card), pure parts. | `MULTIPLIERS`, `defaultMultiplier`, `multiplied`, `diceSummary`, `saveTile`, `chunk`, `shortSaveLabel` |
 | `cast-checks.mjs` | 63 | Pre-cast checks (pure; CAST1). | `jutsuComponents`, `castBlockers` |
 | `cast-discipline.mjs` | 99 | Multi-discipline jutsu (pure; MDISC1, King 2026-11-13, N5e-Context.md decisions 11, 14 and 15). | `castableDisciplines`, `defaultCastDiscipline`, `castDisciplineOf`, `resolveCastDiscipline`, `countsAsDiscipline`, `knowsJutsuOf`, `sameTypeForSwap`, `disciplineAllowed`, `defenseSkillFor`, `genjutsuRidersApply`, `caughtBy` |
-| `cast-options.mjs` | 211 | Cast options that come from features (pure). | `hasState`, `stanceIs`, `mergeExtraDamage`, `availableCastOptions`, `namedActionEffects`, `levelRank`, `halveDice`, `applyCastOptions`, `pyroclasmGain` |
+| `cast-options.mjs` | 212 | Cast options that come from features (pure). | `hasState`, `stanceIs`, `mergeExtraDamage`, `availableCastOptions`, `namedActionEffects`, `levelRank`, `halveDice`, `applyCastOptions`, `pyroclasmGain` |
 | `cast-tracking.mjs` | 40 | What casting a jutsu does to the Chain and Combo/Finisher trackers (KB 04, King 2026-11-06): - Chain: an Action Chain Bukijutsu raises the count by 1 (max 3;... | `isFinisherCast`, `castUpdates` |
 | `chain.mjs` | 59 | Chain count state machine (KB 04 "Chain (merged rule)", King rulings 2026-11-06). | `CHAIN_MAX`, `newChainState`, `resolveChainCast`, `chainTurnStart` |
 | `change-keys.mjs` | 258 | N5e custom Active Effect change keys (Phase 1 plan, section 9). | `CHANGE_KEY_PREFIX`, `emptyModifiers`, `DICE_BONUS`, `parseCostValue`, `parseN5eChanges`, `scopeApplies`, `changeKeyCatalog` |
@@ -336,6 +336,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `jutsu-colors.mjs` | 38 | Jutsu pill colors (NPCUI1; King 2026-11-15): a light left-to-right gradient through the colors of the jutsu's keywords, in the order the jutsu lists them. | `colorKeys`, `pillGradient`, `sheetGroup` |
 | `jutsu-defense.mjs` | 62 | Reading and countering jutsu (pure; FIN2b, Shinobi Handbook Ch3 and Ch5; KB 02 and 08). | `READ_ACTIONS`, `IDENTIFY_ACTIONS`, `defenseAction`, `identifyDC`, `READ_BONUS_CHANGES`, `readEnemyChoices`, `suppressionScore`, `tagsOn`, `suppressionBlocks`, `counterTagAbsorbs` |
 | `jutsu-facts.mjs` | 42 | Jutsu roll facts (STD6d; docs/STD6d_SPEC.md). | `jutsuFacts`, `resolveRankValues` |
+| `jutsu-names.mjs` | 13 | Jutsu names on creatures drop the "X Release: " prefix (King, 2026-12-29). | `shortJutsuName`, `fullName` |
 | `jutsu-slots.mjs` | 243 | NT1 (King 2026-11-24): jutsu slots, pure. | `RANKS`, `learnedMode`, `sourceMatches`, `filterText`, `NATURE_KEYWORDS`, `bonusCount`, `sourceKey`, `bonusSources`, `replacementFor`, `learnBlock`, `jutsuSlots`, `jutsuDiscipline`, `matchesFilter`, `learnProblems`, `assignSlot`, `browserFilters`, `conditionHolds` |
 | `keywords.mjs` | 95 | Keywords (pure; DATA1, King 2026-11-13). | `SPLIT_KEYWORDS`, `REMOVED_KEYWORDS`, `normalizeKeyword`, `canonicalKeywords`, `canonicalKeywordList`, `keywordKey`, `keywordValue`, `hasKeyword`, `isBukijutsu`, `jutsuGroup`, `FEAT_KEYWORDS`, `featKeywords`, `FEATURE_KINDS`, `featureKind`, `isFeatItem`, `featGroups` |
 | `leveling.mjs` | 65 | LVL1 L6 (King 2026-11-24): when a character can level up, and what a level spends. | `LEVELING_MODES`, `levelUpState`, `levelUpCost`, `levelSpent`, `levelRefund`, `actorLevelState` |
@@ -453,7 +454,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `health.mjs` | 19 | Every HP/CP healing source uses the same rules and revival cleanup. | `applyHealing` |
 | `identify.mjs` | 42 | IDENT1: make an item unidentified (GM), identify it (owner, a skill check), reveal it (GM). | `makeUnidentified`, `revealItem`, `identifyItem`, `identifyContextOptions` |
 | `jutsu-defense.mjs` | 156 | Reading and countering jutsu (Foundry side; FIN2b). | `actingActor`, `castFacts`, `onDefenseClick`, `onReadChoiceClick`, `applySuppression`, `endSuppression`, `counteredOn`, `counterTagFor`, `onCounterTagClick` |
-| `learn-jutsu.mjs` | 126 | NT1 (King 2026-11-24): learning a jutsu onto a character (sheet drop, the Jutsu Browser's Add, the level-up window). | `alertLearning`, `learningData`, `learnJutsu`, `grantFeatureJutsu`, `grantedBy` |
+| `learn-jutsu.mjs` | 127 | NT1 (King 2026-11-24): learning a jutsu onto a character (sheet drop, the Jutsu Browser's Add, the level-up window). | `alertLearning`, `learningData`, `learnJutsu`, `grantFeatureJutsu`, `grantedBy` |
 | `loot.mjs` | 163 | Loot piles, merchants and the party stash (PRESTD1 Part C; King 2026-11-15, Q-F2, Q-P5). | `receiverFor`, `takeFromLoot`, `buyFromMerchant`, `sellToMerchant`, `leaveLoot`, `registerLoot`, `priceOf`, `unitPrice` |
 | `npc-knowledge.mjs` | 95 | What the players can learn (NPC1c C5; King Q-N21-Q-N24). | `unknownEntries`, `learnSectionHTML`, `onLearnOffer`, `onLearnPick`, `learnEntry`, `registerNpcKnowledge` |
 | `npc-privacy.mjs` | 78 | What players see of NPCs (PRESTD1 Part A, King 2026-11-15): optional rules that keep NPC numbers, damage, condition messages and names for the GM. | `privateNpc`, `gmWhisper`, `nameShownToAll`, `hideNameFor`, `renderPrivacy`, `registerPrivacyHooks` |

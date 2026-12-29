@@ -1,3 +1,4 @@
+import { fullName } from "../rules/jutsu-names.mjs";
 import { isFeatItem } from "../rules/keywords.mjs";
 /** Structured class-option requirements. Unstructured source prerequisites remain visible to players. */
 const list = value => Array.from(value ?? []);
@@ -43,7 +44,7 @@ export async function validateItemChoices(actor, level, steps, selections, resol
       }
       // LVL1 L4: a feat with unmet prerequisites can still be taken (the GM and player are alerted).
       if ( !doc || (step.type !== "featChoice" && !itemChoiceAllowed(doc, { actor, level, owned, key: step.key })) ) { errors.push(`${step.title}: requirements are not met.`); continue; }
-      if ( !doc.flags?.n5e?.repeatable && (seen.has(uuid) || actor.items.some(i => i.name.toLowerCase() === doc.name.toLowerCase())) ) {
+      if ( !doc.flags?.n5e?.repeatable && (seen.has(uuid) || actor.items.some(i => fullName(i).toLowerCase() === fullName(doc).toLowerCase())) ) {
         errors.push(`${step.title}: the item is already selected or owned.`);
       }
       seen.add(uuid);

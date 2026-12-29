@@ -4,6 +4,7 @@
  */
 import { isV31Item, migrateV31Item } from "../migration/v31.mjs";
 import { isUnarmedStrike } from "../rules/unarmed.mjs";
+import { shortJutsuName } from "../rules/jutsu-names.mjs";
 
 export default class N5eItem extends Item {
 
@@ -11,6 +12,12 @@ export default class N5eItem extends Item {
   static migrateData(source) {
     if ( isV31Item(source) ) migrateV31Item(source);
     return super.migrateData(source);
+  }
+
+  /** @override  A creature's jutsu show without "X Release:"; compendium and world items keep the full name. */
+  prepareDerivedData() {
+    super.prepareDerivedData();
+    if ( this.type === "jutsu" && this.parent?.documentName === "Actor" ) this.name = shortJutsuName(this._source.name);
   }
 
   /**

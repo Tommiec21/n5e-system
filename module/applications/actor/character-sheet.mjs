@@ -20,6 +20,7 @@
  * The NPC sheet (npc-sheet.mjs) extends this class, so new tabs and actions appear there too
  * unless it removes them.
  */
+import { fullName } from "../../rules/jutsu-names.mjs";
 import { identifyContextOptions } from "../../workflow/identify.mjs";
 import { t as tr } from "../../i18n.mjs";
 import { scrollContextOptions } from "../../workflow/scrolls.mjs";
@@ -415,8 +416,8 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
 
     // A jutsu the character already knows.
     if ( item.type === "jutsu" ) {
-      const key = item.system.identifier || item.name;
-      if ( actor.items.some(i => i.type === "jutsu" && (i.system.identifier || i.name) === key) ) {
+      const key = item.system.identifier || fullName(item);
+      if ( actor.items.some(i => i.type === "jutsu" && (i.system.identifier || fullName(i)) === key) ) {
         ui.notifications.warn(tr("N5E.Sheet.AlreadyKnows", { actorName: actor.name, itemName: item.name }, "{actorName} already knows {itemName}."));
         return null;
       }

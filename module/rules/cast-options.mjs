@@ -25,6 +25,7 @@
  *   to) and namePrefix (the jutsu's name starts with it: "Grim").
  *   Formulas may use @amount (pool spent), @rankValue (cast rank: D 1 ... S 5), lvl(...) and @level.
  */
+import { fullName } from "./jutsu-names.mjs";
 import { rankValue } from "./progression.mjs";
 import { resolveFormula } from "./unarmed.mjs";
 import { choiceOf } from "./features.mjs";
@@ -98,7 +99,7 @@ export function availableCastOptions(actor, jutsu, activities = [], now = null, 
     if ( a.discipline && !castAs.includes(a.discipline) ) continue;
     if ( a.keywords?.length && !a.keywords.some(k => kwSet(jutsu).has(k)) ) continue;
     if ( a.activation && jutsu.system.activation?.type !== a.activation ) continue;
-    if ( a.namePrefix && !String(jutsu.name ?? "").toLowerCase().startsWith(String(a.namePrefix).toLowerCase()) ) continue;
+    if ( a.namePrefix && !fullName(jutsu).toLowerCase().startsWith(String(a.namePrefix).toLowerCase()) ) continue;
     if ( a.maxRank ) {
       // The jutsu's own rank (options are offered before an upcast is chosen).
       const top = /^[DCBAS]$/.test(a.maxRank) ? a.maxRank : levelRank(a.maxRank, actor.system.level ?? 0);

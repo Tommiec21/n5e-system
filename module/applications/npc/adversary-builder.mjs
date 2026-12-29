@@ -6,6 +6,7 @@
  * Logic: rules/adversary-builder.mjs (draft in and out, notes). View: view-models/adversary-builder.mjs.
  * Template: templates/apps/adversary-builder.hbs.
  */
+import { fullName } from "../../rules/jutsu-names.mjs";
 import { t as tr } from "../../i18n.mjs";
 import { blankDraft, draftFromActor, draftToUpdate, assignLine, rebaseMods, suggestedRanksFor } from "../../rules/adversary-builder.mjs";
 import { builderVM, STEPS } from "../../view-models/adversary-builder.mjs";
@@ -251,7 +252,7 @@ export default class AdversaryBuilder extends HandlebarsApplicationMixin(Applica
       if ( !doc ) continue;
       const data = doc.toObject();
       // The same item twice on one NPC is refused, as everywhere else (FIN1).
-      if ( actor.items.some(i => i.type === data.type && i.name === data.name) ) continue;
+      if ( actor.items.some(i => i.type === data.type && fullName(i) === fullName(data)) ) continue;
       fromPacks.push({ ...data, _stats: { ...(data._stats ?? {}), compendiumSource: uuid } });
     }
     const create = [...fromPacks, ...plan.typed];
