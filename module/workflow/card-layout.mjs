@@ -51,10 +51,12 @@ const diceHTML = roll => {
 };
 // POST1: a small "+" adds a bonus after the roll (the roll's own message; its owner or a GM).
 const bonusButton = id => (id ? `<button type="button" class="n5e-c2-bonus" data-n5e-card-bonus data-message-id="${esc(id)}" aria-label="Add a bonus after the roll" data-tooltip="Add a bonus after the roll">+</button>` : "");
+// King 2026-12-29: on the attack tile it is a flat, labelled strip under the total.
+const attackBonusButton = id => (id ? `<button type="button" class="n5e-c2-bonus wide" data-n5e-card-bonus data-message-id="${esc(id)}" data-tooltip="Add a bonus after the attack roll">Post Attack Bonus</button>` : "");
 const tile = ({ head, formula = "", total, mark = "", cls = "", sub = "", roll = null, bonusId = "" }) => `<div class="n5e-c2-tile ${cls}">
-  <div class="h">${esc(head)}${bonusButton(bonusId)}</div>${formula ? `<div class="f">${esc(formula)}</div>` : ""}
+  <div class="h">${esc(head)}</div>${formula ? `<div class="f">${esc(formula)}</div>` : ""}
   <div class="t"><span class="mark">${mark}</span><span class="n">${esc(total)}</span>${sub ? `<span class="s">${esc(sub)}</span>` : ""}
-  ${roll && diceSummary(roll).length ? '<button type="button" class="n5e-c2-more" aria-label="Show the dice">›</button>' : ""}</div>${roll ? diceHTML(roll) : ""}</div>`;
+  ${roll && diceSummary(roll).length ? '<button type="button" class="n5e-c2-more" aria-label="Show the dice">›</button>' : ""}</div>${attackBonusButton(bonusId)}${roll ? diceHTML(roll) : ""}</div>`;
 
 /**
  * The results row: attack, each damage roll, each creature's save.

@@ -39,3 +39,15 @@ test("CARD2 cleanup: save boxes hold 3 creatures each; the short save label", as
   assert.equal(shortSaveLabel(12, "dex", { dex: { abbr: "Dex" } }), "DC 12 DEX Save");
   assert.equal(shortSaveLabel(14, "con"), "DC 14 CON Save");
 });
+
+test("King 2026-12-29: the attack tile's bonus button reads Post Attack Bonus, under the total", async () => {
+  const { tilesHTML } = await import("../module/workflow/card-layout.mjs");
+  const prev = globalThis.game?.messages;
+  globalThis.game ??= {};
+  globalThis.game.messages = new Map([["m1", { id: "m1", isAuthor: true, isContentVisible: true, rolls: [{ formula: "1d20 + 5", dice: [] }] }]]);
+  try {
+    const html = tilesHTML({ attack: { messageId: "m1", total: 17 } }, []);
+    assert.match(html, /<button[^>]*class="n5e-c2-bonus wide"[^>]*>Post Attack Bonus<\/button>/);
+    assert.doesNotMatch(html, /<div class="h">Attack<button/);
+  } finally { globalThis.game.messages = prev; }
+});
