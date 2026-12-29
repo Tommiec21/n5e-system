@@ -95,7 +95,8 @@ class TokenActionHud {
     if ( !this.element ) return;
     const keys = [...this.element.querySelectorAll('[data-action="hudTab"]')].map(b => b.dataset.group ?? b.dataset.tab);
     const unique = [...new Set(keys)];
-    const next = stepKey(unique, this.ui.tab, dir);
+    const active = this.element.querySelector('[data-action="hudTab"][aria-selected="true"]')?.dataset.group;
+    const next = stepKey(unique, active ?? this.ui.tab, dir);
     if ( next == null ) return;
     this.ui.tab = next;
     this.ui.page = 0;
@@ -132,14 +133,21 @@ class TokenActionHud {
       document.body.append(this.element);
       // HUDFIX: the smart hotbar moves by its grip and widens by its right edge.
       this.element.addEventListener("pointerdown", ev => this.#startHotbarDrag(ev));
+      this.element.addEventListener("pointerdown", ev => this.#startVitalsDrag(ev));
       this.element.addEventListener("dblclick", ev => {
+        if ( ev.target.closest?.('[data-drag="fan"]') && !ev.target.closest("button") ) {
+          const sizes = { ...setting("radialPanelSizes", {}) };
+          delete sizes.fan;
+          this.element.querySelector(".hud-fan-vitals")?.removeAttribute("style");
+          return void Promise.all([G().settings?.set("n5e", "radialPanelSizes", sizes), G().settings?.set("n5e", "fanVitalsPosition", {})]).then(() => this.render());
+        }
         if ( !ev.target.closest?.('[data-drag="move"]') ) return;
         this.#hotbarDraft = null;
         G().settings?.set("n5e", "hotbarPlacement", {})?.then?.(() => this.render());
       });
       // HUDFIX: before a corner drag, lift the list's height cap; after it, keep the sizes and re-place.
       this.element.addEventListener("pointerdown", ev => {
-        const panel = ev.target.closest?.(".hud-radial-list, .hud-radial-vitals");
+        const panel = ev.target.closest?.(".hud-radial-list, .hud-radial-vitals, .hud-fan-vitals");
         if ( !panel ) return;
         const box = panel.getBoundingClientRect();
         if ( box.right - ev.clientX > 18 || box.bottom - ev.clientY > 18 ) return;
@@ -158,6 +166,8 @@ class TokenActionHud {
   place() {
     const bar = this.element?.querySelector(".n5e-token-hud.layout-hotbar");
     if ( bar ) return this.#placeHotbar(bar);
+    const fan = this.element?.querySelector(".hud-fan-vitals");
+    if ( fan ) return this.#placeFanVitals(fan);
     const root = this.element?.querySelector(".n5e-token-hud.layout-radial");
     const token = this.token;
     if ( !root || !token ) return;
@@ -211,12 +221,52 @@ class TokenActionHud {
     window.addEventListener("pointerup", up);
   }
 
+  /** The scroll fan's stats panel: the player's size and, once dragged, its own spot on screen. */
+  #fanDraft = null;
+
+  #placeFanVitals(panel) {
+    const size = setting("radialPanelSizes", {}).fan;
+    if ( size?.w ) panel.style.width = `${size.w}px`;
+    if ( size?.h ) panel.style.height = `${size.h}px`;
+    const at = this.#fanDraft ?? setting("fanVitalsPosition", {});
+    if ( !Number.isFinite(at.left) || !Number.isFinite(at.top) ) return;
+    panel.style.position = "fixed";
+    panel.style.left = `${Math.round(Math.max(4, Math.min(at.left, window.innerWidth - panel.offsetWidth - 4)))}px`;
+    panel.style.top = `${Math.round(Math.max(4, Math.min(at.top, window.innerHeight - panel.offsetHeight - 4)))}px`;
+  }
+
+  #startVitalsDrag(event) {
+    if ( event.button !== 0 || !event.target.closest?.('[data-drag="fan"]') || event.target.closest("button") ) return;
+    const panel = this.element?.querySelector(".hud-fan-vitals");
+    if ( !panel ) return;
+    event.preventDefault();
+    const box = panel.getBoundingClientRect();
+    const start = { x: event.clientX, y: event.clientY };
+    let moved = false;
+    const move = ev => {
+      const dx = ev.clientX - start.x, dy = ev.clientY - start.y;
+      if ( !moved && Math.abs(dx) < 3 && Math.abs(dy) < 3 ) return;
+      moved = true;
+      this.#fanDraft = { left: box.left + dx, top: box.top + dy };
+      this.place();
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      const draft = this.#fanDraft;
+      if ( !moved || !draft ) return;
+      G().settings?.set("n5e", "fanVitalsPosition", draft)?.then?.(() => { this.#fanDraft = null; });
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  }
+
   /** Save the sizes a player dragged the radial panels to. */
   #rememberSizes() {
     const saved = { ...setting("radialPanelSizes", {}) };
     let changed = false;
-    for ( const key of ["list", "vitals"] ) {
-      const el = this.element?.querySelector(`.hud-radial-${key}`);
+    for ( const [key, selector] of [["list", ".hud-radial-list"], ["vitals", ".hud-radial-vitals"], ["fan", ".hud-fan-vitals"]] ) {
+      const el = this.element?.querySelector(selector);
       const w = parseInt(el?.style.width, 10), h = parseInt(el?.style.height, 10);
       if ( !(w || h) ) continue;
       const next = { w: w || saved[key]?.w, h: h || saved[key]?.h };

@@ -11,6 +11,9 @@
  * design (designOf), so a Glass sheet gets a Glass HUD.
  */
 import { glyph } from "./common.mjs";
+import { effectLabel } from "./quick-ref.mjs";
+import { quickSummary, plainText } from "../rules/quick-summary.mjs";
+import { effectiveActivities } from "../rules/activity-parse.mjs";
 import { combatVM } from "./combat.mjs";
 import { railVM } from "./character.mjs";
 
@@ -101,6 +104,33 @@ export function hotbarPlacement(saved = {}, { height = 0, winW, winH }) {
   if ( Number.isFinite(saved.left) ) out.left = clamp(saved.left, 4, winW - (out.width ?? 520) - 12);
   if ( Number.isFinite(saved.bottom) ) out.bottom = clamp(saved.bottom, 4, winH - height - 4);
   return out;
+}
+
+/**
+ * HUDFIX (King 2026-12-29): rule text for a scroll-fan card. Only whole sentences (or whole " · " parts)
+ * that fit in max characters; nothing is cut off, and nothing is added when even the first doesn't fit.
+ */
+export function cardText(text, max = 100) {
+  const src = String(text ?? "").trim();
+  const sep = src.includes(" · ") ? " · " : " ";
+  const bits = sep === " " ? src.split(/(?<=[.!?])\s+/) : src.split(sep);
+  let out = "";
+  for ( const bit of bits ) {
+    const next = out ? `${out}${sep}${bit}` : bit;
+    if ( next.length > max || bit.endsWith("…") ) break;
+    out = next;
+  }
+  return out;
+}
+
+/** A non-jutsu card's text: the item's one-line summary, else the action's own rule text from its tooltip. */
+function fanText(actor, pill) {
+  const item = pill.id ? actor.items?.get?.(pill.id) : null;
+  if ( item?.type === "jutsu" ) return "";
+  if ( item ) return cardText(quickSummary(item, effectiveActivities(item), effectLabel).text);
+  const body = String(pill.tip ?? "").replace(/<b class="tt">[\s\S]*?<\/b>/, "").replace(/<div class="(tm|tf)">[\s\S]*?<\/div>/g, "")
+    .replace(/<p><b>Roll:<\/b>[\s\S]*?<\/p>/, "");
+  return cardText(plainText(body));
 }
 
 /** The fan's tilt and drop for card i of n (outer cards tilt up to 14° and sit lower). */
@@ -195,7 +225,9 @@ export function hudVM(actor, { layout = "radial", tab = "all", cost = "all", pag
   const c = combat ?? combatVM(actor);
   const r = railVM(actor);
   const { groups, byCost, slots } = hudGroups(c, id => actor.items?.get?.(id)?.system?.category ?? "feat");
-  const activeGroup = groups.find(g => g.key === tab) ?? null;
+  // King 2026-12-29: the scroll fan shows one deck at a time (no "All"); the first deck opens by default.
+  const decks = layout === "fan";
+  const activeGroup = groups.find(g => g.key === tab) ?? (decks ? groups[0] ?? null : null);
   const tabKey = activeGroup ? activeGroup.key : "all";
   const inTab = activeGroup ? activeGroup.pills : slots;
   const costKey = COST_ROWS.some(([k]) => k === cost) ? cost : "all";
@@ -229,7 +261,7 @@ export function hudVM(actor, { layout = "radial", tab = "all", cost = "all", pag
     amps: { rows: amps, limit: c.amps?.limit ?? "" },
     economy: c.economy ?? [],
     // Every layout: the same tabs (All plus each non-empty group) and the four action types.
-    tabs: [{ key: "all", label: "All", count: slots.length, active: tabKey === "all" },
+    tabs: [...(decks ? [] : [{ key: "all", label: "All", count: slots.length, active: tabKey === "all" }]),
       ...groups.map(g => ({ key: g.key, label: g.label, count: g.pills.length, active: g.key === tabKey }))],
     costs: [{ key: "all", label: "All types", active: costKey === "all", count: inTab.length },
       ...COST_ROWS.map(([key, label]) => ({ key, label, count: inTab.filter(p => costOf(p) === key).length, active: key === costKey }))],
@@ -245,7 +277,7 @@ export function hudVM(actor, { layout = "radial", tab = "all", cost = "all", pag
     // King 2026-12-24: the hotbar's tiles (mockup D): key, name and a short tag (discipline · rank · cost).
     slots: pages[pageIndex].map(p => ({ ...p, tag: slotTag(p, actor.items?.get?.(p.id)) })), multiPage: pages.length > 1,
     radial: groups.map((g, i) => ({ key: g.key, label: g.label, count: g.pills.length, active: g.key === tabKey, ...ring[i] })),
-    fan: { cards: shown.map((p, i) => ({ ...p, ...spread[i] })) },
+    fan: { cards: decks ? shown.map((p, i) => ({ ...p, ...spread[i], text: fanText(actor, p) })) : [] },
     empty: !groups.length
   };
 }

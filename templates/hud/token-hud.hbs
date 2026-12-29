@@ -13,7 +13,7 @@
 {{/inline}}
 {{#*inline "band"}}
 {{!-- noLevel / noButtons: the command bar leaves them off its band (King 2026-12-29: its buttons sit on the action panel). --}}
-<div class="hud-band"><img src="systems/n5e/assets/journal/leaf.svg" alt=""><b>{{name}}</b>{{#unless noLevel}}<span>Level {{level}}</span>{{/unless}}
+<div class="hud-band" {{#if drag}}data-drag="{{drag}}" data-tooltip="Drag to move · double-click to reset"{{/if}}><img src="systems/n5e/assets/journal/leaf.svg" alt=""><b>{{name}}</b>{{#unless noLevel}}<span>Level {{level}}</span>{{/unless}}
   {{#unless noButtons}}{{> bandButtons}}{{/unless}}
 </div>
 {{/inline}}
@@ -34,7 +34,7 @@
 {{#*inline "pools"}}
 {{#if pools.length}}<div class="hud-pools">{{#each pools}}<div class="hud-meter pool" data-tooltip="{{label}}{{#if note}} · recovers on {{note}}{{/if}}"><span class="lbl">{{label}}</span><span class="val">{{value}} / {{max}}</span><span class="track"><i style="width: {{pct}}%"></i></span></div>{{/each}}</div>{{/if}}
 {{/inline}}
-{{#*inline "vitals"}}{{> band noLevel=noLevel noButtons=noButtons}}<div class="hud-body">{{> meters}}{{> stats}}{{> pools}}</div>{{/inline}}
+{{#*inline "vitals"}}{{> band noLevel=noLevel noButtons=noButtons drag=drag}}<div class="hud-body">{{> meters}}{{> stats}}{{> pools}}</div>{{/inline}}
 {{#*inline "status"}}
 <div class="hud-status">
   {{#if stance}}<span class="chip">Stance: {{stance}}</span>{{/if}}
@@ -57,6 +57,9 @@
 <div class="hud-costs" role="group" aria-label="Action types">{{#each costs}}<button type="button" class="type-btn {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
 {{/inline}}
 {{#*inline "filters"}}{{> tabRow}}{{> costRow}}{{/inline}}
+{{#*inline "legend"}}
+<div class="hud-legend" aria-label="Symbol key">{{#each legend}}<span>{{{svg}}} {{label}}</span>{{/each}}<span><i class="rank-key" aria-hidden="true">D</i> Jutsu rank (E–S)</span></div>
+{{/inline}}
 {{#*inline "pillList"}}
 {{#if pills.length}}<div class="hud-pills pills">{{#each pills}}{{> "systems/n5e/templates/parts/action-pill.hbs"}}{{/each}}</div>
 {{else}}<p class="muted hud-none">Nothing of this kind to use.</p>{{/if}}
@@ -66,6 +69,7 @@
   <a class="pill-main" role="button" tabindex="0" aria-label="{{name}}{{#if dim}} (not available now){{/if}}" data-action="{{#if id}}useItem{{else}}useAction{{/if}}" {{#unless id}}data-kind="{{kind}}" data-key="{{key}}"{{/unless}} {{#if mode}}data-attack-mode="{{mode}}"{{/if}}>
     <span class="hud-card-top">{{{glyph}}}{{#if rank}}<span class="rank">{{rank}}</span>{{/if}}</span>
     <span class="nm">{{name}}</span>
+    {{#if text}}<span class="txt">{{text}}</span>{{/if}}
     {{#if cost}}<span class="cost">{{cost}}</span>{{/if}}{{#if sub}}<span class="sub">{{sub}}</span>{{/if}}
     {{#each badges}}<span class="kw {{key}}">{{label}}</span>{{/each}}
   </a>
@@ -84,7 +88,7 @@
     <b>{{label}}</b><span>{{count}}</span></button>{{/each}}
   <div class="hud-panel hud-radial-vitals">{{> vitals}}{{> economy}}{{> status}}</div>
   <div class="hud-panel hud-radial-list"><div class="hud-list-head"><h3 class="hud-brush">{{activeTab.label}}</h3>
-      <div class="hud-legend" aria-label="Symbol key">{{#each legend}}<span>{{{svg}}} {{label}}</span>{{/each}}<span><i class="rank-key" aria-hidden="true">D</i> Jutsu rank (E–S)</span></div></div>
+      {{> legend}}</div>
     <div class="hud-costs" role="group" aria-label="Action types">{{#each costs}}<button type="button" class="type-btn {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
     {{> pillList}}</div>
 {{else if is.hotbar}}
@@ -116,12 +120,9 @@
   </div>
   {{> status}}
 {{else if is.fan}}
-  <div class="hud-panel hud-fan-vitals">{{> vitals}}{{> status}}</div>
-  <div class="hud-fan-area">
-    <div class="hud-panel hud-fan-filters">{{> filters}}</div>
-    <div class="hud-fan">{{#each fan.cards}}{{> card}}{{else}}<p class="muted hud-none">Nothing of this kind to use.</p>{{/each}}</div>
-  </div>
-  <div class="hud-panel hud-fan-turn"><h3 class="hud-brush">This turn</h3>{{> economy}}</div>
+  <div class="hud-panel hud-fan-vitals">{{> vitals drag="fan"}}{{> status}}</div>
+  <div class="hud-panel hud-fan-filters">{{> economy}}{{> filters}}{{> legend}}</div>
+  <div class="hud-fan">{{#each fan.cards}}{{> card}}{{else}}<p class="muted hud-none">Nothing of this kind to use.</p>{{/each}}</div>
 {{else}}
   <div class="hud-panel hud-strip">
     <div class="hud-strip-top">

@@ -134,26 +134,25 @@
 .n5e-token-hud.layout-hotbar .hud-status { justify-content: center; margin-top: 0; }
 .n5e-token-hud.layout-hotbar .hud-status .chip { background: var(--n5e-paper); }
 
-/* E · Scroll fan: options as scroll cards; the hovered card rises */
-.n5e-token-hud.layout-fan { left: 110px; right: calc(var(--sidebar-width, 300px) + 24px); bottom: 76px; display: flex; gap: 10px; align-items: flex-end; }
-.n5e-token-hud.layout-fan .hud-fan-vitals { width: 260px; flex-shrink: 0; }
-.n5e-token-hud.layout-fan .hud-fan-turn { width: 180px; flex-shrink: 0; padding-top: 10px; }
-.n5e-token-hud.layout-fan .hud-fan-area { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+/* E · Scroll fan: one deck of cards at a time, wrapping into rows; the stats panel sits above, movable and resizable. */
+.n5e-token-hud.layout-fan { left: 110px; right: calc(var(--sidebar-width, 300px) + 24px); bottom: 76px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.n5e-token-hud.layout-fan .hud-fan-vitals { width: 280px; resize: both; overflow: auto; min-width: 250px; min-height: 90px; max-width: 90vw; }
+.n5e-token-hud.layout-fan .hud-fan-vitals .hud-band[data-drag] { cursor: move; touch-action: none; }
 .n5e-token-hud.layout-fan .hud-fan-filters { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
-.n5e-token-hud.layout-fan .hud-fan { display: flex; justify-content: center; align-items: flex-end; padding: 30px 30px 0; max-width: 100%; overflow-x: auto; pointer-events: auto; }
-.n5e-token-hud .hud-card { flex: 0 0 auto; width: 108px; height: 150px; margin-left: -24px; box-sizing: border-box; border-radius: 6px;
+.n5e-token-hud.layout-fan .hud-fan { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; padding: 10px 4px 0; max-width: 100%; pointer-events: auto; }
+.n5e-token-hud .hud-card { flex: 0 0 auto; width: 128px; height: 178px; box-sizing: border-box; border-radius: 6px;
   border: 1px solid var(--n5e-line); background: var(--card-bg, var(--n5e-card)); color: #1d1b17; box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
-  transform: translateY(var(--drop)) rotate(var(--rot)); transform-origin: bottom center; transition: transform .15s ease; }
-.n5e-token-hud .hud-card:first-child { margin-left: 0; }
-.n5e-token-hud .hud-card:hover, .n5e-token-hud .hud-card:focus-within { transform: translateY(-22px) rotate(0) scale(1.08); z-index: 5; }
+  transform: rotate(calc(var(--rot) * .2)); transform-origin: bottom center; transition: transform .15s ease; }
+.n5e-token-hud .hud-card:hover, .n5e-token-hud .hud-card:focus-within { transform: translateY(-10px) rotate(0) scale(1.06); z-index: 5; }
 .n5e-token-hud .hud-card.dim { opacity: .55; }
 .n5e-token-hud .hud-card .pill-main { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 8px; box-sizing: border-box; text-decoration: none; color: inherit; }
 .n5e-token-hud .hud-card-top { display: flex; justify-content: space-between; align-items: center; min-height: 16px; }
 .n5e-token-hud .hud-card-top svg { width: 14px; height: 14px; }
 .n5e-token-hud .hud-card .rank { font-size: 10px; font-weight: 800; color: #fff; background: #1d1b17; border-radius: 50%; width: 16px; height: 16px; display: grid; place-items: center; }
-.n5e-token-hud .hud-card .nm { font-family: var(--n5e-head); font-weight: 700; font-size: 13px; line-height: 1.2; flex: 1; overflow: hidden; }
+.n5e-token-hud .hud-card .nm { font-family: var(--n5e-head); font-weight: 700; font-size: 13px; line-height: 1.2; }
+.n5e-token-hud .hud-card .txt { flex: 1; min-height: 0; overflow: hidden; font-size: 10px; line-height: 1.25; }
 .n5e-token-hud .hud-card .cost, .n5e-token-hud .hud-card .sub, .n5e-token-hud .hud-card .kw { font-size: 11px; }
-.n5e-token-hud .hud-card .cost { font-weight: 700; }
+.n5e-token-hud .hud-card .cost { font-weight: 700; margin-top: auto; }
 @media (prefers-reduced-motion: reduce) { .n5e-token-hud .hud-card { transition: none; } }
 
 /* F · Dossier strip along the top: one row of bordered cells, then the turn, the tabs and the pills */

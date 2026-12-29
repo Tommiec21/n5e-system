@@ -1,3 +1,10 @@
+## 0.133.9 — Scroll fan HUD fixes (player feedback)
+
+- One deck of cards at a time (Actions, Strikes, Class, Clan and so on; no "All"). Cards wrap into rows, so every card is fully visible with no scrolling.
+- Non-jutsu cards carry a short line of their rule text when a whole sentence fits.
+- A symbol key, and the turn buttons now sit in the filter panel.
+- The stats panel sits above the cards at the left. Drag its green band to move it, drag its corner to resize it, double-click the band to reset.
+
 ## 0.133.8 — Smart hotbar: move and resize
 
 - Drag the grip at the left of the smart hotbar to put it anywhere on screen; drag the bar on its right edge to change its width. Each player's choice is remembered. Double-click the grip to reset.

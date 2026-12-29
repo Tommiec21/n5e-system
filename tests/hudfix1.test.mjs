@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { radialPanelLayout, hotbarPlacement } from "../module/view-models/token-hud.mjs";
+import { radialPanelLayout, hotbarPlacement, cardText } from "../module/view-models/token-hud.mjs";
 
 const vitals = { w: 270, h: 300 }, list = { w: 320, h: 320 };
 const view = { left: 60, top: 8, right: 1300, bottom: 800 };
@@ -35,4 +35,12 @@ test("HUDFIX: a dragged smart hotbar stays on screen; nothing saved changes noth
   assert.deepEqual(hotbarPlacement({ left: 5000, bottom: -50, width: 100 }, view), { width: 520, left: 668, bottom: 4 });
   assert.equal(hotbarPlacement({ width: 9000 }, view).width, 1184);
   assert.equal(hotbarPlacement({ bottom: 9000 }, view).bottom, 646);
+});
+
+test("HUDFIX: card text keeps only what fits, and never cuts a sentence", () => {
+  assert.equal(cardText("Move twice your speed."), "Move twice your speed.");
+  assert.equal(cardText("Short one. " + "x".repeat(200) + "."), "Short one.");
+  assert.equal(cardText("x".repeat(200) + "."), "");
+  assert.equal(cardText("A long line that was already cut…"), "");
+  assert.equal(cardText("Attack · 5d4 piercing · CON save or Weakened", 25), "Attack · 5d4 piercing");
 });

@@ -71,7 +71,7 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
     assert.match(html, new RegExp(`layout-${layout}`));
     assert.match(html, /data-action="hudClose"/);
     assert.match(html, /data-action="toggleEconomy"|Will of Fire/);
-    assert.match(html, /Zephyr Strike|data-action="hudMore"|data-tab="nin"|data-tab="action"/, `${layout} offers the jutsu`);
+    assert.match(html, /Zephyr Strike|data-action="hudMore"|data-group="nin"|data-tab="action"/, `${layout} offers the jutsu`);
     assert.match(html, /class="hud-band"|class="hud-strip-id"|class="hud-hb-top"/, `${layout} has its header`);
     assert.match(html, /data-action="hudEndTurn"/, `${layout} has End turn`);
     assert.match(html, /data-action="hudTab"/, `${layout} has the tabs`);
@@ -86,6 +86,12 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
   const hot = tpl({ ...hudVM(actor, { layout: "hotbar" }), editable: false });
   assert.match(hot, /hud-hb-vitals[\s\S]*HP [\s\S]*Chakra [\s\S]*hud-economy/);
   assert.ok(hot.indexOf('data-action="hudCost"') < hot.indexOf('data-action="hudTab"'));
+  // King 2026-12-29 scroll fan: decks without "All", turn buttons with the filters, a symbol key, stats first.
+  const fanVM = hudVM(actor, { layout: "fan" });
+  assert.ok(!fanVM.tabs.some(x => x.key === "all"));
+  assert.equal(fanVM.activeTab.key, fanVM.groups[0].key);
+  const fanHtml = tpl({ ...fanVM, editable: false });
+  assert.match(fanHtml, /hud-fan-vitals[\s\S]*hud-fan-filters[\s\S]*hud-economy[\s\S]*hud-legend[\s\S]*class="hud-fan"/);
   // King 2026-12-29 command bar: every group tab, no level, buttons on the action panel, chips under the stats.
   const bar = tpl({ ...hudVM(actor, { layout: "bar" }), editable: false, canEndTurn: true });
   assert.match(bar, /class="hud-tab nin[^"]*"[^>]*data-group="nin"/);
