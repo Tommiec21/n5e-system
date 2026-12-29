@@ -89,9 +89,11 @@
     {{> pillList}}</div>
 {{else if is.hotbar}}
   <div class="hud-hb-top">
-    <div class="hud-hb-meter hp" data-tooltip-html="{{hp.tip}}"><span class="track"><i style="width: {{hp.pct}}%"></i></span><span class="val">HP {{hp.value}} / {{hp.max}}{{#if hp.temp}} (+{{hp.temp}}){{/if}}</span></div>
+    <div class="hud-hb-vitals">
+      <div class="hud-hb-meter hp" data-tooltip-html="{{hp.tip}}"><span class="track"><i style="width: {{hp.pct}}%"></i></span><span class="val">HP {{hp.value}} / {{hp.max}}{{#if hp.temp}} (+{{hp.temp}}){{/if}}</span></div>
+      <div class="hud-hb-meter cp" data-tooltip-html="{{cp.tip}}"><span class="track"><i style="width: {{cp.pct}}%"></i></span><span class="val">Chakra {{cp.value}} / {{cp.max}}</span></div>
+    </div>
     {{> economy}}
-    <div class="hud-hb-meter cp" data-tooltip-html="{{cp.tip}}"><span class="track"><i style="width: {{cp.pct}}%"></i></span><span class="val">Chakra {{cp.value}} / {{cp.max}}</span></div>
     <div class="hud-hb-buttons">
       <button type="button" class="hud-icon" data-action="hudQuickRef" aria-label="Open the Quick Reference" data-tooltip="Quick Reference"><i class="fa-solid fa-book-open"></i></button>
       <button type="button" class="hud-icon" data-action="hudSheet" aria-label="Open the character sheet" data-tooltip="Open sheet"><i class="fa-solid fa-id-card"></i></button>
@@ -106,9 +108,9 @@
   </div>
   <div class="hud-hb-bottom">
     {{#if multiPage}}{{#each pages}}<button type="button" class="hb-chip {{#if active}}active{{/if}}" data-action="hudPage" data-page="{{index}}" aria-pressed="{{active}}">Page {{label}}</button>{{/each}}<span class="hb-sep" aria-hidden="true"></span>{{/if}}
-    {{#each tabs}}<button type="button" class="hb-chip {{#if active}}active{{/if}}" data-action="hudTab" data-tab="{{key}}" aria-pressed="{{active}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}
-    <span class="hb-sep" aria-hidden="true"></span>
     {{#each costs}}<button type="button" class="hb-chip {{#if active}}active{{/if}}" data-action="hudCost" data-cost="{{key}}" aria-pressed="{{active}}" {{#unless count}}disabled{{/unless}}>{{label}}</button>{{/each}}
+    <span class="hb-sep" aria-hidden="true"></span>
+    {{#each tabs}}<button type="button" class="hb-chip {{#if active}}active{{/if}}" data-action="hudTab" data-group="{{key}}" aria-pressed="{{active}}">{{label}} <span class="n">{{count}}</span></button>{{/each}}
   </div>
   {{> status}}
 {{else if is.fan}}

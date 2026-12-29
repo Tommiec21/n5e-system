@@ -339,3 +339,11 @@ body.n5e-macrobar-over .n5e-token-hud.layout-bar, body.n5e-macrobar-over .n5e-to
 .n5e-token-hud .hud-legend .rank-key { font-style: normal; font-size: 9px; font-weight: 800; color: #fff; background: var(--n5e-ink); border-radius: 50%; width: 13px; height: 13px; display: grid; place-items: center; }
 .n5e-token-hud .act-pill .cost, .n5e-token-hud .act-pill .sub, .n5e-token-hud .act-pill .kw { white-space: nowrap; }
 .n5e-token-hud .act-pill .rank, .n5e-token-hud .act-pill .n5e-glyph { flex: none; }
+
+/* HUDFIX (King 2026-12-29) smart hotbar: HP and Chakra side by side on a backing; set left, leaving the right clear for cards. */
+.n5e-token-hud.layout-hotbar { left: 110px; transform: none; width: max(560px, min(900px, calc(100vw - var(--sidebar-width, 300px) - 480px))); }
+.n5e-token-hud.layout-hotbar .hud-hb-top { flex-wrap: wrap; }
+.n5e-token-hud .hud-hb-vitals { display: flex; gap: 10px; padding: 5px 8px; background: var(--n5e-paper); border: 1px solid var(--n5e-line); border-radius: 4px; box-shadow: 0 4px 12px rgba(0, 0, 0, .3); }
+.n5e-token-hud .hud-hb-vitals .hud-hb-meter { flex: none; width: 130px; align-items: stretch; }
+.n5e-token-hud .hud-hb-vitals .hud-hb-meter .val { color: var(--n5e-ink); text-shadow: none; white-space: nowrap; }
+.n5e-token-hud .hud-tile .nm { overflow-wrap: anywhere; font-size: 11px; }

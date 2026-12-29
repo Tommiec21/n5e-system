@@ -1,3 +1,9 @@
+## 0.133.7 — Smart hotbar HUD fixes (player feedback)
+
+- HP and Chakra sit next to each other on a solid backing.
+- The action type chips (All types, Action, Bonus action, Reaction, Free & special) are now on the left, the group chips (All, Actions, Strikes, Class and so on) on the right.
+- The hotbar sits to the left instead of centred, leaving the right side clear for cards that open there. Long names on tiles wrap inside the tile.
+
 ## 0.133.6 — Radial HUD: resizable panels and a symbol key
 
 - **Resize**: drag the bottom-right corner of the action list or the stats panel. Each player's sizes are remembered.

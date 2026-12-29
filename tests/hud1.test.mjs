@@ -82,6 +82,10 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
   // King 2026-12-29 radial: a symbol key beside the group title.
   const radial = tpl({ ...hudVM(actor, { layout: "radial" }), editable: false });
   assert.match(radial, /hud-legend[\s\S]*Bonus action[\s\S]*Reaction[\s\S]*Jutsu rank/);
+  // King 2026-12-29 smart hotbar: HP and Chakra together; action types before the groups.
+  const hot = tpl({ ...hudVM(actor, { layout: "hotbar" }), editable: false });
+  assert.match(hot, /hud-hb-vitals[\s\S]*HP [\s\S]*Chakra [\s\S]*hud-economy/);
+  assert.ok(hot.indexOf('data-action="hudCost"') < hot.indexOf('data-action="hudTab"'));
   // King 2026-12-29 command bar: every group tab, no level, buttons on the action panel, chips under the stats.
   const bar = tpl({ ...hudVM(actor, { layout: "bar" }), editable: false, canEndTurn: true });
   assert.match(bar, /class="hud-tab nin[^"]*"[^>]*data-group="nin"/);
