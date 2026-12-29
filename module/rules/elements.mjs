@@ -44,7 +44,9 @@ export const ELEMENT_KEYS = ["modifier", "degreeShift", "advantage", "disadvanta
   // ENG1b: action effects that change the jutsu as cast (area size, components).
   "areaSize", "ignoreComponent",
   // RULE2 (COMBO1b): change another source's modifier; change another item's data.
-  "adjustModifier", "itemAlteration"];
+  "adjustModifier", "itemAlteration",
+  // ROLL2: treat the d20 as a set value.
+  "substituteRoll"];
 export const ELEMENT_DIRECTIONS = ["self", "imposed", "against"];
 export const ELEMENT_SCOPES = ["always", "action", "turn", "round"];
 export const ELEMENT_TARGETS = ["all", "one", "chosen"];
@@ -111,6 +113,17 @@ const selects = (element, names) => {
 
 const elementsOf = source => (Array.isArray(source.flags?.n5e?.rules) ? source.flags.n5e.rules : []).filter(e => e && typeof e === "object");
 
+/**
+ * ROLL2 (King 2026-12-28): limited uses on an effect's or item's own elements. `uses: N` lets the element apply to
+ * N rolls; after that only that element is off (the rest of its effect stays). Spent counts live on the source:
+ * flags.n5e.spent[<index in flags.n5e.rules>].
+ */
+export const spentCount = (source, index) => Number(source?.flags?.n5e?.spent?.[index]) || 0;
+export const usesLeft = (element, source, index) => (Number(element.uses) > 0 ? Math.max(0, Number(element.uses) - spentCount(source, index)) : Infinity);
+const indexedElementsOf = source => (Array.isArray(source.flags?.n5e?.rules) ? source.flags.n5e.rules : [])
+  .map((e, index) => ({ e, index })).filter(({ e, index }) => e && typeof e === "object" && usesLeft(e, source, index) > 0);
+const refOf = (e, source, index) => (Number(e.uses) > 0 ? { uuid: source.uuid, index, uses: Number(e.uses) } : null);
+
 function sourceOptions(base, source) {
   const o = new Set(base);
   if ( source.system?.equipped ) o.add("item:equipped");
@@ -135,9 +148,9 @@ export function gatherElements(actor, spec = {}, target = null, extra = []) {
   for ( const source of ruleSources(actor) ) {
     if ( source.flags?.n5e?.ruleToggle?.enabled === false ) continue;
     const opts = sourceOptions(mine, source);
-    for ( const element of elementsOf(source) ) {
+    for ( const { e: element, index } of indexedElementsOf(source) ) {
       if ( !actsFromActor(element) || !selects(element, names) || !testPredicate(element.predicate, opts) ) continue;
-      out.push({ element: leveled(element, actor, source), label: element.label || source.name });
+      out.push({ element: leveled(element, actor, source), label: element.label || source.name, ref: refOf(element, source, index) });
     }
   }
   if ( target ) {
@@ -145,9 +158,9 @@ export function gatherElements(actor, spec = {}, target = null, extra = []) {
     for ( const source of ruleSources(target) ) {
       if ( source.flags?.n5e?.ruleToggle?.enabled === false ) continue;
       const opts = sourceOptions(theirs, source);
-      for ( const element of elementsOf(source) ) {
+      for ( const { e: element, index } of indexedElementsOf(source) ) {
         if ( element.direction !== "against" || element.on || !selects(element, names) || !testPredicate(element.predicate, opts) ) continue;
-        out.push({ element: leveled(element, target, source), label: element.label || source.name });
+        out.push({ element: leveled(element, target, source), label: element.label || source.name, ref: refOf(element, source, index) });
       }
     }
   }
@@ -163,9 +176,18 @@ export function gatherElements(actor, spec = {}, target = null, extra = []) {
  */
 export function contextualRoll(actor, spec = {}, target = null, extra = []) {
   const out = { autoFail: [], autoSucceed: [], reroll: null, critRange: 0, maximizeDice: 0, minimumDie: 0,
-    rerollBelow: 0, critAbilityMod: 0, maximizeAfter: 0, damage: [], handling: null, addRanks: 0, notes: [], sources: [] };
+    rerollBelow: 0, critAbilityMod: 0, maximizeAfter: 0, damage: [], handling: null, addRanks: 0, notes: [], sources: [], substitute: null };
   for ( const { element: e, label } of gatherElements(actor, spec, target, extra) ) {
     switch ( e.key ) {
+      // ROLL2: "treat the d20 as {value}". A required one wins over an offered one; then the highest value.
+      case "substituteRoll": {
+        const value = Math.min(20, Math.max(0, Math.trunc(Number(e.value) || 0)));
+        if ( !value ) continue;
+        const next = { value, label, optional: !!e.optional };
+        const cur = out.substitute;
+        if ( !cur || (cur.optional && !next.optional) || (cur.optional === next.optional && value > cur.value) ) out.substitute = next;
+        break;
+      }
       case "autoFail": out.autoFail.push(label); break;
       case "autoSucceed": out.autoSucceed.push(label); break;
       case "reroll": out.reroll ??= { mode: ["lower", "higher", "keep"].includes(e.mode) ? e.mode : "keep", label }; break;
@@ -190,6 +212,22 @@ export function contextualRoll(actor, spec = {}, target = null, extra = []) {
  * STD6d maximizeAfter: the bonus from counting the `count` lowest dice of a rolled formula as their
  * maximum (the roller picks after seeing the roll, so the lowest give the most). dice: [{faces, result}].
  */
+/**
+ * ROLL2: the limited-use elements a made roll spent: every matching one with `uses`, except modifiers the roller
+ * unticked and an offered substitute that wasn't taken. @returns {{uuid, index, uses}[]}
+ */
+export function spentByRoll(gathered = [], { removedLabels = [], substituteTaken = true } = {}) {
+  return gathered.filter(g => g.ref && !(g.element.key === "modifier" && removedLabels.includes(g.label))
+    && !(g.element.key === "substituteRoll" && g.element.optional && !substituteTaken)).map(g => g.ref);
+}
+
+/** ROLL2: the update for one source after spending: {"flags.n5e.spent": {...}}. */
+export function spendUpdate(source, indexes = []) {
+  const spent = { ...(source?.flags?.n5e?.spent ?? {}) };
+  for ( const i of indexes ) spent[i] = (Number(spent[i]) || 0) + 1;
+  return { "flags.n5e.spent": spent };
+}
+
 export function maximizeAfterBonus(dice, count) {
   return dice.map(d => d.faces - d.result).filter(g => g > 0).sort((a, b) => b - a).slice(0, Math.max(0, count)).reduce((t, g) => t + g, 0);
 }

@@ -17,7 +17,7 @@ import { esc, signed, breakdownTooltip } from "../view-models/common.mjs";
 import { degreeOfSuccess } from "../rules/degree.mjs";
 import { withRolledDice, decisiveParts, decisiveText } from "../rules/decisive.mjs";
 import { addInspectButton } from "../applications/roll-inspector.mjs";
-import { contextualSpec, contextualAdvantage, contextualRoll, gatherElements, initiativeChoices } from "../rules/elements.mjs";
+import { contextualSpec, contextualAdvantage, contextualRoll, gatherElements, initiativeChoices, spentByRoll, spendUpdate } from "../rules/elements.mjs";
 import { spentBy } from "../rules/action-effects.mjs";
 import { cardActionContext } from "../workflow/action-effects.mjs";
 import { rule } from "../rules-settings.mjs";
@@ -174,6 +174,7 @@ export async function rollWithSpec(actor, spec, { event, mode: forced, dc = null
   const secretOffer = rule("secretChecks") && spec.kind !== "attack" ? { checked: secretByDefault(spec) } : null;
   if ( !choice && dialog && wantsDialog() ) {
     choice = await dialogs.d20({ title: `${actor.name}: ${spec.label}`, parts, mode, sources, secret: secretOffer,
+      substitute: extraFx.substitute?.optional ? extraFx.substitute : null,
       stake: stakeLine(spec, { dc, target, autoFail: sources.autoFail, actor }) });
     if ( !choice ) return null;
   }
@@ -189,10 +190,15 @@ export async function rollWithSpec(actor, spec, { event, mode: forced, dc = null
     extra = composed.extra;
     edited = composed.edited;
   }
-  const formula = `${MODES[mode]} + @bonus${extra ? (extra.startsWith("-") ? ` - ${extra.slice(1)}` : ` + ${extra}`) : ""}`;
+  // ROLL2 substituteRoll: the d20 counts as a set value (required, or offered and ticked in the dialog).
+  const sub = extraFx.substitute && (!extraFx.substitute.optional || choice?.substitute) ? extraFx.substitute : null;
+  if ( sub ) spec = { ...spec, substitute: { value: sub.value, label: sub.label },
+    note: [spec.note, `d20 counted as ${sub.value} (${sub.label})`].filter(Boolean).join(" · ") };
+  const d20 = sub ? `1d20min${sub.value}max${sub.value}` : MODES[mode];
+  const formula = `${d20} + @bonus${extra ? (extra.startsWith("-") ? ` - ${extra.slice(1)}` : ` + ${extra}`) : ""}`;
   let roll = await createN5eRoll(formula, { bonus: spec.bonus }).evaluate();
   // STD1 reroll element: roll again and keep the lower, the higher, or the new result.
-  if ( extraFx.reroll ) {
+  if ( extraFx.reroll && !sub ) {
     const again = await createN5eRoll(formula, { bonus: spec.bonus }).evaluate();
     const first = roll.total;
     const m = extraFx.reroll.mode;
@@ -239,10 +245,12 @@ export async function rollWithSpec(actor, spec, { event, mode: forced, dc = null
     flags: { n5e: { roll: { type, key: key ?? "", mode, bonus: spec.bonus, extra, threshold,
       natural: result.natural, label: spec.label, kind: spec.kind, actorUuid: actor.uuid,
       dc, degree, fourTier, tiers, degreeShift: spec.degreeShift, breakdown: spec.breakdown, targetUuid: target?.uuid ?? null, forced: outcomeForced || undefined,
-      total: roll.total, targets: spec.kind === "attack" ? attackTargetSnapshot() : undefined,
+      total: roll.total, targets: spec.kind === "attack" ? attackTargetSnapshot() : undefined, substitute: spec.substitute,
       source: source || undefined, consumed: usedOnCard.length ? spentBy(usedOnCard, actor.uuid) : undefined, onSuccess: onSuccess || undefined, effect: effect !== "" && effect != null ? String(effect) : undefined, name: actor.name }, ...(card ? { card } : {}) } }
   });
   callHook("n5e.rolled", message, message?.flags?.n5e?.roll ?? null, actor);
+  // ROLL2: limited-use elements this roll used are spent (only those elements; their effects stay).
+  try { await spendLimitedUses(gatherElements(actor, spec, target, cardCtx.extra), spec, !!sub); } catch (error) { console.warn("n5e | limited uses", error); }
   // Conditions and states that end on use (STD3: endsOnUse on the entry; Help) end with this roll.
   for ( const status of sources.consume ?? [] ) {
     if ( actor.isOwner && actor.statuses?.has(status) ) await actor.toggleStatusEffect?.(status, { active: false });
@@ -273,6 +281,18 @@ async function awardWillOfFire(actor, result) {
   const ChatMessageCls = CONFIG.ChatMessage.documentClass;
   await ChatMessageCls.create({ speaker: ChatMessageCls.getSpeaker({ actor }),
     content: `<div class="n5e-roll-card wof"><b>Will of Fire</b> from a natural ${result.natural} (${award.value} / 3).</div>` });
+}
+
+/** ROLL2: count a use on each limited-use element the roll used, one update per source this user may change. */
+async function spendLimitedUses(gathered, spec, substituteTaken) {
+  const removedLabels = (spec.breakdown?.parts ?? []).filter(p => p.removed).map(p => p.label);
+  const refs = spentByRoll(gathered, { removedLabels, substituteTaken });
+  const bySource = new Map();
+  for ( const r of refs ) bySource.set(r.uuid, [...(bySource.get(r.uuid) ?? []), r.index]);
+  for ( const [uuid, indexes] of bySource ) {
+    const source = globalThis.fromUuidSync?.(uuid);
+    if ( source?.isOwner ) await source.update(spendUpdate(source, indexes));
+  }
 }
 
 /** ROLLINFO1: a reroll's breakdown with its own dice modifier results. */

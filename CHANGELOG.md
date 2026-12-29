@@ -1,3 +1,10 @@
+## 0.132.0-alpha.1 — Substitute rolls and limited uses (ROLL2)
+
+- **New rule element `substituteRoll`**: the d20 counts as a set value on matching rolls: `{key: "substituteRoll", selector: "skill:ste", value: 10}`. With `optional: true` the roll dialog offers it as a tick box ("Count the d20 as 10 (Calm Mind)") instead. A required one wins over an offered one. The card notes it, and the roll inspector shows "d20 counted as".
+- **Limited uses on any effect's or feature's element**: `uses: 1` (or any number) lets that element apply to that many rolls. After that only that element stops; the rest of its effect stays (King's ruling). Unticked modifiers and offered substitutes you didn't take aren't spent.
+- Both are written in the effect editor's Advanced (JSON) rule row; the effect's plain-language line says "Count the d20 as 10 … (1 use)".
+- I18N1 is cut (King): 0.130 and 0.131 stay; nothing more will be converted.
+
 ## 0.131.0-alpha.1 — Translation-ready, part 2: the sheets (I18N1b)
 
 - Nothing changes in English. The text of every sheet now comes from `lang/en.json` (about 1,050 strings):

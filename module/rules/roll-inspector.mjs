@@ -57,7 +57,9 @@ export function inspectD20(roll = {}, { faces = [], view = {}, after = [] } = {}
     kind: "d20", title: String(roll.label ?? "Roll"), name: roll.name ?? "",
     dice: { mode: MODE_LABELS[roll.mode] ?? "Normal", faces: list(faces).map(f => ({ value: f.value, kept: f.kept !== false })),
       natural: roll.natural ?? null, critRange: threshold < 20 ? `${threshold}–20` : "20",
-      extra: roll.extra ? String(roll.extra) : "" },
+      extra: roll.extra ? String(roll.extra) : "",
+      // ROLL2: a substituted d20.
+      substitute: roll.substitute ? `${roll.substitute.value} (${roll.substitute.label})` : "" },
     modifiers: breakdown ? parts.map(p => modifierRow(p, { edits })).filter(Boolean) : null,
     bonus: breakdown ? signed(Number(roll.bonus) || 0) : null,
     total, against,

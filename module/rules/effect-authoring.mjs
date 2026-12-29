@@ -85,7 +85,7 @@ const FIELDS = {
   attacks: ["value", "implementsOnly", "text"], initiativeOptions: ["skills", "text"],
   modifier: ["value"], degreeShift: ["value"], critRange: ["value"], maximizeDice: ["value"], minimumDie: ["value"], addRanks: ["value"], rerollBelow: ["value"], critAbilityMod: ["value"], maximizeAfter: ["value"],
   advantage: [], disadvantage: [], autoFail: [], autoSucceed: [], noAdvantage: [], costReduction: ["value"],
-  reroll: ["mode"], damage: ["formula", "damageType", "who", "unreducible", "optional"], heal: ["formula", "pool", "who"], resave: ["ability", "dc"], areaSize: ["value", "shapes"], ignoreComponent: ["component"], damageHandling: ["ignoreResistance", "immunityAsResistance", "drMultiplier", "resistAll"],
+  reroll: ["mode"], substituteRoll: ["value", "optional"], damage: ["formula", "damageType", "who", "unreducible", "optional"], heal: ["formula", "pool", "who"], resave: ["ability", "dc"], areaSize: ["value", "shapes"], ignoreComponent: ["component"], damageHandling: ["ignoreResistance", "immunityAsResistance", "drMultiplier", "resistAll"],
   inflict: ["condition", "ranks", "who"], effect: ["effect"], resource: ["pool", "amount"], note: ["text"]
 };
 export function validateConditionalRules(rules) {

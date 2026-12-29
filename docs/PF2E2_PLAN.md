@@ -92,3 +92,4 @@ S is one release, M two or three, L four or more.
 
 ## Progress log
 - 2026-12-28 Claude: plan written; nothing built.
+- 2026-12-28 Claude: ROLL2 built (0.132.0-alpha.1): substituteRoll (required or offered), `uses: N` on an effect's or item's own elements (flags.n5e.spent), plain language, inspector. roll2 tests passed on attempt 1.

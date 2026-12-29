@@ -10,6 +10,7 @@
         <li><span>Mode</span><b>{{dice.mode}}</b></li>
         <li><span>d20</span><b>{{#each dice.faces}}<span class="ri-face {{#unless kept}}dropped{{/unless}}">{{#unless kept}}<s>{{value}}</s>{{else}}{{value}}{{/unless}}</span>{{#unless @last}}, {{/unless}}{{/each}}</b></li>
         <li><span>Natural result</span><b>{{dice.natural}}</b></li>
+        {{#if dice.substitute}}<li><span>d20 counted as</span><b>{{dice.substitute}}</b></li>{{/if}}
         <li><span>Crit range</span><b>{{dice.critRange}}</b></li>
         {{#if dice.extra}}<li><span>Extra dice</span><b>{{dice.extra}}</b></li>{{/if}}
       </ul>

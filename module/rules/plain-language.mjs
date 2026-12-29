@@ -64,7 +64,8 @@ export const RULE_KINDS = {
   minimumDie: { label: "Minimum die result", needs: ["value"], what: "Dice that roll below this number count as this number." },
   resource: { label: "Gain a resource", needs: ["pool", "amount"], what: "Adds to a resource pool, such as Fury, when the trigger happens." },
   inflict: { label: "Inflict a condition", needs: ["condition", "ranks", "who"], what: "Puts a condition on you or the target when the trigger happens." },
-  note: { label: "Reminder note", needs: ["text"], what: "Shows a note on the roll; it changes nothing by itself." }
+  note: { label: "Reminder note", needs: ["text"], what: "Shows a note on the roll; it changes nothing by itself." },
+  substituteRoll: { label: "Substitute the d20", needs: ["value"], what: "The d20 counts as this value (Optional: offered in the roll dialog instead)." }
 };
 
 /** What a rule applies to: a base, and optional details (checkboxes). */
@@ -178,6 +179,7 @@ export function describeRule(rule, N5E = {}) {
     case "autoFail": return `${lead}${trig}${cap(target)} fail automatically${tail}`;
     case "critRange": return `${lead}${trig}Critical range ${signed(rule.value ?? 1)} on ${target}${tail}`;
     case "damage": return `${lead}${trig}+${rule.formula ?? "?"}${rule.damageType ? ` ${rule.damageType}` : ""} damage${on ? ` on ${target}` : ""}${tail}`;
+    case "substituteRoll": return `${lead}${trig}Count the d20 as ${rule.value ?? "?"} on ${target}${rule.optional ? " (offered in the roll dialog)" : ""}${tail}`;
     case "reroll": return `${lead}${trig}Reroll ${target}, keeping the ${rule.mode === "keep" ? "new" : rule.mode ?? "higher"} result${tail}`;
     case "degreeShift": return `${lead}${trig}${target} results shift ${Number(rule.value) >= 0 ? "up" : "down"} ${Math.abs(Number(rule.value ?? 1))}${tail}`;
     case "maximizeDice": return `${lead}${trig}${rule.value ?? 1} dice of ${target} count as their highest face${tail}`;

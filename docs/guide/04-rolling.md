@@ -4,6 +4,8 @@
 - Every roll opens a dialog showing the current math. Add your own modifier rows before you roll.
 - Advantage, disadvantage and situational bonuses are chosen in the dialog, not with hidden key combinations.
 - Dice bonuses such as Bless are added for you, and named.
+- Some features count your d20 as a set number ("treat it as a 10"): always, or as a choice offered in the roll dialog.
+- Some effects work for a limited number of rolls; once used up, only that part of the effect stops.
 
 ## The breakdown
 - Every roll's chat card has a breakdown: each modifier and where it came from.

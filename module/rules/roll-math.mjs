@@ -158,5 +158,7 @@ export function readChoice(fields = {}, parts = [], { mode = null } = {}) {
   const invalid = added.filter(a => !parseAdded(a.value).ok).map(a => a.value);
   return { off, on, added: added.filter(a => parseAdded(a.value).ok), invalid, mode: fields.mode || mode, crit: !!fields.crit,
     // PRESTD1 (rule secretChecks): a secret roll goes to the GM only.
-    secret: !!fields.secret };
+    secret: !!fields.secret,
+    // ROLL2: an offered substituteRoll, taken.
+    substitute: !!fields.substitute };
 }
