@@ -10,6 +10,7 @@
  * The layouts (HUD_LAYOUTS) differ only in placement; the theme comes from the character's sheet
  * design (designOf), so a Glass sheet gets a Glass HUD.
  */
+import { glyph } from "./common.mjs";
 import { combatVM } from "./combat.mjs";
 import { railVM } from "./character.mjs";
 
@@ -222,6 +223,9 @@ export function hudVM(actor, { layout = "radial", tab = "all", cost = "all", pag
     activeTab: { key: tabKey, label: activeGroup?.label ?? "All", sub: activeGroup?.sub ?? "", pills: shown },
     pills: shown,
     groups,
+    // King 2026-12-29: the radial list's symbol key.
+    legend: [["action", "Action"], ["bonus", "Bonus action"], ["reaction", "Reaction"], ["fullTurn", "Full turn"], ["free", "Free & special"], ["minute", "Minutes or longer"]]
+      .map(([type, label]) => ({ label, svg: glyph({ type })?.svg ?? "" })),
     byCost: COST_ROWS.map(([key, label]) => ({ key, label, pills: inTab.filter(p => costOf(p) === key) })).filter(x => x.pills.length),
     allByCost: byCost,
     pages: pages.map((p, i) => ({ index: i, label: String(i + 1), active: i === pageIndex })),

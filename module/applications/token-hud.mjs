@@ -130,7 +130,18 @@ class TokenActionHud {
         if ( pill && activates(ev) ) { ev.preventDefault(); pill.click(); }
       });
       document.body.append(this.element);
+      // HUDFIX: before a corner drag, lift the list's height cap; after it, keep the sizes and re-place.
+      this.element.addEventListener("pointerdown", ev => {
+        const panel = ev.target.closest?.(".hud-radial-list, .hud-radial-vitals");
+        if ( !panel ) return;
+        const box = panel.getBoundingClientRect();
+        if ( box.right - ev.clientX > 18 || box.bottom - ev.clientY > 18 ) return;
+        panel.style.height = `${panel.offsetHeight}px`;
+        panel.style.maxHeight = "none";
+        window.addEventListener("pointerup", () => { this.#rememberSizes(); this.place(); }, { once: true });
+      });
     }
+    this.#rememberSizes();
     this.element.innerHTML = html;
     this.#applyGlassAccent(vm.design);
     this.place();
@@ -149,11 +160,32 @@ class TokenActionHud {
     this.#placePanels(root, point);
   }
 
+  /** Save the sizes a player dragged the radial panels to. */
+  #rememberSizes() {
+    const saved = { ...setting("radialPanelSizes", {}) };
+    let changed = false;
+    for ( const key of ["list", "vitals"] ) {
+      const el = this.element?.querySelector(`.hud-radial-${key}`);
+      const w = parseInt(el?.style.width, 10), h = parseInt(el?.style.height, 10);
+      if ( !(w || h) ) continue;
+      const next = { w: w || saved[key]?.w, h: h || saved[key]?.h };
+      if ( next.w === saved[key]?.w && next.h === saved[key]?.h ) continue;
+      saved[key] = next;
+      changed = true;
+    }
+    if ( changed ) G().settings?.set("n5e", "radialPanelSizes", saved)?.catch?.(() => null);
+  }
+
   /** HUDFIX1: keep the radial's stats panel and action list on screen and off each other. */
   #placePanels(root, point) {
     const vitals = root.querySelector(".hud-radial-vitals"), list = root.querySelector(".hud-radial-list");
     if ( !vitals || !list ) return;
-    list.style.maxHeight = "";
+    const sizes = setting("radialPanelSizes", {});
+    for ( const [el, size_] of [[list, sizes.list], [vitals, sizes.vitals]] ) {
+      if ( size_?.w ) el.style.width = `${size_.w}px`;
+      if ( size_?.h ) el.style.height = `${size_.h}px`;
+      el.style.maxHeight = size_?.h ? "none" : "";
+    }
     const size = el => ({ w: el.offsetWidth, h: el.offsetHeight });
     const v = size(vitals), l = size(list);
     if ( !v.w || !l.w ) return;

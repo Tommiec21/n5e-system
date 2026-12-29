@@ -79,6 +79,9 @@ test("HUD1: hudVM for a character, and every layout renders", () => {
     // King 2026-12-29: group tabs aren't Foundry ".tab[data-tab]" elements (Foundry hides the inactive ones).
     assert.doesNotMatch(html, /class="tab /, `${layout} tabs avoid Foundry's tab class`);
   }
+  // King 2026-12-29 radial: a symbol key beside the group title.
+  const radial = tpl({ ...hudVM(actor, { layout: "radial" }), editable: false });
+  assert.match(radial, /hud-legend[\s\S]*Bonus action[\s\S]*Reaction[\s\S]*Jutsu rank/);
   // King 2026-12-29 command bar: every group tab, no level, buttons on the action panel, chips under the stats.
   const bar = tpl({ ...hudVM(actor, { layout: "bar" }), editable: false, canEndTurn: true });
   assert.match(bar, /class="hud-tab nin[^"]*"[^>]*data-group="nin"/);

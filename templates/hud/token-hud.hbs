@@ -83,7 +83,8 @@
   {{#each radial}}<button type="button" class="hud-seg {{key}} {{#if active}}active{{/if}}" style="left: {{x}}px; top: {{y}}px" data-action="hudTab" data-tab="{{#if active}}all{{else}}{{key}}{{/if}}" aria-pressed="{{active}}">
     <b>{{label}}</b><span>{{count}}</span></button>{{/each}}
   <div class="hud-panel hud-radial-vitals">{{> vitals}}{{> economy}}{{> status}}</div>
-  <div class="hud-panel hud-radial-list"><h3 class="hud-brush">{{activeTab.label}}</h3>
+  <div class="hud-panel hud-radial-list"><div class="hud-list-head"><h3 class="hud-brush">{{activeTab.label}}</h3>
+      <div class="hud-legend" aria-label="Symbol key">{{#each legend}}<span>{{{svg}}} {{label}}</span>{{/each}}<span><i class="rank-key" aria-hidden="true">D</i> Jutsu rank (E–S)</span></div></div>
     <div class="hud-costs" role="group" aria-label="Action types">{{#each costs}}<button type="button" class="type-btn {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
     {{> pillList}}</div>
 {{else if is.hotbar}}

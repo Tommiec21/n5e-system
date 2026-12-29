@@ -1,3 +1,9 @@
+## 0.133.6 — Radial HUD: resizable panels and a symbol key
+
+- **Resize**: drag the bottom-right corner of the action list or the stats panel. Each player's sizes are remembered.
+- **Symbol key**: beside the group title on the action list (Action, Bonus action, Reaction, Full turn, Free & special, Minutes or longer, jutsu rank).
+- **Pills** stay on one line (costs like "5 CP" no longer wrap), and the list is a little wider by default.
+
 ## 0.133.5 — Macro bar option
 
 - New per-player setting **Foundry macro bar**: show it with the bottom HUDs above it (as before), show it with them over it, or hide it. In the last two, the command bar, smart hotbar and scroll fan sit at the bottom of the screen.

@@ -90,6 +90,8 @@ export function registerSettings() {
     hint: "N5E.Settings.macroBar.Hint",
     choices: { above: "Show it (bottom HUDs sit above it)", over: "Show it (bottom HUDs sit over it)", hidden: "Hide it" },
     onChange: () => Hooks.callAll("n5e.macroBarSetting") });
+  // HUDFIX: the radial HUD panels' dragged sizes.
+  game.settings.register("n5e", "radialPanelSizes", { scope: "client", config: false, type: Object, default: {} });
   // COMBO1c EFFP1: where the effects panel was left.
   game.settings.register("n5e", "effectsPanelPosition", { scope: "client", config: false, type: Object, default: {} });
   // SMALL1 AURA2 and FX1: client display options.

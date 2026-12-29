@@ -327,3 +327,15 @@ button.n5e-inspect { float: right; width: auto; min-width: 0; padding: 0 5px; li
 body.n5e-macrobar-hidden #hotbar { display: none !important; }
 body.n5e-macrobar-hidden .n5e-token-hud.layout-bar, body.n5e-macrobar-hidden .n5e-token-hud.layout-hotbar, body.n5e-macrobar-hidden .n5e-token-hud.layout-fan,
 body.n5e-macrobar-over .n5e-token-hud.layout-bar, body.n5e-macrobar-over .n5e-token-hud.layout-hotbar, body.n5e-macrobar-over .n5e-token-hud.layout-fan { bottom: 12px; }
+
+/* HUDFIX (King 2026-12-29): radial panels resize from the bottom-right corner; a symbol key beside the group title; pills stay one line. */
+.n5e-token-hud.layout-radial .hud-radial-vitals, .n5e-token-hud.layout-radial .hud-radial-list { resize: both; overflow: auto; min-width: 250px; min-height: 140px; max-width: 90vw; }
+.n5e-token-hud.layout-radial .hud-radial-list { width: 360px; }
+.n5e-token-hud .hud-list-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.n5e-token-hud .hud-list-head .hud-brush { margin: 0; }
+.n5e-token-hud .hud-legend { display: flex; flex-wrap: wrap; gap: 2px 8px; flex: 1; min-width: 0; font-size: 10px; color: var(--n5e-muted); }
+.n5e-token-hud .hud-legend span { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.n5e-token-hud .hud-legend .n5e-glyph { height: 11px; width: auto; color: var(--n5e-ink); }
+.n5e-token-hud .hud-legend .rank-key { font-style: normal; font-size: 9px; font-weight: 800; color: #fff; background: var(--n5e-ink); border-radius: 50%; width: 13px; height: 13px; display: grid; place-items: center; }
+.n5e-token-hud .act-pill .cost, .n5e-token-hud .act-pill .sub, .n5e-token-hud .act-pill .kw { white-space: nowrap; }
+.n5e-token-hud .act-pill .rank, .n5e-token-hud .act-pill .n5e-glyph { flex: none; }
