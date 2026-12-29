@@ -30,6 +30,9 @@ export default class EffectConfig extends Base {
     const context = await super._prepareContext(options);
     if ( !this.#draft ) { this.#draft = this.document.toObject(); this.#revision = this.document._stats?.modifiedTime; }
     context.source = structuredClone(this.#draft);
+    // EFF2: the GM can hide an effect from players.
+    context.isGM = !!globalThis.game?.user?.isGM;
+    context.hiddenEffect = !!this.#draft.flags?.n5e?.hidden;
     context.buttons = [{ type: "submit", icon: "fa-solid fa-floppy-disk", label: tr("N5E.Effect.SaveEffect", null, "Save effect") }];
     return context;
   }

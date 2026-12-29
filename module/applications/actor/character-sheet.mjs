@@ -20,6 +20,7 @@
  * The NPC sheet (npc-sheet.mjs) extends this class, so new tabs and actions appear there too
  * unless it removes them.
  */
+import { identifyContextOptions } from "../../workflow/identify.mjs";
 import { t as tr } from "../../i18n.mjs";
 import { scrollContextOptions } from "../../workflow/scrolls.mjs";
 import { wandContextOptions } from "../../workflow/wands.mjs";
@@ -97,6 +98,8 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       rest: CharacterSheet.#onRest,
       quickRef: CharacterSheet.#onQuickRef,
       report: CharacterSheet.#onReport,
+      // TRADE1: trade with another player's creature.
+      trade: CharacterSheet.#onTrade,
       tryEndCondition: CharacterSheet.#onTryEndCondition,
       changeFury: CharacterSheet.#onChangeFury,
       openGate: CharacterSheet.#onOpenGate,
@@ -505,6 +508,8 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     return [
       // PRESTD1 Part B: jutsu scrolls.
       ...scrollContextOptions(item, owner),
+      // IDENT1: identify, reveal, make unidentified.
+      ...identifyContextOptions(item, owner),
       ...wandContextOptions(item, owner),
       { name: tr("N5E.Sheet.EditInFreeformWindow", null, "Edit in Freeform window"), icon: "<i class=\"fa-solid fa-wand-sparkles\"></i>",
         condition: li => owner() && !!item(li)?.flags?.n5e?.freeform,
@@ -875,6 +880,18 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   }
 
   /** BUG1: the Report window, noting which character it came from. */
+  /** TRADE1: pick another player's character and open a trade. */
+  static async #onTrade() {
+    const others = game.actors.filter(a => a !== this.actor && a.type === "character" && game.users.some(u => !u.isGM && a.testUserPermission(u, "OWNER")));
+    if ( !others.length ) return ui.notifications.info(tr("N5E.Sheet.NoOneToTrade", null, "No other player characters to trade with."));
+    const { DialogV2 } = foundry.applications.api;
+    const id = await DialogV2.prompt({ window: { title: tr("N5E.Sheet.TradeWith", null, "Trade with…") },
+      content: `<select name="actor">${others.map(a => `<option value="${a.id}">${foundry.utils.escapeHTML(a.name)}</option>`).join("")}</select>`,
+      ok: { label: tr("N5E.Sheet.StartTrade", null, "Start trade"), callback: (event, button) => button.form.elements.actor.value }, rejectClose: false });
+    const target = id ? game.actors.get(id) : null;
+    if ( target ) await import("../../workflow/trade.mjs").then(m => m.startTrade(this.actor, target)).catch(e => ui.notifications.warn(e.message));
+  }
+
   static async #onReport() {
     return (await import("../report-form.mjs")).default.open(`Character sheet: ${this.actor.name} (${this.actor.uuid})`);
   }

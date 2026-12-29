@@ -1,3 +1,20 @@
+## 0.133.0-alpha.1 — Damage, effects, tokens, identification, trades and battle forms (PF2E2: DMG2, EFF2, TOKEN1, IDENT1, TRADE1, FORM1)
+
+- **Damage (DMG2)**
+  - `damageAlteration`: changes your damage as it's dealt: its type (`from`/`to`), its dice (`dieSize`), or adds a `keyword`. Noted on the damage card.
+  - `iwrException` (on the creature taking damage): a resistance, immunity or vulnerability that doesn't apply to damage from sources with listed keywords ("resistant to slashing except Bukijutsu"). Damage cards now carry their source's keywords; the application steps say when an exception applied.
+  - **Reroll damage**: a button on damage cards for whoever rolled it and the GM. The new roll replaces the old one on the action card; damage already applied stays until undone.
+- **Effects and items (EFF2)**
+  - `grantItem`: adds an item while its source is owned, linked to it, and removes it with the source; preset choices go with it.
+  - `choiceSet`: asks a choice when its source is added (from a list, damage types, conditions or skills); other rules on it read the answer as `{choice:flag}`.
+  - Regeneration: a turn-start heal can list `stoppedBy` damage types; taking that damage stops the next heal.
+  - **Hidden effects**: the GM can tick "Hidden from players" on an effect; players see "Unknown effect" on the sheet, HUD and effects panel, and it still works.
+- **Token effects (TOKEN1)**: `tokenLight`, `tokenImage` and `tokenName` change the token while active (highest priority wins); it gets its own back when they end. The GM's client makes the change.
+- **Unidentified items (IDENT1)**: the GM right-clicks an item → Make unidentified (choosing the skill and DC; the rank's scroll DC is suggested). Players see "Unidentified weapon" until they Identify it (right-click, the check) or the GM reveals it.
+- **Trades (TRADE1)**: a Trade button on character sheets starts a trade with another player's character. Both sides offer items and ryo in a trade window; changing an offer clears both accepts; when both accept, the GM's client makes the exchange. The chat card shows the trade.
+- **Battle forms (FORM1)**: `battleForm` replaces AC, size, speeds and listed ability modifiers while active (the highest-priority form). Give it attacks with `grantItem` and a look with `tokenImage` on the same effect.
+- All new elements are written in the effect editor's Advanced (JSON) row and described in plain language. ITEMHP1 and AFFL1 wait for King's rules.
+
 ## 0.132.0-alpha.1 — Substitute rolls and limited uses (ROLL2)
 
 - **New rule element `substituteRoll`**: the d20 counts as a set value on matching rolls: `{key: "substituteRoll", selector: "skill:ste", value: 10}`. With `optional: true` the roll dialog offers it as a tick box ("Count the d20 as 10 (Calm Mind)") instead. A required one wins over an offered one. The card notes it, and the roll inspector shows "d20 counted as".

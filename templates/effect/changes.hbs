@@ -1,6 +1,7 @@
 {{!-- Effect editor, Changes tab (UX1; docs/UX1_SPEC.md). View model: view-models/effect-editor.mjs. --}}
 <section class="tab changes n5e-effect-authoring{{#if tab.active}} active{{/if}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
   <p class="hint">{{localize "N5E.Effect.AddWhatThisEffectChanges"}}</p>
+  {{#if @root.isGM}}<label class="n5e-hidden-effect"><input type="checkbox" name="flags.n5e.hidden" {{checked @root.hiddenEffect}}> {{localize "N5E.Effect.HiddenFromPlayers"}}</label>{{/if}}
 
   {{#if editable}}
   <fieldset class="n5e-field-browser"><legend>{{localize "N5E.Effect.AddAField"}}</legend>

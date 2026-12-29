@@ -10,6 +10,8 @@
 - **Loot piles**: take items from a pile on the map.
 - **Merchants**: buy and sell at the merchant's rates; ryo moves for you.
 - **Party stash**: a shared store for the group.
+- **Trade**: the Trade button on your sheet opens a trade with another player's character. Each side offers items and ryo; when both accept, the GM's client makes the exchange. Changing an offer clears both accepts.
+- **Unidentified items**: the GM can make an item unidentified; you see a generic name until you **Identify** it (right-click, a skill check the GM set) or the GM reveals it.
 
 ## Crafting
 - Pick an item from the Equipment compendium and a toolkit, then roll against the rank's DC.

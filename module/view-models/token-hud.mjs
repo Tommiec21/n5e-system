@@ -151,7 +151,10 @@ export function hudVM(actor, { layout = "radial", tab = "all", cost = "all", pag
   const ring = ringPositions(groups.length);
   const spread = fanSpread(shown.length);
   const amps = (c.amps?.rows ?? []).map(a => {
-    const rounds = roundsLeft(actor.effects?.get?.(a.id)?.duration);
+    const effect = actor.effects?.get?.(a.id);
+    const rounds = roundsLeft(effect?.duration);
+    // EFF2: a hidden Amp is "Unknown effect" to players.
+    if ( effect?.flags?.n5e?.hidden && !globalThis.game?.user?.isGM ) return { id: a.id, name: "Unknown effect", rounds: rounds == null ? "" : `${rounds} rd`, tip: "" };
     return { id: a.id, name: a.name ?? a.label ?? "Amp", rounds: rounds == null ? "" : `${rounds} rd`, tip: a.tip ?? "" };
   });
   return {

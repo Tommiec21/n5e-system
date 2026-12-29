@@ -42,6 +42,11 @@ export function effectsPanelVM(actor, cfg = {}) {
     const rounds = roundsLeft(e.duration);
     const srcUuid = e.system?.sourceUuid || e.origin || "";
     const text = kind === "condition" ? cfg.conditionText?.(key, ranks) ?? "" : (e.description || def?.text || "");
+    // EFF2: a hidden effect is "Unknown effect" to players.
+    if ( e.flags?.n5e?.hidden && !cfg.isGM ) {
+      sections.effect.push({ id: e.id, kind: "effect", key: "", name: "Unknown effect", img: "icons/svg/mystery-man.svg", ranks: null, ranked: false, max: null, canAdd: false, rounds: "", source: "", tip: "", outside: false, hidden: true });
+      continue;
+    }
     sections[kind].push({
       id: e.id, kind, key, name: def?.label ?? e.name, img: e.img || def?.icon || "",
       ranks, ranked: kind === "condition" && max != null, max: max === 0 ? "∞" : max, canAdd: kind === "condition" && (max === 0 || max == null || ranks < max),

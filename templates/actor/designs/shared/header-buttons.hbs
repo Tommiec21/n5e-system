@@ -3,6 +3,7 @@
   {{!-- QREF1: the Quick Reference window (anyone who can see the sheet). --}}
   <button type="button" class="d-btn quick-ref" data-action="quickRef" data-tooltip="{{localize "N5E.Sheet.QuickReferenceEveryFeatureAnd"}}" aria-label="{{localize "N5E.Sheet.QuickReference"}}"><i class="fa-solid fa-book-open"></i><span class="txt">{{localize "N5E.Sheet.QuickRef"}}</span></button>
   {{!-- BUG1: report a bug or request (anyone). --}}
+  {{#if editable}}<button type="button" class="d-btn trade" data-action="trade" data-tooltip="{{localize "N5E.Sheet.TradeWith"}}" aria-label="{{localize "N5E.Sheet.TradeWith"}}"><i class="fa-solid fa-right-left"></i><span class="txt">{{localize "N5E.Sheet.Trade"}}</span></button>{{/if}}
   <button type="button" class="d-btn report" data-action="report" data-tooltip="{{localize "N5E.Sheet.ReportAnN5eBugOr"}}" aria-label="{{localize "N5E.Sheet.ReportABugOrRequest"}}"><i class="fa-solid fa-bug"></i><span class="txt">{{localize "N5E.Sheet.Report"}}</span></button>
   {{#if @root.editable}}{{#if h.canLevelUp}}
     <button type="button" class="d-btn level-up {{#if h.levelUp.ready}}ready{{/if}}" data-action="levelUp" data-class-id="{{h.classId}}" data-tooltip="{{localize "N5E.Sheet.GainLevel" nextLevel=h.nextLevel reason=h.levelUp.reason}}" {{#unless h.levelUp.allowed}}disabled{{/unless}}><i class="fa-solid fa-arrow-up"></i><span class="txt">{{localize "N5E.Sheet.LevelUp"}}</span></button>

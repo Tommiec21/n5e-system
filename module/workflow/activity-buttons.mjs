@@ -1,4 +1,5 @@
 import { damageRollTrace } from "../rules/damage-trace.mjs";
+import { alterDamage } from "../rules/damage-alteration.mjs";
 import { renderDamageRolls } from "../view-models/damage-trace.mjs";
 import { rollDice, advantageNote, promptDice, rollFormula } from "../dice/advantaged.mjs";
 /**
@@ -393,10 +394,12 @@ async function executeActivityClick(message, button, event, { healingTargets = n
         modifiers: modParts, showCrit: true, crit: !!d.crit, types: CONFIG.N5E.damageTypes, target: targets.length === 1 ? targets[0].actor : null,
         spec: { type: "damage", scope: d.weapon ? "weapon" : d.gen ? "gen" : "" } });
       if ( !picked ) return null;
-      parts.splice(0, parts.length, ...picked.parts);
+      // DMG2 damageAlteration: types, dice and keywords changed before rolling.
+      const altered = alterDamage(picked.parts, shaped.alterations ?? []);
+      parts.splice(0, parts.length, ...altered.parts);
       const crit = picked.crit;
       const instances = [];
-      const rolls = [], rollMetadata = [], advNotes = [];
+      const rolls = [], rollMetadata = [], advNotes = [...altered.notes], rerollParts = [];
       let heldWeapon = null;
       for ( const [index, p] of parts.entries() ) {
         // ENG1a: "@target.ranks.envenomed" and the like read the one target.
@@ -454,6 +457,7 @@ async function executeActivityClick(message, button, event, { healingTargets = n
           if ( after ) advNotes.push(`${shaped.sources.join(", ")}: +${after} (up to ${shaped.maximizeAfter} dice counted as their maximum)`);
         }
         instances.push({ amount: roll.total + after, type: p.type });
+        rerollParts.push({ formula: crit ? critText : formula, type: p.type, alsoAs: p.alsoAs ?? "" });
         // King Q-E20: the same result again as a second type (Parasitic Giant Insect: 50 poison and 50 chakra).
         if ( p.alsoAs ) instances.push({ amount: roll.total + after, type: p.alsoAs });
       }
@@ -477,7 +481,9 @@ async function executeActivityClick(message, button, event, { healingTargets = n
           ${advNotes.length ? `<div class="note">${esc(advNotes.join(" · "))}</div>` : ""}
           ${shaped.handling ? `<div class="note">${esc(`${shaped.sources.join(", ")}: ${describeElement({ key: "damageHandling", ...shaped.handling })}`)}</div>` : ""}
           ${applyButtons()}</div>`,
-        flags: { n5e: { damage: { instances, crit, total, pierce, rollTrace, dealtPenalty, originUuid: message.uuid ?? null, genjutsu: !!d.gen, handling: shaped.handling, effect: d.effect ?? null }, actorUuid: actor?.uuid ?? null } } });
+        flags: { n5e: { damage: { instances, crit, total, pierce, rollTrace, dealtPenalty, originUuid: message.uuid ?? null, genjutsu: !!d.gen, handling: shaped.handling, effect: d.effect ?? null,
+          // DMG2: the source's keywords (for resistance exceptions) and what a reroll rolls again.
+          keywords: [...new Set([...damageKeywords(message, weapon), ...altered.keywords])], reroll: rerollParts }, actorUuid: actor?.uuid ?? null } } });
     }
     case "save": {
       const dc = Number(d.dc);
@@ -590,4 +596,10 @@ export function highestDiscipline(actor, field = "dc") {
     if ( v > best.value ) best = { key, value: v };
   }
   return best;
+}
+
+/** DMG2: the keywords of the item behind a damage roll (the card's item, and the weapon). */
+function damageKeywords(message, weapon) {
+  const item = message?.flags?.n5e?.card?.itemUuid ? globalThis.fromUuidSync?.(message.flags.n5e.card.itemUuid) : null;
+  return [...(item?.system?.keywords ?? []), ...(weapon?.system?.keywords ?? [])].map(String);
 }

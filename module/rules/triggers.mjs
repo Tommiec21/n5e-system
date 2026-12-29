@@ -51,7 +51,9 @@ export function triggerOutcomes(fired) {
     else if ( e.key === "inflict" && e.condition ) out.inflict.push({ condition: e.condition, ranks: Math.max(1, Number(e.ranks) || 1), who: e.who === "target" ? "target" : "self", label });
     // CCOND1: "@ranks" in a formula is the ranks of the condition carrying the element (Frostbite 1d10 per rank).
     else if ( e.key === "damage" && e.formula ) out.damage.push({ formula: withRanks(e.formula, source), type: e.damageType ?? "", who: e.who === "target" ? "target" : "self", unreducible: !!e.unreducible, label });
-    else if ( e.key === "heal" && e.formula ) out.heal.push({ formula: String(e.formula), pool: ["hp", "cp", "tempHp", "tempCp"].includes(e.pool) ? e.pool : "hp", who: e.who === "target" ? "target" : "self", label });
+    else if ( e.key === "heal" && e.formula ) out.heal.push({ formula: String(e.formula), pool: ["hp", "cp", "tempHp", "tempCp"].includes(e.pool) ? e.pool : "hp", who: e.who === "target" ? "target" : "self", label,
+      // EFF2 regeneration: damage of these types since the last time stops it once.
+      stoppedBy: Array.isArray(e.stoppedBy) ? e.stoppedBy.map(String) : [] });
     else if ( e.key === "resave" && e.ability ) out.resave.push({ ability: e.ability, dc: Number(e.dc) || 10, label, sourceId: source?.id ?? source?._id ?? null, isEffect: source?.documentName === "ActiveEffect" || !!source?.changes });
   }
   return out;

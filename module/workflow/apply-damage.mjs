@@ -1,4 +1,6 @@
 import { castDisciplineOf } from "../rules/cast-discipline.mjs";
+import { exceptionsFrom } from "../rules/damage-alteration.mjs";
+import { ruleSources } from "../rules/elements.mjs";
 import { callHook, callPreHook } from "../hooks.mjs";
 import { damageFromMessage, damageApplicationTrace } from "../rules/damage-trace.mjs";
 import { emitEffectEvent } from "../automation/effect-services.mjs";
@@ -111,7 +113,9 @@ export async function applyToSelected(data, mode, { coordinated = false, beforeP
     const reaction = !immuneWhy && beforePlan ? await beforePlan(actor) : {};
     const damageOptions = { multiplier, pierce: data.pierce ?? 0, genjutsu: !!data.genjutsu, crit: !!data.crit, ignoreDR: !!data.ignoreDR,
       handling: data.handling ?? null, flatReduction: reaction.flatReduction ?? 0, reactionMultiplier: reaction.multiplier ?? 1,
-      dealtPenalty: Number(data.dealtPenalty) || 0, ignoreTraits: !rule("applyResistances") };
+      dealtPenalty: Number(data.dealtPenalty) || 0, ignoreTraits: !rule("applyResistances"),
+      // DMG2: exceptions on this creature's resistances, immunities and vulnerabilities, by the source's keywords.
+      exceptions: exceptionsFrom(ruleSources(actor)), keywords: data.keywords ?? [] };
     let plan = damagePlan(actor, immuneWhy ? [] : data.instances, damageOptions);
     if ( plan.requiresDROrder && !immuneWhy ) {
       const revision = actor._stats?.modifiedTime;
@@ -147,6 +151,12 @@ export async function applyToSelected(data, mode, { coordinated = false, beforeP
       notes.push(rule("deathSaves") && !isNPC ? "falls to 0 HP: Dying" : "falls to 0 HP: Unconscious");
     } else if ( plan.deathFailures ) notes.push(`${plan.deathFailures} death save failure${plan.deathFailures > 1 ? "s" : ""}`);
     callHook("n5e.damageApplied", actor, { total: plan.total, mode, data, dropsToZero: !!plan.dropsToZero });
+    // EFF2 regeneration: damage of a type that stops it is remembered until its next heal.
+    try {
+      const stops = new Set(ruleSources(actor).flatMap(s => (s.flags?.n5e?.rules ?? []).filter(e => e?.key === "heal" && Array.isArray(e.stoppedBy)).flatMap(e => e.stoppedBy)));
+      const hit = (data.instances ?? []).filter(i => i.amount > 0 && stops.has(i.type)).map(i => i.type);
+      if ( hit.length ) await actor.update({ "flags.n5e.regenStopped": [...new Set([...(actor.flags?.n5e?.regenStopped ?? []), ...hit])] });
+    } catch (error) { console.warn("n5e | regeneration", error); }
     if ( plan.total > 0 ) void emitEffectEvent(actor, "damageTaken", { id: crypto.randomUUID(), damage: plan.total }).catch(error => ui.notifications.warn(error.message));
     // STD4 trigger elements: damage taken, dropping to 0 HP.
     if ( plan.total > 0 ) void import("./triggers.mjs").then(m => m.fireTriggers(actor, "damageTaken", { spec: { kind: "damage", type: "damage" } })).catch(error => ui.notifications.warn(error.message));

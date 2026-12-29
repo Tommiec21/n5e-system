@@ -13,6 +13,8 @@
 - **Critical hits**: the crit range, critical damage and the optional crit and fumble tables follow your world's rules.
 - **Lethal Attack** is a damage toggle on the card.
 - One roll can carry two damage types.
+- **Reroll damage**: the damage card's Reroll button (for whoever rolled it, and the GM). The new roll replaces the old one on the action card; damage already applied stays until you Undo it.
+- Some effects change your damage as it's dealt (its type or dice), and some resistances or immunities don't apply to damage from certain sources (shown step by step when applied).
 
 ## Turn and action economy
 - Action, bonus action, reaction and movement are tracked each turn and shown on the sheet and HUD; click one to mark it used or free.

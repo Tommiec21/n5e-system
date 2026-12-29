@@ -1,0 +1,17 @@
+{{!-- TRADE1 trade window (workflow/trade.mjs). --}}
+<form class="n5e-trade-body">
+  {{#if me}}
+  <p><b>{{me}}</b> trading with <b>{{other}}</b>{{#unless open}} (closed){{/unless}}</p>
+  <h4>You offer</h4>
+  <ul class="n5e-trade-items">{{#each items}}<li><label>{{name}} <span class="muted">(have {{have}})</span>
+    <input type="number" min="0" max="{{have}}" value="{{qty}}" data-item-id="{{id}}" aria-label="How many {{name}}" {{#unless @root.open}}disabled{{/unless}}></label></li>{{/each}}</ul>
+  <label>Ryo (purse {{purse}}) <input type="number" name="ryo" min="0" max="{{purse}}" value="{{ryo}}" {{#unless open}}disabled{{/unless}}></label>
+  <h4>They offer</h4>
+  <p>{{theirs}}{{#if theirRyo}}, {{theirRyo}} ryo{{/if}}</p>
+  <p>Accepted: you {{#if (eq side "a")}}{{#if accepted.a}}✔{{else}}—{{/if}}{{else}}{{#if accepted.b}}✔{{else}}—{{/if}}{{/if}}, them {{#if (eq side "a")}}{{#if accepted.b}}✔{{else}}—{{/if}}{{else}}{{#if accepted.a}}✔{{else}}—{{/if}}{{/if}}</p>
+  {{#if open}}<div class="n5e-trade-buttons">
+    <button type="button" data-action="tradeOffer">Update my offer</button>
+    <button type="button" data-action="tradeAccept">Accept</button>
+    <button type="button" data-action="tradeCancel">Cancel trade</button></div>{{/if}}
+  {{else}}<p class="muted">You aren't part of this trade.</p>{{/if}}
+</form>

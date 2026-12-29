@@ -11,6 +11,7 @@
  * result in the template's `vm`. To show something new: compute it in the actor's data model,
  * expose it here, print it in the template. Keep decisions out of templates.
  */
+import { shownEffect } from "../rules/grants.mjs";
 import { t as tr } from "../i18n.mjs";
 import { freeFeatCount } from "../rules/progression.mjs";
 import { rule } from "../rules-settings.mjs";
@@ -560,7 +561,8 @@ export function featuresVM(actor) {
 /** Effects tab: every Active Effect grouped (conditions, states, Amps, concentration, other). */
 export function effectsVM(actor) {
   const N5E = n5eConfig();
-  const rows = list(actor.effects).map(e => ({
+  const gm = !!globalThis.game?.user?.isGM;
+  const rows = list(actor.effects).map(e => (!gm && e.flags?.n5e?.hidden ? { ...shownEffect(e, false), id: e.id, type: e.type, disabled: !!e.disabled, tip: "", ranks: null, max: null, source: "", duration: "" } : {
     // King 2026-11-16: an Amp shows its card's current name; every effect lists what it changes on hover.
     id: e.id, name: e.type === "amp" ? ampEffectView(e, N5E.amps ?? {}, N5E).name : e.name, img: e.img, type: e.type, disabled: !!e.disabled,
     tip: e.type === "amp" ? ampEffectView(e, N5E.amps ?? {}, N5E).tip : (() => {
@@ -572,6 +574,7 @@ export function effectsVM(actor) {
       : (globalThis.CONFIG?.N5E?.clanConditions?.[e.system.key] ?? coreConditions[e.system.key])?.maxRanks ?? null) : null,
     source: e.sourceName ?? "", duration: e.duration?.label ?? ""
   }));
+  // EFF2: hidden effects show to players as "Unknown effect".
   const group = (key, label, filter) => {
     const r = rows.filter(filter);
     return { key, label, rows: r, empty: r.length === 0 };

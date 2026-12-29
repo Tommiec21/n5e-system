@@ -63,7 +63,7 @@ export default class EffectsPanel extends HandlebarsApplicationMixin(Application
     let ampLimit = "none";
     try { ampLimit = G().settings.get("n5e", "ampLimit"); } catch { /* rules unavailable */ }
     const concentrating = (actor.system?.combat?.concentrating ?? []).map(id => actor.items.get(id)).filter(Boolean);
-    return { ...effectsPanelVM(actor, { conditions: N5E.conditions, states: N5E.states, ampLimit, sourceName, conditionText, concentrating }), editable: actor.isOwner };
+    return { ...effectsPanelVM(actor, { conditions: N5E.conditions, states: N5E.states, ampLimit, sourceName, conditionText, concentrating, isGM: G().user.isGM }), editable: actor.isOwner };
   }
 
   /** @override: remember where it was moved. */

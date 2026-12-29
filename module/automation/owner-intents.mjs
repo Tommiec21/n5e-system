@@ -9,7 +9,9 @@
  */
 import { canModify } from "./authority.mjs";
 
-export const INTENT_TYPES = Object.freeze(["summonAllied", "dismissAllied", "spendRations", "reactionDecision", "transferItem", "cardResult", "learnEntry", "dispelJutsu", "transferRyo", "lootTake", "lootBuy", "lootSell", "socialResult", "applyCondition", "applyAmp", "inflictConditions", "reactPrompt", "reactUse"]);
+export const INTENT_TYPES = Object.freeze(["summonAllied", "dismissAllied", "spendRations", "reactionDecision", "transferItem", "cardResult", "learnEntry", "dispelJutsu", "transferRyo", "lootTake", "lootBuy", "lootSell", "socialResult", "applyCondition", "applyAmp", "inflictConditions", "reactPrompt", "reactUse",
+  // TRADE1: a trade between two players' creatures.
+  "tradeOpen", "tradeOffer", "tradeAccept", "tradeCancel"]);
 
 const handlers = new Map();
 const processed = new Set();
@@ -57,6 +59,18 @@ export function validateIntent(type, data = {}) {
       // REACT1b: a feature or jutsu used from the Yes list, recorded on the card.
       if ( !isId(data.cardMessageId) || !isUuid(data.targetUuid) || !isId(data.itemId) || typeof data.name !== "string" || data.name.length > 200 ) throw new Error("Invalid reaction use.");
       return { cardMessageId: data.cardMessageId, targetUuid: data.targetUuid, itemId: data.itemId, name: data.name, auto: !!data.auto };
+    // TRADE1
+    case "tradeOpen":
+      if ( !isUuid(data.targetUuid) ) throw new Error("Invalid trade.");
+      return { targetUuid: data.targetUuid };
+    case "tradeOffer": {
+      if ( !isId(data.messageId) || typeof data.offer !== "object" || !data.offer ) throw new Error("Invalid offer.");
+      const items = (Array.isArray(data.offer.items) ? data.offer.items : []).slice(0, 100).filter(i => isId(i?.id)).map(i => ({ id: i.id, qty: Math.max(1, Math.floor(Number(i.qty) || 1)) }));
+      return { messageId: data.messageId, offer: { items, ryo: Math.max(0, Math.floor(Number(data.offer.ryo) || 0)) } };
+    }
+    case "tradeAccept": case "tradeCancel":
+      if ( !isId(data.messageId) ) throw new Error("Invalid trade.");
+      return { messageId: data.messageId };
     case "dispelJutsu":
       if ( !isId(data.itemId) || !isId(data.messageId) || !["a", "b"].includes(data.side) ) throw new Error("Invalid dispel.");
       return { itemId: data.itemId, messageId: data.messageId, side: data.side };

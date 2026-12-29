@@ -29,6 +29,8 @@
  *   2. an ADD to system.bonuses.* (AC, speed, saves, checks, attack/saveDC per discipline),
  *   3. a core change on a stored field (e.g. Forceful Bull UPGRADEs abilities.str.value to 18).
  */
+import { battleFormOf, formAC } from "../../rules/battle-form.mjs";
+import { ruleSources } from "../../rules/elements.mjs";
 import { alterationsFor, applyAlterations } from "../../rules/item-alteration.mjs";
 import { coverFrom } from "../../rules/positioning.mjs";
 import * as S from "../fields/shared.mjs";
@@ -220,8 +222,12 @@ export default class CreatureData extends foundry.abstract.TypeDataModel {
     this.grants = grants;
 
     // Step 4: abilities.
+    // FORM1: a battle form's numbers replace the creature's own while it lasts.
+    let form = null;
+    try { form = this.parent ? battleFormOf(ruleSources(this.parent)) : null; } catch (error) { console.warn("n5e | battle form", error); }
+    this.battleForm = form;
     for ( const [key, ability] of Object.entries(this.abilities) ) {
-      ability.mod = abilityMod(ability.value);
+      ability.mod = form?.abilities?.[key] ?? abilityMod(ability.value);
       ability.category = abilities[key]?.category;
     }
     const mod = key => this.abilities[key]?.mod ?? 0;
@@ -393,7 +399,7 @@ export default class CreatureData extends foundry.abstract.TypeDataModel {
     });
     // Cover (POS1): +2 or +4 to AC from the token's cover status (the highest only).
     const cover = coverFrom(this.parent?.statuses);
-    this.ac = cover?.bonus ? { ...ac, value: ac.value + cover.bonus, parts: [...ac.parts, { label: cover.label, value: cover.bonus }] } : ac;
+    this.ac = formAC(cover?.bonus ? { ...ac, value: ac.value + cover.bonus, parts: [...ac.parts, { label: cover.label, value: cover.bonus }] } : ac, form);
     this.cover = cover?.key ?? null;
     const acb = B("ac", "Armor Class");
     acb.parts.push(...this.ac.parts);
@@ -426,6 +432,9 @@ export default class CreatureData extends foundry.abstract.TypeDataModel {
       const base = stated ?? ((k === "walk" && grants.speed) ? grants.speed : v);
       this.speed[k] = Math.floor((base + (base ? this.bonuses.speed : 0)) * speedMult);
     }
+    // FORM1: the form's speeds (still halved by Encumbered or Slowed) and size.
+    for ( const [k, v] of Object.entries(form?.speed ?? {}) ) this.speed[k] = Math.floor(v * speedMult);
+    this.size = form?.size ?? this.traits.size;
     // States computed from numbers (never stored; the sheet and rules read them here).
     this.states = {
       bloodied: this.hp.max > 0 && this.hp.value <= this.hp.max / 2,

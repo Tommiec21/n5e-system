@@ -29,6 +29,7 @@
  *   onCondition (TRIG2) with on: conditionApplied / conditionEnded, only that condition or state key
  * No engine line names content: every source is read from data.
  */
+import { withChoices } from "./grants.mjs";
 const list = value => value ? Array.from(value) : [];
 
 export const ELEMENT_KEYS = ["modifier", "degreeShift", "advantage", "disadvantage", "autoFail", "autoSucceed", "reroll",
@@ -46,7 +47,15 @@ export const ELEMENT_KEYS = ["modifier", "degreeShift", "advantage", "disadvanta
   // RULE2 (COMBO1b): change another source's modifier; change another item's data.
   "adjustModifier", "itemAlteration",
   // ROLL2: treat the d20 as a set value.
-  "substituteRoll"];
+  "substituteRoll",
+  // DMG2: change damage as it's dealt; exceptions on resistance, immunity and vulnerability.
+  "damageAlteration", "iwrException",
+  // EFF2: tracked item grants and choice prompts (handled when the source is added; see rules/grants.mjs).
+  "grantItem", "choiceSet",
+  // TOKEN1: the token's light, image and name while active (rules/token-effects.mjs).
+  "tokenLight", "tokenImage", "tokenName",
+  // FORM1: a battle form's numbers replace the creature's own (rules/battle-form.mjs).
+  "battleForm"];
 export const ELEMENT_DIRECTIONS = ["self", "imposed", "against"];
 export const ELEMENT_SCOPES = ["always", "action", "turn", "round"];
 export const ELEMENT_TARGETS = ["all", "one", "chosen"];
@@ -148,7 +157,9 @@ export function gatherElements(actor, spec = {}, target = null, extra = []) {
   for ( const source of ruleSources(actor) ) {
     if ( source.flags?.n5e?.ruleToggle?.enabled === false ) continue;
     const opts = sourceOptions(mine, source);
-    for ( const { e: element, index } of indexedElementsOf(source) ) {
+    for ( const { e: raw, index } of indexedElementsOf(source) ) {
+      // EFF2: "{choice:flag}" reads the source's stored choice.
+      const element = withChoices(raw, source);
       if ( !actsFromActor(element) || !selects(element, names) || !testPredicate(element.predicate, opts) ) continue;
       out.push({ element: leveled(element, actor, source), label: element.label || source.name, ref: refOf(element, source, index) });
     }
@@ -176,9 +187,11 @@ export function gatherElements(actor, spec = {}, target = null, extra = []) {
  */
 export function contextualRoll(actor, spec = {}, target = null, extra = []) {
   const out = { autoFail: [], autoSucceed: [], reroll: null, critRange: 0, maximizeDice: 0, minimumDie: 0,
-    rerollBelow: 0, critAbilityMod: 0, maximizeAfter: 0, damage: [], handling: null, addRanks: 0, notes: [], sources: [], substitute: null };
+    rerollBelow: 0, critAbilityMod: 0, maximizeAfter: 0, damage: [], handling: null, addRanks: 0, notes: [], sources: [], substitute: null, alterations: [] };
   for ( const { element: e, label } of gatherElements(actor, spec, target, extra) ) {
     switch ( e.key ) {
+      // DMG2: changes to the damage you deal.
+      case "damageAlteration": out.alterations.push({ from: e.from ?? "", to: e.to ?? "", dieSize: Math.trunc(Number(e.dieSize) || 0), keyword: e.keyword ?? "", label }); break;
       // ROLL2: "treat the d20 as {value}". A required one wins over an offered one; then the highest value.
       case "substituteRoll": {
         const value = Math.min(20, Math.max(0, Math.trunc(Number(e.value) || 0)));

@@ -154,7 +154,7 @@ export function resultsFromLinked(flags = {}, messageId = "") {
       parts: contributions(list(roll.breakdown?.parts)) } });
   }
   const damage = flags.damage;
-  if ( damage ) out.push({ section: "damage", result: { total: damage.total, crit: !!damage.crit, effect: damage.effect ?? null, messageId } });
+  if ( damage ) out.push({ section: "damage", result: { total: damage.total, crit: !!damage.crit, effect: damage.effect ?? null, messageId, replaces: damage.rerollOf ?? null } });
   const applied = flags.damageApplication;
   if ( applied ) {
     for ( const r of list(applied.recipients) ) {
@@ -198,6 +198,8 @@ export function addCardResult(card, { section, targetUuid = null, result } = {})
     const all = results.damage = { ...damagesOf(results) };
     const prior = all[key];
     if ( prior?.messageId === result?.messageId ) return results;
+    // DMG2: a damage reroll replaces the roll it rerolled.
+    if ( prior && result?.replaces && prior.messageId === result.replaces ) { all[key] = result; return results; }
     if ( prior ) throw new Error("This card's damage is already rolled.");
     all[key] = result;
     return results;

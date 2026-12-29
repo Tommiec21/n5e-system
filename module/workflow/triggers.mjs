@@ -44,6 +44,13 @@ export async function fireTriggers(actor, event, { spec = {}, target = null } = 
   for ( const h of out.heal ) {
     const who = h.who === "target" ? target : actor;
     if ( !who ) continue;
+    // EFF2 regeneration: stopped this time by damage of a listed type taken since it last healed.
+    const stopped = h.stoppedBy?.length ? (actor.flags?.n5e?.regenStopped ?? []).filter(t => h.stoppedBy.includes(t)) : [];
+    if ( stopped.length ) {
+      if ( actor.isOwner ) await actor.update({ "flags.n5e.regenStopped": [] });
+      lines.push(`${h.label}: stopped by ${stopped.join(", ")} damage this time.`);
+      continue;
+    }
     const roll = await new Roll(h.formula, actor.getRollData?.() ?? {}).evaluate();
     if ( who.isOwner ) {
       const { applyHealing } = await import("./health.mjs");

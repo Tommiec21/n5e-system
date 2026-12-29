@@ -14,6 +14,7 @@
  * at 0 HP = 1 death save failure (crit: 2). Most NPCs die at 0 (diesAtZero).
  */
 
+import { excepted } from "./damage-alteration.mjs";
 import { conditionDamageHandling } from "./condition-elements.mjs";
 import { rule } from "./settings.mjs";
 
@@ -55,7 +56,7 @@ export function exhaustedRollTotal(total, actor) {
   return Math.max(0, total - Math.max(0, actor?.system?.exhaustion ?? 0));
 }
 
-export function damagePlan(target, instances, { multiplier = 1, pierce = 0, ignoreDR = false, genjutsu = false, crit = false, handling = null, flatReduction = 0, drOrder, reactionMultiplier = 1, dealtPenalty = 0, ignoreTraits = false } = {}) {
+export function damagePlan(target, instances, { multiplier = 1, pierce = 0, ignoreDR = false, genjutsu = false, crit = false, handling = null, flatReduction = 0, drOrder, reactionMultiplier = 1, dealtPenalty = 0, ignoreTraits = false, exceptions = [], keywords = [] } = {}) {
   const sys = target.system;
   // PRESTD1 A2 (optional rule applyResistances off): resistance, immunity and vulnerability are
   // skipped, and the ones that would have applied are listed for the GM.
@@ -110,16 +111,24 @@ export function damagePlan(target, instances, { multiplier = 1, pierce = 0, igno
   // Conditions that resist all damage (STD3: data on the condition, Petrified); off with ignoreTraits.
   const resistAll = !ignoreTraits && conditionDamageHandling({ statuses: target?.statuses }).resistAll;
   // Resistance / vulnerability / immunity per type.
+  // DMG2: an exception switches a trait off for damage whose source has a listed keyword (noted once per part).
+  const hasTrait = (kind, type) => {
+    if ( !has(traits[kind], type) ) return false;
+    const x = excepted(exceptions, kind, type, keywords) ?? excepted(exceptions, kind, "all", keywords);
+    if ( x ) steps.push(`${x.label}: ${{ immune: "immunity", resist: "resistance", vuln: "vulnerability" }[kind]} to ${type} doesn't apply (${x.except.join(", ")})`);
+    return !x;
+  };
   parts = parts.map(p => {
     if ( !p.amount ) return p;
-    if ( has(traits.immune, p.type) && !handling?.immunityAsResistance ) {
+    const isImmune = hasTrait("immune", p.type);
+    if ( isImmune && !handling?.immunityAsResistance ) {
       steps.push(`Immune to ${p.type}: −${p.amount}`);
       return { ...p, amount: 0 };
     }
-    const immunityAsResistance = has(traits.immune, p.type) && !!handling?.immunityAsResistance;
+    const immunityAsResistance = isImmune && !!handling?.immunityAsResistance;
     // Petrified: resistance to all damage.
-    const r = ((has(traits.resist, p.type) || resistAll) && !handling?.ignoreResistance) || immunityAsResistance;
-    const v = !immunityAsResistance && has(traits.vuln, p.type);
+    const r = ((hasTrait("resist", p.type) || resistAll) && !handling?.ignoreResistance) || immunityAsResistance;
+    const v = !immunityAsResistance && hasTrait("vuln", p.type);
     // Equal sources do not stack; opposite Half/Double sources cancel (King 2026-11-09).
     const factors = new Set([multiplier, reactionMultiplier, ...(r ? [0.5] : []), ...(v ? [2] : [])]);
     const factor = factors.has(0.5) && factors.has(2) ? 1 : factors.has(0.5) ? 0.5 : factors.has(2) ? 2 : multiplier;

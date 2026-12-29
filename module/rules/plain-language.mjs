@@ -65,6 +65,14 @@ export const RULE_KINDS = {
   resource: { label: "Gain a resource", needs: ["pool", "amount"], what: "Adds to a resource pool, such as Fury, when the trigger happens." },
   inflict: { label: "Inflict a condition", needs: ["condition", "ranks", "who"], what: "Puts a condition on you or the target when the trigger happens." },
   note: { label: "Reminder note", needs: ["text"], what: "Shows a note on the roll; it changes nothing by itself." },
+  damageAlteration: { label: "Change dealt damage", needs: [], what: "Changes your damage as it's dealt: its type, die size, or adds a keyword." },
+  iwrException: { label: "Resistance exception", needs: ["kind", "type", "except"], what: "A resistance, immunity or vulnerability that doesn't apply to damage with these keywords." },
+  grantItem: { label: "Grant an item", needs: ["uuid"], what: "Adds an item while this is owned; removed with it." },
+  choiceSet: { label: "Ask a choice", needs: ["flag"], what: "Asks a choice when added; other rules read it as {choice:flag}." },
+  tokenLight: { label: "Token light", needs: [], what: "The token gives off this light while active." },
+  tokenImage: { label: "Token image", needs: ["img"], what: "The token shows this image while active." },
+  tokenName: { label: "Token name", needs: ["name"], what: "The token shows this name while active." },
+  battleForm: { label: "Battle form", needs: [], what: "These numbers replace the creature's own while active (AC, size, speeds, ability modifiers)." },
   substituteRoll: { label: "Substitute the d20", needs: ["value"], what: "The d20 counts as this value (Optional: offered in the roll dialog instead)." }
 };
 
@@ -179,6 +187,14 @@ export function describeRule(rule, N5E = {}) {
     case "autoFail": return `${lead}${trig}${cap(target)} fail automatically${tail}`;
     case "critRange": return `${lead}${trig}Critical range ${signed(rule.value ?? 1)} on ${target}${tail}`;
     case "damage": return `${lead}${trig}+${rule.formula ?? "?"}${rule.damageType ? ` ${rule.damageType}` : ""} damage${on ? ` on ${target}` : ""}${tail}`;
+    case "damageAlteration": return `${trig}Your damage${rule.from ? ` (${rule.from})` : ""}${rule.to ? ` becomes ${rule.to}` : ""}${rule.dieSize ? `, dice become d${rule.dieSize}` : ""}${rule.keyword ? `, counts as ${rule.keyword}` : ""}${tail}`;
+    case "iwrException": return `${cap({ resist: "resistance", immune: "immunity", vuln: "vulnerability" }[rule.kind] ?? "trait")} to ${rule.type ?? "?"} doesn't apply to ${[].concat(rule.except ?? []).join(", ") || "?"}${tail}`;
+    case "grantItem": return `Grants an item while owned (${rule.uuid ?? "?"})${tail}`;
+    case "choiceSet": return `Asks: ${rule.prompt ?? "a choice"}${tail}`;
+    case "tokenLight": return `Token light: dim ${rule.dim ?? 0} ft, bright ${rule.bright ?? 0} ft${tail}`;
+    case "tokenImage": return `Token image changes while active${tail}`;
+    case "tokenName": return `Token shows the name "${rule.name ?? ""}"${tail}`;
+    case "battleForm": return `Battle form: ${[rule.ac != null ? `AC ${rule.ac}` : "", rule.size ? `size ${rule.size}` : "", ...Object.entries(rule.speed ?? {}).map(([k, v]) => `${k} ${v} ft`), ...Object.entries(rule.abilities ?? {}).map(([k, v]) => `${k} ${v >= 0 ? "+" : ""}${v}`)].filter(Boolean).join(", ")}${tail}`;
     case "substituteRoll": return `${lead}${trig}Count the d20 as ${rule.value ?? "?"} on ${target}${rule.optional ? " (offered in the roll dialog)" : ""}${tail}`;
     case "reroll": return `${lead}${trig}Reroll ${target}, keeping the ${rule.mode === "keep" ? "new" : rule.mode ?? "higher"} result${tail}`;
     case "degreeShift": return `${lead}${trig}${target} results shift ${Number(rule.value) >= 0 ? "up" : "down"} ${Math.abs(Number(rule.value ?? 1))}${tail}`;

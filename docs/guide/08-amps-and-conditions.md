@@ -22,3 +22,10 @@
 - Each row shows rounds left and where it came from; hover for its text.
 - **×** removes it; **−** and **+** change a condition's ranks.
 - Open it from the wand button on Foundry's token HUD, the action HUD, or Shift+E. It follows the token you select.
+
+## Other effects
+- Some effects add an item while you have them (and remove it when they end), or ask you a choice when you gain them.
+- Some heal you at the start of each turn; regeneration is stopped for a turn by the damage types it lists.
+- Some change your token's light, image or name while active.
+- **Battle forms** (transformations) replace your AC, size, speeds and some ability modifiers while active, and can give you the form's own attacks.
+- The GM can hide an effect: you see "Unknown effect", but it still works.

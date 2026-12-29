@@ -1,4 +1,8 @@
 // The rules core adapter (SHARED1): rule provider and host hooks, before anything uses the core.
+import { registerTrade } from "./module/workflow/trade.mjs";
+import { registerTokenEffects } from "./module/workflow/token-effects.mjs";
+import { registerGrants } from "./module/workflow/grants.mjs";
+import { registerDamageReroll } from "./module/workflow/damage-reroll.mjs";
 import { registerRollInspector } from "./module/applications/roll-inspector.mjs";
 import { registerWelcome } from "./module/applications/welcome.mjs";
 import { registerKeybindings } from "./module/applications/keybindings.mjs";
@@ -172,6 +176,14 @@ Hooks.once("init", () => {
   registerWelcome();
   // ROLLINFO1: the roll inspector's magnifier buttons.
   if ( globalThis.document?.addEventListener ) registerRollInspector();
+  // TRADE1: trades between players.
+  registerTrade();
+  // TOKEN1: effects that change the token.
+  registerTokenEffects();
+  // EFF2: item grants and choice prompts.
+  registerGrants();
+  // DMG2: the Reroll damage button.
+  if ( globalThis.document?.addEventListener ) registerDamageReroll();
   registerHelpers();
   // Shortcuts in text: [[/save]], [[/check]], [[/damage]], [[/heal]], @Condition[], @State[] (applications/enrichers.mjs).
   registerEnrichers();

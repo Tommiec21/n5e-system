@@ -48,6 +48,7 @@
         <button type="button" data-action="levelDown" data-class-id="{{vm.classId}}" data-tooltip="{{localize "N5E.Sheet.RemoveTheHighestLevelAnd"}}" aria-label="{{localize "N5E.Sheet.RemoveTheHighestLevelAnd"}}"><i class="fa-solid fa-arrow-down"></i></button>
       {{/if}}{{/if}}{{/if}}
       <button type="button" class="quick-ref" data-action="quickRef" data-tooltip="{{localize "N5E.Sheet.QuickReferenceEveryFeatureAnd"}}" aria-label="{{localize "N5E.Sheet.QuickReference"}}"><i class="fa-solid fa-book-open"></i></button>
+      {{#if editable}}<button type="button" class="trade" data-action="trade" data-tooltip="{{localize "N5E.Sheet.TradeWith"}}" aria-label="{{localize "N5E.Sheet.TradeWith"}}"><i class="fa-solid fa-right-left"></i></button>{{/if}}
       <button type="button" class="report" data-action="report" data-tooltip="{{localize "N5E.Sheet.ReportAnN5eBugOr"}}" aria-label="{{localize "N5E.Sheet.ReportABugOrRequest"}}"><i class="fa-solid fa-bug"></i></button>
       {{#if editable}}
         <button type="button" class="rest" data-action="rest" data-rest="short" data-tooltip="{{localize "N5E.Sheet.1HourSpendHitAnd"}}">{{localize "N5E.Sheet.ShortRest"}}</button>

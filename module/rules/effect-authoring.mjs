@@ -82,10 +82,15 @@ const FIELDS = {
   common: ["key", "selector", "label", "predicate", "direction", "scope", "uses", "targets", "on", "endsOnUse", "oncePerTurn", "onCondition"],
   // RULE2 (COMBO1b).
   adjustModifier: ["source", "mode", "value"], itemAlteration: ["itemType", "keyword", "itemName", "property", "mode", "value"],
+  // PF2E2: DMG2, EFF2, TOKEN1, FORM1.
+  damageAlteration: ["from", "to", "dieSize", "keyword"], iwrException: ["kind", "type", "except"],
+  grantItem: ["uuid", "choices"], choiceSet: ["flag", "prompt", "choices", "from"],
+  tokenLight: ["dim", "bright", "color", "animation", "priority"], tokenImage: ["img", "scale", "priority"], tokenName: ["name", "priority"],
+  battleForm: ["ac", "size", "speed", "abilities", "priority"],
   attacks: ["value", "implementsOnly", "text"], initiativeOptions: ["skills", "text"],
   modifier: ["value"], degreeShift: ["value"], critRange: ["value"], maximizeDice: ["value"], minimumDie: ["value"], addRanks: ["value"], rerollBelow: ["value"], critAbilityMod: ["value"], maximizeAfter: ["value"],
   advantage: [], disadvantage: [], autoFail: [], autoSucceed: [], noAdvantage: [], costReduction: ["value"],
-  reroll: ["mode"], substituteRoll: ["value", "optional"], damage: ["formula", "damageType", "who", "unreducible", "optional"], heal: ["formula", "pool", "who"], resave: ["ability", "dc"], areaSize: ["value", "shapes"], ignoreComponent: ["component"], damageHandling: ["ignoreResistance", "immunityAsResistance", "drMultiplier", "resistAll"],
+  reroll: ["mode"], substituteRoll: ["value", "optional"], damage: ["formula", "damageType", "who", "unreducible", "optional"], heal: ["formula", "pool", "who", "stoppedBy"], resave: ["ability", "dc"], areaSize: ["value", "shapes"], ignoreComponent: ["component"], damageHandling: ["ignoreResistance", "immunityAsResistance", "drMultiplier", "resistAll"],
   inflict: ["condition", "ranks", "who"], effect: ["effect"], resource: ["pool", "amount"], note: ["text"]
 };
 export function validateConditionalRules(rules) {
@@ -111,7 +116,9 @@ export function validateConditionalRules(rules) {
       if ( r.value === null || typeof r.value === "boolean" || String(r.value ?? "").trim() === "" || !Number.isFinite(Number(r.value)) ) throw new Error(`${r.key} needs a numeric value.`);
       if ( r.key !== "modifier" && !Number.isInteger(Number(r.value)) ) throw new Error(`${r.key} needs a whole number.`);
     }
-    const noSelector = ["note", "inflict", "effect", "resource", "attacks", "initiativeOptions", "heal", "resave", "areaSize", "ignoreComponent", "itemAlteration"].includes(r.key) || (r.key === "damage" && r.on);
+    const noSelector = ["note", "inflict", "effect", "resource", "attacks", "initiativeOptions", "heal", "resave", "areaSize", "ignoreComponent", "itemAlteration",
+      // PF2E2: these act on the creature or its token, not on a roll.
+      "iwrException", "grantItem", "choiceSet", "tokenLight", "tokenImage", "tokenName", "battleForm"].includes(r.key) || (r.key === "damage" && r.on);
     const selectors = r.selector === undefined && noSelector ? [] : (Array.isArray(r.selector) ? r.selector : [r.selector]);
     if ( (!noSelector && !selectors.length) || selectors.some(s => typeof s !== "string" || !/^[\w:-]{1,100}$/.test(s)) ) throw new Error("Use named roll selectors, such as attack, damage, damage:fire, healing, save or skill:ste.");
     if ( r.predicate !== undefined ) validatePredicate(r.predicate);

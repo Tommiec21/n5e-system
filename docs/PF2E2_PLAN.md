@@ -93,3 +93,4 @@ S is one release, M two or three, L four or more.
 ## Progress log
 - 2026-12-28 Claude: plan written; nothing built.
 - 2026-12-28 Claude: ROLL2 built (0.132.0-alpha.1): substituteRoll (required or offered), `uses: N` on an effect's or item's own elements (flags.n5e.spent), plain language, inspector. roll2 tests passed on attempt 1.
+- 2026-12-29 King: "Build all of this in one go if possible and deploy." Claude built DMG2, EFF2, TOKEN1, IDENT1, TRADE1 and FORM1 together (0.133.0-alpha.1). pf2e2 tests: attempt 1 failed (a stand-in creature in the test lacked fields), attempt 2 passed. Simplifications: regeneration doesn't stop dying (only its stoppedBy types); choices can't be changed later from Level History; a damage reroll doesn't re-apply maximizeAfter; hidden effects show on the sheet, HUD and effects panel as Unknown effect.
