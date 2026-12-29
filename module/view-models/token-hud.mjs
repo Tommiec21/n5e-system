@@ -46,6 +46,50 @@ export function ringPositions(n, r = 175) {
   });
 }
 
+/**
+ * HUDFIX1 (King 2026-12-29: "a player's radial HUD has overlapping windows, blocking their view"):
+ * where the radial's two panels go so they stay on screen and off each other and the ring.
+ *   token     {x, y}  the token's centre on screen.
+ *   vitals    {w, h}  the stats panel's size; list {w, h} the action list's size.
+ *   view      {left, top, right, bottom}  the free screen area (inside the scene controls and sidebar).
+ *   clear     how far from the token's centre the ring's buttons reach.
+ * Order of choice: stats left and list right of the ring; both on the side with room (list next to
+ * the ring); stacked on the roomier side (stats above, list below). Each panel is kept inside the view.
+ * Returns screen positions {vitals: {left, top}, list: {left, top, maxHeight}}.
+ */
+export function radialPanelLayout({ token, vitals, list, view, clear = 240, gap = 12 }) {
+  const roomL = token.x - clear - view.left, roomR = view.right - (token.x + clear);
+  const clampX = (x, w) => Math.max(view.left, Math.min(x, view.right - w));
+  const clampY = (y, h) => Math.max(view.top, Math.min(y, view.bottom - h));
+  const sideTop = h => clampY(token.y - 120, h);
+  const leftOf = (edge, w) => edge - w, rightOf = edge => edge;
+  const out = (vx, vy, lx, ly, maxHeight = null) => ({
+    vitals: { left: Math.round(clampX(vx, vitals.w)), top: Math.round(vy) },
+    list: { left: Math.round(clampX(lx, list.w)), top: Math.round(ly), maxHeight }
+  });
+  const ringL = token.x - clear, ringR = token.x + clear;
+  // 1. Stats left, list right.
+  if ( roomL >= vitals.w && roomR >= list.w ) {
+    return out(leftOf(ringL, vitals.w), sideTop(vitals.h), rightOf(ringR), sideTop(list.h));
+  }
+  // 2. Both on one side, the list next to the ring.
+  if ( roomR >= vitals.w + gap + list.w ) {
+    return out(ringR + list.w + gap, sideTop(vitals.h), ringR, sideTop(list.h));
+  }
+  if ( roomL >= vitals.w + gap + list.w ) {
+    return out(ringL - list.w - gap - vitals.w, sideTop(vitals.h), ringL - list.w, sideTop(list.h));
+  }
+  // 3. Stacked on the roomier side: stats above, list below; the list shrinks to fit the height.
+  const right = roomR >= roomL;
+  const w = Math.max(vitals.w, list.w);
+  const x = right ? ringR : ringL - w;
+  const avail = view.bottom - view.top;
+  const listH = Math.max(120, Math.min(list.h, avail - vitals.h - gap));
+  const total = vitals.h + gap + listH;
+  const top = Math.max(view.top, Math.min(token.y - total / 2, view.bottom - total));
+  return out(x, top, x, top + vitals.h + gap, listH < list.h ? listH : null);
+}
+
 /** The fan's tilt and drop for card i of n (outer cards tilt up to 14° and sit lower). */
 export function fanSpread(n) {
   return Array.from({ length: n }, (_, i) => {

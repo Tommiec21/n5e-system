@@ -13,7 +13,7 @@
  *                   hotbar, fan, strip. Every layout uses the Shinobi Dossier sheet's formatting.
  */
 import { stepKey, activates } from "../rules/a11y.mjs";
-import { hudVM } from "../view-models/token-hud.mjs";
+import { hudVM, radialPanelLayout } from "../view-models/token-hud.mjs";
 import { castJutsu } from "../workflow/cast.mjs";
 import { attackWithWeapon, unjamWeapon } from "../workflow/attack.mjs";
 import { useFeature } from "../workflow/use-feature.mjs";
@@ -146,6 +146,34 @@ class TokenActionHud {
     if ( !point ) return;
     root.style.left = `${Math.round(point.x)}px`;
     root.style.top = `${Math.round(point.y)}px`;
+    this.#placePanels(root, point);
+  }
+
+  /** HUDFIX1: keep the radial's stats panel and action list on screen and off each other. */
+  #placePanels(root, point) {
+    const vitals = root.querySelector(".hud-radial-vitals"), list = root.querySelector(".hud-radial-list");
+    if ( !vitals || !list ) return;
+    list.style.maxHeight = "";
+    const size = el => ({ w: el.offsetWidth, h: el.offsetHeight });
+    const v = size(vitals), l = size(list);
+    if ( !v.w || !l.w ) return;
+    const rectOf = id => document.getElementById(id)?.getBoundingClientRect?.();
+    const controls = rectOf("scene-controls"), sidebar = rectOf("sidebar");
+    const view = {
+      left: (controls?.width ? controls.right : 0) + 8,
+      top: 8,
+      right: (sidebar?.width && sidebar.left > 0 ? sidebar.left : window.innerWidth) - 8,
+      bottom: window.innerHeight - 8
+    };
+    const at = radialPanelLayout({ token: point, vitals: v, list: l, view });
+    const put = (el, p) => {
+      el.style.right = "auto";
+      el.style.left = `${p.left - Math.round(point.x)}px`;
+      el.style.top = `${p.top - Math.round(point.y)}px`;
+    };
+    put(vitals, at.vitals);
+    put(list, at.list);
+    if ( at.list.maxHeight ) list.style.maxHeight = `${at.list.maxHeight}px`;
   }
 
   /** The Glass design's accent and blur are each user's settings (as character-designs.mjs applies them). */
@@ -258,6 +286,7 @@ export function registerTokenHud() {
   for ( const hook of ["combatStart", "updateCombat", "deleteCombat", "createCombatant", "deleteCombatant"] ) Hooks.on(hook, () => sync());
   Hooks.on("canvasReady", () => { tokenActionHud.hide(); sync(); });
   Hooks.on("canvasPan", () => tokenActionHud.place());
+  globalThis.window?.addEventListener?.("resize", () => tokenActionHud.place());
   Hooks.on("refreshToken", token => { if ( token.id === tokenActionHud.tokenId ) tokenActionHud.place(); });
   Hooks.on("deleteToken", doc => { if ( doc.id === tokenActionHud.tokenId ) tokenActionHud.hide(); });
   const mine = doc => {

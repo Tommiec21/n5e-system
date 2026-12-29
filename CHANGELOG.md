@@ -1,3 +1,7 @@
+## 0.133.1 — Radial HUD panels no longer overlap (HUDFIX1)
+
+- **Radial HUD**: the stats panel and the action list now find room on screen instead of sitting at fixed spots. In the middle of the map they stay as before (stats left, list right). Near an edge both go on the side with room, side by side; if neither side fits both, they stack (stats above, list below) and the list gets shorter to fit. They never cover each other, and they stay clear of the scene controls and the sidebar. They move again when the map pans, the token moves or the window is resized.
+
 ## 0.133.0-alpha.1 — Damage, effects, tokens, identification, trades and battle forms (PF2E2: DMG2, EFF2, TOKEN1, IDENT1, TRADE1, FORM1)
 
 - **Damage (DMG2)**
