@@ -1,3 +1,7 @@
+## 0.133.8 — Smart hotbar: move and resize
+
+- Drag the grip at the left of the smart hotbar to put it anywhere on screen; drag the bar on its right edge to change its width. Each player's choice is remembered. Double-click the grip to reset.
+
 ## 0.133.7 — Smart hotbar HUD fixes (player feedback)
 
 - HP and Chakra sit next to each other on a solid backing.

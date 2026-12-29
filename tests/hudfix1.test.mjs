@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { radialPanelLayout } from "../module/view-models/token-hud.mjs";
+import { radialPanelLayout, hotbarPlacement } from "../module/view-models/token-hud.mjs";
 
 const vitals = { w: 270, h: 300 }, list = { w: 320, h: 320 };
 const view = { left: 60, top: 8, right: 1300, bottom: 800 };
@@ -26,4 +26,13 @@ test("HUDFIX1: near any edge the panels stay on screen and never overlap", () =>
 test("HUDFIX1: a token near the left edge puts both panels on the right", () => {
   const at = radialPanelLayout({ token: { x: 233, y: 400 }, vitals, list, view });
   assert.ok(at.list.left >= 233 + 240 && at.vitals.left >= at.list.left + list.w);
+});
+
+test("HUDFIX: a dragged smart hotbar stays on screen; nothing saved changes nothing", () => {
+  const view = { winW: 1200, winH: 800, height: 150 };
+  assert.deepEqual(hotbarPlacement({}, view), {});
+  assert.deepEqual(hotbarPlacement({ left: 200, bottom: 90, width: 700 }, view), { width: 700, left: 200, bottom: 90 });
+  assert.deepEqual(hotbarPlacement({ left: 5000, bottom: -50, width: 100 }, view), { width: 520, left: 668, bottom: 4 });
+  assert.equal(hotbarPlacement({ width: 9000 }, view).width, 1184);
+  assert.equal(hotbarPlacement({ bottom: 9000 }, view).bottom, 646);
 });

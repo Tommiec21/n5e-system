@@ -347,3 +347,8 @@ body.n5e-macrobar-over .n5e-token-hud.layout-bar, body.n5e-macrobar-over .n5e-to
 .n5e-token-hud .hud-hb-vitals .hud-hb-meter { flex: none; width: 130px; align-items: stretch; }
 .n5e-token-hud .hud-hb-vitals .hud-hb-meter .val { color: var(--n5e-ink); text-shadow: none; white-space: nowrap; }
 .n5e-token-hud .hud-tile .nm { overflow-wrap: anywhere; font-size: 11px; }
+
+/* HUDFIX (King 2026-12-29): drag the grip to move the smart hotbar, the right edge to change its width. */
+.n5e-token-hud .hud-hb-top .hud-grip { background: var(--hud-band); cursor: move; touch-action: none; }
+.n5e-token-hud .hud-hb-width { position: absolute; right: -10px; top: 36px; bottom: 36px; width: 8px; border-radius: 4px; background: var(--hud-band); opacity: .6; cursor: ew-resize; pointer-events: auto; touch-action: none; }
+.n5e-token-hud .hud-hb-width:hover { opacity: 1; }

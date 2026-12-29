@@ -90,6 +90,19 @@ export function radialPanelLayout({ token, vitals, list, view, clear = 240, gap 
   return out(x, top, x, top + vitals.h + gap, listH < list.h ? listH : null);
 }
 
+/**
+ * HUDFIX (King 2026-12-29): where a dragged, resized smart hotbar sits, kept on screen.
+ * saved {left, bottom, width}: what the player chose (any may be missing); height: the bar's own height.
+ */
+export function hotbarPlacement(saved = {}, { height = 0, winW, winH }) {
+  const out = {};
+  const clamp = (v, lo, hi) => Math.round(Math.max(lo, Math.min(v, Math.max(lo, hi))));
+  if ( Number.isFinite(saved.width) ) out.width = clamp(saved.width, 520, winW - 16);
+  if ( Number.isFinite(saved.left) ) out.left = clamp(saved.left, 4, winW - (out.width ?? 520) - 12);
+  if ( Number.isFinite(saved.bottom) ) out.bottom = clamp(saved.bottom, 4, winH - height - 4);
+  return out;
+}
+
 /** The fan's tilt and drop for card i of n (outer cards tilt up to 14° and sit lower). */
 export function fanSpread(n) {
   return Array.from({ length: n }, (_, i) => {

@@ -13,7 +13,7 @@
  *                   hotbar, fan, strip. Every layout uses the Shinobi Dossier sheet's formatting.
  */
 import { stepKey, activates } from "../rules/a11y.mjs";
-import { hudVM, radialPanelLayout } from "../view-models/token-hud.mjs";
+import { hudVM, radialPanelLayout, hotbarPlacement } from "../view-models/token-hud.mjs";
 import { castJutsu } from "../workflow/cast.mjs";
 import { attackWithWeapon, unjamWeapon } from "../workflow/attack.mjs";
 import { useFeature } from "../workflow/use-feature.mjs";
@@ -130,6 +130,13 @@ class TokenActionHud {
         if ( pill && activates(ev) ) { ev.preventDefault(); pill.click(); }
       });
       document.body.append(this.element);
+      // HUDFIX: the smart hotbar moves by its grip and widens by its right edge.
+      this.element.addEventListener("pointerdown", ev => this.#startHotbarDrag(ev));
+      this.element.addEventListener("dblclick", ev => {
+        if ( !ev.target.closest?.('[data-drag="move"]') ) return;
+        this.#hotbarDraft = null;
+        G().settings?.set("n5e", "hotbarPlacement", {})?.then?.(() => this.render());
+      });
       // HUDFIX: before a corner drag, lift the list's height cap; after it, keep the sizes and re-place.
       this.element.addEventListener("pointerdown", ev => {
         const panel = ev.target.closest?.(".hud-radial-list, .hud-radial-vitals");
@@ -149,6 +156,8 @@ class TokenActionHud {
 
   /** The radial sits on the token's centre on screen (re-placed when the map pans or the token moves). */
   place() {
+    const bar = this.element?.querySelector(".n5e-token-hud.layout-hotbar");
+    if ( bar ) return this.#placeHotbar(bar);
     const root = this.element?.querySelector(".n5e-token-hud.layout-radial");
     const token = this.token;
     if ( !root || !token ) return;
@@ -158,6 +167,48 @@ class TokenActionHud {
     root.style.left = `${Math.round(point.x)}px`;
     root.style.top = `${Math.round(point.y)}px`;
     this.#placePanels(root, point);
+  }
+
+  /** The hotbar's place and width while being dragged (null when not). */
+  #hotbarDraft = null;
+
+  #placeHotbar(bar) {
+    const saved = this.#hotbarDraft ?? setting("hotbarPlacement", {});
+    const view = { winW: window.innerWidth, winH: window.innerHeight };
+    const { width } = hotbarPlacement(saved, view);
+    if ( width ) bar.style.width = `${width}px`;
+    const at = hotbarPlacement(saved, { ...view, height: bar.offsetHeight });
+    if ( at.left != null ) bar.style.left = `${at.left}px`;
+    if ( at.bottom != null ) bar.style.bottom = `${at.bottom}px`;
+  }
+
+  #startHotbarDrag(event) {
+    const mode = event.target.closest?.("[data-drag]")?.dataset.drag;
+    const bar = this.element?.querySelector(".n5e-token-hud.layout-hotbar");
+    if ( !mode || !bar || event.button !== 0 ) return;
+    event.preventDefault();
+    const box = bar.getBoundingClientRect();
+    const start = { x: event.clientX, y: event.clientY };
+    const from = { left: box.left, bottom: window.innerHeight - box.bottom, width: box.width };
+    const saved = setting("hotbarPlacement", {});
+    let moved = false;
+    const move = ev => {
+      const dx = ev.clientX - start.x, dy = ev.clientY - start.y;
+      if ( !moved && Math.abs(dx) < 3 && Math.abs(dy) < 3 ) return;
+      moved = true;
+      this.#hotbarDraft = mode === "width" ? { ...saved, left: from.left, width: from.width + dx }
+        : { ...saved, left: from.left + dx, bottom: from.bottom - dy };
+      this.place();
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      const draft = this.#hotbarDraft;
+      if ( !moved || !draft ) return;
+      G().settings?.set("n5e", "hotbarPlacement", draft)?.then?.(() => { this.#hotbarDraft = null; });
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
   }
 
   /** Save the sizes a player dragged the radial panels to. */

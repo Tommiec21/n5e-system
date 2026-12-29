@@ -26,7 +26,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `hooks.mjs` | 35 | HOOK1 (SMALL1, King 2026-12-28): the N5e hooks macro and module authors can listen to. | `N5E_HOOKS`, `callHook`, `callPreHook` |
 | `i18n.mjs` | 15 | I18N1 (King 2026-12-28): interface text from lang/en.json (or the user's language). | `t` |
 | `rules-settings.mjs` | 15 | System adapter for optional rules (SHARED1). | `rule` |
-| `settings.mjs` | 146 | World settings. | `registerSettings` |
+| `settings.mjs` | 148 | World settings. | `registerSettings` |
 
 ## module/applications/actor
 
@@ -63,7 +63,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `roll-inspector.mjs` | 70 | ROLLINFO1 R1 roll inspector (King 2026-12-28). | `viewFor`, `sectionFor`, `inspectButton`, `addInspectButton`, `registerRollInspector` |
 | `schema-form.mjs` | 76 | Builds simple form rows from a data model schema, so the Phase 1 placeholder sheets show and edit every stored field without hand-written templates. | `buildRows`, `collapseDuplicates`, `coerceListInputs` |
 | `sheets.mjs` | 207 | Phase 1 placeholder sheets (ApplicationV2). | `TEMPLATE_PATHS`, `N5eActorSheet`, `N5eItemSheet` |
-| `token-hud.mjs` | 345 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `hudEligible`, `autoShows`, `runPill`, `tokenActionHud`, `applyMacroBar`, `registerTokenHud` |
+| `token-hud.mjs` | 396 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `hudEligible`, `autoShows`, `runPill`, `tokenActionHud`, `applyMacroBar`, `registerTokenHud` |
 | `welcome.mjs` | 133 | WELCOME1 (King 2026-12-28): the "What's included" splash. | `guideEntry`, `openGuide`, `syncWorldGuide`, `WelcomeSplash`, `registerWelcome` |
 
 ## module/applications/effect
@@ -410,7 +410,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `npc.mjs` | 284 | NPC view models (NPC1b): the stat block in the Bingo Book's layout, and the Build tab. | `statBlockVM`, `npcHeaderVM`, `npcBuildVM`, `npcSimpleVM`, `npcDefensesVM`, `KNOWABLE_STATS`, `knowledgeEntryView`, `npcKnowledgeVM`, `learnedVM`, `attackLine` |
 | `party.mjs` | 37 | GM Party Overview rows (pure): HP, CP, conditions, concentration, Fury, open Gate, Amps. | `partyRowVM` |
 | `quick-ref.mjs` | 81 | QREF1 quick reference window (King 2026-12-24, docs/QREF1_SPEC.md): every feature, jutsu, strike and usable item the character has, each as its name and one ... | `QREF_TABS`, `effectLabel`, `itemRow`, `quickRefVM` |
-| `token-hud.mjs` | 239 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `HUD_LAYOUTS`, `ROUND_SECONDS`, `roundsLeft`, `ringPositions`, `radialPanelLayout`, `fanSpread`, `COST_ROWS`, `designOf`, `themeClasses`, `featureTab`, `TAB_ORDER`, `hudGroups`, `hotbarPages`, `slotTag`, `hudVM` |
+| `token-hud.mjs` | 252 | HUD1: the N5e token action HUD (King 2026-12-24, docs/HUD1_SPEC.md). | `HUD_LAYOUTS`, `ROUND_SECONDS`, `roundsLeft`, `ringPositions`, `radialPanelLayout`, `hotbarPlacement`, `fanSpread`, `COST_ROWS`, `designOf`, `themeClasses`, `featureTab`, `TAB_ORDER`, `hudGroups`, `hotbarPages`, `slotTag`, `hudVM` |
 
 ## module/workflow
 

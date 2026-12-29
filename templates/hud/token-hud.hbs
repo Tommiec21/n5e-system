@@ -88,7 +88,9 @@
     <div class="hud-costs" role="group" aria-label="Action types">{{#each costs}}<button type="button" class="type-btn {{key}} {{#if active}}active{{/if}}" aria-pressed="{{active}}" data-action="hudCost" data-cost="{{key}}" {{#unless count}}disabled{{/unless}}>{{label}} <span class="n">{{count}}</span></button>{{/each}}</div>
     {{> pillList}}</div>
 {{else if is.hotbar}}
+  <div class="hud-hb-width" data-drag="width" aria-hidden="true" data-tooltip="Drag to change the width"></div>
   <div class="hud-hb-top">
+    <button type="button" class="hud-icon hud-grip" data-drag="move" aria-label="Move the hotbar" data-tooltip="Drag to move · double-click to reset"><i class="fa-solid fa-grip-vertical"></i></button>
     <div class="hud-hb-vitals">
       <div class="hud-hb-meter hp" data-tooltip-html="{{hp.tip}}"><span class="track"><i style="width: {{hp.pct}}%"></i></span><span class="val">HP {{hp.value}} / {{hp.max}}{{#if hp.temp}} (+{{hp.temp}}){{/if}}</span></div>
       <div class="hud-hb-meter cp" data-tooltip-html="{{cp.tip}}"><span class="track"><i style="width: {{cp.pct}}%"></i></span><span class="val">Chakra {{cp.value}} / {{cp.max}}</span></div>
