@@ -47,6 +47,8 @@ export default class NPCSheet extends CharacterSheet {
       npcOpenBuilder: NPCSheet.#onOpenBuilder,
       npcNewFreeform: NPCSheet.#onNewFreeform,
       npcLeaveLoot: NPCSheet.#onLeaveLoot,
+      npcAiSuggest: NPCSheet.#onAiSuggest,
+      npcAiProfile: NPCSheet.#onAiProfile,
       npcLinkSummoner: NPCSheet.#onLinkSummoner,
       npcUnlinkSummoner: NPCSheet.#onUnlinkSummoner,
       npcOpenSummoner: NPCSheet.#onOpenSummoner
@@ -382,10 +384,20 @@ export default class NPCSheet extends CharacterSheet {
     return (await import("../../workflow/loot.mjs")).leaveLoot(this.actor);
   }
 
-  /** @override  The GM's "Leave loot" in the window header. */
+  static async #onAiSuggest() {
+    return (await import("../../workflow/adversary-ai.mjs")).suggestTurn(this.actor);
+  }
+
+  static async #onAiProfile() {
+    return (await import("../../workflow/adversary-ai.mjs")).editProfile(this.actor);
+  }
+
+  /** @override  The GM's "Leave loot" and Adversary AI in the window header. */
   _getHeaderControls() {
     const controls = super._getHeaderControls();
     if ( game.user.isGM ) controls.push({ icon: "fa-solid fa-sack-dollar", label: tr("N5E.NpcSheet.LeaveLoot", null, "Leave loot"), action: "npcLeaveLoot" });
+    if ( game.user.isGM ) controls.push({ icon: "fa-solid fa-chess-knight", label: tr("N5E.NpcSheet.AiSuggestTurn", null, "AI: suggest turn"), action: "npcAiSuggest" },
+      { icon: "fa-solid fa-sliders", label: tr("N5E.NpcSheet.AiCombatProfile", null, "AI: combat profile"), action: "npcAiProfile" });
     return controls;
   }
 

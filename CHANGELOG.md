@@ -1,3 +1,10 @@
+## 0.135.0 — Adversary AI: suggestions and movement
+
+- GM only, on an adversary sheet's header: set a combat profile (temperament, targets, retreat, chakra, knowledge, downed foes, difficulty, movement) and ask what it would do. The answer is whispered to the GM.
+- It can move the token: on a click, or by itself on its turn. Square grids; walls are respected.
+- Abilities window: see which abilities the AI uses, and send the others to N5e for a later update.
+- It rolls nothing.
+
 ## 0.134.0 — Short jutsu names
 
 - Jutsu on a character or NPC show without "X Release:" (sheets, HUDs, new chat messages and roll windows).
