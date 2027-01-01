@@ -229,6 +229,8 @@ void import("./module/workflow/error-log.mjs").then(m => m.installErrorLog());
 void import("./module/applications/report-form.mjs").then(m => m.registerReportButton());
 // HUD1: the token action HUD (King 2026-12-24).
 void import("./module/applications/token-hud.mjs").then(m => m.registerTokenHud());
+// Adversary AI (docs/ADVERSARY_AI.md)
+void import("./module/workflow/adversary-ai.mjs").then(m => m.registerAdversaryAI());
 // Jutsu areas: concentration areas leave the map when concentration ends (workflow/areas.mjs).
 registerAreaHooks();
 // Compendium Browser buttons in the Compendium and Items sidebars (applications/browser/).

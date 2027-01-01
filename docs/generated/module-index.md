@@ -36,7 +36,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `character-sheet.mjs` | 996 | N5e character sheet (Phase 2). | `CHARACTER_TEMPLATE_PATHS`, `CharacterSheet` |
 | `hazard-sheet.mjs` | 104 | Hazard and vehicle sheets (PRESTD1 Part D-ii): the NPC sheet with one more tab. | `HazardSheet`, `VehicleSheet` |
 | `loot-sheet.mjs` | 86 | Loot actor sheet (PRESTD1 Part C): a pile, a merchant or the party stash. | `LootSheet` |
-| `npc-sheet.mjs` | 400 | NPC sheet (NPCUI1; King 2026-11-15, design canvas "N5e NPC Sheet Redesign"). | `NPC_TEMPLATE_PATHS`, `NPCSheet` |
+| `npc-sheet.mjs` | 412 | NPC sheet (NPCUI1; King 2026-11-15, design canvas "N5e NPC Sheet Redesign"). | `NPC_TEMPLATE_PATHS`, `NPCSheet` |
 | `sheet-designs.mjs` | 23 | The optional character sheet designs (SHEETS1), as data: no Foundry imports, so tests can read it. | `SHEET_DESIGNS`, `DESIGN_PARTS`, `DESIGN_TEMPLATE_PATHS` |
 
 ## module/applications/browser
@@ -388,6 +388,18 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `variants.mjs` | 52 | PRESTD1 A-iv (King 2026-11-15): pure parts of the homebrew elements and the world clock. | `parseHomebrew`, `mergeHomebrew`, `worldTimeParts`, `CLOCK_STEPS`, `tableFor` |
 | `weapon-properties.mjs` | 179 | Weapon properties in attacks (pure; ATK1, Chapter 5 "Weapon Properties" and Chapter 8 "Making an Attack"). | `weaponCritBonus`, `deadlyDice`, `heavyPenalty`, `heavyDamage`, `volatileRank`, `backfires`, `reachOf`, `attackMode`, `attackRange`, `rangeSources`, `rollsAmmo`, `thrownAmmo`, `canDualWieldLight`, `lightAttackBlock`, `matchingWeapons`, `needText`, `evocationDice`, `evocationDie`, `evocationEcho` |
 
+## module/rules/adversary-ai
+
+| File | Lines | Purpose | Exports |
+| --- | ---: | --- | --- |
+| `decide.mjs` | 38 | Adversary AI: snapshot + profile -> goal and ranked suggestions (pure, deterministic). | `decide` |
+| `dice.mjs` | 25 | Adversary AI: the average of a damage or healing formula ("2 * (1d6 + 3)"). | `averageFormula` |
+| `options.mjs` | 41 | Adversary AI: turns an item's activities into one option, or null when it has nothing the AI can use (pure). | `optionFrom` |
+| `profile.mjs` | 27 | Adversary AI (docs/ADVERSARY_AI.md): the combat profile a GM sets on an adversary. | `AI_CHOICES`, `AI_LABELS`, `DEFAULT_PROFILE`, `normalizeProfile` |
+| `score.mjs` | 80 | Adversary AI: scores one option against one target (pure). | `gap`, `landChance`, `caughtBy`, `scoreOption` |
+| `tree.mjs` | 28 | Adversary AI: a small decision tree (pure). | `selector`, `when`, `leaf`, `runTree` |
+| `trees.mjs` | 27 | Adversary AI: the default goal tree. | `GOALS`, `DEFAULT_TREE` |
+
 ## module/testing
 
 | File | Lines | Purpose | Exports |
@@ -422,6 +434,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `action-effects.mjs` | 25 | Action effects on cards (STD2; rules/action-effects.mjs). | `consumedOn`, `cardActionContext` |
 | `activity-buttons.mjs` | 606 | Chat card buttons for activities, and what happens when they're clicked. | `damageButtons`, `applyButtons`, `activityButtons`, `onActivityClick`, `highestDiscipline`, `payPoolCost` |
 | `activity-execution.mjs` | 52 | Serialize actor activities and enforce declared turn limits before any resource is spent. | `executeActivity` |
+| `adversary-ai.mjs` | 134 | Adversary AI, Foundry side (docs/ADVERSARY_AI.md). | `snapshotFor`, `suggestTurn`, `editProfile`, `registerAdversaryAI` |
 | `allied.mjs` | 204 | Allied NPCs (King 2026-11-13): summons, clones and companions from jutsu or class features. | `canSummonAllied`, `alliedTokenData`, `summonerLook`, `rowPositions`, `placeAllied`, `summonAllied`, `removeAllied`, `dismissAllied`, `deleteSummonTokens`, `registerAlliedIntents`, `summonsOf`, `registerSummonerRefresh` |
 | `ammo.mjs` | 40 | Ammunition Die (KB 03): d8 > d6 > d4 > 1 > 0. | `stepAmmo`, `rollAmmo` |
 | `amp-cards.mjs` | 409 | Amp cards, Foundry side (AMP1a; docs/AMP1_SPEC.md). | `AMP_PACK`, `registerAmp`, `refreshAmpLimits`, `loadAmpCards`, `keyForAmp`, `isResponsible`, `applyAmp`, `pickAmpOption`, `changeAmpChoice`, `useAmpButton`, `placeAmp`, `endAmp`, `onAmpCreated`, `endAmpsOn`, `startOnInitiative`, `registerAmpCards` |

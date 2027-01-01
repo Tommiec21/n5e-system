@@ -1,3 +1,8 @@
+## 0.135.0 — Adversary AI, first scaffolding (suggestions only)
+
+- GM only, on an adversary sheet's header: set a combat profile and ask what it would do on its turn. The answer is whispered to the GM.
+- It moves and rolls nothing. Distances ignore walls and terrain.
+
 ## 0.134.0 — Short jutsu names
 
 - Jutsu on a character or NPC show without "X Release:" (sheets, HUDs, new chat messages and roll windows).
