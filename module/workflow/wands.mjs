@@ -62,7 +62,8 @@ export async function useWand(wand) {
   const message = await executeCast(actor, copy, { scroll: true, wand: true, rank: w.rank });
   if ( !message ) return null;
   if ( action === "cast" ) return wand.update({ "flags.n5e.wand.used": true });
-  const roll = await new Roll("1d20").evaluate();
+  const { weigh } = await import("../dice/weighted.mjs");
+  const roll = await weigh(new Roll("1d20"), actor).evaluate();
   const holds = overchargeHolds(roll.total);
   await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${wand.name}: overcharge flat check (DC 10): ${holds ? "it holds" : "it breaks"}` });
   return wand.update(holds ? { "flags.n5e.wand.overcharged": true } : { "flags.n5e.wand.overcharged": true, "flags.n5e.wand.broken": true });

@@ -1,6 +1,7 @@
 import { untargetable } from "../rules/positioning.mjs";
 import { callHook } from "../hooks.mjs";
 import { createN5eRoll } from "./n5e-roll.mjs";
+import { weigh } from "./weighted.mjs";
 /**
  * Rolling d20s from the sheet and posting them to chat (Foundry side). The rules live in dice/d20.mjs.
  *
@@ -196,10 +197,10 @@ export async function rollWithSpec(actor, spec, { event, mode: forced, dc = null
     note: [spec.note, `d20 counted as ${sub.value} (${sub.label})`].filter(Boolean).join(" · ") };
   const d20 = sub ? `1d20min${sub.value}max${sub.value}` : MODES[mode];
   const formula = `${d20} + @bonus${extra ? (extra.startsWith("-") ? ` - ${extra.slice(1)}` : ` + ${extra}`) : ""}`;
-  let roll = await createN5eRoll(formula, { bonus: spec.bonus }).evaluate();
+  let roll = await weigh(createN5eRoll(formula, { bonus: spec.bonus }), actor).evaluate();
   // STD1 reroll element: roll again and keep the lower, the higher, or the new result.
   if ( extraFx.reroll && !sub ) {
-    const again = await createN5eRoll(formula, { bonus: spec.bonus }).evaluate();
+    const again = await weigh(createN5eRoll(formula, { bonus: spec.bonus }), actor).evaluate();
     const first = roll.total;
     const m = extraFx.reroll.mode;
     roll = m === "lower" ? (again.total < roll.total ? again : roll) : m === "higher" ? (again.total > roll.total ? again : roll) : again;
@@ -326,7 +327,7 @@ export async function spendWillOfFire(message, how) {
     return { degree: d.degree, html: `<div class="note">vs DC ${data.dc}: ${label}</div>${data.tiers?.[key] ? `<div class="n5e-save-outcome">${esc(data.tiers[key])}</div>` : ""}` };
   };
   if ( how === "reroll" ) {
-    const roll = await createN5eRoll(`${MODES[data.mode] ?? "1d20"} + @bonus${extra}`, { bonus: data.bonus }).evaluate();
+    const roll = await weigh(createN5eRoll(`${MODES[data.mode] ?? "1d20"} + @bonus${extra}`, { bonus: data.bonus }), actor).evaluate();
     const result = readD20(roll, data.threshold ?? 20);
     const resolved = outcome(roll.total, result.natural);
     return roll.toMessage({ speaker: ChatMessageCls.getSpeaker({ actor }),
@@ -336,7 +337,7 @@ export async function spendWillOfFire(message, how) {
         breakdown: rerolledBreakdown(data.breakdown, (roll.dice ?? []).slice(1)), ...(message.flags?.n5e?.card ? { source: message.id } : {}) } } } });
   }
   // Advantage after the fact: one more d20, keep the higher natural.
-  const extraDie = await createN5eRoll("1d20").evaluate();
+  const extraDie = await weigh(createN5eRoll("1d20"), actor).evaluate();
   const kept = Math.max(data.natural ?? 1, extraDie.total);
   const total = createN5eRoll(`${kept} + @bonus${extra}`, { bonus: data.bonus });
   await total.evaluate();

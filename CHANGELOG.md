@@ -1,3 +1,8 @@
+## 0.136.0 — Weighted dice for Elite and Solo enemies
+
+- New GM setting, off by default (Configure Settings): Elite and Solo adversaries never roll a 2 or 3 on a d20 and roll 9 or higher 70% of the time. A 1 stays 5%.
+- Covers attacks, saves, checks, initiative and other d20s the system rolls for them. Typed /roll commands are not affected. Nothing on the roll shows it.
+
 ## 0.135.0 — Adversary AI: suggestions and movement
 
 - GM only, on an adversary sheet's header: set a combat profile (temperament, targets, retreat, chakra, knowledge, downed foes, difficulty, movement) and ask what it would do. The answer is whispered to the GM.

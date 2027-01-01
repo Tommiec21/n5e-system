@@ -5,6 +5,7 @@
  * rules/elements.mjs contextualAdvantage). d20 rolls use the same sources through rollWithSpec.
  */
 import { createN5eRoll } from "./n5e-roll.mjs";
+import { weigh } from "./weighted.mjs";
 import { contextualAdvantage, keptIndex } from "../rules/elements.mjs";
 import { resolveMode } from "../rules/advantage.mjs";
 import { diceParts, composeDice } from "../rules/roll-math.mjs";
@@ -14,10 +15,10 @@ import { dialogs, wantsDialog } from "./roll-dialog.mjs";
  * Roll a formula with a mode. Returns the kept roll, the discarded one (or null) and the mode.
  * @returns {Promise<{roll: Roll, discarded: Roll|null, mode: string}>}
  */
-export async function rollAdvantaged(formula, data = {}, mode = "normal") {
-  const first = await createN5eRoll(formula, data).evaluate();
+export async function rollAdvantaged(formula, data = {}, mode = "normal", actor = null) {
+  const first = await weigh(createN5eRoll(formula, data), actor).evaluate();
   if ( mode !== "advantage" && mode !== "disadvantage" ) return { roll: first, discarded: null, mode: "normal" };
-  const second = await createN5eRoll(formula, data).evaluate();
+  const second = await weigh(createN5eRoll(formula, data), actor).evaluate();
   const keep = keptIndex([first.total, second.total], mode);
   return { roll: keep ? second : first, discarded: keep ? first : second, mode };
 }
@@ -33,7 +34,7 @@ export async function rollDice(actor, formula, { target = null, data = null, bas
   const sources = diceSources(actor, spec, target);
   // `base` counts as one more source; `final` is the mode picked in the roll dialog (ROLL1), which wins.
   const mode = final && final !== "own" ? final : resolveMode(sources, base);
-  const result = await rollAdvantaged(formula, data ?? actor?.getRollData?.() ?? {}, mode);
+  const result = await rollAdvantaged(formula, data ?? actor?.getRollData?.() ?? {}, mode, actor);
   return { ...result, sources };
 }
 

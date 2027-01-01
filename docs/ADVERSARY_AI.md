@@ -30,3 +30,6 @@ Add an entry to assets/ai/tactics.json keyed by the item identifier (or slugifie
 ## Not yet done
 - Rolling, template placement, reactions, stances, team plans.
 - Difficult terrain, elevation, cover, hex and gridless movement.
+
+## Weighted dice
+module/rules/weighted-d20.mjs and module/dice/weighted.mjs. Any new d20 roll for an actor must pass through weigh(roll, actor).

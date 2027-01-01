@@ -59,6 +59,7 @@ import EffectConfig from "./module/applications/effect/effect-config.mjs";
 import ItemSheet, { ITEM_TEMPLATE_PATHS } from "./module/applications/item/item-sheet.mjs";
 import { registerHelpers } from "./module/applications/helpers.mjs";
 import { registerSettings } from "./module/settings.mjs";
+import { registerWeightedDice, weightedCombatant } from "./module/dice/weighted.mjs";
 import * as dice from "./module/dice/roll.mjs";
 import { registerTurnHooks, onRenderTurnCard } from "./module/workflow/turn.mjs";
 import { registerOwnerIntents } from "./module/automation/owner-intents.mjs";
@@ -134,6 +135,8 @@ Hooks.once("init", () => {
 
   // Initiative: d20 + Dex + floor(prof / 2) + Mastery (computed as @init).
   CONFIG.Combat.initiative = { formula: "1d20 + @init", decimals: 2 };
+  registerWeightedDice();
+  if ( CONFIG.Combatant?.documentClass ) CONFIG.Combatant.documentClass = weightedCombatant(CONFIG.Combatant.documentClass);
   // Turn automation runs only when combat moves forward (documents/combat.mjs; TURN1).
   CONFIG.Combat.documentClass = N5eCombat;
 

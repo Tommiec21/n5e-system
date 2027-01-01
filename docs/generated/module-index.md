@@ -219,11 +219,12 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `advantaged.mjs` | 114 | Advantage on any dice roll (King 2026-11-13; ADV2). | `rollAdvantaged`, `rollDice`, `ROLL_GROUPS`, `rollGroup`, `sheetRollMode`, `addSheetToggle`, `advantageNote`, `diceSources`, `promptDice`, `rollFormula` |
+| `advantaged.mjs` | 115 | Advantage on any dice roll (King 2026-11-13; ADV2). | `rollAdvantaged`, `rollDice`, `ROLL_GROUPS`, `rollGroup`, `sheetRollMode`, `addSheetToggle`, `advantageNote`, `diceSources`, `promptDice`, `rollFormula` |
 | `d20.mjs` | 113 | d20 roll rules (pure). | `MODES`, `critThreshold`, `rollSpec`, `readD20`, `willOfFireAward` |
 | `n5e-roll.mjs` | 79 | Group N5e arithmetic before passing dice/modifiers to Foundry. | `n5eRollFormula`, `createN5eRoll` |
 | `roll-dialog.mjs` | 169 | The roll dialog (ROLL1; King 2026-11-14): every roll shows its math before it is rolled. | `wantsDialog`, `addedRowHTML`, `d20DialogHTML`, `diceDialogHTML`, `dialogs`, `chosenMode` |
-| `roll.mjs` | 683 | Rolling d20s from the sheet and posting them to chat (Foundry side). | `rollD20`, `rollWithSpec`, `spendWillOfFire`, `groupRollChoice`, `secretByDefault`, `registerResolution`, `decisiveMarkHTML`, `renderParityParts`, `ROLL_BUTTONS`, `onRenderChatMessage`, `rollInitiative`, `initiativeFormulas` |
+| `roll.mjs` | 684 | Rolling d20s from the sheet and posting them to chat (Foundry side). | `rollD20`, `rollWithSpec`, `spendWillOfFire`, `groupRollChoice`, `secretByDefault`, `registerResolution`, `decisiveMarkHTML`, `renderParityParts`, `ROLL_BUTTONS`, `onRenderChatMessage`, `rollInitiative`, `initiativeFormulas` |
+| `weighted.mjs` | 30 | Applies rules/weighted-d20.mjs to a roll's d20s before it is evaluated. | `registerWeightedDice`, `weigh`, `weightedCombatant` |
 
 ## module/documents
 
@@ -387,6 +388,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `upkeep.mjs` | 57 | Concentration upkeep choice (pure). | `upkeepOptions`, `validateUpkeepChoice`, `upkeepMode`, `autoKeep` |
 | `variants.mjs` | 52 | PRESTD1 A-iv (King 2026-11-15): pure parts of the homebrew elements and the world clock. | `parseHomebrew`, `mergeHomebrew`, `worldTimeParts`, `CLOCK_STEPS`, `tableFor` |
 | `weapon-properties.mjs` | 179 | Weapon properties in attacks (pure; ATK1, Chapter 5 "Weapon Properties" and Chapter 8 "Making an Attack"). | `weaponCritBonus`, `deadlyDice`, `heavyPenalty`, `heavyDamage`, `volatileRank`, `backfires`, `reachOf`, `attackMode`, `attackRange`, `rangeSources`, `rollsAmmo`, `thrownAmmo`, `canDualWieldLight`, `lightAttackBlock`, `matchingWeapons`, `needText`, `evocationDice`, `evocationDie`, `evocationEcho` |
+| `weighted-d20.mjs` | 19 | Weighted enemy d20 (King 2026-12-31). | `WEIGHTED_CLASSES`, `weightedFace`, `rollsWeighted` |
 
 ## module/rules/adversary-ai
 
@@ -501,4 +503,4 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `upkeep.mjs` | 102 | Concentration upkeep at the start of a turn (King 2026-11-13; rules/upkeep.mjs). | `beginUpkeep`, `resolveUpkeep`, `finishUpkeep`, `renderUpkeep` |
 | `use-feature.mjs` | 53 | Using a feature or class option from the sheet: pay its cost (a use, Focus, Superiority Dice), then post its card. | `useFeature` |
 | `variant-tools.mjs` | 80 | PRESTD1 A-iv (King 2026-11-15): the crit and fumble tables, homebrew elements and the World Clock. | `applyHomebrew`, `renderTableButton`, `WorldClock`, `registerVariantTools` |
-| `wands.mjs` | 88 | Wands (PRESTD1 Part D; King Q-PF4: emulating PF2e for now). | `isWand`, `wandData`, `makeWand`, `useWand`, `rechargeWands`, `wandContextOptions` |
+| `wands.mjs` | 89 | Wands (PRESTD1 Part D; King Q-PF4: emulating PF2e for now). | `isWand`, `wandData`, `makeWand`, `useWand`, `rechargeWands`, `wandContextOptions` |
