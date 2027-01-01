@@ -1,9 +1,9 @@
 /**
  * Adversary AI, Foundry side (docs/ADVERSARY_AI.md). Reads the combat,
- * asks rules/adversary-ai/decide.mjs, and whispers the answer to the GM. It can move the token (on a
- * click, or by itself when the profile says so). It rolls nothing.
+ * asks rules/adversary-ai/decide.mjs, and whispers the answer to the GM with drop-downs to change it. On
+ * Agree it moves the token, targets, and rolls a chosen weapon attack. Damage is the GM's to apply.
  */
-import { decide } from "../rules/adversary-ai/decide.mjs";
+import { decide, choicesFor } from "../rules/adversary-ai/decide.mjs";
 import { gap } from "../rules/adversary-ai/score.mjs";
 import { optionFrom } from "../rules/adversary-ai/options.mjs";
 import { planMove } from "../rules/adversary-ai/move.mjs";
@@ -14,7 +14,7 @@ import { areaOf } from "../rules/area.mjs";
 import { effectiveActivities, unarmedFormula } from "../rules/activity-parse.mjs";
 import { castBlockers } from "../rules/cast-checks.mjs";
 import { isUnarmedStrike } from "../rules/unarmed.mjs";
-import { weaponAttackSpec } from "./attack.mjs";
+import { weaponAttackSpec, attackWithWeapon } from "./attack.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const CANNOT_ACT = ["incapacitated", "stunned", "unconscious", "petrified", "dead"];
@@ -114,49 +114,54 @@ function passable(size) {
   };
 }
 
-/** Where this turn's movement should take it, or null. Square grids only. */
-function moveFor(snapshot, result, profile) {
-  if ( profile.movement === "never" || result.goal === "skip" || !canvas.grid.isSquare ) return null;
+/** The path for aiming at this target from this far, or null (movement off, hex or gridless). */
+function planFor(snapshot, profile, { targetId, range = 5, retreat = false }) {
+  if ( profile.movement === "never" || !canvas.grid.isSquare ) return null;
   const { self, units } = snapshot;
-  const foes = units.filter(u => u.side !== self.side && u.hp.value > 0);
-  const top = result.actions[0] ?? result.bonus[0];
-  let target = top ? units.find(u => u.id === top.targetId) : null;
-  let range = top?.range ?? 5;
-  if ( !target ) {
-    target = foes.slice().sort((a, b) => gap(self, a) - gap(self, b))[0];
-    range = 5;
-  }
+  let target = units.find(u => u.id === targetId);
+  // Nothing chosen: close on the nearest foe.
+  target ??= units.filter(u => u.side !== self.side && u.hp.value > 0).sort((a, b) => gap(self, a) - gap(self, b))[0];
   if ( !target ) return null;
-  return planMove({ self, target, range, units, profile, retreat: result.goal === "retreat",
-    step: canvas.grid.distance, passable: passable(self.size) });
+  return planMove({ self, target, range, units, profile, retreat, step: canvas.grid.distance, passable: passable(self.size) });
 }
+
+const movementText = move => !move?.cost ? "Stays where it is."
+  : `${move.cost} ft${move.dash ? " (a Dash, which uses its action)" : ""}`
+    + (move.provokes.length ? `. Provokes: ${move.provokes.join(", ")}; Disengage first to avoid it` : "");
 
 function cardHTML(name, result, move, moved) {
   const line = s => `<li><b>${esc(s.name)}</b> → ${esc(s.targetName)}<br><small>${esc(s.reasons.join(" · "))}</small></li>`;
   const section = (title, rows) => rows.length ? `<p><b>${title}</b></p><ol>${rows.map(line).join("")}</ol>` : "";
   const why = result.trace.filter(t => t.passed).map(t => t.label).join(", ") || "No special case applies";
-  let movement = "";
-  if ( move?.cost ) {
-    movement = `<p><b>Movement</b>: ${move.cost} ft${move.dash ? " (a Dash, which uses its action)" : ""}</p>`
-      + (move.provokes.length ? `<p><small>Provokes: ${esc(move.provokes.join(", "))}. Disengage first to avoid it.</small></p>` : "")
-      + (moved ? "<p><small>Token moved.</small></p>" : `<button type="button" data-n5e-ai-move>Move token</button>`);
-  }
   return `<div class="n5e-roll-card"><b>${esc(name)}: ${esc(result.label)}</b><br><small>${esc(why)}</small>`
-    + movement + section("Action", result.actions) + section("Bonus action", result.bonus)
+    + (move ? `<p><b>Movement</b>: ${esc(movementText(move))}${moved ? " (already moved)" : ""}</p>` : "")
+    + section("Action", result.actions) + section("Bonus action", result.bonus)
     + (!result.actions.length && !result.bonus.length && result.goal !== "skip" ? "<p>Nothing it can use from here.</p>" : "")
     + (result.manual.length ? `<p><small>Yours to judge: ${esc(result.manual.join(", "))}</small></p>` : "")
-    + `<p><small>Nothing is rolled. Difficult terrain and elevation are ignored.</small></p></div>`;
+    + `<div data-n5e-ai-controls></div>`
+    + `<p><small>Difficult terrain and elevation are ignored.</small></p></div>`;
 }
 
 /** Move a token along a planned path, if it still stands where the plan started. */
 async function walk(doc, plan) {
   const px = canvas.grid.size;
-  if ( Math.round(doc.x / px) !== plan.from.x || Math.round(doc.y / px) !== plan.from.y ) {
-    ui.notifications.warn("Adversary AI: the token has moved since this suggestion. Ask again.");
-    return false;
-  }
+  if ( Math.round(doc.x / px) !== plan.from.x || Math.round(doc.y / px) !== plan.from.y ) return false;
   await doc.move(plan.path.map(c => ({ x: c.x * px, y: c.y * px })));
   return true;
+}
+
+function setTargets(ids) {
+  if ( typeof game.user.updateTokenTargets === "function" ) return game.user.updateTokenTargets(ids);
+  for ( const t of canvas.tokens.placeables ) t.setTarget(ids.includes(t.id), { releaseOthers: false, groupSelection: true });
+}
+
+/** What the card's drop-downs offer, saved on the message. */
+function planData(token, snapshot, profile, result, moved) {
+  const name = id => snapshot.units.find(u => u.id === id)?.name ?? "";
+  const choices = choicesFor(snapshot, profile).map(c => ({ ...c, targets: c.targets.map(id => ({ id, name: name(id) })) }));
+  const pick = row => row ? { id: row.id, target: row.targetId } : { id: "", target: "" };
+  return { token: token.uuid, choices, action: pick(result.actions[0]), bonus: pick(result.bonus[0]),
+    canMove: !moved && profile.movement !== "never" && canvas.grid.isSquare, retreat: result.goal === "retreat", done: false };
 }
 
 /** Whisper the GM what this adversary would do. auto: called at the start of its turn. */
@@ -172,21 +177,119 @@ export async function suggestTurn(actor, { auto = false } = {}) {
   const profile = normalizeProfile(actor.flags?.n5e?.ai);
   const snapshot = snapshotFor(token, tactics);
   const result = decide(snapshot, profile);
-  const move = moveFor(snapshot, result, profile);
+  const top = result.actions[0] ?? result.bonus[0];
+  const move = result.goal === "skip" ? null
+    : planFor(snapshot, profile, { targetId: top?.targetId, range: top?.range, retreat: result.goal === "retreat" });
   const moved = auto && profile.movement === "auto" && move?.cost ? await walk(token, move) : false;
   const ChatMessageCls = CONFIG.ChatMessage.documentClass;
   await ChatMessageCls.create({ content: cardHTML(token.name, result, move, moved), whisper: ChatMessageCls.getWhisperRecipients("GM").map(u => u.id),
-    speaker: ChatMessageCls.getSpeaker({ actor }), flags: { n5e: { aiMove: move?.cost && !moved ? { token: token.uuid, from: move.from, path: move.path } : null } } });
+    speaker: ChatMessageCls.getSpeaker({ actor }),
+    flags: { n5e: { aiPlan: result.goal === "skip" ? null : planData(token, snapshot, profile, result, moved) } } });
   return result;
 }
 
-/** The card's "Move token" button. */
-async function onMoveClick(message, button) {
-  const plan = message.flags?.n5e?.aiMove;
-  if ( !plan || !game.user.isGM ) return;
-  button.disabled = true;
+const option = (value, label, selected) => {
+  const o = document.createElement("option");
+  o.value = value; o.textContent = label; o.selected = value === selected;
+  return o;
+};
+
+/** The card's drop-downs and Agree button (built on render, from the message's flags). */
+function drawControls(message, box) {
+  const plan = message.flags?.n5e?.aiPlan;
+  if ( !plan || !game.user.isGM || box.childElementCount ) return;
+  const row = (label, name) => {
+    const div = document.createElement("div");
+    div.className = "form-group";
+    const text = document.createElement("label");
+    text.textContent = label;
+    const select = document.createElement("select");
+    select.name = name;
+    div.append(text, select);
+    box.append(div);
+    return select;
+  };
+  const pair = (label, key, bonus) => {
+    const list = plan.choices.filter(c => c.bonus === bonus);
+    if ( !list.length ) return null;
+    const pickOption = row(label, key);
+    const pickTarget = row("Target", `${key}Target`);
+    pickOption.append(option("", "None", plan[key].id), ...list.map(c => option(c.id, c.name, plan[key].id)));
+    const fill = () => {
+      const chosen = list.find(c => c.id === pickOption.value);
+      pickTarget.replaceChildren(...(chosen?.targets ?? []).map(t => option(t.id, t.name, plan[key].target)));
+      pickTarget.disabled = !chosen;
+    };
+    pickOption.addEventListener("change", fill);
+    fill();
+    return () => ({ id: pickOption.value, target: pickTarget.value });
+  };
+  const action = pair("Action", "action", false);
+  const bonus = pair("Bonus action", "bonus", true);
+  let movement = null;
+  if ( plan.canMove ) {
+    movement = row("Movement", "movement");
+    movement.append(option("move", "Suggested spot", "move"), option("stay", "Stay put", "move"));
+  }
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = plan.done ? "Agreed" : "Agree";
+  button.disabled = !!plan.done;
+  box.append(button);
+  button.addEventListener("click", async event => {
+    button.disabled = true;
+    const picks = { action: action?.() ?? { id: "", target: "" }, bonus: bonus?.() ?? { id: "", target: "" },
+      move: movement?.value === "move" };
+    let done = false;
+    try { done = await agree(plan, picks, event); }
+    catch (error) { console.error("n5e | adversary AI", error); ui.notifications.error(`Adversary AI: ${error.message}`); }
+    if ( done ) await message.update({ "flags.n5e.aiPlan.done": true });
+    else button.disabled = false;
+  });
+}
+
+/** Carry out what the GM agreed to. Returns false when nothing happened, so they can try again. */
+async function agree(plan, picks, event) {
   const doc = await fromUuid(plan.token);
-  if ( !doc || doc.parent !== canvas.scene || !await walk(doc, plan) ) button.disabled = false;
+  if ( !doc?.actor || doc.parent !== canvas.scene || !game.combat ) {
+    ui.notifications.warn("Adversary AI: open the scene with this creature's combat first.");
+    return false;
+  }
+  const actor = doc.actor;
+  const { tactics } = await loadKnowledge();
+  const profile = normalizeProfile(actor.flags?.n5e?.ai);
+  // Read the map again: things may have changed since the suggestion.
+  const snapshot = snapshotFor(doc, tactics);
+  const choices = choicesFor(snapshot, profile);
+  const aim = picks.action.id ? picks.action : picks.bonus;
+  const choice = aim.id ? choices.find(c => c.id === aim.id && c.targets.includes(aim.target)) : null;
+  if ( aim.id && !choice ) {
+    ui.notifications.warn("Adversary AI: that choice is no longer possible. Ask for a new suggestion.");
+    return false;
+  }
+  const move = picks.move ? planFor(snapshot, profile, { targetId: choice ? aim.target : null, range: choice?.range, retreat: plan.retreat }) : null;
+  if ( move?.cost ) await walk(doc, move);
+  if ( !choice ) return true;
+  const target = canvas.scene.tokens.get(aim.target);
+  await setTargets([aim.target]);
+
+  const weapon = aim.id === "unarmed" ? null : actor.items.get(aim.id);
+  if ( aim.id !== "unarmed" && weapon?.type !== "weapon" ) {
+    ui.notifications.info(`Adversary AI: ${choice.name} is targeted. Use it from the sheet.`);
+    return true;
+  }
+  if ( move?.cost && move.dash ) {
+    ui.notifications.info("Adversary AI: it used its action to Dash, so no attack.");
+    return true;
+  }
+  const after = snapshotFor(doc, tactics);
+  if ( gap(after.self, after.units.find(u => u.id === aim.target)) > choice.range ) {
+    ui.notifications.warn(`Adversary AI: ${target.name} is out of reach, so no attack was rolled.`);
+    return true;
+  }
+  const message = await attackWithWeapon(actor, weapon, { event, targetActors: [target.actor] });
+  // Closed roll dialog: leave the button usable.
+  return !!message;
 }
 
 /** The GM's profile window. */
@@ -247,7 +350,7 @@ async function submitAbilities(items, note) {
   }
 }
 
-/** Suggest at the start of a turn for adversaries with "Suggest on its turn" on; the card's button. */
+/** Suggest at the start of a turn for adversaries with "Suggest on its turn" on; the card's controls. */
 export function registerAdversaryAI() {
   Hooks.on("updateCombat", (combat, changes) => {
     if ( !("turn" in changes) && !("round" in changes) ) return;
@@ -258,7 +361,7 @@ export function registerAdversaryAI() {
     }
   });
   Hooks.on("renderChatMessageHTML", (message, html) => {
-    const button = html.querySelector?.("[data-n5e-ai-move]");
-    if ( button ) button.addEventListener("click", () => void onMoveClick(message, button));
+    const box = html.querySelector?.("[data-n5e-ai-controls]");
+    if ( box ) drawControls(message, box);
   });
 }

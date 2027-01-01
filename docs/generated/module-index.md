@@ -394,7 +394,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 
 | File | Lines | Purpose | Exports |
 | --- | ---: | --- | --- |
-| `decide.mjs` | 43 | Adversary AI: snapshot + profile -> goal and ranked suggestions (pure, deterministic). | `decide` |
+| `decide.mjs` | 60 | Adversary AI: snapshot + profile -> goal and ranked suggestions (pure, deterministic). | `choicesFor`, `decide` |
 | `dice.mjs` | 25 | Adversary AI: the average of a damage or healing formula ("2 * (1d6 + 3)"). | `averageFormula` |
 | `knowledge.mjs` | 31 | Adversary AI knowledge (pure). | `statusOf`, `buildSubmission` |
 | `move.mjs` | 86 | Adversary AI movement (pure). | `planMove` |
@@ -438,7 +438,7 @@ Regenerate after adding or renaming exports; do not edit by hand.
 | `action-effects.mjs` | 25 | Action effects on cards (STD2; rules/action-effects.mjs). | `consumedOn`, `cardActionContext` |
 | `activity-buttons.mjs` | 606 | Chat card buttons for activities, and what happens when they're clicked. | `damageButtons`, `applyButtons`, `activityButtons`, `onActivityClick`, `highestDiscipline`, `payPoolCost` |
 | `activity-execution.mjs` | 52 | Serialize actor activities and enforce declared turn limits before any resource is spent. | `executeActivity` |
-| `adversary-ai.mjs` | 265 | Adversary AI, Foundry side (docs/ADVERSARY_AI.md). | `snapshotFor`, `suggestTurn`, `editProfile`, `reviewAbilities`, `registerAdversaryAI` |
+| `adversary-ai.mjs` | 368 | Adversary AI, Foundry side (docs/ADVERSARY_AI.md). | `snapshotFor`, `suggestTurn`, `editProfile`, `reviewAbilities`, `registerAdversaryAI` |
 | `allied.mjs` | 204 | Allied NPCs (King 2026-11-13): summons, clones and companions from jutsu or class features. | `canSummonAllied`, `alliedTokenData`, `summonerLook`, `rowPositions`, `placeAllied`, `summonAllied`, `removeAllied`, `dismissAllied`, `deleteSummonTokens`, `registerAlliedIntents`, `summonsOf`, `registerSummonerRefresh` |
 | `ammo.mjs` | 40 | Ammunition Die (KB 03): d8 > d6 > d4 > 1 > 0. | `stepAmmo`, `rollAmmo` |
 | `amp-cards.mjs` | 409 | Amp cards, Foundry side (AMP1a; docs/AMP1_SPEC.md). | `AMP_PACK`, `registerAmp`, `refreshAmpLimits`, `loadAmpCards`, `keyForAmp`, `isResponsible`, `applyAmp`, `pickAmpOption`, `changeAmpChoice`, `useAmpButton`, `placeAmp`, `endAmp`, `onAmpCreated`, `endAmpsOn`, `startOnInitiative`, `registerAmpCards` |

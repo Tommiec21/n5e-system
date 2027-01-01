@@ -1,3 +1,9 @@
+## 0.137.0 — Adversary AI: Agree button and attacks
+
+- The AI's whisper now has drop-downs for action, bonus action, targets and movement, and an Agree button.
+- Agree moves the token, targets, and rolls a chosen weapon or unarmed attack (one attack). Apply damage from the roll card.
+- Jutsu and features are targeted but you use them yourself.
+
 ## 0.136.0 — Weighted dice for Elite and Solo enemies
 
 - New GM setting, off by default (Configure Settings): Elite and Solo adversaries never roll a 2 or 3 on a d20 and roll 9 or higher 70% of the time. A 1 stays 5%.

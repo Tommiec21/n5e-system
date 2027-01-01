@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { decide } from "../module/rules/adversary-ai/decide.mjs";
+import { decide, choicesFor } from "../module/rules/adversary-ai/decide.mjs";
 import { normalizeProfile } from "../module/rules/adversary-ai/profile.mjs";
 import { averageFormula } from "../module/rules/adversary-ai/dice.mjs";
 import { optionFrom } from "../module/rules/adversary-ai/options.mjs";
@@ -60,4 +60,10 @@ test("activities become options, and text-only items do not", () => {
     range: { type: "feet", value: 60 }, numbers: { dc: 15 } });
   assert.deepEqual([o.kind, o.range, o.average, o.save, o.dc], ["damage", 60, 14, "dex", 15]);
   assert.equal(optionFrom({ activities: [], range: { type: "self" } }), null);
+});
+
+test("the GM's choices list every usable option with who it can be aimed at", () => {
+  const self = unit("ai", -1, 0);
+  const snapshot = { self, units: [self, unit("ally", -1, 5), unit("foe", 1, 50)], options: [strike, heal, { ...strike, id: "no", usable: false }] };
+  assert.deepEqual(choicesFor(snapshot, {}).map(c => [c.id, c.targets]), [["s", ["foe"]], ["h", ["ai", "ally"]]]);
 });

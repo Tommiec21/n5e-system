@@ -7,6 +7,23 @@ import { normalizeProfile } from "./profile.mjs";
 const BONUS = new Set(["bonus", "bonusAction"]);
 
 /**
+ * Everything the GM may pick instead of the suggestion: each usable option and who it can be aimed at.
+ * @returns {{id, name, bonus: boolean, range: number, targets: string[]}[]}
+ */
+export function choicesFor(snapshot, rawProfile) {
+  const profile = normalizeProfile(rawProfile);
+  const { self } = snapshot;
+  const others = snapshot.units.filter(u => u.id !== self.id);
+  const foes = others.filter(u => u.side !== self.side && (u.hp.value > 0 || profile.downed === "attack"));
+  const friends = [self, ...others.filter(u => u.side === self.side && u.hp.value > 0)];
+  return snapshot.options.filter(o => o.usable && o.activation !== "reaction").map(o => {
+    const friendly = o.kind === "heal" || o.kind === "buff";
+    const pool = friendly ? (o.selfOnly ? [self] : friends) : foes;
+    return { id: o.id, name: o.name, bonus: BONUS.has(o.activation), range: o.area?.self ? o.area.size : o.range, targets: pool.map(u => u.id) };
+  });
+}
+
+/**
  * @param {{self: object, units: object[], options: object[], manual?: string[]}} snapshot
  * @param {object} rawProfile
  */

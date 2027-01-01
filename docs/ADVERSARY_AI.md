@@ -23,6 +23,9 @@ snapshot (workflow/adversary-ai.mjs) -> goal (rules/adversary-ai/trees.mjs) -> s
 - Catalog: assets/ai/catalog.json (rebuild with node tools/content/build-ai-catalog.mjs).
 - GM submissions arrive as "request" reports titled "Adversary AI abilities (n)".
 
+## Agree (0.137.0)
+The whisper has drop-downs (action, bonus action, targets, movement) and an Agree button: move, target, roll a chosen weapon or unarmed attack. The GM applies damage. Jutsu and features are targeted only.
+
 ## Teaching the AI a submitted ability
 Add an entry to assets/ai/tactics.json keyed by the item identifier (or slugified name):
 `{"kind": "damage|control|heal|buff", "activation": "action|bonus", "range": 30, "average": 14, "area": null, "conditions": []}`
